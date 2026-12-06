@@ -80,8 +80,12 @@ function organize(){
  if(page==='home'){
   const root=document.getElementById('content'),panel=root.querySelector('#adaptivePanel');
   if(root.querySelector('.daily-action')&&panel){panel.querySelector('[data-adaptive=start]')?.classList.remove('primary');foldActions(panel.querySelector('.adaptive-actions'),'journey-alternatives','Outras formas de começar',homeAlternatives)}
+  const main=root.querySelector('.daily-action .primary')||root.querySelector('.hero [data-act=startTask],.hero [data-act=goFocus]');
+  if(main)for(const b of root.querySelectorAll('button.primary'))if(b!==main)b.classList.remove('primary');
   const extra=root.querySelector('.daily-extra');if(extra)foldActions(extra.querySelector('[data-daily=planned]')?.parentElement,'journey-daily-alternatives','Preparar outra sessão',dailyAlternatives);
-  const reward=root.querySelector('#rewardHome');if(reward){reward.querySelector('.reward-evolution')?.remove();const m=progress();reward.querySelector('.reward-level')?.before(Object.assign(document.createElement('p'),{className:'muted',textContent:emblem(m)[1]+' · '+m.earned.length+' medalhas'}))}
+  const reward=root.querySelector('#rewardHome');if(reward){reward.querySelector('.reward-evolution')?.remove();const m=progress();reward.querySelector('.reward-level')?.before(Object.assign(document.createElement('p'),{className:'muted',textContent:emblem(m)[1]+' · '+m.earned.length+' medalhas'}));const mp=missionProgress();if(mp){const line=document.createElement('p');line.className='muted';line.textContent=missions.find(x=>x[0]===mp.id)[1]+' · '+mp.value+'/'+mp.target+(mp.done?' · Concluída':' · Sem prazo');reward.append(line)}}
+ }else if(page==='reviews'){
+  const grid=document.querySelector('#content>.grid');if(grid&&!db.tasks.some(t=>t.type==='review')){const notice=document.createElement('p');notice.className='muted';notice.textContent='Nenhuma revisão cadastrada. Você pode criar uma atividade de revisão quando quiser.';grid.before(notice);for(const e of grid.querySelectorAll('.empty'))e.remove()}
  }else if(page==='routine'){
   for(const d of document.querySelectorAll('[data-ui-fold^=routine-]')){const h=d.querySelector('.ui-content>section>h2');if(h&&h.textContent.trim()===d.querySelector('summary').textContent.trim()){h.classList.add('journey-duplicate-heading');d.classList.add('journey-flat')}}
  }else if(page==='settings'){
