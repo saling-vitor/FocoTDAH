@@ -1,3 +1,9 @@
+# V2.5.2 — Spotify opcional
+
+- Player oficial da playlist indicada, carregado somente por solicitação.
+- Sons offline preservados, exclusão mútua de fontes, encerramento em pausa/saída e fallback offline.
+- Refinamento gráfico V2.5.1 preservado; testes de integração simulada, cache e HTTPS.
+
 # V2.5.1 — Auditoria gráfica Nanquim
 
 - Tokens canônicos, tipografia responsiva, materiais ópticos e paleta de navegação aplicada por destino ativo.

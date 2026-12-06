@@ -1,0 +1,15 @@
+/* Optional Spotify surface. Solid Nanquim; native player styling stays untouched. */
+.spotify-card{max-width:1200px;margin:14px auto 0;min-width:0}
+.spotify-card[hidden],.spotify-card [hidden]{display:none!important}
+.spotify-card summary{display:flex;align-items:center;gap:9px;font-size:var(--fs-label);font-weight:600;cursor:pointer;list-style:none}
+.spotify-card summary::-webkit-details-marker{display:none}
+.spotify-card summary::after{content:'+';margin-left:auto;color:var(--sub);font:1.2rem var(--mono)}
+.spotify-card details[open]>summary::after{content:'−'}
+.spotify-card .spotify-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spotify-card .spotify-actions button,.spotify-card .spotify-link{min-height:44px}
+.spotify-link{display:inline-flex;align-items:center;gap:6px;padding:8px 0;color:var(--brass)}
+.spotify-card p{overflow-wrap:anywhere}
+.spotify-host{min-width:0;max-width:100%;margin-top:12px}
+.spotify-host iframe{display:block;border:0;border-radius:12px;width:100%;height:352px;max-width:100%;background:var(--inset)}
+.minimal .spotify-card{max-width:660px}
+@media(max-width:760px){.spotify-card{margin-top:12px}.spotify-host iframe{height:352px}}
