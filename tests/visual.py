@@ -52,11 +52,11 @@ try:
             check(f'{w} {name} no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         page.evaluate("go('calendar')")
         page.locator('[data-act=newTask]').first.click()
-        if w<=760:
+        if w<=950:
             check(f'{w} touch input >=16px',page.evaluate("parseFloat(getComputedStyle(document.querySelector('#f-title')).fontSize)>=16"))
         check(f'{w} dialog fits',page.evaluate("document.querySelector('dialog').getBoundingClientRect().width<=innerWidth"))
         page.evaluate("document.querySelector('dialog').close();go('home')")
-        if w<=760:
+        if w<=950:
             check(f'{w} mobile labels >=12px',page.evaluate("[...document.querySelectorAll('#mobileNav button')].every(e=>parseFloat(getComputedStyle(e).fontSize)>=12)"))
             check(f'{w} mobile tap height >=44px',page.evaluate("[...document.querySelectorAll('#mobileNav button')].every(e=>e.getBoundingClientRect().height>=44)"))
             check(f'{w} update visible',page.locator('.app-update-mobile').is_visible())

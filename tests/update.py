@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
         url=f'http://127.0.0.1:{srv.server_port}/FocoTDAH/'
         page.goto(url);page.wait_for_function('!!navigator.serviceWorker.controller')
         check('desktop update visible',page.locator('.app-update').is_visible())
-        check('version shown','V2.6.1' in page.locator('.app-update').inner_text())
+        check('version shown','V2.7' in page.locator('.app-update').inner_text())
         page.locator('.app-update').click()
         page.wait_for_function("!document.querySelector('.app-update').disabled")
         check('no update no reload',page.locator('#toast').is_visible())
@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as tmp:
         page.evaluate("db.settings.goal=151;save();go('focus');duration=5;startTimer()")
         page.evaluate("minimal=false;render()")
         # Publish a test-only successor with a distinct cache version.
-        sw=root/'sw.js';sw.write_text(sw.read_text().replace("'2.6.1'","'2.6.1-test-next'"))
+        sw=root/'sw.js';sw.write_text(sw.read_text().replace("'2.7.0'","'2.7.0-test-next'"))
         page.locator('.app-update').click()
         page.wait_for_function("document.querySelector('.app-update').dataset.ready==='true'",timeout=35000)
         page.wait_for_function("!document.querySelector('.app-update').disabled")
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check('cancel leaves update waiting',page.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"))
         page.once('dialog',lambda d:d.accept())
         page.locator('.app-update').click()
-        page.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-2.6.1-test-next')&&!k.includes('foco-tdah-shell-2.6.1'))",timeout=35000)
+        page.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-2.7.0-test-next')&&!k.includes('foco-tdah-shell-2.7.0'))",timeout=35000)
         page.wait_for_function("typeof db!=='undefined' && db.settings.goal===151 && !document.body.inert")
         check('explicit activation preserves records',page.evaluate("db.settings.goal===151 && !db.timer"))
         page.set_viewport_size({'width':390,'height':844})
@@ -79,5 +79,5 @@ with tempfile.TemporaryDirectory() as tmp:
         check('no runtime errors',not errors)
         ctx.close();browser.close()
     finally:srv.shutdown()
-print(f'V2.6.1 update: {len(checks)}/{len(checks)} checks passed')
+print(f'V2.7 update: {len(checks)}/{len(checks)} checks passed')
 print('\n'.join(checks))

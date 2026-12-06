@@ -1,3 +1,8 @@
+# V2.7 — Hoje, Agenda e Semana
+
+- Composição editorial aprovada H01–H12, A01–A12 e S01–S12; filtros de agenda, visão mês/lista, navegação de datas, capacidade semanal e seleção de blocos.
+- Motor original, PWA, XP, Spotify, dados e artes preservados. Cache 2.7.0.
+
 # V2.6.1 — Consolidação operacional
 
 - Retorno à sessão pelo mini-cronômetro, sem retomar sessão pausada.

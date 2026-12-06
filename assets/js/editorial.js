@@ -1,0 +1,104 @@
+/* V2.7 — approved Hoje, Agenda and Semana REV01. Real domain data, no separate storage. */
+(()=>{
+'use strict';
+const root=()=>document.getElementById('content');
+const kinds={study:['Estudo','#C3AA84'],review:['Revisão','#A294B4'],event:['Compromisso','#8FA1B3'],exam:['Prova','#B98A8A']};
+const glyphs={study:'book',review:'repeat',event:'calendar',exam:'flag'};
+let agendaView='month',agendaKind='all',agendaCourse='all',agendaStatus='all',weekDay='',weekSignature='',excluded=new Set(),configOpen=false;
+const tag=(k)=>'<span class="ed-kind" style="--ed-pigment:'+kinds[k][1]+'">'+esc(kinds[k][0])+'</span>';
+const select=(id,label,options,value)=>'<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(([k,l])=>'<option value="'+esc(k)+'" '+(k===value?'selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div>';
+const button=(action,label,extra='')=>'<button type="button" data-editorial="'+action+'" '+extra+'>'+label+'</button>';
+const listFor=(date)=>[...db.tasks.filter(t=>t.date===date).map(t=>({...t,kind:t.type})),...db.courses.filter(c=>c.exam===date).map(c=>({id:c.id,title:c.name,course:c.id,kind:'exam',date,time:'',minutes:0,done:false}))];
+const matches=t=>(agendaKind==='all'||agendaKind===t.kind)&&(agendaCourse==='all'||agendaCourse===t.course)&&(agendaStatus==='all'||(t.kind!=='exam'&&(agendaStatus==='done')===t.done));
+const sorted=a=>a.slice().sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99')||(a.kind==='exam'?-1:b.kind==='exam'?1:0)||(b.priority||0)-(a.priority||0)||a.title.localeCompare(b.title));
+const marker=(k)=>'<span class="ed-marker ed-marker-'+k+'" style="--ed-pigment:'+kinds[k][1]+'"></span>';
+function dayTask(t){if(t.kind==='exam')return '<div class="ed-exam">'+tag('exam')+'<strong>'+esc(t.title)+'</strong>'+btn('editCourse','Editar concurso','edit','ghost','data-id="'+esc(t.id)+'"')+'</div>';return '<div class="ed-day-task"><div class="ed-task-time mono">'+esc(t.time||'Livre')+'</div><div class="ed-task-body">'+tag(t.kind)+taskRow(t)+'</div></div>'}
+calendar=function(){
+ if(agendaCourse!=='all'&&agendaCourse!==''&&!course(agendaCourse))agendaCourse='all';
+ const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();
+ if(dateObj(selected).getFullYear()!==y||dateObj(selected).getMonth()!==m)selected=dayKey(new Date(y,m,1));
+ const dates=Array.from({length:count},(_,i)=>dayKey(new Date(y,m,i+1)));
+ const dayData=dates.map(date=>({date,all:listFor(date)}));
+ const legend=Object.keys(kinds).map(k=>'<span>'+marker(k)+kinds[k][0]+'</span>').join('');
+ const controls='<div class="ed-calendar-tools row between"><div><div class="tiny gold">VISÃO DO MÊS</div><h2>'+month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'</h2></div><div class="row">'+btn('prevMonth','','left','ghost','aria-label="Mês anterior"')+btn('today','Hoje','','smallbtn')+btn('nextMonth','','right','ghost','aria-label="Próximo mês"')+'</div></div><div class="row between ed-view"><div class="row" role="group" aria-label="Visualização da agenda">'+['month','list'].map(k=>button('agenda-'+k,k==='month'?'Mês':'Lista','aria-pressed="'+(agendaView===k)+'"')).join('')+'</div><button data-nav="week" class="ghost">'+I('list')+' Semana</button></div>';
+ const filters='<div class="ed-filters">'+select('edAgendaKind','Categoria',[['all','Todas'],...Object.entries(kinds).map(([k,v])=>[k,v[0]])],agendaKind)+select('edAgendaCourse','Concurso',[['all','Todos'],['','Estudo livre'],...db.courses.map(c=>[c.id,c.name])],agendaCourse)+select('edAgendaStatus','Situação',[['all','Todas'],['pending','Pendentes'],['done','Concluídas']],agendaStatus)+'</div>';
+ const cells=Array.from({length:first},()=>'<div class="day blank"></div>').join('')+dayData.map(({date,all},i)=>{const a=all.filter(matches);return '<button class="day '+(date===selected?'sel ':'')+(date===today()?'today':'')+'" data-act="selectDay" data-date="'+date+'" aria-label="'+fmtDate(date)+', '+a.length+' atividades'+(a.length?' · '+[...new Set(a.map(t=>kinds[t.kind][0]))].join(', '):'')+'" aria-pressed="'+(date===selected)+'" '+(date===today()?'aria-current="date"':'')+'><span>'+ (i+1)+'</span><span class="ed-marks">'+[...new Set(a.map(t=>t.kind))].map(marker).join('')+'</span></button>'}).join('');
+ const listing=dayData.filter(x=>x.all.some(matches)).map(({date,all})=>'<button class="ed-list-day '+(date===selected?'active':'')+'" data-act="selectDay" data-date="'+date+'" aria-pressed="'+(date===selected)+'"><strong>'+fmtDate(date)+'</strong><span class="ed-marks">'+[...new Set(all.filter(matches).map(t=>t.kind))].map(marker).join('')+'</span><span>'+all.filter(matches).length+' atividades</span></button>').join('')||'<div class="empty">Nenhuma atividade neste mês com os filtros atuais.</div>';
+ const all=listFor(selected),shown=sorted(all.filter(matches)),study=all.filter(t=>!t.done&&['study','review'].includes(t.kind)).reduce((s,t)=>s+t.minutes,0),events=all.filter(t=>!t.done&&t.kind==='event').reduce((s,t)=>s+t.minutes,0),registered=totalDay(selected);
+ return head('PLANEJAMENTO / AGENDA','Agenda','Organize seus estudos e compromissos.',btn('newTask','Nova atividade','plus','primary'))+
+ '<div class="grid ed-agenda"><section class="card ed-calendar-card" id="edCalendar">'+controls+filters+'<div class="ed-legend">'+legend+'</div>'+(agendaView==='month'?'<div class="calendar ed-calendar">'+['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(x=>'<div class="weekday">'+x+'</div>').join('')+cells+'</div>':'<div class="ed-month-list">'+listing+'</div>')+'</section><section class="card ed-date-card" id="edDate"><div class="row between"><div><div class="tiny gold">DIA SELECIONADO</div><h2 id="edDateTitle" tabindex="-1">'+dateObj(selected).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'</h2></div>'+button('calendar-back',I('left')+' Mês','class="ed-mobile-back ghost"')+'</div><div class="ed-day-metrics"><div><span class="tiny">PLANEJADO PENDENTE</span><strong class="mono">'+study+' min</strong></div><div><span class="tiny">REGISTRADO</span><strong class="mono">'+fmtMin(registered)+'</strong></div><div><span class="tiny">COMPROMISSOS PENDENTES</span><strong class="mono">'+events+' min</strong></div></div><p class="muted ed-context">Totais do dia inteiro, independentes dos filtros.</p><div class="ed-day-list">'+(shown.length?shown.map(dayTask).join(''):'<div class="empty">'+(all.length?'Nenhuma atividade corresponde aos filtros.':'Nenhuma atividade neste dia. Você pode planejar algo ou deixar tempo livre.')+'</div>')+'</div><div class="row">'+btn('newTask','Adicionar neste dia','plus','ghost')+'</div></section></div>';
+};
+function rowsWithKeys(){return buildWeek().map(r=>({...r,blocks:r.blocks.map((b,i)=>({...b,key:JSON.stringify([r.date,i,b.course,b.topic,b.title,b.minutes])}))}))}
+function signature(rows){return JSON.stringify([today(),weekStart,weekBudget,weekEnergy,weekDays,weekCourse,rows.map(r=>[r.date,r.occupied,r.blocks.map(b=>b.key)])])}
+function draft(){const rows=rowsWithKeys(),sig=signature(rows);if(sig!==weekSignature){weekSignature=sig;excluded.clear()}if(!rows.some(r=>r.date===weekDay))weekDay=rows.some(r=>r.date===today())?today():rows[0].date;return rows}
+const selectedBlocks=rows=>rows.flatMap(r=>r.blocks.filter(b=>!excluded.has(b.key)));
+const minutesOf=a=>a.reduce((n,b)=>n+b.minutes,0);
+function dayCapacity(r){const registered=Math.min(r.occupied,Math.ceil(totalDay(r.date)/60)),occupied=Math.max(0,r.occupied-registered),chosen=r.blocks.filter(b=>!excluded.has(b.key)),suggestion=minutesOf(chosen)+Math.max(0,chosen.length-1)*r.rest;return {registered,occupied,chosen,suggestion}}
+function meter(r){const x=dayCapacity(r),budget=Math.max(1,weekBudget),reg=Math.min(100,x.registered/budget*100),occ=Math.min(100-reg,x.occupied/budget*100),prop=Math.min(100-reg-occ,x.suggestion/budget*100);return '<span class="ed-capacity" aria-hidden="true"><i style="width:'+reg+'%;background:#8C9A6C"></i><i style="width:'+occ+'%;background:#8FA1B3"></i><i style="width:'+prop+'%;background:#C3AA84"></i></span>'}
+const oldWeek=week;
+week=function(){
+ const rows=draft(),chosen=selectedBlocks(rows),total=minutesOf(chosen),day=rows.find(r=>r.date===weekDay),all=rows.flatMap(r=>r.blocks),box=document.createElement('div');
+ box.innerHTML=oldWeek();const stack=box.querySelector('.stack'),old=stack.firstElementChild;
+ // Reuse exact original controls, analytical panels and all underlying calculation functions.
+ const form=old.querySelector('.formgrid'),nav=old.querySelector('.row.between .row');
+ const cfg=document.createElement('section');cfg.className='card ed-week-config'+(configOpen?' config-open':'');cfg.innerHTML='<div class="row between"><h2>Seu plano, no seu ritmo</h2>'+button('config','Parâmetros '+I('down'),'class="ed-config-toggle ghost" aria-expanded="'+configOpen+'"')+'</div><p class="muted ed-config-compact">'+weekBudget+' min por dia · '+({low:'Energia baixa',normal:'Energia moderada',high:'Energia alta'})[weekEnergy]+' · '+weekDays+' dias</p>';
+ cfg.append(form);cfg.insertAdjacentHTML('beforeend','<p class="muted ed-config-hint">O orçamento inclui pausas e toda a ocupação existente, inclusive de outros concursos. O filtro limita apenas as sugestões.</p>');
+ const overview=document.createElement('section');overview.className='card ed-week-overview';overview.innerHTML='<div class="row between ed-week-head"><div><div class="tiny gold">VISÃO DA SEMANA</div><h2>'+fmtDate(weekStart)+' — '+fmtDate(plusDays(weekStart,6))+'</h2></div></div>';overview.firstElementChild.append(nav);
+ overview.insertAdjacentHTML('beforeend','<div class="week-grid ed-week-strip">'+rows.map((r,i)=>{const x=dayCapacity(r),ex=db.courses.some(c=>c.exam===r.date),status=r.date<today()?'Passado':i>=weekDays?'Dia livre':r.occupied>=weekBudget?'Ocupado':ex?'Dia de prova':'Disponível';return '<button class="ed-week-tile '+(weekDay===r.date?'active':'')+'" data-editorial="week-day" data-date="'+r.date+'" aria-pressed="'+(weekDay===r.date)+'" aria-label="'+fmtDate(r.date)+', '+status+', '+r.occupied+' minutos ocupados ou registrados, '+minutesOf(x.chosen)+' minutos sugeridos"><span class="tiny">'+['SEG','TER','QUA','QUI','SEX','SÁB','DOM'][i]+'</span><strong class="mono">'+dateObj(r.date).getDate()+'</strong>'+meter(r)+'<span class="ed-tile-min mono">'+minutesOf(x.chosen)+' min</span><span class="ed-tile-status">'+status+'</span></button>'}).join('')+'</div><div class="ed-legend"><span><i style="background:#8C9A6C"></i>Registrado</span><span><i style="background:#8FA1B3"></i>Ocupado</span><span><i style="background:#C3AA84"></i>Proposta + pausas</span><span><i style="background:#34312C"></i>Margem</span></div>');
+ const ex=db.courses.filter(c=>c.exam===day.date),tasks=db.tasks.filter(t=>t.date===day.date&&!t.done),x=dayCapacity(day);
+ const detail='<section class="card ed-week-detail" id="edWeekDetail"><div class="row between"><div><div class="tiny gold">DIA SELECIONADO</div><h2 id="edWeekTitle" tabindex="-1">'+dateObj(day.date).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'</h2></div>'+button('week-back',I('left')+' Semana','class="ed-mobile-back ghost"')+'</div><div class="ed-day-metrics"><div><span class="tiny">OCUPADO</span><strong class="mono">'+x.occupied+' min</strong></div><div><span class="tiny">REGISTRADO</span><strong class="mono">'+fmtMin(totalDay(day.date))+'</strong></div><div><span class="tiny">SELECIONADO</span><strong class="mono">'+minutesOf(x.chosen)+' min</strong></div></div><h3>Já está na agenda</h3>'+ (ex.map(c=>'<p class="ed-existing">'+tag('exam')+' '+esc(c.name)+'</p>').join('')+tasks.map(t=>'<p class="ed-existing">'+tag(t.type)+' '+esc(t.title)+' · '+t.minutes+' min</p>').join('')||'<p class="muted">Nenhuma pendência ou prova neste dia.</p>')+'<h3>Blocos sugeridos</h3>'+(day.blocks.length?day.blocks.map(b=>'<label class="ed-proposal"><input type="checkbox" class="check" data-ed-block="'+esc(b.key)+'" '+(!excluded.has(b.key)?'checked':'')+'><span>'+esc(b.title)+'<small>'+esc(courseName(b.course))+'</small></span><b class="mono">'+b.minutes+' min</b></label>').join(''):'<div class="empty">Nenhum bloco adicional para este dia.</div>')+'</section>';
+ const rests=rows.reduce((n,r)=>n+Math.max(0,r.blocks.filter(b=>!excluded.has(b.key)).length-1)*r.rest,0);
+ const summary='<section class="card ed-week-summary"><div class="tiny gold">PRÉVIA DO PLANO</div><h2 class="mono ed-week-total">'+fmtMin(total*60)+'</h2><p class="muted">'+chosen.length+' de '+all.length+' blocos · '+new Set(chosen.map(b=>b.date)).size+' dias · '+rests+' min de pausas entre blocos.</p><p class="muted">Nada será incluído sem sua confirmação. Sugestões sem horário fixo.</p><div class="row">'+button('select-all','Selecionar todos','class="ghost" '+(!all.length?'disabled':''))+button('select-none','Limpar seleção','class="ghost" '+(!chosen.length?'disabled':''))+'</div>'+btn('applyWeek','Adicionar à agenda','check','primary',chosen.length?'':'disabled')+'</section>';
+ old.replaceWith(cfg,overview);overview.insertAdjacentHTML('afterend','<div class="ed-week-layout">'+detail+summary+'</div>');for(const d of stack.querySelectorAll(':scope > details'))d.classList.add('ed-analysis');
+ return box.innerHTML;
+};
+applyWeek=function(){
+ const expected=weekSignature,rows=rowsWithKeys();if(signature(rows)!==expected){render();toast('O planejamento mudou. Confira a nova prévia.');return}
+ const blocks=selectedBlocks(rows);if(!blocks.length)return;
+ const total=minutesOf(blocks);if(!confirm('Adicionar '+blocks.length+' blocos ('+total+' min líquidos) à agenda? As atividades existentes serão mantidas.'))return;
+ if(signature(rowsWithKeys())!==expected||!storageOK){render();toast('Confira a prévia ou o armazenamento antes de incluir.');return}
+ for(const {key,...b} of blocks)db.tasks.push({...b,id:id(),time:'',type:'study',priority:2,done:false,weekly:true});save();weekSignature='';excluded.clear();render();toast('Blocos selecionados adicionados à agenda.');
+};
+function homeLayout(){
+ const stack=root().querySelector(':scope > .stack'),hero=stack?.querySelector('.hero'),summary=stack?.querySelector('.daily-summary');if(!hero||!summary)return;
+ const title=hero.querySelector('h1');if(title)title.textContent='Hoje, um passo de cada vez.';
+ const progress=summary.querySelector('.daily-progress'),action=summary.querySelector('.daily-action');
+ // Keep original daily action and progress IDs/classes/events; compose them inside the hero.
+ const wrap=document.createElement('div');wrap.className='ed-hero-grid';summary.classList.remove('card');hero.append(wrap);wrap.append(summary);
+ if(progress){const metric=document.createElement('div');metric.className='ed-hero-metric';metric.innerHTML='<span class="tiny gold">TEMPO LÍQUIDO HOJE</span>';metric.append(progress);wrap.append(metric)}
+ if(action){const note=action.querySelector('p');if(note&&note.textContent==='Sem precisar escolher matéria agora.')note.textContent='Comece pelo Goodnotes, sem organizar tudo agora.'}
+ const queue=[...stack.children].find(n=>n.querySelector('h2')?.textContent.trim()==='Fila de estudos');
+ const rhythm=stack.querySelector('.daily-extra'),adaptive=stack.querySelector('#adaptivePanel'),reward=stack.querySelector('#rewardHome');
+ const grid=document.createElement('div');grid.className='ed-home-grid';const left=document.createElement('div'),right=document.createElement('div');left.className='ed-home-left';right.className='ed-home-right';grid.append(left,right);hero.after(grid);
+ if(queue){left.append(queue);const empty=queue.querySelector('.empty');if(empty)empty.textContent='Nenhuma atividade planejada. Você ainda pode começar uma sessão livre.'}
+ for(const n of [...stack.children])if(n!==hero&&n!==grid&&n!==rhythm&&n!==adaptive&&n!==reward)left.append(n);
+ if(rhythm)right.append(rhythm);if(adaptive){right.append(adaptive);adaptive.classList.add('ed-adaptive')}
+ if(reward){right.append(reward);reward.classList.add('ed-journey-compact')}
+}
+function navigation(){
+ if(!document.body.classList.contains('ui-simple'))return;
+ const nav=document.getElementById('nav'),pins=Array.isArray(db.ui?.pins)?db.ui.pins:['calendar','routine'];
+ // Keep custom pins intact. Reviews and Progress are secondary desktop destinations.
+ for(const k of ['reviews','stats'])if(!pins.includes(k)&&!nav.querySelector('[data-nav='+k+']')){const item=navs.find(n=>n[0]===k),b=document.createElement('button');b.dataset.nav=k;b.innerHTML=I(item[1])+'<span>'+item[2]+'</span>';nav.querySelector('[data-nav=more]')?.before(b)}
+ for(const b of nav.querySelectorAll('[data-nav]')){const on=b.dataset.nav===page;if(on){b.classList.add('active');b.setAttribute('aria-current','page');b.removeAttribute('aria-label')}else if(b.dataset.nav==='more'&&nav.querySelector('[data-nav='+page+']')){b.classList.remove('active');b.removeAttribute('aria-current');b.removeAttribute('aria-label')}}
+ const focus=nav.querySelector('[data-nav=focus]'),routine=nav.querySelector('[data-nav=routine]');if(focus&&routine)routine.before(focus);
+ const mn=document.getElementById('mobileNav'),f=mn.querySelector('[data-nav=focus]'),r=mn.querySelector('[data-nav=routine]');if(f&&r)r.before(f);
+}
+function discloseIcons(){for(const s of root().querySelectorAll('summary')){if(s.closest('#exchangeCalendar'))continue;if(!s.querySelector('.ed-chevron')){const span=document.createElement('span');span.className='ed-chevron';span.setAttribute('aria-hidden','true');span.innerHTML=I('down');s.append(span)}}}
+let lastPage=page,oldRender=render;
+render=function(){const same=page===lastPage,active=document.activeElement,block=active?.dataset.edBlock,act=active?.dataset.editorial,date=active?.dataset.date,aid=active?.id;
+ const opened=same&&page==='week'?[...root().querySelectorAll('.ed-analysis')].map(d=>d.open):[];
+ lastPage=page;oldRender();root().dataset.editorialPage=page;if(page==='home')homeLayout();if(page==='week')root().querySelectorAll('.ed-analysis').forEach((d,i)=>{if(opened[i])d.open=true});navigation();if(['home','calendar','week'].includes(page))discloseIcons();
+ if(same&&!active?.isConnected){let target=block?[...root().querySelectorAll('[data-ed-block]')].find(x=>x.dataset.edBlock===block):act?[...root().querySelectorAll('[data-editorial]')].find(x=>x.dataset.editorial===act&&x.dataset.date===date):aid?.startsWith('ed')?document.getElementById(aid):null;if(target&&!target.disabled&&target.getClientRects().length)target.focus({preventScroll:true})}
+};
+function detailFocus(id){if(innerWidth>700)return;const el=document.getElementById(id);el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.editorial;if(b.dataset.act==='selectDay'&&page==='calendar'&&e.detail>0){detailFocus('edDateTitle');return}if(!a)return;
+ if(a==='agenda-month'||a==='agenda-list'){agendaView=a.split('-')[1];render()}else if(a==='calendar-back'){document.querySelector('#edCalendar .sel,#edCalendar [aria-pressed=true]')?.focus();document.getElementById('edCalendar')?.scrollIntoView({block:'start'})}
+ else if(a==='week-day'){weekDay=b.dataset.date;render();if(e.detail>0)detailFocus('edWeekTitle')}else if(a==='week-back'){document.querySelector('.ed-week-tile.active')?.focus();document.querySelector('.ed-week-overview')?.scrollIntoView({block:'start'})}
+ else if(a==='config'){configOpen=!configOpen;render()}else if(a==='select-all'||a==='select-none'){excluded=new Set(a==='select-none'?draft().flatMap(r=>r.blocks.map(b=>b.key)):[]);render()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='edAgendaKind')agendaKind=t.value;else if(t.id==='edAgendaCourse')agendaCourse=t.value;else if(t.id==='edAgendaStatus')agendaStatus=t.value;else if(t.dataset.edBlock){if(t.checked)excluded.delete(t.dataset.edBlock);else excluded.add(t.dataset.edBlock)}else return;render()});
+document.addEventListener('keydown',e=>{const b=e.target.closest('.ed-calendar [data-act=selectDay],.ed-week-tile');if(!b||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const weekly=b.classList.contains('ed-week-tile'),step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];let date=step?plusDays(b.dataset.date,step):weekly?(e.key==='Home'?weekStart:plusDays(weekStart,6)):dayKey(new Date(month.getFullYear(),month.getMonth(),e.key==='Home'?1:new Date(month.getFullYear(),month.getMonth()+1,0).getDate()));if(weekly){if(date<weekStart||date>plusDays(weekStart,6))return;weekDay=date}else{selected=date;month=dateObj(date)}render();[...root().querySelectorAll(weekly?'.ed-week-tile':'.ed-calendar [data-act=selectDay]')].find(x=>x.dataset.date===date)?.focus()});
+window.FocoEditorial={draft,selectedBlocks};
+render();
+})();

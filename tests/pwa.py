@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert r.ok and r.body().startswith(b'\x89PNG')
             size=int(icon['sizes'].split('x')[0])
             assert int.from_bytes(r.body()[16:20],'big')==size
-        assert page.evaluate("caches.keys().then(k=>k.includes('foco-tdah-shell-2.6.1'))")
+        assert page.evaluate("caches.keys().then(k=>k.includes('foco-tdah-shell-2.7.0'))")
         page.evaluate("db.settings.goal=137;save();go('settings')")
         page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")
         assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).settings.goal===137")
