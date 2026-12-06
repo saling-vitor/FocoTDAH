@@ -44,6 +44,7 @@ try:
     check('selective import',page.evaluate("db.tasks.length===3 && db.tasks[2].type==='event' && db.tasks[2].icsUid==='external1'"))
     check('reimport only new',page.evaluate("(s)=>FocoExchange.newEvents(FocoExchange.parseICS(s,45).rows).add.length===1",fixture))
     page.evaluate("go('settings')")
+    page.locator('[data-final=setting-tab][data-value=data]').click()
     check('transfer UI',page.locator('#exchangeTransfer').is_visible())
     password='frase-teste-exclusiva-2026'
     page.evaluate("""db.sessions=[{id:'s1',date:today(),created:Date.now(),seconds:300,course:'',topic:'',label:'Dado privado',manual:false}];save();render()""")
@@ -58,6 +59,7 @@ try:
     ctx2=browser.new_context(viewport={'width':390,'height':844},timezone_id='America/Sao_Paulo')
     dest=ctx2.new_page();dest.on('pageerror',lambda e:errors.append(str(e)));dest.goto(url);dest.wait_for_function('!!navigator.serviceWorker.controller')
     dest.evaluate("db.settings.goal=111;save();go('settings')")
+    dest.locator('[data-final=setting-tab][data-value=data]').click()
     check('separate device empty',dest.evaluate('db.sessions.length===0'))
     receive=dest.locator('#exchangeTransfer details').nth(1)
     if not receive.evaluate('e=>e.open'): receive.locator('summary').click()
@@ -86,6 +88,7 @@ try:
     check('replacement explicit',dest.evaluate('db.sessions[0].seconds===300 && db.settings.goal===180'))
     dest.reload();check('persisted after reload',dest.evaluate('db.tasks.length===3 && db.sessions.length===1'))
     ctx2.set_offline(True);dest.reload(wait_until='domcontentloaded');dest.evaluate("go('settings')")
+    dest.locator('[data-final=setting-tab][data-value=data]').click()
     check('offline exchange available',dest.locator('#exchangeTransfer').is_visible() and dest.evaluate("!!FocoExchange.seal"))
     check('offline crypto',dest.evaluate("async pw=>{const raw=await FocoExchange.seal(db,pw);return (await FocoExchange.unseal(raw,pw)).data.sessions.length===1}",password))
     check('mobile no overflow',dest.evaluate('document.documentElement.scrollWidth<=innerWidth'))

@@ -35,6 +35,7 @@ try:
     page.locator('[data-act=finishTimer]').click()
     check('session recorded',page.evaluate('db.sessions.length===1'))
     page.evaluate("go('settings')")
+    page.locator('[data-final=setting-tab][data-value=rhythm]').click()
     page.locator('#dailyQuick').select_option('adaptive')
     page.locator('#dailyForm [name=soft]').check()
     page.locator('#dailyForm [name=immersive]').uncheck()
@@ -49,7 +50,9 @@ try:
     check('energy-adaptive duration',page.evaluate('db.timer.target===600 && !minimal'))
     page.locator('[data-act=finishTimer]').click()
     page.evaluate("go('settings')")
+    page.locator('[data-final=setting-tab][data-value=app]').click()
     check('PWA retained',page.locator('#pwaPanel').is_visible())
+    
     check('old backup accepted',page.evaluate('validateBackup(fresh())'))
     check('invalid prefs rejected',page.evaluate("!validateBackup({...fresh(),daily21:{quick:999}})"))
     page.evaluate("db=fresh();db.daily21={quick:15,immersive:true,autoPlan:true,finish:'stop',soft:false,reward:false,cycle:false,days:[]};save()")

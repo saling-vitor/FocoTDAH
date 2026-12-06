@@ -37,6 +37,7 @@ jobs:
           node --check assets/js/usability.js
           node --check assets/js/editorial.js
           node --check assets/js/rfc.js
+          node --check assets/js/final-editorial.js
           node --check sw.js
           python tests/smoke.py
           python tests/pwa.py
@@ -52,10 +53,13 @@ jobs:
           python tests/usability.py
           python tests/editorial.py
           python tests/rfc.py
+          python tests/final_editorial.py
       - uses: actions/upload-artifact@v4
         with:
           name: rfc-visual-${{ github.run_id }}-${{ github.run_attempt }}
-          path: rfc-captures/
+          path: |
+            rfc-captures/
+            final-captures/
           if-no-files-found: error
       - uses: actions/configure-pages@v5
       - run: |

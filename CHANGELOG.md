@@ -1,3 +1,8 @@
+# V2.7.2 — renovação editorial integral
+
+- Lotes 03 e 04 REV02: seis telas finais, busca, filtros, painel de detalhes, abas de desempenho e categorias de ajustes.
+- PWA, gamificação, motores e artes preservados; 12 telas revalidadas em cinco larguras.
+
 # V2.7.1 — Lotes 01 e 02
 
 - Rotina, Foco e Concursos REV02 sobre Hoje, Agenda e Semana homologadas.

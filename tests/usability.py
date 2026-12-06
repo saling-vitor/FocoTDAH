@@ -48,12 +48,14 @@ try:
   page.evaluate("go('calendar')")
   check('pinned current exact',page.locator('#mobileNav [data-nav=calendar]').get_attribute('aria-current')=='page')
   page.evaluate("go('settings')")
+  page.locator('[data-final=setting-tab][data-value=data]').click()
   panel=page.locator('#exchangeTransfer details').first
   panel.locator('summary').click()
   page.evaluate('render()')
   check('settings disclosure retained',panel.evaluate('e=>e.open'))
   page.evaluate("db.settings.goal=151;save();render()")
   page.wait_for_function("document.querySelector('#pwaCopies')?.options.length>=3")
+  page.locator('[data-final=setting-tab][data-value=app]').click()
   page.locator('#pwaCopies').select_option(page.evaluate("today()+':recente'"))
   # Restore today's initial state after a distinct current state. A dedicated backup
   # must survive the automatic latest snapshot that follows restoration.
@@ -62,6 +64,7 @@ try:
   page.wait_for_function("page==='home'")
   page.evaluate("go('settings')")
   page.wait_for_function("[...document.querySelector('#pwaCopies').options].some(o=>o.value.endsWith(':restore'))")
+  page.locator('[data-final=setting-tab][data-value=app]').click()
   check('dedicated recovery copy visible',page.locator('#pwaCopies option',has_text='antes da restauração').count()==1)
   check('dedicated recovery retains prior data',page.evaluate("""async()=>{let d=await new Promise((ok,no)=>{let r=indexedDB.open('focotdah-backups-v2',1);r.onsuccess=()=>ok(r.result);r.onerror=no});let row=await new Promise((ok,no)=>{let r=d.transaction('snapshots').objectStore('snapshots').get(today()+':restore');r.onsuccess=()=>ok(r.result);r.onerror=no});d.close();return JSON.parse(row.raw).settings.goal===151}"""))
   for w in [320,390,820,1024,1440]:
