@@ -220,3 +220,10 @@ body{min-height:100vh;min-height:100dvh;background-attachment:fixed;background-r
 #dialog:has(#dailyCustomMinutes) .field label{font-weight:550;color:var(--paper)}
 #dialog:has(#dailyCustomMinutes) .muted{margin:0;font-size:var(--fs-caption)}
 @media(max-width:700px){#dialog:has(#dailyCustomMinutes){padding:18px}#content .home-approved-actions>[data-daily=custom]{width:100%}}
+
+/* UX revision: existing Nanquim tokens and touch geometry. */
+.ux-agenda-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.ux-agenda-tabs button{min-height:44px;flex:1 1 auto}
+.ux-agenda-tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--brass) 18%,transparent);border-color:var(--brass);color:var(--brass)}
+.ux-session-secondary{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.ux-session-secondary button{flex:1 1 auto;min-height:44px}

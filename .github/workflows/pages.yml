@@ -60,6 +60,7 @@ jobs:
           python tests/shell.py
           python tests/home_approved.py
           python tests/cloud.py
+          python tests/ux.py
       - uses: actions/upload-artifact@v4
         with:
           name: rfc-visual-${{ github.run_id }}-${{ github.run_attempt }}
@@ -69,6 +70,7 @@ jobs:
             consolidation-captures/
             shell-captures/
             home-approved-captures/
+            ux-captures/
           if-no-files-found: error
       - uses: actions/configure-pages@v5
       - run: |

@@ -54,7 +54,7 @@ try:
    page.locator(f'[data-final=setting-tab][data-value={k}]').click();check('ajustes: '+k,page.locator(sel).is_visible())
   page.screenshot(path=str(out/'settings_dados_1440.png'),full_page=True)
   page.locator('[data-final=setting-tab][data-value=app]').click();check('ajustes: painel nativo substitui limite da prévia',page.locator('#pwaPanel').is_visible())
-  page.evaluate("go('more')");check('mais: onze destinos',page.locator('[data-final-tool]').count()==11);page.locator('#finalToolSearch').fill('revisoes');check('mais: pesquisa sem acento',page.locator('[data-final-tool]:visible').count()==1);page.locator('[data-final-tool]:visible').click();check('mais: navegação real',page.evaluate("page==='reviews'"))
+  page.evaluate("go('more')");check('mais: onze destinos pesquisáveis',page.locator('[data-final-tool]').count()==11);check('mais: apenas ferramentas sem atalho na navegação',page.locator('[data-final-tool]:visible').evaluate_all("a=>a.every(b=>!document.querySelector((innerWidth<=700?'#mobileNav':'#nav')+' [data-nav='+b.dataset.nav+']')&&b.dataset.nav!=='settings'&&b.dataset.nav!=='week')"));page.locator('#finalToolSearch').fill('revisoes');check('mais: pesquisa sem acento',page.locator('[data-final-tool]:visible').count()==1);page.locator('[data-final-tool]:visible').click();check('mais: navegação real',page.evaluate("page==='reviews'"))
   sample(page);check('modelo válido',page.evaluate('validateBackup(db)'))
   for w,h in [(320,640),(390,844),(820,1180),(1024,768),(1440,900)]:
    page.set_viewport_size({'width':w,'height':h})
