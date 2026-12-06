@@ -44,7 +44,9 @@ function applyVisual(){
  const p=prefs(),t=db.timer,visual=p.visual;
  document.body.classList.toggle('env-calm',p.calm);
  for(const k of ['bar','ring','none'])document.body.classList.toggle('env-'+k,page==='focus'&&visual===k);
- if(page!=='focus'||visual==='legacy')return;
+ if(visual==='legacy')return;
+ // The mini timer and browser title must also respect a non-numeric display outside Focus.
+ if(page!=='focus'){const mini=document.getElementById('miniTimer');if(mini)mini.textContent=t?(t.kind==='break'?'Pausa':'Sessão')+(t.running?' em andamento':' pausada'):'';document.title='MEUS MAPAS FOCO · '+(t?'Sessão':'Central de estudos');return;}
  const c=document.getElementById('clock'),state=document.getElementById('timerState'),mini=document.getElementById('miniTimer');
  if(c)c.textContent=t?(t.running?'Em foco':'Pausado'):'Pronto';if(state)state.textContent=t?.kind==='break'?'PAUSA':'FOCO';
  if(mini)mini.textContent=t?(t.kind==='break'?'Pausa':'Sessão')+(t.running?' em andamento':' pausada'):'';

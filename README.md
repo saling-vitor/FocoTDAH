@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.6
+# MEUS MAPAS FOCO — V2.6.1
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -70,3 +70,7 @@ Na tela Foco, abra Música · Spotify e escolha Carregar player para incorporar 
 ## Minha Jornada V2.6
 
 24 medalhas, seis identidades, cinco missões voluntárias; XP e níveis derivados do histórico, sem bônus ou penalidades. Revisão identificada explicitamente nas novas sessões, não inferida de títulos antigos. Missões consideram novos IDs e criação posterior à aceitação. Preferências locais no backup. Progresso global independente de filtros. Alternativas de início recolhidas; navegação de ajustes por categorias. SVG Lucide 0.456.0 local. Teste `python tests/journey.py`; cache 2.6.0.
+
+## Consolidação V2.6.1
+
+Auditoria operacional em `docs/AUDITORIA_PROFUNDA_V2_6_1.md`. Acesso à sessão em um toque pelo mini-cronômetro, preservação da exibição não numérica fora do Foco, continuidade de teclado e painéis, nomes contextuais em tarefas, cópia dedicada anterior à restauração e retenção por chaves IndexedDB. Nenhuma arte de medalhas modificada. Testes de usabilidade em 12 telas e 5 larguras; cache 2.6.1.

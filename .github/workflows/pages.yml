@@ -34,6 +34,7 @@ jobs:
           node --check assets/js/exchange.js
           node --check assets/js/spotify.js
           node --check assets/js/journey.js
+          node --check assets/js/usability.js
           node --check sw.js
           python tests/smoke.py
           python tests/pwa.py
@@ -46,6 +47,7 @@ jobs:
           python tests/visual.py
           python tests/spotify.py
           python tests/journey.py
+          python tests/usability.py
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site

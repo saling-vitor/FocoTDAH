@@ -1,3 +1,11 @@
+# V2.6.1 — Consolidação operacional
+
+- Retorno à sessão pelo mini-cronômetro, sem retomar sessão pausada.
+- Continuidade de teclado e nomes acessíveis de ações; Mais indica seção não fixada.
+- Estado semântico dos painéis, privacidade da exibição do cronômetro.
+- Cópia dedicada antes de restaurar e retenção IndexedDB por chaves.
+- Regressões preservadas e teste de usabilidade; sem alteração de artes.
+
 # V2.6 — Minha Jornada
 
 - 24 medalhas, seis identidades cartográficas e cinco missões voluntárias.

@@ -1,0 +1,10 @@
+/* V2.6.1: reduced cognitive load, stable keyboard navigation and safe scrolling. */
+#miniTimer[hidden]{display:none!important}
+#miniTimer{min-height:44px;max-width:170px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#miniTimer:hover{color:var(--light)}
+#content :is(section,form,[id]){scroll-margin-top:84px;scroll-margin-bottom:90px}
+#content:focus{outline:none}
+.journey-settings-nav{gap:6px}
+.journey-settings-nav button{font-size:var(--fs-label);min-height:44px}
+@media(max-width:760px){#miniTimer{max-width:128px;font-size:var(--fs-caption)}}
+@media(max-width:360px){#miniTimer{max-width:104px}.topbar>.row:last-child{min-width:0;flex-wrap:wrap}}

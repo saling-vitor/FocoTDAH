@@ -4,7 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
-const RELEASE='2.6';let checking=false,applying=false,updateText='',applyTimeout=null;
+const RELEASE='2.6.1';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -28,12 +28,13 @@ function queue(work){const task=pending.then(work);pending=task.catch(()=>{});re
 function snapshot(raw){
  if(!valid(raw))return Promise.reject(Error('Dados inválidos ou acima de 20 MB'));
  const day=today(), now=Date.now();
- return transaction('readwrite',(s)=>{const req=s.getAll();req.onsuccess=()=>{
- const rows=req.result, first=day+':inicio', latest=day+':recente';
- if(!rows.some(x=>x.id===first))s.put({id:first,day,created:now,raw});
+ return transaction('readwrite',(s)=>{const req=s.getAllKeys();req.onsuccess=()=>{
+ const keys=req.result, first=day+':inicio', latest=day+':recente';
+ if(!keys.includes(first))s.put({id:first,day,created:now,raw});
  s.put({id:latest,day,created:now,raw});
- const dates=[...new Set([...rows.map(x=>x.day),day])].sort().reverse().slice(0,KEEP);
- for(const x of rows)if(!dates.includes(x.day))s.delete(x.id);
+ const dateOf=k=>String(k).split(':')[0];
+ const dates=[...new Set([...keys.map(dateOf),day])].sort().reverse().slice(0,KEEP);
+ for(const k of keys)if(!dates.includes(dateOf(k)))s.delete(k);
  }});
 }
 function list(){return transaction('readonly',(s,done)=>{const r=s.getAll();r.onsuccess=()=>done(r.result.sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id)))})}
@@ -50,7 +51,7 @@ async function refreshList(){
  const select=document.getElementById('pwaCopies');if(!select)return;
  const chosen=select.value;try{await pending;const rows=await list();if(!select.isConnected)return;
  select.replaceChildren(new Option('Selecione uma cópia',''));
- for(const r of rows)if(valid(r.raw)){const label=new Date(r.created).toLocaleString('pt-BR')+' · '+(r.id.endsWith(':transfer')?'antes da transferência':r.id.endsWith(':inicio')?'início do dia':'mais recente');select.add(new Option(label,r.id))}
+ for(const r of rows)if(valid(r.raw)){const label=new Date(r.created).toLocaleString('pt-BR')+' · '+(r.id.endsWith(':restore')?'antes da restauração':r.id.endsWith(':transfer')?'antes da transferência':r.id.endsWith(':inicio')?'início do dia':'mais recente');select.add(new Option(label,r.id))}
  if([...select.options].some(o=>o.value===chosen))select.value=chosen;
  }catch{backupState='Cópias indisponíveis. Use a exportação JSON.';status()}
 }
@@ -143,7 +144,9 @@ document.addEventListener('click',async e=>{
  const row=await read(id);if(!row||!valid(row.raw))throw Error('Cópia inválida ou indisponível.');
  if(action==='export'){download('MEUS_MAPAS_FOCO_COPIA_'+row.day+'.json',row.raw,'application/json');toast('Cópia exportada.')}
  else {if(db.timer)throw Error('Encerre a sessão antes de restaurar uma cópia.');if(!confirm('Substituir os registros atuais pela cópia selecionada? Exporte os dados atuais primeiro.'))return;
- const current=JSON.stringify(db);if(storageOK&&valid(current))await queue(()=>snapshot(current));
+ const current=JSON.stringify(db),stored=localStorage.getItem(KEY);if(!storageOK||!valid(current))throw Error('Exporte os dados atuais antes de restaurar.');
+ const day=today();await queue(()=>transaction('readwrite',s=>s.put({id:day+':restore',day,created:Date.now(),raw:current})));
+ if(db.timer||JSON.stringify(db)!==current||localStorage.getItem(KEY)!==stored)throw Error('Os dados mudaram durante a restauração. Confira novamente.');
  const next={...fresh(),...JSON.parse(row.raw),timer:null};if(!validateBackup(next))throw Error('Cópia incompatível.');
  // Write first, so a quota failure does not replace the in-memory records.
  localStorage.setItem(KEY,JSON.stringify(next));db=next;storageOK=true;focusCourse=focusTopic=focusTask=focusCycle='';courseFilter=weekCourse='all';save();go('home');toast('Cópia restaurada. Sessão antiga não retomada.')}
