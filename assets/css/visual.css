@@ -1,0 +1,132 @@
+/* V2.5.1 — audited visual adapter. Original canonical tokens/materials, no domain logic.
+   Source: painelestudos 158c274. Scoped to FOCO; no reader, covers or new feature styles. */
+:root{
+ --bg:var(--nq-surface-page);--shell:var(--nq-surface-shell);
+ --card:var(--nq-surface-card);--inset:var(--nq-surface-inset);--control:var(--nq-surface-control);
+ --line:var(--nq-linha);--paper:var(--nq-color-text);--sub:var(--nq-color-subtle);--muted:var(--nq-color-muted);
+ --brass:var(--nq-color-action);--light:var(--nq-latao-claro);--dark:var(--nq-latao-escuro);
+ --moss:var(--nq-color-success);--rust:var(--nq-color-danger);--mono:var(--nq-font-mono);
+ --radius:14px;--space-card:16px;--space-grid:14px;
+}
+body{font-family:var(--nq-font-sans);font-size:var(--fs-body);line-height:1.55}
+body.ui-large{--fs-body:1.125rem;--fs-body-sm:1rem;--fs-label:1rem;--fs-input:1.125rem;--fs-caption:.875rem;--fs-eyebrow:.8125rem;--fs-tabbar:.875rem;--fs-h1:2rem;--fs-h2:1.5rem;--fs-h3:1.25rem;--fs-title:1.125rem;font-size:var(--fs-body)}
+h1{font-size:var(--fs-h1);line-height:1.16;letter-spacing:-.025em}
+h2,.reward-card h2,.adaptive-card h2,.exchange-card h2,.daily-action h2{font-size:var(--fs-h3);line-height:1.25;letter-spacing:-.01em}
+h3{font-size:var(--fs-title);line-height:1.3}
+.hero h1,.ui-simple .hero h1,.ui-simple .hero.daily-hero h1{font-size:var(--fs-h1);line-height:1.16;letter-spacing:-.025em}
+.hero p,p{line-height:1.55}
+.muted,.ui-large .muted,.week-day p,.week-block,.adhd-goal-note{font-size:var(--fs-body-sm);line-height:1.5}
+.tiny,.ui-large .tiny,.brand-sub,.footer-note{font-size:var(--fs-eyebrow);line-height:1.4}
+.brand-sub{letter-spacing:.16em}
+.tag,.weekday,.day small,.chartcol small,.week-block span,.adhd-perception,.adhd-shortcut,.app-update-text small{font-size:var(--fs-caption);line-height:1.35}
+.field label,label,button,.smallbtn,.ui-large button{font-size:var(--fs-label);line-height:1.3}
+input:not([type=checkbox]),select,textarea{font-size:var(--fs-input);line-height:1.35;min-height:44px}
+input[type=file]{max-width:100%;overflow:hidden}
+input[type=file]::file-selector-button{font:inherit;color:var(--paper);background:var(--control);border:1px solid var(--dark);border-radius:6px;padding:6px;margin-right:8px}
+input[type=range]{accent-color:var(--brass)}
+.metric .value,.routine-stat strong,.reward-level strong,.ui-summary strong{font-size:var(--fs-kpi-sm);font-variant-numeric:tabular-nums}
+.metric .value{white-space:normal;overflow-wrap:anywhere}
+.card,.ui-disclosure{background:var(--card);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--line);border-radius:var(--radius);min-width:0}
+.card{padding:var(--space-card)}
+.hero,.ui-simple .hero,.ui-simple .hero.daily-hero{padding:var(--space-card);background:var(--shell)}
+.stack,.grid{gap:var(--space-grid)}
+:where(.card,.ui-disclosure,dialog) :is(h1,h2,h3,p,label,summary,.row,.task-title){min-width:0;overflow-wrap:anywhere}
+.card h2,.card h3{margin-bottom:8px}
+.ui-disclosure>.ui-content{gap:12px}
+.daily-extra,.reward-card,.adaptive-card{margin-top:0}
+.daily-action button{min-height:48px}
+.hero:after{background-image:url('../ui/topographic-lines-v15-48-1.svg');opacity:.14}
+.ui-simple .hero:after{opacity:.08}
+/* Bar / Panel: exact optical token hierarchy. No blur inside controls. */
+.glass,.sidebar.glass,dialog{
+ border-color:var(--nq-glass-border);
+ box-shadow:inset 0 1px 0 var(--nq-glass-rim),inset 0 -1px 0 rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.45);
+}
+.topbar.glass,.mobile-nav.glass{background:var(--nq-glass-lens),var(--nq-glass-bar);-webkit-backdrop-filter:var(--nq-glass-bar-filter);backdrop-filter:var(--nq-glass-bar-filter);border-radius:18px}
+.sidebar.glass,dialog{background:var(--nq-glass-lens),var(--nq-glass-panel);-webkit-backdrop-filter:var(--nq-glass-panel-filter);backdrop-filter:var(--nq-glass-panel-filter)}
+.glass :is(button,input,select),dialog :is(button,input,select){-webkit-backdrop-filter:none;backdrop-filter:none}
+dialog{max-height:min(90dvh,90vh);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.68)}
+/* Buttons: one filled primary; secondary controls remain graphite. Lucide 24x24 geometry. */
+button{min-height:44px;border-radius:10px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+button:hover:not(:disabled):not(.primary){background:var(--control);border-color:var(--dark)}
+button.primary,button.primary:hover:not(:disabled){background:var(--brass);background-image:none;border-color:var(--brass);color:var(--bg)}
+button.primary:hover:not(:disabled){background:var(--light)}
+button.danger,.storage-error{color:#e19483}
+button:is(.active,[aria-pressed=true]):not(.primary):not(.day){color:var(--light);border-color:var(--dark);background:color-mix(in srgb,var(--brass) 12%,var(--inset))}
+.icon{width:20px;height:20px;stroke-width:2;flex-shrink:0}
+button .icon{flex-shrink:0}
+.task .actions button,.ui-simple .task .actions button{min-width:44px;min-height:44px;padding:8px}
+.check{width:22px;height:22px}
+summary{min-height:44px;padding:10px 0}
+:where(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.app-update-text strong{font-size:var(--fs-label)}
+.app-update-icon svg{width:20px;height:20px}
+.app-update-mobile{display:none}
+/* Original section pigments, only the selected destination. No extra badges. */
+:is(.nav,.mobile-nav,.ui-tools) [data-nav]{--nav-pigment:var(--nq-latao)}
+:is(.nav,.mobile-nav,.ui-tools) [data-nav=calendar],:is(.nav,.mobile-nav,.ui-tools) [data-nav=week]{--nav-pigment:var(--nq-ardosia)}
+:is(.nav,.mobile-nav,.ui-tools) [data-nav=courses]{--nav-pigment:var(--nq-terracota)}
+:is(.nav,.mobile-nav,.ui-tools) [data-nav=routine],:is(.nav,.mobile-nav,.ui-tools) [data-nav=cycle],:is(.nav,.mobile-nav,.ui-tools) [data-nav=reviews]{--nav-pigment:var(--nq-salvia)}
+:is(.nav,.mobile-nav,.ui-tools) [data-nav=stats]{--nav-pigment:var(--nq-ametista)}
+:is(.nav,.mobile-nav,.ui-tools) [data-nav=errors]{--nav-pigment:var(--nq-argila)}
+:is(.nav,.mobile-nav,.ui-tools) [data-nav=settings],:is(.nav,.mobile-nav,.ui-tools) [data-nav=more]{--nav-pigment:var(--nq-pedra)}
+:is(.nav,.mobile-nav,.ui-tools) button[data-nav]{position:relative;border:1px solid transparent;color:var(--sub)}
+:is(.nav,.mobile-nav,.ui-tools) button[data-nav].active{color:var(--nav-pigment);background:color-mix(in srgb,var(--nav-pigment) 15%,var(--inset));border-color:color-mix(in srgb,var(--nav-pigment) 50%,transparent);box-shadow:inset 0 1px 0 var(--nq-linha-suave)}
+.nav button.active::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--nav-pigment)}
+.nav button span,.mobile-nav button span{min-width:0;overflow-wrap:anywhere}
+.mobile-nav button,.ui-large .mobile-nav button{font-size:var(--fs-tabbar);line-height:1.15;min-height:54px;border-radius:11px}
+.topbar{gap:8px;padding:8px 12px}
+.topbar>.row:last-child{flex-shrink:0;gap:6px}
+.topbar #miniTimer{font-size:var(--fs-caption)}
+.topbar .mobilebrand{font-size:var(--fs-title);line-height:1.1}
+#settingsButton,.app-update-mobile{min-width:44px;min-height:44px;padding:6px}
+.footer-note{overflow-wrap:anywhere}
+.sidebar footer{padding:16px 0 0}
+.day{min-height:48px}
+.day small{white-space:normal;overflow-wrap:anywhere}
+.weekday{overflow:hidden}
+.heat-scroll{max-width:100%}
+.toast{font-size:var(--fs-body-sm);overflow-wrap:anywhere}
+body.ui-contrast{--sub:var(--nq-papel);--muted:#c8c0b3;--line:#5a554c}
+@media(min-width:701px) and (max-width:1180px){:root{--space-card:16px}}
+@media(max-width:760px){
+ :root{--space-card:12px;--space-grid:12px}
+ .main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ .topbar{top:max(8px,env(safe-area-inset-top,0px))}
+ .mobile-nav{bottom:calc(8px + env(safe-area-inset-bottom,0px));left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));padding:5px}
+ .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ .app-update-mobile{display:inline-flex}
+ .calendar{gap:3px}
+ .day{padding:2px;font-size:var(--fs-body-sm)}
+ .day small{font-size:var(--fs-caption)}
+ .topbar .mobilebrand{font-size:var(--fs-label)}
+ .topbar>.row:last-child{gap:4px}
+ .topbar .row.grow{flex:1 1 85px}
+ .topbar .row:last-child{flex-wrap:nowrap}
+ .minimal .main{padding:16px 12px calc(40px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){
+ .mobile-nav button,.ui-large .mobile-nav button{font-size:.75rem;padding:7px 1px}
+ .topbar{flex-wrap:wrap}
+ .day small{font-size:.75rem}
+ .task .actions{max-width:100%}
+ .timeractions button{min-width:0;flex:1 1 90px}
+}
+/* All existing calm preferences must win the cascade, including pseudo-elements. */
+body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm) :is(.glass,.sidebar.glass,dialog){
+ background:#0b0a09!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+}
+body:is(.calm,.ui-quiet,.daily-soft,.env-calm,.minimal) .hero::after{display:none!important}
+body:is(.ui-quiet,.daily-soft,.env-calm) *,body:is(.ui-quiet,.daily-soft,.env-calm) *::before,body:is(.ui-quiet,.daily-soft,.env-calm) *::after{animation:none!important;transition:none!important}
+body.ui-quiet :is(.nav,.mobile-nav,.ui-tools) [data-nav]{--nav-pigment:var(--brass)}
+.minimal .app-update-mobile{display:none}
+body:is(.env-bar,.env-ring,.env-none) .ring::before{display:none}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ body :is(.glass,.sidebar.glass,dialog){background:#0b0a09!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+ body .hero::after{display:none!important}
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ body :is(.glass,.sidebar.glass,dialog){background:#0b0a09}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

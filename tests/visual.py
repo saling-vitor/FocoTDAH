@@ -1,0 +1,76 @@
+"""Computed visual contracts and cross-width regression of the real local PWA."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import os
+ROOT=Path(__file__).resolve().parents[1]
+srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+Thread(target=srv.serve_forever,daemon=True).start()
+checks=[]
+def check(name,ok):
+    assert ok,name
+    checks.append(name)
+try:
+ with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
+    ctx=browser.new_context(viewport={'width':1440,'height':900})
+    page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(f'http://127.0.0.1:{srv.server_port}/')
+    page.wait_for_function('!!navigator.serviceWorker.controller')
+    page.evaluate('document.fonts.ready')
+    check('14 responsive typography tokens',page.evaluate("""['display','h1','h2','h3','title','body','body-sm','label','input','caption','eyebrow','tabbar','kpi','kpi-sm'].every(t=>getComputedStyle(document.documentElement).getPropertyValue('--fs-'+t).trim())"""))
+    check('Archivo local loaded',page.evaluate("document.fonts.check('15px Archivo') && [...document.fonts].some(f=>f.family==='Archivo'&&f.status==='loaded')"))
+    check('Nanquim palette',page.evaluate("getComputedStyle(document.body).backgroundColor==='rgb(0, 0, 0)' && getComputedStyle(document.body).color==='rgb(236, 230, 218)'"))
+    check('opaque cards',page.evaluate("[...document.querySelectorAll('.card:not(.hero)')].every(e=>getComputedStyle(e).backgroundColor==='rgb(10, 10, 9)'&&getComputedStyle(e).backdropFilter==='none')"))
+    check('bar optical material',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='blur(22px) saturate(1.4)'"))
+    check('panel optical material',page.evaluate("getComputedStyle(document.querySelector('.sidebar')).backdropFilter==='blur(28px) saturate(1.3)'"))
+    check('no nested blur',page.evaluate("[...document.querySelectorAll('.glass button')].every(e=>getComputedStyle(e).backdropFilter==='none')"))
+    check('primary solid brass',page.evaluate("let s=getComputedStyle(document.querySelector('.daily-action .primary'));s.backgroundColor==='rgb(195, 170, 132)' && s.backgroundImage==='none' && s.color==='rgb(0, 0, 0)'"))
+    check('Lucide geometry',page.evaluate("let s=getComputedStyle(document.querySelector('#nav .icon'));s.width==='20px' && s.height==='20px' && s.strokeWidth==='2px'"))
+    page.evaluate("go('calendar')")
+    check('selected agenda pigment',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=calendar]')).color==='rgb(143, 161, 179)'"))
+    check('inactive navigation neutral',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=home]')).color==='rgb(185, 178, 165)'"))
+    page.locator('[data-act=newTask]').first.click()
+    check('dialog optical panel',page.evaluate("getComputedStyle(document.querySelector('dialog')).backdropFilter.includes('blur(28px)')"))
+    page.evaluate("document.querySelector('dialog').close();go('home')")
+    page.emulate_media(reduced_motion='reduce',contrast='more')
+    check('OS contrast opaque',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='none' && getComputedStyle(document.querySelector('.topbar')).backgroundColor==='rgb(11, 10, 9)'"))
+    check('OS reduced motion',page.evaluate("getComputedStyle(document.querySelector('.topbar')).animationName==='none'"))
+    page.emulate_media(reduced_motion='no-preference',contrast='no-preference')
+    for flag,expr in [('quiet',"db.ui={simple:true,pins:['calendar','routine'],quiet:true}"),('calm',"db.ui=undefined;db.settings.calm=true"),('daily',"db.settings.calm=false;db.daily21={quick:5,immersive:true,autoPlan:false,finish:'stop',soft:true,reward:false,cycle:false,days:[]}"),('environment',"db.daily21=undefined;db.env22={sound:'brown',volume:15,visual:'legacy',guard:false,calm:true}")]:
+        page.evaluate(expr+';go("home")')
+        check(flag+' disables glass',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='none'"))
+        check(flag+' disables texture',page.evaluate("getComputedStyle(document.querySelector('.hero'),'::after').display==='none'"))
+    page.evaluate("db.env22=undefined;db.ui=undefined;db.settings.calm=false;db.daily21=undefined;go('home');demo()")
+    pages=['home','routine','calendar','week','focus','courses','cycle','reviews','errors','stats','settings','more']
+    for w,h in [(1440,900),(1024,768),(820,1180),(390,844),(320,640)]:
+        page.set_viewport_size({'width':w,'height':h})
+        for name in pages:
+            page.evaluate('(n)=>go(n)',name)
+            check(f'{w} {name} no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+        page.evaluate("go('calendar')")
+        page.locator('[data-act=newTask]').first.click()
+        if w<=760:
+            check(f'{w} touch input >=16px',page.evaluate("parseFloat(getComputedStyle(document.querySelector('#f-title')).fontSize)>=16"))
+        check(f'{w} dialog fits',page.evaluate("document.querySelector('dialog').getBoundingClientRect().width<=innerWidth"))
+        page.evaluate("document.querySelector('dialog').close();go('home')")
+        if w<=760:
+            check(f'{w} mobile labels >=12px',page.evaluate("[...document.querySelectorAll('#mobileNav button')].every(e=>parseFloat(getComputedStyle(e).fontSize)>=12)"))
+            check(f'{w} mobile tap height >=44px',page.evaluate("[...document.querySelectorAll('#mobileNav button')].every(e=>e.getBoundingClientRect().height>=44)"))
+            check(f'{w} update visible',page.locator('.app-update-mobile').is_visible())
+        else:
+            check(f'{w} desktop update visible',page.locator('.app-update').is_visible())
+    page.set_viewport_size({'width':390,'height':844})
+    page.evaluate("db.ui={simple:true,pins:['calendar','routine'],quiet:false,large:true,contrast:true};go('home')")
+    check('large body text',page.evaluate("parseFloat(getComputedStyle(document.body).fontSize)>=18"))
+    check('large text overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+    check('contrast glass fallback',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='none'"))
+    page.evaluate("go('focus');minimal=true;render()")
+    check('immersive no chrome',not page.locator('#mobileNav').is_visible() and not page.locator('.topbar').is_visible())
+    check('no runtime errors',not errors)
+    ctx.close();browser.close()
+finally:srv.shutdown()
+print(f'V2.5.1 visual: {len(checks)}/{len(checks)} checks passed')
+print('\n'.join(checks))

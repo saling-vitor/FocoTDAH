@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.5
+# MEUS MAPAS FOCO — V2.5.1
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -58,3 +58,7 @@ Sugestões locais, explicáveis e desativáveis na tela Hoje, Semana e Ciclo. Se
 Agenda → Calendário externo: exporte atividades pendentes e provas em ICS, com intervalo e títulos genéricos opcionais. Importe VEVENTs únicos de iCalendar 2.0 com prévia, seleção e deduplicação por UID; horários fixos exportados em UTC, importação de UTC, local e fusos IANA reconhecidos. Eventos sem horário ocupam um dia e recebem duração configurável; X-FOCO-MINUTES preserva duração exportada. Recorrências, múltiplos dias inteiros, horários ambíguos e eventos sem duração ou fora dos limites são informados e ignorados. Não há acesso direto a contas Google/Apple/Outlook nem atualização automática de eventos. ICS é texto não criptografado.
 
 Configurações → Transferência entre dispositivos: arquivo .focoenc com AES-256-GCM, salt aleatório 128 bits, IV aleatório 96 bits, PBKDF2-SHA256 600 mil iterações e senha de 12 a 256 caracteres. Sem envio de registros, senha ou chave a servidor. Transfira por meio de sua escolha; senha separada. O arquivo autenticado pode substituir os dados completos após confirmação ou mesclar somente sessões independentes novas com referências existentes; conflitos, ciclos e referências ausentes não são mesclados. Agendas, exclusões e preferências não são combinadas automaticamente. Antes da aplicação, cria cópia local separada; encerre sessão e feche outras janelas. Não há serviço de recuperação de senha, sincronização contínua, criptografia do localStorage ou proteção contra código malicioso no mesmo domínio. Use backup externo e mantenha uma fonte principal de dados. Limites: ICS 2 MB/500 eventos; payload protegido 20 MB. Teste `python tests/exchange.py`. Cache 2.5.0.
+
+## Refinamento gráfico V2.5.1
+
+Ver `docs/AUDITORIA_GRAFICA_V2_5_1.md`. Tokens e materiais canônicos do painelestudos fixados no commit 158c274; escala de 14 tokens aplicada, adaptação de navegação, vidro, tipografia e baixa estimulação. SVG Lucide local mantido. Cache 2.5.1. Teste `python tests/visual.py`.

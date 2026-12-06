@@ -41,6 +41,7 @@ jobs:
           python tests/update.py
           python tests/adaptive.py
           python tests/exchange.py
+          python tests/visual.py
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site

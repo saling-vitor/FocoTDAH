@@ -1,3 +1,10 @@
+# V2.5.1 — Auditoria gráfica Nanquim
+
+- Tokens canônicos, tipografia responsiva, materiais ópticos e paleta de navegação aplicada por destino ativo.
+- Correções de alvos, legibilidade, área segura móvel e modos de baixa estimulação.
+- SVG Lucide oficial preservado, proporções uniformizadas. Sem alterações no motor ou esquema de dados.
+- Testes gráficos em cinco larguras, regressão e HTTPS; cache 2.5.1.
+
 # V2.5 — Calendário e transferência protegida
 
 - ICS exportação por intervalo, privacidade de títulos, importação seletiva e UID.
