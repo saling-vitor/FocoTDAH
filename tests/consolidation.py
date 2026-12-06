@@ -68,6 +68,22 @@ try:
   c.set_offline(True);page.reload(wait_until='domcontentloaded');page.evaluate("go('home')")
   check('offline editorial metric',page.locator('.audit-time-value').is_visible())
   check('offline data intact',page.evaluate('db.settings.goal===180&&db.courses.length>0'))
+  # Validate the residual touch target, including the original 820px finding.
+  page.evaluate("go('routine')")
+  page.locator('.rfc-energy [data-energy=normal]').click()
+  clear=page.locator('.rfc-energy button[data-energy=none]')
+  for w,h in [(320,640),(390,844),(820,1180),(1024,768),(1440,900)]:
+   page.set_viewport_size({'width':w,'height':h})
+   check(f'clear energy {w}px touch target',clear.evaluate('e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.width>=44}'))
+   if w==820:
+    page.screenshot(path=str(out/'routine_clear_820.png'),full_page=True)
+  page.set_viewport_size({'width':820,'height':1180})
+  before=page.evaluate('JSON.stringify([db.tasks,db.sessions,db.settings.goal])')
+  clear.focus();page.keyboard.press('Enter')
+  check('clear energy keyboard action',page.evaluate('routineDay().energy===null') and clear.count()==0)
+  check('clear energy preserves tasks sessions and goal',page.evaluate('JSON.stringify([db.tasks,db.sessions,db.settings.goal])')==before)
+  page.reload(wait_until='domcontentloaded');page.evaluate("go('routine')")
+  check('cleared energy persists offline',page.evaluate('routineDay().energy===null') and page.locator('.rfc-energy button[data-energy=none]').count()==0)
   check('no runtime errors',not errors)
   (out/'metrics.json').write_text(json.dumps(measure,indent=2))
   c.close();b.close()

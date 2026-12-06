@@ -1,5 +1,7 @@
 # V2.7.3 — Consolidação editorial
 
+- Revisão r2: alvo Limpar energia de pelo menos 44×44px em tablets; cache 2.7.3-r2 e regressão adicional.
+
 - Hoje: indicador de tempo e meta separados, sem quebra isolada de unidade.
 - Concursos: título e ação em linhas independentes no celular.
 - Meus Erros e Ajustes: retorno contextual e foco de teclado nos detalhes; ações com alvo de 44px.
