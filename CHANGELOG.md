@@ -1,3 +1,10 @@
+# V2.6 — Minha Jornada
+
+- 24 medalhas, seis identidades cartográficas e cinco missões voluntárias.
+- Compatibilidade de XP, dados e backups; classificação explícita de revisão.
+- Hierarquia de início, rotina sem cabeçalhos duplicados, atalhos de ajustes e ambiente sonoro agrupado.
+- Lucide local, cache 2.6.0, regressão e HTTPS.
+
 # V2.5.2 — Spotify opcional
 
 - Player oficial da playlist indicada, carregado somente por solicitação.

@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.5.2
+# MEUS MAPAS FOCO — V2.6
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -66,3 +66,7 @@ Ver `docs/AUDITORIA_GRAFICA_V2_5_1.md`. Tokens e materiais canônicos do painele
 ## Spotify V2.5.2
 
 Na tela Foco, abra Música · Spotify e escolha Carregar player para incorporar a playlist indicada pelo usuário, pelo iframe oficial. Não há requisição ao Spotify por esse painel antes do clique, API key, autoplay solicitado, conexão de conta ou cache de conteúdo externo. O volume e a disponibilidade das faixas pertencem ao Spotify. Sons offline permanecem independentes; abrir o player encerra som local, iniciar som local fecha o player. Fechar o painel, pausar/encerrar a sessão ou navegar para outra tela remove o iframe. A reprodução depende do serviço, rede, conta e navegador; não é tratamento para TDAH. Teste `python tests/spotify.py` simula apenas o iframe externo, não autenticação/reprodução real. Documentação https://developer.spotify.com/documentation/embeds. Cache 2.5.2.
+
+## Minha Jornada V2.6
+
+24 medalhas, seis identidades, cinco missões voluntárias; XP e níveis derivados do histórico, sem bônus ou penalidades. Revisão identificada explicitamente nas novas sessões, não inferida de títulos antigos. Missões consideram novos IDs e criação posterior à aceitação. Preferências locais no backup. Progresso global independente de filtros. Alternativas de início recolhidas; navegação de ajustes por categorias. SVG Lucide 0.456.0 local. Teste `python tests/journey.py`; cache 2.6.0.
