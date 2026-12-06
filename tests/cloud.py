@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import os,json,time
+import os,json,time,copy
 ROOT=Path(__file__).resolve().parents[1]
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=srv.serve_forever,daemon=True).start()
@@ -20,7 +20,9 @@ def route(r):
  def reply(value,status=200):r.fulfill(status=status,headers=headers,content_type='application/json',body=json.dumps(value))
  if q.method=='OPTIONS':reply({});return
  if '/auth/v1/token' in url:
-  f=q.post_data_json; uid=other if f.get('email')=='other@example.test' else owner
+  f=q.post_data_json
+  if f.get('email')=='invalid@example.test':reply({'error':'invalid_grant'},400);return
+  uid=other if f.get('email')=='other@example.test' else owner
   reply({'access_token':uid,'refresh_token':'mock-'+uid,'expires_in':3600});return
  if '/auth/v1/user' in url:
   uid=q.headers.get('authorization','').removeprefix('Bearer ')
@@ -44,6 +46,8 @@ try:
   check('local by default',not calls and page.locator('#focoCloudLogin').is_visible())
   def login(email):
    page.locator('#focoCloudEmail').fill(email);page.locator('#focoCloudPassword').fill('synthetic-password');page.locator('#focoCloudLogin button').click()
+  login('invalid@example.test');page.wait_for_function("document.querySelector('#focoCloud [role=status]').textContent.includes('HTTP 400')")
+  check('invalid login leaves local data intact',len(rows)==0 and page.evaluate("db.settings.goal===180 && localStorage.getItem('meus-mapas-foco.cloud.auth.v1')===null"))
   login('foco@example.test');page.locator('[data-cloud=bind]').wait_for()
   check('authenticated, no upload before opt in',len(rows)==0)
   page.locator('[data-cloud=bind]').click();page.wait_for_function("JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).revision===1")
@@ -53,10 +57,25 @@ try:
   c.set_offline(False);page.wait_for_function("JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).revision===2")
   check('queue sends on reconnect',len(rows)==2 and rows[1]['parent_revision']==1 and rows[1]['payload']['settings']['goal']==200)
   check('previous snapshot preserved',rows[0]['payload']['settings']['goal']==180)
+  def external(goal):
+   remote=copy.deepcopy(rows[-1]);remote['parent_revision']=rows[-1]['revision'];remote['revision']=len(rows)+1;remote['payload']['settings']['goal']=goal
+   remote['payload_hash']=page.evaluate("""async v=>{const c=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(c).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+c(x[k])).join(',')+'}';return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c(v))))].map(n=>n.toString(16).padStart(2,'0')).join('')}""",remote['payload'])
+   rows.append(remote)
+  page.evaluate('db.settings.goal=210;save()');external(220)
+  page.locator('[data-cloud=sync]').click();page.locator('[data-cloud=local]').wait_for()
+  check('conflict does not overwrite either side',len(rows)==3 and rows[-1]['payload']['settings']['goal']==220 and page.evaluate('db.settings.goal===210'))
+  page.locator('[data-cloud=local]').click();page.wait_for_function("JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).revision===4")
+  check('local choice appends after latest revision',len(rows)==4 and rows[-1]['parent_revision']==3 and rows[-1]['payload']['settings']['goal']==210 and rows[2]['payload']['settings']['goal']==220)
+  page.evaluate('db.settings.goal=230;save()');external(240)
+  page.locator('[data-cloud=sync]').click();page.locator('[data-cloud=remote]').wait_for()
+  page.locator('[data-cloud=remote]').click();page.wait_for_function("db.settings.goal===240 && JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).revision===5")
+  check('remote choice restores with recovery copy',len(rows)==5 and page.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('meus-mapas-foco.cloud.recovery.')).some(k=>JSON.parse(localStorage.getItem(k)).settings.goal===230)"))
+  external(250);page.locator('[data-cloud=sync]').click();page.wait_for_function("db.settings.goal===250 && JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).revision===6")
+  check('clean local replica adopts remote revision',len(rows)==6)
   page.locator('[data-cloud=logout]').click();page.locator('#focoCloudLogin').wait_for()
-  check('logout preserves records',page.evaluate("db.settings.goal===200"))
+  check('logout preserves records',page.evaluate("db.settings.goal===250"))
   login('other@example.test');page.wait_for_function("document.querySelector('#focoCloud [role=status]').textContent.includes('outra conta')")
-  check('other account cannot upload bound profile',len(rows)==2 and page.evaluate("localStorage.getItem('meus-mapas-foco.cloud.auth.v1')===null"))
+  check('other account cannot upload bound profile',len(rows)==6 and page.evaluate("localStorage.getItem('meus-mapas-foco.cloud.auth.v1')===null"))
   check('other app table never accessed',all('/rest/v1/' not in u or '/rest/v1/foco_cloud_revisions' in u for _,u in calls))
   check('no runtime errors',not errors)
   c.close();b.close()

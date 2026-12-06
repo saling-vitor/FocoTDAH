@@ -52,3 +52,4 @@ jobs:
           python tests/shell.py
           python tests/home_approved.py
           python tests/cloud.py
+          python tests/cloud_live_readonly.py
