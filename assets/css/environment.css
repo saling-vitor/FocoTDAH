@@ -1,0 +1,24 @@
+/* V2.2: Nanquim/Latão only. */
+.env-panel{border:1px solid var(--line);border-radius:12px;padding:12px;max-width:100%;overflow-wrap:anywhere}
+.env-panel summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.env-panel summary::after{content:'+';margin-left:auto;color:var(--brass)}
+.env-panel[open] summary::after{content:'−'}
+.env-controls{display:grid;gap:10px;padding-top:8px}
+.env-controls button,.env-controls select{min-height:44px;max-width:100%}
+.env-controls input[type=range]{width:100%;accent-color:var(--brass)}
+.env-meter{margin:18px auto;text-align:center;max-width:360px;width:100%}
+.env-meter[hidden]{display:none!important}
+.env-track{height:18px;background:var(--line);border-radius:99px;overflow:hidden}
+.env-track i{display:block;height:100%;background:var(--brass);border-radius:99px}
+.env-disc{width:min(180px,65vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--brass) var(--remaining,360deg),var(--line) 0);margin:0 auto 10px}
+.env-disc::after{content:'';display:block;position:relative;top:10%;left:10%;width:80%;height:80%;border-radius:50%;background:var(--card)}
+body.env-bar .env-disc,body.env-ring .env-track{display:none}
+body.env-bar .ring,body.env-ring .ring,body.env-none .ring{height:auto!important;min-height:0;width:auto!important;max-width:100%;aspect-ratio:auto!important;background:none!important;box-shadow:none!important;border:0!important;margin:12px auto!important}
+body.env-bar .ringinner,body.env-ring .ringinner,body.env-none .ringinner{position:static!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;border:0!important}
+body.env-bar #clock,body.env-ring #clock,body.env-none #clock{font-size:clamp(20px,5vw,32px)!important}
+body.env-bar .daily-visual,body.env-ring .daily-visual,body.env-none .daily-visual,body.env-bar #adhdPerception,body.env-ring #adhdPerception,body.env-none #adhdPerception{display:none!important}
+.env-calm *, .env-calm *::before,.env-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.env-calm .hero{background-image:none!important}
+.env-calm .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--shell)!important}
+.env-calm .ring{box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.env-panel *, .env-meter *{animation:none!important;transition:none!important}}

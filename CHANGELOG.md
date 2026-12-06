@@ -1,3 +1,10 @@
+# V2.2 — Ambiente de concentração
+
+- Quatro sons locais, controle de volume e parada explícita.
+- Barra/círculo sem números, ocultação total e conforto sensorial.
+- Confirmação opcional de saída, tela cheia e tela ativa conforme suporte.
+- SVGs oficiais Lucide e licença, cache 2.2.0, testes de ambiente.
+
 # V2.1 — Experiência diária
 
 - Início imediato, micro-passos, ciclo opcional e retomada direta.

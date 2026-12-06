@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.1
+# MEUS MAPAS FOCO — V2.2
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -36,3 +36,7 @@ O workflow também compara os hashes SHA-256 dos arquivos publicados e executa u
 ## Experiência diária V2.1
 
 Só 5 minutos com um toque, retomada direta, micro-passos locais por modelo (sem IA), próxima matéria do ciclo opcional, extensão voluntária para hiperfoco, pausa automática opcional, ruído marrom gerado no dispositivo, recompensas acumuladas sem streak punitivo e conforto visual. Ajustes → Meu ritmo diário. Automações desligadas por padrão. O navegador não consegue bloquear outros aplicativos ou notificações do sistema; use o Não Perturbe nativo. Áudio pode ser suspenso pelo sistema em segundo plano. Sem promessas terapêuticas. Testes `python tests/daily.py`. Cache V2.1, mesma chave de dados. Goodnotes continua exclusivo para estudo.
+
+## Ambiente V2.2
+
+Sons locais sintéticos marrom, rosa, branco e chuva suave; volume relativo 0–30%, sem reprodução automática. Barra e círculo regressivos sem números, ou ocultação total. Conforto sensorial, confirmação opcional de saída durante estudo, tela cheia e tela ativa (quando o navegador autorizar). Goodnotes permanece livre para uso. Nenhum bloqueio externo, monitoramento ou promessa de funcionamento de áudio/tela ativa em segundo plano. Ícones Lucide 0.456.0 oficiais, licença em assets/icons/LICENSE-lucide.txt. Preferências no mesmo banco local, cache 2.2.0. Teste adicional: python tests/environment.py.

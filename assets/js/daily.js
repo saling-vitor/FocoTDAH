@@ -58,38 +58,29 @@ function settingsPanel(){
  const p=prefs();
  document.getElementById('content').insertAdjacentHTML('beforeend','<section class="card daily-prefs" aria-labelledby="dailyTitle"><h2 id="dailyTitle">Meu ritmo diário</h2><p class="muted">Automações opcionais, sem apagar ou transferir pendências.</p><form id="dailyForm" class="stack"><label for="dailyQuick">Duração sugerida sem tarefa</label><select id="dailyQuick" name="quick">'+[5,10,15,25,50,'adaptive'].map(v=>'<option value="'+v+'" '+(p.quick===v?'selected':'')+'>'+(v==='adaptive'?'Adaptar à energia':v+' min')+'</option>').join('')+'</select><label for="dailyFinish">Ao atingir o tempo de estudo</label><select id="dailyFinish" name="finish">'+[['stop','Encerrar e sugerir pausa'],['pause','Iniciar pausa (somente na tela visível)'],['extend','Continuar em tempo livre']].map(([v,l])=>'<option value="'+v+'" '+(p.finish===v?'selected':'')+'>'+l+'</option>').join('')+'</select>'+[['immersive','Começar em modo imersivo'],['cycle','Priorizar próximo bloco do ciclo na tela Hoje'],['autoPlan','Preparar um bloco nos dias vazios'],['soft','Conforto visual: sem movimento, vidro ou anel colorido'],['reward','Mostrar conquistas acumuladas (sem perder sequência)']].map(([k,l])=>'<label class="row"><input class="check" type="checkbox" name="'+k+'" '+(p[k]?'checked':'')+'> '+l+'</label>').join('')+'<p class="muted">O planejamento automático ocorre na abertura ou mudança de dia, se não houver tarefas, pendências, estudo, descanso planejado ou sessão. Nunca inicia estudo sozinho.</p><button class="primary" type="submit">Salvar meu ritmo</button></form></section>');
 }
-// Brown noise generated locally, without network or external media. Explicit user gesture only.
-let audio=null,source=null,gain=null,volume=.15;
-async function sound(){
- if(source){stopSound();return}
- const C=window.AudioContext||window.webkitAudioContext;if(!C){toast('Áudio não disponível neste navegador.');return}
- try{audio=new C();await audio.resume();const len=audio.sampleRate*4,buffer=audio.createBuffer(1,len,audio.sampleRate),a=buffer.getChannelData(0);let last=0;for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;a[i]=Math.max(-1,Math.min(1,last*3))*(Math.min(1,i/256,(len-1-i)/256))}source=audio.createBufferSource();source.buffer=buffer;source.loop=true;gain=audio.createGain();gain.gain.value=volume;source.connect(gain).connect(audio.destination);source.start();soundStatus()}catch{stopSound();toast('Não foi possível iniciar o som.')}
-}
-function stopSound(){try{source?.stop();audio?.close().catch(()=>{})}catch{}source=null;audio=null;gain=null;soundStatus()}
-function soundStatus(){const b=document.getElementById('dailySound');if(b){b.textContent=source?'Parar ruído marrom':'Reproduzir ruído marrom';b.setAttribute('aria-pressed',String(!!source))}}
+// V2.2 delegates audio and sensory controls to the environment module.
 function focusLayer(){
  document.body.classList.toggle('daily-clock-hidden',page==='focus'&&db.adhd.clockView==='hidden');
- if(page!=='focus'){if(source)stopSound();return}
+ if(page!=='focus'){FocoEnvironment.leave();FocoEnvironment.applyVisual();return}
  const section=document.querySelector('#content .focus-layout>section');if(!section)return;
  const ring=section.querySelector('#ring');const v=document.createElement('div');v.className='daily-visual';v.innerHTML='<div class="bar" aria-hidden="true"><i id="dailyRemaining" style="width:100%"></i></div><span class="muted" id="dailyVisualLabel">Tempo restante</span>';ring?.after(v);
- section.insertAdjacentHTML('beforeend','<details class="daily-audio"><summary>Som e ambiente de foco</summary><div class="row"><button id="dailySound" data-daily="sound" aria-pressed="false">Reproduzir ruído marrom</button></div><label for="dailyVolume">Volume</label><input id="dailyVolume" type="range" min="0" max="30" value="'+Math.round(volume*100)+'"><p class="muted">Som local, opcional. Use volume confortável. Para bloquear outros aplicativos e notificações, utilize o modo Foco/Não Perturbe do sistema; um site não pode impor esse bloqueio.</p></details>');
- soundStatus();visual();
+ FocoEnvironment.mount(section);visual();
 }
 function visual(){const el=document.getElementById('dailyRemaining'),label=document.getElementById('dailyVisualLabel');if(!el||!label)return;const t=db.timer,show=db.adhd.clockView!=='hidden'&&!prefs().soft&&t?.mode!=='free';el.parentElement.hidden=!show;label.hidden=!show;if(show)el.style.width=(t?Math.max(0,100-currentElapsed()/t.target*100):100)+'%'}
+const oldToggle=toggleTimer;toggleTimer=function(){oldToggle();if(db.timer&&!db.timer.running)FocoEnvironment.stop()};
 const oldRender=render;
 render=function(){oldRender();document.body.classList.toggle('daily-soft',prefs().soft);if(page==='home')summary();if(page==='settings')settingsPanel();focusLayer()};
 const oldTick=tick;
-tick=function(){oldTick();visual()};
+tick=function(){oldTick();visual();FocoEnvironment.applyVisual()};
 const oldFinish=finishTimer;
 finishTimer=function(auto=false){const t=db.timer,p=prefs(),ended=auto&&t?.kind==='study'&&t.mode==='countdown'&&currentElapsed()>=t.target;
  if(ended&&p.finish==='extend'){t.mode='free';save();render();toast('Tempo previsto alcançado. Continue ou encerre quando quiser.');return}
- oldFinish(auto);if(source)stopSound();
+ oldFinish(auto);FocoEnvironment.stop();
  if(ended&&p.finish==='pause'&&page==='focus'&&document.visibilityState==='visible'&&!db.timer){startTimer('break',suggestedBreak(t.target,routineDay().energy||'normal'));toast('Estudo registrado. Pausa iniciada.')}
  else if(t?.kind==='study'&&p.reward&&db.sessions.some(s=>s.id===t.id))toast('Mais uma sessão registrada. Seu progresso continua acumulado.');
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-daily]');if(!b||b.disabled)return;switch(b.dataset.daily){case 'quick':begin(5);break;case 'planned':begin('planned');break;case 'split':split();break;case 'sound':sound();break;case 'ritualStart':case 'ritualEnd':{go('routine');const k=b.dataset.daily==='ritualStart'?'start':'end',target=document.querySelector('[data-act=editRitual][data-kind='+k+']')?.closest('section');if(target){target.closest('details')?.setAttribute('open','');target.scrollIntoView({block:'nearest'});target.querySelector('input,button')?.focus({preventScroll:true})}break}}});
-document.addEventListener('input',e=>{if(e.target.id==='dailyVolume'){volume=Number(e.target.value)/100;if(gain)gain.gain.value=volume}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-daily]');if(!b||b.disabled)return;switch(b.dataset.daily){case 'quick':begin(5);break;case 'planned':begin('planned');break;case 'split':split();break;case 'sound':FocoEnvironment.play();break;case 'ritualStart':case 'ritualEnd':{go('routine');const k=b.dataset.daily==='ritualStart'?'start':'end',target=document.querySelector('[data-act=editRitual][data-kind='+k+']')?.closest('section');if(target){target.closest('details')?.setAttribute('open','');target.scrollIntoView({block:'nearest'});target.querySelector('input,button')?.focus({preventScroll:true})}break}}});
 document.addEventListener('submit',e=>{if(e.target.id!=='dailyForm')return;e.preventDefault();const f=new FormData(e.target),q=f.get('quick'),p={...prefs(),quick:q==='adaptive'?q:Number(q),finish:f.get('finish'),...Object.fromEntries(['immersive','autoPlan','soft','reward','cycle'].map(k=>[k,f.has(k)]))};if(!validDaily21(p))return;db.daily21=p;save();render();toast('Preferências diárias salvas.')});
-window.addEventListener('focus',rollover);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')rollover()});setInterval(()=>{if(document.visibilityState==='visible')rollover();visual();if(source&&!db.timer&&page!=='focus')stopSound()},1000);
+window.addEventListener('focus',rollover);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')rollover()});setInterval(()=>{if(document.visibilityState==='visible')rollover();visual();FocoEnvironment.applyVisual();if(page!=='focus'&&FocoEnvironment.active())FocoEnvironment.leave()},1000);
 prepareDay();render();
 })();
