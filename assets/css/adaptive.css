@@ -1,0 +1,17 @@
+/* V2.4 / Nanquim · Latão. One optional advisory card, no motion or new colors. */
+.adaptive-card{min-width:0}
+.adaptive-card h2{font-size:1.15rem;margin:4px 0;overflow-wrap:anywhere}
+.adaptive-card h2 .icon{color:var(--brass)}
+.adaptive-card .adaptive-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adaptive-card button,.adaptive-card summary,.adaptive-pref button{min-height:44px}
+.adaptive-card details{margin-top:10px}
+.adaptive-card summary{padding:10px 0;cursor:pointer}
+.adaptive-card p{overflow-wrap:anywhere}
+.adaptive-card .adaptive-plan-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.adaptive-plan-row span:first-child{min-width:0;overflow-wrap:anywhere}
+.adaptive-pref{margin-top:16px;min-width:0}
+.adaptive-pref label{min-height:44px;align-items:center}
+.adaptive-pref .check{flex-shrink:0}
+.adaptive-pref select,.adaptive-pref input{max-width:100%}
+.adaptive-card *, .adaptive-pref *{animation:none!important;transition:none!important}
+@media(max-width:600px){.adaptive-card .adaptive-actions button{flex:1 1 130px}}

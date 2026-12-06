@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.3.1
+# MEUS MAPAS FOCO — V2.4
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -48,3 +48,7 @@ Opcional e desligada por padrão: Configurações → Motivação opcional. 1 XP
 ## Atualização V2.3.1
 
 Botão Atualizar app no rodapé lateral e barra móvel, com indicação de versão e verificação do Service Worker. Aplicação explícita após confirmar, sem sessão aberta, com cópia IndexedDB e uma única janela do FOCO. Outras janelas ou sessões abertas impedem a ativação. O cache anterior permanece até a ativação. Em atualizações de versões mais antigas, feche todas as janelas e reabra para carregar o novo botão. Não apaga registros. Teste `python tests/update.py`. Artefatos do GitHub Pages têm nome único por tentativa para permitir reexecuções.
+
+## Inteligência adaptativa V2.4
+
+Sugestões locais, explicáveis e desativáveis na tela Hoje, Semana e Ciclo. Sem IA externa ou leitura de apostilas. Energia não informada: 5 min; energia baixa/moderada/alta: base 5/15/25 min, teto 10/25/50 min. Mediana de sessões cronometradas recentes (28 dias, mesma energia, 3 sessões em pelo menos 2 dias; exclui manuais e durações fora de 1–120 min). Comparação descritiva de horários somente com pelo menos 2 grupos com 3 avaliações em 2 dias e diferença mínima de 0,25. Sugere revisão existente primeiro, depois ciclo incompleto opcional, atividade existente ou prioridade de edital ponderada pelo tempo recente. Retoma blocos parciais sem reordenar o ciclo. Respeita descanso, dia de prova, sessão aberta, orçamento e meta restante. O plano de até 3 blocos só é inserido após confirmação, sem duplicar pendências ou ciclos, reserva pausas e compromissos e não cria débitos. Micro-passos editáveis por leitura, revisão ou prática, sempre no Goodnotes. Preferências opcionais no backup, sem alterar a chave. Cache 2.4.0. Testes `python tests/adaptive.py`.

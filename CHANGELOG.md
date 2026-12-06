@@ -1,3 +1,10 @@
+# V2.4 — Inteligência adaptativa local
+
+- Sugestão de próxima sessão baseada na energia, histórico recente, agenda e meta restante.
+- Micro-passos contextuais editáveis, planejamento de até três blocos com confirmação, ciclo dinâmico opcional sem reordenação.
+- Observação de horários com amostra mínima, explicações e preferências locais.
+- Preservação de dados, atualização segura, cache 2.4.0 e testes automatizados.
+
 # V2.3.1 — Atualização segura
 
 - Botão Atualizar app, versão atual, verificação e aplicação explícita com backup e proteção de sessões.
