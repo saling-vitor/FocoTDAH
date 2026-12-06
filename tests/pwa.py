@@ -57,10 +57,22 @@ with tempfile.TemporaryDirectory() as tmp:
         page.evaluate("go('settings')")
         page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")
         assert page.locator('#pwaPanel').is_visible()
+        # Restore the day's first snapshot, after recording a new session.
+        first=page.locator('#pwaCopies option').evaluate_all("opts=>opts.find(o=>o.value.endsWith(':inicio')).value")
+        page.locator('#pwaCopies').select_option(first)
+        page.once('dialog',lambda d:d.accept())
+        page.locator('[data-pwa=restore]').click()
+        page.wait_for_function('db.settings.goal===137 && db.sessions.length===0')
+        page.evaluate("go('settings')")
+        page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")
+        page.once('dialog',lambda d:d.accept())
+        page.locator('[data-pwa=erase]').click()
+        page.wait_for_function("document.querySelector('#pwaCopies').options.length===1")
+        assert page.evaluate('db.settings.goal===137')
         assert not errors, errors
         ctx.set_offline(False)
         ctx.close()
         browser.close()
-        print('PWA native storage, icons, service worker, offline reload, backup list and timer: OK')
+        print('PWA native storage, icons, service worker, offline reload, backup list, restore, erase and timer: OK')
     finally:
       srv.shutdown()

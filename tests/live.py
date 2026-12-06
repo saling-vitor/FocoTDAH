@@ -1,0 +1,46 @@
+"""Post-deploy verification of the actual GitHub Pages origin; ephemeral browser profile."""
+from pathlib import Path
+import hashlib, os, time
+from urllib.request import Request, urlopen
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+URL=os.environ.get('FOCO_LIVE_URL','https://saling-vitor.github.io/FocoTDAH/').rstrip('/')+'/'
+paths=['index.html','manifest.webmanifest','sw.js','assets/js/app.js','assets/js/interface.js','assets/js/pwa.js','assets/css/app.css','assets/css/interface.css','assets/css/pwa.css','assets/brand/logo.svg','assets/brand/pwa-icon-192.png','assets/brand/pwa-icon-512.png','assets/brand/pwa-maskable-512.png','assets/brand/apple-touch-icon.png','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/ibm-plex-mono-latin-400-normal.woff2','assets/ui/topographic-lines-v15-48-1.svg']
+def sha(data): return hashlib.sha256(data).hexdigest()
+last=None
+for attempt in range(12):
+    try:
+        for path in paths:
+            req=Request(URL+path+'?verify='+os.environ.get('GITHUB_SHA','local'),headers={'Cache-Control':'no-cache','User-Agent':'FocoTDAH-Release-Check'})
+            with urlopen(req,timeout=15) as r:
+                assert r.status==200, (path,r.status)
+                assert sha(r.read())==sha((ROOT/path).read_bytes()), ('Hash divergence',path)
+        break
+    except Exception as e:
+        last=e
+        if attempt==11: raise
+        time.sleep(5)
+print(f'Public HTTPS assets: {len(paths)}/{len(paths)} exact SHA-256 matches')
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
+    ctx=browser.new_context(viewport={'width':390,'height':844})
+    page=ctx.new_page()
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    r=page.goto(URL,wait_until='domcontentloaded')
+    assert r and r.ok
+    page.wait_for_function("!!navigator.serviceWorker.controller",timeout=45000)
+    page.evaluate("db.settings.goal=143;save();go('settings')")
+    page.wait_for_function("document.querySelector('#pwaCopies')?.options.length>=3")
+    assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).settings.goal===143")
+    ctx.set_offline(True)
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_function("typeof go==='function' && db.settings.goal===143")
+    page.evaluate("go('focus')")
+    assert page.locator('#clock').is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert not errors,errors
+    ctx.set_offline(False)
+    ctx.close()
+    browser.close()
+print('Public HTTPS application: mobile render, native storage, automatic copies and offline reload OK')

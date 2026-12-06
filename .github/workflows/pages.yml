@@ -40,3 +40,7 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published HTTPS site
+        env:
+          FOCO_LIVE_URL: https://saling-vitor.github.io/FocoTDAH/
+        run: python tests/live.py

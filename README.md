@@ -30,3 +30,5 @@ Execute `pip install playwright==1.56.0`, `python -m playwright install chromium
 ## Design e procedência
 
 Nanquim, Latão e Vidro Nanquim. Logo, topografia, ícones de instalação e fontes copiadas sem alteração de saling-vitor/painelestudos. Licenças das fontes em assets/fonts. Nenhum arquivo do painel original foi alterado.
+
+O workflow também compara os hashes SHA-256 dos arquivos publicados e executa um teste em Chromium no endereço HTTPS real após cada deploy. Os dados de teste usam um perfil descartável.
