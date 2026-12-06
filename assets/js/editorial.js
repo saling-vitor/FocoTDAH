@@ -1,6 +1,7 @@
 /* V2.7 — approved Hoje, Agenda and Semana REV01. Real domain data, no separate storage. */
 (()=>{
 'use strict';
+icons['editorial-down']="<path d=\"m6 9 6 6 6-6\" />";
 const root=()=>document.getElementById('content');
 const kinds={study:['Estudo','#C3AA84'],review:['Revisão','#A294B4'],event:['Compromisso','#8FA1B3'],exam:['Prova','#B98A8A']};
 const glyphs={study:'book',review:'repeat',event:'calendar',exam:'flag'};
@@ -41,7 +42,7 @@ week=function(){
  box.innerHTML=oldWeek();const stack=box.querySelector('.stack'),old=stack.firstElementChild;
  // Reuse exact original controls, analytical panels and all underlying calculation functions.
  const form=old.querySelector('.formgrid'),nav=old.querySelector('.row.between .row');
- const cfg=document.createElement('section');cfg.className='card ed-week-config'+(configOpen?' config-open':'');cfg.innerHTML='<div class="row between"><h2>Seu plano, no seu ritmo</h2>'+button('config','Parâmetros '+I('down'),'class="ed-config-toggle ghost" aria-expanded="'+configOpen+'"')+'</div><p class="muted ed-config-compact">'+weekBudget+' min por dia · '+({low:'Energia baixa',normal:'Energia moderada',high:'Energia alta'})[weekEnergy]+' · '+weekDays+' dias</p>';
+ const cfg=document.createElement('section');cfg.className='card ed-week-config'+(configOpen?' config-open':'');cfg.innerHTML='<div class="row between"><h2>Seu plano, no seu ritmo</h2>'+button('config','Parâmetros '+I('editorial-down'),'class="ed-config-toggle ghost" aria-expanded="'+configOpen+'"')+'</div><p class="muted ed-config-compact">'+weekBudget+' min por dia · '+({low:'Energia baixa',normal:'Energia moderada',high:'Energia alta'})[weekEnergy]+' · '+weekDays+' dias</p>';
  cfg.append(form);cfg.insertAdjacentHTML('beforeend','<p class="muted ed-config-hint">O orçamento inclui pausas e toda a ocupação existente, inclusive de outros concursos. O filtro limita apenas as sugestões.</p>');
  const overview=document.createElement('section');overview.className='card ed-week-overview';overview.innerHTML='<div class="row between ed-week-head"><div><div class="tiny gold">VISÃO DA SEMANA</div><h2>'+fmtDate(weekStart)+' — '+fmtDate(plusDays(weekStart,6))+'</h2></div></div>';overview.firstElementChild.append(nav);
  overview.insertAdjacentHTML('beforeend','<div class="week-grid ed-week-strip">'+rows.map((r,i)=>{const x=dayCapacity(r),ex=db.courses.some(c=>c.exam===r.date),status=r.date<today()?'Passado':i>=weekDays?'Dia livre':r.occupied>=weekBudget?'Ocupado':ex?'Dia de prova':'Disponível';return '<button class="ed-week-tile '+(weekDay===r.date?'active':'')+'" data-editorial="week-day" data-date="'+r.date+'" aria-pressed="'+(weekDay===r.date)+'" aria-label="'+fmtDate(r.date)+', '+status+', '+r.occupied+' minutos ocupados ou registrados, '+minutesOf(x.chosen)+' minutos sugeridos"><span class="tiny">'+['SEG','TER','QUA','QUI','SEX','SÁB','DOM'][i]+'</span><strong class="mono">'+dateObj(r.date).getDate()+'</strong>'+meter(r)+'<span class="ed-tile-min mono">'+minutesOf(x.chosen)+' min</span><span class="ed-tile-status">'+status+'</span></button>'}).join('')+'</div><div class="ed-legend"><span><i style="background:#8C9A6C"></i>Registrado</span><span><i style="background:#8FA1B3"></i>Ocupado</span><span><i style="background:#C3AA84"></i>Proposta + pausas</span><span><i style="background:#34312C"></i>Margem</span></div>');
@@ -72,7 +73,7 @@ function homeLayout(){
  const grid=document.createElement('div');grid.className='ed-home-grid';const left=document.createElement('div'),right=document.createElement('div');left.className='ed-home-left';right.className='ed-home-right';grid.append(left,right);hero.after(grid);
  if(queue){left.append(queue);const empty=queue.querySelector('.empty');if(empty)empty.textContent='Nenhuma atividade planejada. Você ainda pode começar uma sessão livre.'}
  for(const n of [...stack.children])if(n!==hero&&n!==grid&&n!==rhythm&&n!==adaptive&&n!==reward)left.append(n);
- if(rhythm)right.append(rhythm);if(adaptive){right.append(adaptive);adaptive.classList.add('ed-adaptive')}
+ if(rhythm){right.append(rhythm);if(!adaptive)rhythm.classList.add('ed-rhythm-alone')}if(adaptive){right.append(adaptive);adaptive.classList.add('ed-adaptive')}
  if(reward){right.append(reward);reward.classList.add('ed-journey-compact')}
 }
 function navigation(){
@@ -84,11 +85,12 @@ function navigation(){
  const focus=nav.querySelector('[data-nav=focus]'),routine=nav.querySelector('[data-nav=routine]');if(focus&&routine)routine.before(focus);
  const mn=document.getElementById('mobileNav'),f=mn.querySelector('[data-nav=focus]'),r=mn.querySelector('[data-nav=routine]');if(f&&r)r.before(f);
 }
-function discloseIcons(){for(const s of root().querySelectorAll('summary')){if(s.closest('#exchangeCalendar'))continue;if(!s.querySelector('.ed-chevron')){const span=document.createElement('span');span.className='ed-chevron';span.setAttribute('aria-hidden','true');span.innerHTML=I('down');s.append(span)}}}
+function discloseIcons(){for(const s of root().querySelectorAll('summary')){if(s.closest('#exchangeCalendar'))continue;if(!s.querySelector('.ed-chevron')){const span=document.createElement('span');span.className='ed-chevron';span.setAttribute('aria-hidden','true');span.innerHTML=I('editorial-down');s.append(span)}}}
 let lastPage=page,oldRender=render;
 render=function(){const same=page===lastPage,active=document.activeElement,block=active?.dataset.edBlock,act=active?.dataset.editorial,date=active?.dataset.date,aid=active?.id;
  const opened=same&&page==='week'?[...root().querySelectorAll('.ed-analysis')].map(d=>d.open):[];
- lastPage=page;oldRender();root().dataset.editorialPage=page;if(page==='home')homeLayout();if(page==='week')root().querySelectorAll('.ed-analysis').forEach((d,i)=>{if(opened[i])d.open=true});navigation();if(['home','calendar','week'].includes(page))discloseIcons();
+ lastPage=page;oldRender();root().dataset.editorialPage=page;if(page==='home')homeLayout();if(page==='week'){root().querySelectorAll('.ed-analysis').forEach((d,i)=>{if(opened[i])d.open=true});const panel=root().querySelector('#adaptivePanel');if(panel)root().querySelector('.ed-week-layout')?.after(panel)}navigation();if(['home','calendar','week'].includes(page))discloseIcons();
+ if(same&&active?.isConnected&&document.activeElement!==active&&active.getClientRects().length)active.focus({preventScroll:true});
  if(same&&!active?.isConnected){let target=block?[...root().querySelectorAll('[data-ed-block]')].find(x=>x.dataset.edBlock===block):act?[...root().querySelectorAll('[data-editorial]')].find(x=>x.dataset.editorial===act&&x.dataset.date===date):aid?.startsWith('ed')?document.getElementById(aid):null;if(target&&!target.disabled&&target.getClientRects().length)target.focus({preventScroll:true})}
 };
 function detailFocus(id){if(innerWidth>700)return;const el=document.getElementById(id);el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'})}
