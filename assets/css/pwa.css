@@ -1,0 +1,9 @@
+/* Nanquim: solid content, no added animation or glass. */
+.pwa-panel{margin-top:16px;min-width:0}
+.pwa-panel .pwa-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pwa-panel button{min-height:44px}
+.pwa-panel select{max-width:100%;min-width:0}
+.pwa-panel p{overflow-wrap:anywhere}
+.pwa-panel .pwa-state{color:var(--sub,#b9b2a5)}
+.pwa-panel .pwa-state[data-warn="true"]{color:var(--light,#d8c59e)}
+@media(max-width:600px){.pwa-panel .pwa-actions>*{flex:1 1 auto}}

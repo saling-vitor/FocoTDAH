@@ -1,0 +1,112 @@
+/* MEUS MAPAS FOCO V2.0: progressive PWA and private local backups.
+   Domain state and the V1.5 storage key stay unchanged. */
+(()=>{
+'use strict';
+const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
+let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
+let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
+function openDB(){
+ if(!('indexedDB' in window))return Promise.reject(Error('IndexedDB indisponível'));
+ if(!connection)connection=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);
+ req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});
+ req.onsuccess=()=>{req.result.onversionchange=()=>{req.result.close();connection=null};resolve(req.result)};
+ req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Banco bloqueado por outra aba'));
+ }).catch(e=>{connection=null;throw e});
+ return connection;
+}
+async function transaction(mode,work){
+ const database=await openDB();return new Promise((resolve,reject)=>{
+ const tx=database.transaction(STORE,mode), store=tx.objectStore(STORE);
+ let result;tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Transação cancelada'));
+ try{work(store,v=>result=v)}catch(e){tx.abort();reject(e)}
+ });
+}
+function queue(work){const task=pending.then(work);pending=task.catch(()=>{});return task}
+function snapshot(raw){
+ if(!valid(raw))return Promise.reject(Error('Dados inválidos ou acima de 20 MB'));
+ const day=today(), now=Date.now();
+ return transaction('readwrite',(s)=>{const req=s.getAll();req.onsuccess=()=>{
+ const rows=req.result, first=day+':inicio', latest=day+':recente';
+ if(!rows.some(x=>x.id===first))s.put({id:first,day,created:now,raw});
+ s.put({id:latest,day,created:now,raw});
+ const dates=[...new Set([...rows.map(x=>x.day),day])].sort().reverse().slice(0,KEEP);
+ for(const x of rows)if(!dates.includes(x.day))s.delete(x.id);
+ }});
+}
+function list(){return transaction('readonly',(s,done)=>{const r=s.getAll();r.onsuccess=()=>done(r.result.sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id)))})}
+function read(id){return transaction('readonly',(s,done)=>{const r=s.get(id);r.onsuccess=()=>done(r.result)})}
+function status(){const el=document.getElementById('pwaOnline');if(el)el.textContent=navigator.onLine?'Conexão disponível':'Offline · dados permanecem locais';
+ const c=document.getElementById('pwaCache');if(c)c.textContent=cacheState;
+ const p=document.getElementById('pwaPersist');if(p)p.textContent=persistState;
+ const b=document.getElementById('pwaBackup');if(b)b.textContent=backupState;
+ const i=document.getElementById('pwaInstallStatus');if(i)i.textContent=standalone()?'Aplicativo em janela independente.':installState;
+ const button=document.getElementById('pwaInstall');if(button)button.hidden=standalone()||!promptEvent;
+}
+async function refreshList(){
+ const select=document.getElementById('pwaCopies');if(!select)return;
+ const chosen=select.value;try{await pending;const rows=await list();if(!select.isConnected)return;
+ select.replaceChildren(new Option('Selecione uma cópia',''));
+ for(const r of rows)if(valid(r.raw)){const label=new Date(r.created).toLocaleString('pt-BR')+' · '+(r.id.endsWith(':inicio')?'início do dia':'mais recente');select.add(new Option(label,r.id))}
+ if([...select.options].some(o=>o.value===chosen))select.value=chosen;
+ }catch{backupState='Cópias indisponíveis. Use a exportação JSON.';status()}
+}
+function capture(){
+ let raw;try{raw=localStorage.getItem(KEY)}catch{return}
+ if(!storageOK||!valid(raw))return;
+ queue(()=>snapshot(raw)).then(()=>{backupState='Cópia automática local atualizada.';status();if(page==='settings')refreshList()}).catch(()=>{backupState='Falha na cópia automática. Exporte o JSON.';status()});
+}
+const originalSave=save;
+save=function(){originalSave();capture()};
+async function eraseBackups(){
+ try{await queue(()=>transaction('readwrite',s=>s.clear()));backupState='Cópias automáticas apagadas.';status();refreshList()}
+ catch{backupState='Não foi possível apagar as cópias. Limpe os dados do site no navegador.';toast(backupState);status()}
+}
+window.focoPwa={eraseBackups};
+async function checkPersist(request=false){
+ try{if(!navigator.storage?.persisted){persistState='O navegador não oferece proteção contra remoção automática.'}
+ else {const granted=request&&navigator.storage.persist?await navigator.storage.persist():await navigator.storage.persisted();persistState=granted?'Persistência concedida pelo navegador.':'Persistência não concedida; mantenha backups JSON externos.'}}catch{persistState='Não foi possível verificar a persistência.'}status()
+}
+function watch(r){
+ registration=r;
+ function inspect(){cacheState=r.waiting?'Atualização pronta. Encerre o cronômetro e feche todas as janelas do FOCO para aplicar.':r.active?'Cache offline instalado.':'Preparando cache offline…';status()}
+ r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!r.active){cacheState='Falha na instalação offline. Verifique a rede e tente novamente.';status()}else inspect()});inspect()});
+ navigator.serviceWorker.addEventListener('controllerchange',inspect);inspect();
+}
+async function setup(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext){cacheState='Offline PWA exige HTTPS ou localhost.';status();return}
+ try{watch(await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}));await navigator.serviceWorker.ready;if(!registration.waiting){cacheState='Cache offline instalado.';status()}}catch{cacheState='Não foi possível preparar o cache offline.';status()}
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;installState='Instalação disponível neste navegador.';status()});
+window.addEventListener('appinstalled',()=>{promptEvent=null;installState='Instalação concluída.';status()});
+window.addEventListener('online',status);window.addEventListener('offline',status);
+function addPanel(){
+ const root=document.getElementById('content');if(!root||page!=='settings')return;
+ root.insertAdjacentHTML('beforeend','<section class="card pwa-panel" id="pwaPanel" aria-labelledby="pwaTitle"><h2 id="pwaTitle">Aplicativo e proteção dos dados</h2><p class="muted" id="pwaOnline"></p><p class="pwa-state" id="pwaInstallStatus"></p><div class="pwa-actions"><button type="button" id="pwaInstall" class="primary" data-pwa="install" hidden>Instalar aplicativo</button><button type="button" data-pwa="update">Verificar atualização</button></div><details><summary>Como instalar no meu dispositivo</summary><p>Windows: Chrome ou Edge, ícone de instalação na barra de endereço ou menu do navegador.</p><p>iPhone e iPad: Safari, Compartilhar → Adicionar à Tela de Início. Android: Chrome, menu → Instalar aplicativo ou Adicionar à tela inicial.</p><p>Abra uma vez com internet para baixar o cache. O navegador decide se a instalação está disponível.</p></details><p class="pwa-state" id="pwaCache"></p><div class="divider"></div><h3>Armazenamento</h3><p id="pwaPersist" class="pwa-state"></p><button type="button" data-pwa="persist">Solicitar proteção contra remoção</button><p class="muted">Dados e cópias ficam neste navegador/perfil, não no GitHub. Não há criptografia própria nem sincronização. Limpar dados do site pode apagar tudo.</p><div class="divider"></div><h3>Cópias automáticas locais</h3><p id="pwaBackup" class="pwa-state" role="status"></p><p class="muted">Mantém início e última alteração de até sete datas com registros. Exporte JSON regularmente para uma pasta externa.</p><div class="pwa-actions"><button type="button" data-pwa="snapshot">Criar cópia agora</button><button type="button" data-pwa="refresh">Atualizar lista</button></div><label for="pwaCopies">Cópia para recuperação</label><select id="pwaCopies"><option value="">Selecione uma cópia</option></select><div class="pwa-actions"><button type="button" data-pwa="export">Exportar cópia selecionada</button><button type="button" data-pwa="restore">Restaurar cópia selecionada</button><button type="button" class="danger" data-pwa="erase">Apagar cópias automáticas</button></div></section>');
+ status();refreshList();
+}
+const originalRender=render;render=function(){originalRender();addPanel()};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-pwa]');if(!b)return;const action=b.dataset.pwa;
+ b.disabled=true;try{
+ if(action==='install'){if(promptEvent){const event=promptEvent;promptEvent=null;await event.prompt();const choice=await event.userChoice;installState=choice.outcome==='accepted'?'Instalação solicitada.':'Instalação dispensada.'}status()}
+ else if(action==='persist')await checkPersist(true);
+ else if(action==='update'){if(!registration)await setup();else await registration.update();if(registration?.waiting)toast('Atualização pronta. Feche as janelas após concluir a sessão.');else toast('Verificação de atualização solicitada.');status()}
+ else if(action==='snapshot'){if(!storageOK||!valid(JSON.stringify(db)))throw Error('Dados não disponíveis para cópia');save();await pending;await refreshList()}
+ else if(action==='refresh')await refreshList();
+ else if(action==='erase'){if(confirm('Apagar as cópias automáticas? Os registros atuais serão mantidos.'))await eraseBackups()}
+ else if(action==='export'||action==='restore'){
+ const id=document.getElementById('pwaCopies')?.value;if(!id)throw Error('Selecione uma cópia.');
+ const row=await read(id);if(!row||!valid(row.raw))throw Error('Cópia inválida ou indisponível.');
+ if(action==='export'){download('MEUS_MAPAS_FOCO_COPIA_'+row.day+'.json',row.raw,'application/json');toast('Cópia exportada.')}
+ else {if(db.timer)throw Error('Encerre a sessão antes de restaurar uma cópia.');if(!confirm('Substituir os registros atuais pela cópia selecionada? Exporte os dados atuais primeiro.'))return;
+ const current=JSON.stringify(db);if(storageOK&&valid(current))await queue(()=>snapshot(current));
+ const next={...fresh(),...JSON.parse(row.raw),timer:null};if(!validateBackup(next))throw Error('Cópia incompatível.');
+ // Write first, so a quota failure does not replace the in-memory records.
+ localStorage.setItem(KEY,JSON.stringify(next));db=next;storageOK=true;focusCourse=focusTopic=focusTask=focusCycle='';courseFilter=weekCourse='all';save();go('home');toast('Cópia restaurada. Sessão antiga não retomada.')}
+ }
+ }catch(err){toast('Não concluído: '+err.message);status()}finally{b.disabled=false}
+});
+capture();checkPersist();setup();if(page==='settings')addPanel();
+})();

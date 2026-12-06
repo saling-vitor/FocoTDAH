@@ -1,3 +1,11 @@
+# V2.0 — PWA e proteção local
+
+- Manifesto, ícones originais, cache versionado e atualização sem recarga forçada.
+- Recursos gráficos originais no próprio projeto, com licenças de fontes.
+- Solicitação de persistência e snapshots automáticos IndexedDB, exportação, recuperação e exclusão.
+- Chave V1.5 preservada; rotina, agenda, cronômetro, planejamento e acessibilidade mantidos.
+- Testes nativos de armazenamento e modo offline antes da publicação.
+
 # Histórico
 
 ## V1.5

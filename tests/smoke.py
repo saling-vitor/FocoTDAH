@@ -1,6 +1,6 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import sys
+import sys, os, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 html=(ROOT/'index.html').read_text()
 for name in ('app','interface'):
@@ -10,7 +10,7 @@ def check(name,v):
  assert v,name
  checks.append(name)
 with sync_playwright() as p:
- browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+ browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':1440,'height':900})
  context.route('**/*',lambda route:route.abort())
  page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -39,8 +39,8 @@ with sync_playwright() as p:
  page.evaluate("go('home')");page.locator('[data-ui-fold=home-routine] summary').click();check('reveal microtasks',page.locator('#adhdMicroForm').is_visible())
  page.locator('#adhdMicroForm input').fill('Preparar mesa');page.locator('#adhdMicroForm button').click();check('microtask retained',page.evaluate('dayMicros().length===1'));check('fold remains open',page.locator('[data-ui-fold=home-routine]').evaluate('e=>e.open'))
  page.evaluate("go('routine')");page.locator('[data-act=routineEnergy][data-energy=low]').click();check('energy',page.evaluate("routineDay().energy==='low'"))
- page.evaluate("go('home')");page.wait_for_timeout(3600);page.screenshot(path='/mnt/data/foco15-desktop.png',full_page=True)
- page.set_viewport_size({'width':390,'height':844});check('mobile no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'));check('mobile nav visible',page.locator('#mobileNav').is_visible());page.screenshot(path='/mnt/data/foco15-mobile.png',full_page=True)
+ page.evaluate("go('home')");page.wait_for_timeout(3600);page.screenshot(path=str(Path(tempfile.gettempdir())/'foco15-desktop.png'),full_page=True)
+ page.set_viewport_size({'width':390,'height':844});check('mobile no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'));check('mobile nav visible',page.locator('#mobileNav').is_visible());page.screenshot(path=str(Path(tempfile.gettempdir())/'foco15-mobile.png'),full_page=True)
  check('no runtime errors',not errors)
  browser.close()
 print(f'{len(checks)}/{len(checks)} checks passed');print('\n'.join(checks))
