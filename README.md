@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.4
+# MEUS MAPAS FOCO — V2.5
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -8,7 +8,7 @@ https://saling-vitor.github.io/FocoTDAH/ — abra com rede uma vez. Em Chrome/Ed
 
 ## Dados e atualização
 
-A chave de armazenamento da V1.5 é preservada. A PWA mantém snapshots de início e última alteração de sete datas com registros em IndexedDB; exporte JSON para fora do navegador. Não há sincronização ou criptografia própria. Limpar dados do site, trocar de perfil/dispositivo ou usar modo privado pode causar perda de registros; a persistência depende do navegador. A exclusão total apaga também as cópias automáticas. Restauração não reinicia sessões antigas. Não feche o app durante uma sessão se não desejar que a contagem continue conforme o relógio. Novos caches são instalados integralmente e aguardam o fechamento das janelas antigas; nunca forçam recarga durante o estudo. A versão do cache deve mudar a cada alteração de recursos.
+A chave de armazenamento da V1.5 é preservada. A PWA mantém snapshots de início e última alteração de sete datas com registros em IndexedDB; exporte JSON para fora do navegador. Não há sincronização automática nem criptografia dos registros armazenados; V2.5 oferece transferência opcional por arquivo protegido. Limpar dados do site, trocar de perfil/dispositivo ou usar modo privado pode causar perda de registros; a persistência depende do navegador. A exclusão total apaga também as cópias automáticas. Restauração não reinicia sessões antigas. Não feche o app durante uma sessão se não desejar que a contagem continue conforme o relógio. Novos caches são instalados integralmente e aguardam o fechamento das janelas antigas; nunca forçam recarga durante o estudo. A versão do cache deve mudar a cada alteração de recursos.
 
 ## Arquitetura e testes
 
@@ -52,3 +52,9 @@ Botão Atualizar app no rodapé lateral e barra móvel, com indicação de vers�
 ## Inteligência adaptativa V2.4
 
 Sugestões locais, explicáveis e desativáveis na tela Hoje, Semana e Ciclo. Sem IA externa ou leitura de apostilas. Energia não informada: 5 min; energia baixa/moderada/alta: base 5/15/25 min, teto 10/25/50 min. Mediana de sessões cronometradas recentes (28 dias, mesma energia, 3 sessões em pelo menos 2 dias; exclui manuais e durações fora de 1–120 min). Comparação descritiva de horários somente com pelo menos 2 grupos com 3 avaliações em 2 dias e diferença mínima de 0,25. Sugere revisão existente primeiro, depois ciclo incompleto opcional, atividade existente ou prioridade de edital ponderada pelo tempo recente. Retoma blocos parciais sem reordenar o ciclo. Respeita descanso, dia de prova, sessão aberta, orçamento e meta restante. O plano de até 3 blocos só é inserido após confirmação, sem duplicar pendências ou ciclos, reserva pausas e compromissos e não cria débitos. Micro-passos editáveis por leitura, revisão ou prática, sempre no Goodnotes. Preferências opcionais no backup, sem alterar a chave. Cache 2.4.0. Testes `python tests/adaptive.py`.
+
+## Calendário e transferência V2.5
+
+Agenda → Calendário externo: exporte atividades pendentes e provas em ICS, com intervalo e títulos genéricos opcionais. Importe VEVENTs únicos de iCalendar 2.0 com prévia, seleção e deduplicação por UID; horários fixos exportados em UTC, importação de UTC, local e fusos IANA reconhecidos. Eventos sem horário ocupam um dia e recebem duração configurável; X-FOCO-MINUTES preserva duração exportada. Recorrências, múltiplos dias inteiros, horários ambíguos e eventos sem duração ou fora dos limites são informados e ignorados. Não há acesso direto a contas Google/Apple/Outlook nem atualização automática de eventos. ICS é texto não criptografado.
+
+Configurações → Transferência entre dispositivos: arquivo .focoenc com AES-256-GCM, salt aleatório 128 bits, IV aleatório 96 bits, PBKDF2-SHA256 600 mil iterações e senha de 12 a 256 caracteres. Sem envio de registros, senha ou chave a servidor. Transfira por meio de sua escolha; senha separada. O arquivo autenticado pode substituir os dados completos após confirmação ou mesclar somente sessões independentes novas com referências existentes; conflitos, ciclos e referências ausentes não são mesclados. Agendas, exclusões e preferências não são combinadas automaticamente. Antes da aplicação, cria cópia local separada; encerre sessão e feche outras janelas. Não há serviço de recuperação de senha, sincronização contínua, criptografia do localStorage ou proteção contra código malicioso no mesmo domínio. Use backup externo e mantenha uma fonte principal de dados. Limites: ICS 2 MB/500 eventos; payload protegido 20 MB. Teste `python tests/exchange.py`. Cache 2.5.0.

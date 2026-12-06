@@ -5,7 +5,7 @@ from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 URL=os.environ.get('FOCO_LIVE_URL','https://saling-vitor.github.io/FocoTDAH/').rstrip('/')+'/'
-paths=['index.html','manifest.webmanifest','sw.js','assets/js/app.js','assets/js/interface.js','assets/js/pwa.js','assets/js/daily.js','assets/js/environment.js','assets/js/rewards.js','assets/js/adaptive.js','assets/css/adaptive.css','assets/css/rewards.css','assets/css/update.css','assets/css/environment.css','assets/css/daily.css','assets/css/app.css','assets/css/interface.css','assets/css/pwa.css','assets/brand/logo.svg','assets/brand/pwa-icon-192.png','assets/brand/pwa-icon-512.png','assets/brand/pwa-maskable-512.png','assets/brand/apple-touch-icon.png','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/ibm-plex-mono-latin-400-normal.woff2','assets/ui/topographic-lines-v15-48-1.svg']
+paths=['index.html','manifest.webmanifest','sw.js','assets/js/app.js','assets/js/interface.js','assets/js/pwa.js','assets/js/daily.js','assets/js/environment.js','assets/js/rewards.js','assets/js/adaptive.js','assets/js/exchange.js','assets/css/exchange.css','assets/css/adaptive.css','assets/css/rewards.css','assets/css/update.css','assets/css/environment.css','assets/css/daily.css','assets/css/app.css','assets/css/interface.css','assets/css/pwa.css','assets/brand/logo.svg','assets/brand/pwa-icon-192.png','assets/brand/pwa-icon-512.png','assets/brand/pwa-maskable-512.png','assets/brand/apple-touch-icon.png','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/ibm-plex-mono-latin-400-normal.woff2','assets/ui/topographic-lines-v15-48-1.svg']
 def sha(data): return hashlib.sha256(data).hexdigest()
 last=None
 for attempt in range(12):
@@ -42,6 +42,11 @@ with sync_playwright() as p:
     page.evaluate("go('home')")
     assert page.locator("#adaptivePanel").is_visible()
     assert page.evaluate("FocoAdaptive.recommendation().minutes===5")
+    page.evaluate("go('calendar')")
+    assert page.locator("#exchangeCalendar").is_visible()
+    page.evaluate("go('settings')")
+    assert page.locator("#exchangeTransfer").is_visible()
+    assert page.evaluate("!!crypto.subtle && !!FocoExchange.seal")
     page.evaluate("go('focus')")
     assert page.locator('#clock').is_visible()
     assert page.locator('.app-update-mobile').is_visible()

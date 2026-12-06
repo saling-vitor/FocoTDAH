@@ -1,3 +1,10 @@
+# V2.5 — Calendário e transferência protegida
+
+- ICS exportação por intervalo, privacidade de títulos, importação seletiva e UID.
+- Transferência assistida por arquivo AES-GCM/PBKDF2, prévia, mesclagem conservadora de sessões ou substituição explícita, cópia de recuperação.
+- Sem servidor ou conexão automática com calendário; dados e PWA anteriores preservados.
+- Cache 2.5.0 e testes de regressão, criptografia, transferência e HTTPS.
+
 # V2.4 — Inteligência adaptativa local
 
 - Sugestão de próxima sessão baseada na energia, histórico recente, agenda e meta restante.

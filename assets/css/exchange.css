@@ -1,0 +1,14 @@
+/* V2.5: optional data exchange; original Nanquim and Latão. */
+.exchange-card{margin-top:16px;min-width:0}
+.exchange-card h2{font-size:1.15rem}
+.exchange-card summary{cursor:pointer;min-height:44px;padding:10px 0}
+.exchange-card details+details{border-top:1px solid var(--line)}
+.exchange-card button{min-height:44px}
+.exchange-card input,.exchange-card select{max-width:100%;min-width:0}
+.exchange-card p,.exchange-card label,.exchange-row{overflow-wrap:anywhere}
+.exchange-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.exchange-row{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
+.exchange-row input{flex-shrink:0}
+.exchange-list{max-height:300px;overflow:auto}
+.exchange-card *{animation:none!important;transition:none!important}
+@media(max-width:600px){.exchange-actions button{flex:1 1 140px}}

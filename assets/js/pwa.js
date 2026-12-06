@@ -4,7 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
-const RELEASE='2.4';let checking=false,applying=false,updateText='',applyTimeout=null;
+const RELEASE='2.5';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -50,7 +50,7 @@ async function refreshList(){
  const select=document.getElementById('pwaCopies');if(!select)return;
  const chosen=select.value;try{await pending;const rows=await list();if(!select.isConnected)return;
  select.replaceChildren(new Option('Selecione uma cópia',''));
- for(const r of rows)if(valid(r.raw)){const label=new Date(r.created).toLocaleString('pt-BR')+' · '+(r.id.endsWith(':inicio')?'início do dia':'mais recente');select.add(new Option(label,r.id))}
+ for(const r of rows)if(valid(r.raw)){const label=new Date(r.created).toLocaleString('pt-BR')+' · '+(r.id.endsWith(':transfer')?'antes da transferência':r.id.endsWith(':inicio')?'início do dia':'mais recente');select.add(new Option(label,r.id))}
  if([...select.options].some(o=>o.value===chosen))select.value=chosen;
  }catch{backupState='Cópias indisponíveis. Use a exportação JSON.';status()}
 }
@@ -65,7 +65,11 @@ async function eraseBackups(){
  try{await queue(()=>transaction('readwrite',s=>s.clear()));backupState='Cópias automáticas apagadas.';status();refreshList()}
  catch{backupState='Não foi possível apagar as cópias. Limpe os dados do site no navegador.';toast(backupState);status()}
 }
-window.focoPwa={eraseBackups};
+window.focoPwa={eraseBackups,async beforeTransfer(raw){
+ if(!valid(raw))throw Error('Dados atuais inválidos; exporte um JSON antes de continuar.');
+ const day=today();await queue(()=>transaction('readwrite',s=>{s.put({id:day+':transfer',day,created:Date.now(),raw})}));
+ backupState='Cópia anterior à transferência criada.';status();
+}};
 async function checkPersist(request=false){
  try{if(!navigator.storage?.persisted){persistState='O navegador não oferece proteção contra remoção automática.'}
  else {const granted=request&&navigator.storage.persist?await navigator.storage.persist():await navigator.storage.persisted();persistState=granted?'Persistência concedida pelo navegador.':'Persistência não concedida; mantenha backups JSON externos.'}}catch{persistState='Não foi possível verificar a persistência.'}status()
@@ -121,7 +125,7 @@ window.addEventListener('appinstalled',()=>{promptEvent=null;installState='Insta
 window.addEventListener('online',status);window.addEventListener('offline',status);
 function addPanel(){
  const root=document.getElementById('content');if(!root||page!=='settings')return;
- root.insertAdjacentHTML('beforeend','<section class="card pwa-panel" id="pwaPanel" aria-labelledby="pwaTitle"><h2 id="pwaTitle">Aplicativo e proteção dos dados</h2><p class="muted" id="pwaOnline"></p><p class="pwa-state" id="pwaInstallStatus"></p><div class="pwa-actions"><button type="button" id="pwaInstall" class="primary" data-pwa="install" hidden>Instalar aplicativo</button><button type="button" data-pwa="update">Verificar atualização</button></div><details><summary>Como instalar no meu dispositivo</summary><p>Windows: Chrome ou Edge, ícone de instalação na barra de endereço ou menu do navegador.</p><p>iPhone e iPad: Safari, Compartilhar → Adicionar à Tela de Início. Android: Chrome, menu → Instalar aplicativo ou Adicionar à tela inicial.</p><p>Abra uma vez com internet para baixar o cache. O navegador decide se a instalação está disponível.</p></details><p class="pwa-state" id="pwaCache"></p><div class="divider"></div><h3>Armazenamento</h3><p id="pwaPersist" class="pwa-state"></p><button type="button" data-pwa="persist">Solicitar proteção contra remoção</button><p class="muted">Dados e cópias ficam neste navegador/perfil, não no GitHub. Não há criptografia própria nem sincronização. Limpar dados do site pode apagar tudo.</p><div class="divider"></div><h3>Cópias automáticas locais</h3><p id="pwaBackup" class="pwa-state" role="status"></p><p class="muted">Mantém início e última alteração de até sete datas com registros. Exporte JSON regularmente para uma pasta externa.</p><div class="pwa-actions"><button type="button" data-pwa="snapshot">Criar cópia agora</button><button type="button" data-pwa="refresh">Atualizar lista</button></div><label for="pwaCopies">Cópia para recuperação</label><select id="pwaCopies"><option value="">Selecione uma cópia</option></select><div class="pwa-actions"><button type="button" data-pwa="export">Exportar cópia selecionada</button><button type="button" data-pwa="restore">Restaurar cópia selecionada</button><button type="button" class="danger" data-pwa="erase">Apagar cópias automáticas</button></div></section>');
+ root.insertAdjacentHTML('beforeend','<section class="card pwa-panel" id="pwaPanel" aria-labelledby="pwaTitle"><h2 id="pwaTitle">Aplicativo e proteção dos dados</h2><p class="muted" id="pwaOnline"></p><p class="pwa-state" id="pwaInstallStatus"></p><div class="pwa-actions"><button type="button" id="pwaInstall" class="primary" data-pwa="install" hidden>Instalar aplicativo</button><button type="button" data-pwa="update">Verificar atualização</button></div><details><summary>Como instalar no meu dispositivo</summary><p>Windows: Chrome ou Edge, ícone de instalação na barra de endereço ou menu do navegador.</p><p>iPhone e iPad: Safari, Compartilhar → Adicionar à Tela de Início. Android: Chrome, menu → Instalar aplicativo ou Adicionar à tela inicial.</p><p>Abra uma vez com internet para baixar o cache. O navegador decide se a instalação está disponível.</p></details><p class="pwa-state" id="pwaCache"></p><div class="divider"></div><h3>Armazenamento</h3><p id="pwaPersist" class="pwa-state"></p><button type="button" data-pwa="persist">Solicitar proteção contra remoção</button><p class="muted">Dados e cópias ficam neste navegador/perfil, não no GitHub. A transferência V2.5 protege o arquivo por senha; os registros armazenados neste navegador não são criptografados pelo FOCO. Não há sincronização automática. Limpar dados do site pode apagar tudo.</p><div class="divider"></div><h3>Cópias automáticas locais</h3><p id="pwaBackup" class="pwa-state" role="status"></p><p class="muted">Mantém início e última alteração de até sete datas com registros. Exporte JSON regularmente para uma pasta externa.</p><div class="pwa-actions"><button type="button" data-pwa="snapshot">Criar cópia agora</button><button type="button" data-pwa="refresh">Atualizar lista</button></div><label for="pwaCopies">Cópia para recuperação</label><select id="pwaCopies"><option value="">Selecione uma cópia</option></select><div class="pwa-actions"><button type="button" data-pwa="export">Exportar cópia selecionada</button><button type="button" data-pwa="restore">Restaurar cópia selecionada</button><button type="button" class="danger" data-pwa="erase">Apagar cópias automáticas</button></div></section>');
  status();refreshList();
 }
 const originalRender=render;render=function(){originalRender();addPanel()};
