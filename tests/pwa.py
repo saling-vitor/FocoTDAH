@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
         page.locator('[data-final=setting-tab][data-value=app]').click()
         page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")
         page.evaluate("go('home')")
-        page.locator('.ui-summary button').click()
+        page.locator('.ui-summary [data-daily=quick]').click()
         page.wait_for_timeout(1200)
         assert page.evaluate('db.timer.running && currentElapsed()>=1')
         page.locator('[data-act=toggleTimer]').click()
