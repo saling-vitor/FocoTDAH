@@ -5,6 +5,20 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 import os, tempfile, shutil
 ROOT=Path(__file__).resolve().parents[1]
+# SimpleHTTPRequestHandler uses second-resolution Last-Modified. During the
+# simulated deployment, sw.js can change twice in the same second. Serve
+# the worker unconditionally so a stale 304 cannot hide the new bytes.
+class UpdateHandler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        if self.path.split('?',1)[0].endswith('/sw.js'):
+            for key in ('If-Modified-Since','If-None-Match'):
+                if key in self.headers:
+                    del self.headers[key]
+        return super().send_head()
+    def end_headers(self):
+        if self.path.split('?',1)[0].endswith('/sw.js'):
+            self.send_header('Cache-Control','no-store')
+        super().end_headers()
 checks=[]
 def check(name,ok):
     assert ok,name
@@ -13,7 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)/'FocoTDAH';root.mkdir()
     for name in ['index.html','sw.js','manifest.webmanifest']:shutil.copy(ROOT/name,root/name)
     shutil.copytree(ROOT/'assets',root/'assets')
-    srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp))
+    srv=ThreadingHTTPServer(('127.0.0.1',0),partial(UpdateHandler,directory=tmp))
     Thread(target=srv.serve_forever,daemon=True).start()
     try:
       with sync_playwright() as p:
