@@ -5,7 +5,7 @@ from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 URL=os.environ.get('FOCO_LIVE_URL','https://saling-vitor.github.io/FocoTDAH/').rstrip('/')+'/'
-paths=['index.html','manifest.webmanifest','sw.js','assets/js/app.js','assets/js/interface.js','assets/js/pwa.js','assets/js/daily.js','assets/js/environment.js','assets/css/environment.css','assets/css/daily.css','assets/css/app.css','assets/css/interface.css','assets/css/pwa.css','assets/brand/logo.svg','assets/brand/pwa-icon-192.png','assets/brand/pwa-icon-512.png','assets/brand/pwa-maskable-512.png','assets/brand/apple-touch-icon.png','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/ibm-plex-mono-latin-400-normal.woff2','assets/ui/topographic-lines-v15-48-1.svg']
+paths=['index.html','manifest.webmanifest','sw.js','assets/js/app.js','assets/js/interface.js','assets/js/pwa.js','assets/js/daily.js','assets/js/environment.js','assets/js/rewards.js','assets/css/rewards.css','assets/css/environment.css','assets/css/daily.css','assets/css/app.css','assets/css/interface.css','assets/css/pwa.css','assets/brand/logo.svg','assets/brand/pwa-icon-192.png','assets/brand/pwa-icon-512.png','assets/brand/pwa-maskable-512.png','assets/brand/apple-touch-icon.png','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/ibm-plex-mono-latin-400-normal.woff2','assets/ui/topographic-lines-v15-48-1.svg']
 def sha(data): return hashlib.sha256(data).hexdigest()
 last=None
 for attempt in range(12):
@@ -36,6 +36,9 @@ with sync_playwright() as p:
     ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("typeof go==='function' && db.settings.goal===143")
+    page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();go('stats')")
+    assert page.locator('#rewardProgress').is_visible()
+    assert page.evaluate("FocoRewards.progress().xp===0")
     page.evaluate("go('focus')")
     assert page.locator('#clock').is_visible()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

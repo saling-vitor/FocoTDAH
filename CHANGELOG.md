@@ -1,3 +1,10 @@
+# V2.3 — Motivação positiva opcional
+
+- XP por minuto líquido acumulado e níveis a cada 100 XP, incluindo histórico anterior.
+- Conquistas pessoais, evolução visual estática e confirmação discreta ao salvar sessão.
+- Preferências independentes; sem sequências, competição, penalidades ou sons adicionais.
+- Derivação local do histórico, compatibilidade de backups, cache 2.3.0 e testes adicionais.
+
 # V2.2 — Ambiente de concentração
 
 - Quatro sons locais, controle de volume e parada explícita.

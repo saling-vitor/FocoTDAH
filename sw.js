@@ -1,8 +1,8 @@
-/* V2.2: atomic shell cache; never caches personal records or external requests. */
+/* V2.3: atomic shell cache; never caches personal records or external requests. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'2.2.0';
+const CACHE=PREFIX+'2.3.0';
 const SCOPE=self.registration.scope;
-const SHELL=["index.html","manifest.webmanifest","assets/css/app.css","assets/css/interface.css","assets/css/pwa.css","assets/js/app.js","assets/js/interface.js","assets/js/pwa.js","assets/js/daily.js","assets/js/environment.js","assets/css/environment.css","assets/css/daily.css","assets/brand/logo.svg","assets/brand/pwa-icon-192.png","assets/brand/pwa-icon-512.png","assets/brand/pwa-maskable-512.png","assets/brand/apple-touch-icon.png","assets/fonts/archivo-latin-wght-normal.woff2","assets/fonts/ibm-plex-mono-latin-400-normal.woff2","assets/ui/topographic-lines-v15-48-1.svg"].map(p=>new URL(p,SCOPE).href);
+const SHELL=["index.html","manifest.webmanifest","assets/css/app.css","assets/css/interface.css","assets/css/pwa.css","assets/js/app.js","assets/js/interface.js","assets/js/pwa.js","assets/js/daily.js","assets/js/environment.js","assets/js/rewards.js","assets/css/rewards.css","assets/css/environment.css","assets/css/daily.css","assets/brand/logo.svg","assets/brand/pwa-icon-192.png","assets/brand/pwa-icon-512.png","assets/brand/pwa-maskable-512.png","assets/brand/apple-touch-icon.png","assets/fonts/archivo-latin-wght-normal.woff2","assets/fonts/ibm-plex-mono-latin-400-normal.woff2","assets/ui/topographic-lines-v15-48-1.svg"].map(p=>new URL(p,SCOPE).href);
 const INDEX=SHELL[0];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})));}catch(e){await caches.delete(CACHE);throw e}})());

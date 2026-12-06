@@ -1,0 +1,23 @@
+/* V2.3 · Nanquim / Latão; static, no animation, no extra sensory stimulus. */
+.reward-card{min-width:0}
+.reward-card h2{display:flex;align-items:center;gap:8px;font-size:1.15rem}
+.reward-card h2 .icon{color:var(--brass)}
+.reward-card button{min-height:44px}
+.reward-level{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.reward-level strong{display:block;color:var(--light);font-size:clamp(1rem,3vw,1.45rem);overflow-wrap:anywhere}
+.reward-meter{height:6px;background:var(--line);border-radius:8px;overflow:hidden}
+.reward-meter span{display:block;height:100%;background:var(--brass)}
+.reward-caption{margin:6px 0 0}
+.reward-evolution{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
+.reward-evolution span{height:12px;border:1px solid var(--line);border-radius:3px;background:var(--inset)}
+.reward-evolution .filled{background:var(--brass);border-color:var(--dark)}
+.reward-achievement{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.reward-achievement:last-child{border-bottom:0}
+.reward-achievement p{margin:3px 0 0}
+.reward-card details{margin-top:12px}
+.reward-card summary{min-height:44px;padding:10px 0;cursor:pointer}
+.reward-prefs{margin-top:16px}
+.reward-prefs label{min-height:44px;align-items:center}
+.reward-prefs .check{flex-shrink:0}
+.reward-card *{animation:none!important;transition:none!important}
+@media(max-width:600px){.reward-compact .row{gap:6px}.reward-level{gap:8px}}
