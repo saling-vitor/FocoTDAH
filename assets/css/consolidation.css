@@ -125,3 +125,69 @@ body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm,.minimal)::before{dis
 @media(max-width:1180px){.home-approved-left,#content .home-approved .ed-hero-metric{padding:18px}#content .ed-home-grid{gap:12px}#content .home-approved .audit-time-value{font-size:clamp(1.35rem,2.8vw,2rem)}}
 @media(max-width:700px){#content .home-approved .ed-hero-grid,#content .ed-home-grid{grid-template-columns:1fr}.home-approved-left,#content .home-approved .ed-hero-metric{padding:16px}#content .home-approved .ed-hero-metric{border-left:0;border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);gap:12px}#content .home-approved .home-approved-actions>.primary{width:100%}.home-approved-actions .journey-daily-alternatives{flex-basis:100%}#content .home-approved .audit-time-value{font-size:var(--fs-kpi)}}
 @media(max-width:355px){.home-approved .audit-time-goal{white-space:normal}.home-energy-grid button{overflow-wrap:anywhere}}
+
+
+/* V2.7.3-r4 — systematic spacing and alignment pass. Presentation only. */
+#content,dialog{--mm-ui-gap:12px;--mm-ui-small-gap:8px;--mm-ui-inset:var(--space-card)}
+#content :is(button,summary),dialog button{min-height:44px}
+#content :is(input:not([type=checkbox]):not([type=radio]),select,textarea),dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:44px}
+#content .field,dialog .field{gap:var(--mm-ui-small-gap)}
+#content .card>.row.between:has(>:is(h2,h3)){gap:8px 12px;margin-bottom:12px}
+#content .card>.row.between>:is(h2,h3){margin:0;min-width:0}
+#content .card>form.stack,dialog form.stack{gap:var(--mm-ui-gap)}
+#content .task .actions,#content .final-error-detail .row{gap:var(--mm-ui-small-gap)}
+#content .task .actions button{min-width:44px;min-height:44px}
+#content .pageheading .grow{min-width:0}
+#content .pageheading .grow>p{margin-bottom:0}
+#content :is(.final-tabs,.journey-tabs,.journey-settings-nav,.rfc-focus-links,.rfc-focus-aux){gap:var(--mm-ui-small-gap)}
+#content .rfc-energy .routine-options [data-energy=none]{min-height:44px;min-width:44px}
+#content .final-setting-nav,#content .final-error-list,#content .rfc-column{gap:var(--mm-ui-small-gap)}
+#content .rfc-column{gap:var(--mm-ui-gap)}
+#content .ed-home-right .daily-extra:not(.ed-rhythm-alone){padding-bottom:16px}
+#content .ed-home-right .ed-adaptive{padding-top:var(--mm-ui-gap)}
+#content .ed-adaptive .home-approved-suggestion{margin-bottom:var(--mm-ui-gap);padding:12px 14px}
+#content .ed-adaptive details{margin-top:8px}
+#content .ed-adaptive details>summary{min-height:48px}
+#content .ed-adaptive details[open]>summary{margin-bottom:8px}
+#content .ed-adaptive details[open]{padding-bottom:8px}
+#content .home-energy-grid{gap:var(--mm-ui-small-gap)}
+#content .home-approved-folds{overflow:visible}
+#content .home-approved-folds>.ui-disclosure{padding-inline:var(--mm-ui-inset)}
+#content .home-approved-folds>.ui-disclosure>summary::after{margin-inline-start:auto}
+#content .home-approved-folds>.ui-disclosure>summary:focus-visible{outline-offset:-3px}
+#content .home-approved-folds>.home-approved-ritual[open]>.row{padding-block:12px;gap:var(--mm-ui-small-gap)}
+#content .home-approved-folds>.home-approved-ritual[open]>.row>button{min-height:44px}
+#content #rewardHome h2:has(>.home-approved-icon)>.icon{display:none}
+#content #rewardHome .reward-level{gap:12px;margin-block:12px}
+#content #rewardHome .reward-caption{margin-top:8px}
+#content [data-rfc-fold=focus-interrupt]{padding:0 var(--mm-ui-inset)}
+#content [data-rfc-fold=focus-interrupt]>summary{padding-inline:0;min-height:48px}
+#content [data-rfc-fold=focus-interrupt][open]>summary{margin-bottom:12px;border-bottom:1px solid var(--line)}
+#content [data-rfc-fold=focus-interrupt]>p{margin:0 0 12px}
+#content [data-rfc-fold=focus-interrupt]>p:last-child{margin:12px 0}
+#content [data-rfc-fold=focus-interrupt] .adhd-quickform{flex-wrap:wrap;align-items:stretch;gap:8px}
+#content [data-rfc-fold=focus-interrupt] .adhd-quickform input{flex:1 1 12rem;min-width:0}
+#content [data-rfc-fold=focus-interrupt] .adhd-quickform button{flex:0 0 auto}
+#content [data-rfc-fold=focus-interrupt] .adhd-actions{gap:8px}
+#content [data-rfc-fold=focus-interrupt] .adhd-actions button{flex:1 1 160px;min-height:44px}
+#content .rfc-focus-daily{padding:var(--mm-ui-inset)!important}
+#content .rfc-focus-daily .bar{margin-block:12px 8px}
+#content .rfc-thought form.stack{gap:12px}
+#content .rfc-foldbody{padding-bottom:14px}
+#content .rfc-foldbody>.card{padding-top:12px}
+#content .final-tools-search{gap:12px}
+#content .final-setting-nav button,#content .final-tool-group button{gap:10px}
+#content .final-tool-group button>span,#content .final-setting-nav button>span{min-width:0}
+#content .final-filters,#content .ed-filters{row-gap:12px}
+#content .ed-calendar .day:not(.blank){min-height:46px}
+#content .ed-day-task .task .actions{gap:8px}
+#content .ed-week-strip .ed-week-tile{min-width:0}
+@media(max-width:700px){
+ #content .pageheading{gap:10px 12px}
+ #content .home-approved-folds>.home-approved-ritual[open]>.row>button{flex:1 1 auto}
+ #content .ed-adaptive .home-approved-suggestion{padding:12px}
+ #content .final-setting-nav{gap:8px}
+}
+@media(max-width:355px){
+ #content [data-rfc-fold=focus-interrupt] .adhd-quickform button{flex:1 1 100%}
+}

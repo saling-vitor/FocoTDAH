@@ -62,6 +62,36 @@ try:
     measure.append({'width':w,'page':name,**page.evaluate("""()=>{let a=[];for(let i=0;i<5;i++){let t=performance.now();render();document.body.offsetHeight;a.push(performance.now()-t)}a.sort((a,b)=>a-b);return {medianRenderMs:a[2],nodes:document.getElementById('content').querySelectorAll('*').length,height:document.documentElement.scrollHeight}}""")})
     if w in [390,820,1440]:
      page.evaluate('document.fonts.ready');page.screenshot(path=str(out/f'{name}_{w}.png'),full_page=True)
+
+  # Cross-screen visual geometry: retain the previous tests and add spacing checks.
+  for fixture in ['empty','populated']:
+   page.evaluate("db=fresh();save()")
+   if fixture=='populated': page.evaluate("demo()")
+   page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};db.settings.goal=180;save()")
+   for w,h in [(320,640),(390,844),(820,1180),(1024,768),(1440,900)]:
+    page.set_viewport_size({'width':w,'height':h})
+    for name in pages:
+     page.evaluate('(n)=>go(n)',name)
+     check(f'geometry {fixture} {w} {name} no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+     bad=page.evaluate("""()=>[...document.querySelectorAll('#content button,#content summary')].filter(e=>{let r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility==='visible'&&r.height<43.9}).map(e=>({text:e.textContent.trim().slice(0,60),height:e.getBoundingClientRect().height}))""")
+     check(f'geometry {fixture} {w} {name} 44px control heights {bad}',not bad)
+     if w in [390,820,1440]:
+      page.evaluate('document.fonts.ready')
+      page.screenshot(path=str(out/f'geometry_{fixture}_{name}_{w}.png'),full_page=True)
+    page.evaluate("go('home')")
+    check(f'geometry {fixture} {w} rhythm gap',page.locator('.home-energy-grid').evaluate("e=>parseFloat(getComputedStyle(e).gap)>=8"))
+    check(f'geometry {fixture} {w} adaptive inset',page.locator('#adaptivePanel').evaluate("e=>parseFloat(getComputedStyle(e).paddingTop)>=12"))
+    ritual=page.locator('.home-approved-ritual')
+    if not ritual.evaluate('e=>e.open'): ritual.locator('summary').click()
+    check(f'geometry {fixture} {w} ritual breathing room',ritual.locator(':scope>.row').evaluate("e=>parseFloat(getComputedStyle(e).paddingTop)>=12&&parseFloat(getComputedStyle(e).paddingBottom)>=12"))
+    page.evaluate("go('focus')")
+    interrupt=page.locator('[data-rfc-fold=focus-interrupt]')
+    if not interrupt.evaluate('e=>e.open'): interrupt.locator('summary').click()
+    check(f'geometry {fixture} {w} interruption inset',interrupt.evaluate("e=>parseFloat(getComputedStyle(e).paddingLeft)>=12&&parseFloat(getComputedStyle(e).paddingRight)>=12"))
+    check(f'geometry {fixture} {w} interruption controls separated',interrupt.locator('.adhd-quickform').evaluate("e=>parseFloat(getComputedStyle(e).gap)>=8"))
+    if w in [390,820,1440]:
+     page.screenshot(path=str(out/f'geometry_{fixture}_focus_open_{w}.png'),full_page=True)
+  page.evaluate("db=fresh();demo();db.rewards23={enabled:true,feedback:false,visual:true,home:true};db.settings.goal=180;save();go('home')")
   page.set_viewport_size({'width':390,'height':844});page.evaluate("db.ui={simple:true,pins:['calendar','routine'],quiet:false,large:true,contrast:true};go('courses')")
   check('large contrast courses no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
   check('contrast fallback preserved',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='none'"))
