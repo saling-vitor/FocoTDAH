@@ -32,7 +32,7 @@ function paintSidebar(){
  const card=document.getElementById('sidebarStorage'),label=document.getElementById('sidebarStorageText'),detail=document.getElementById('focoCloudSideMeta');if(!card||!label||!detail)return;
  const s=auth(),m=meta(),linked=!!s&&m.owner===s.user.id;let state='idle',title='Dados locais',sub='Entre para sincronizar';
  if(!storageOK){state='error';title='Falha no armazenamento';sub='Exporte um backup'}
- else if(!network()){state='offline';title='Offline';sub=linked&&m.pending?'Alterações salvas neste aparelho':'Dados locais disponíveis'}
+ else if(!network()){state='offline';title=s?'Offline':'Dados locais';sub=linked&&m.pending?'Alterações salvas neste aparelho':'Dados locais disponíveis'}
  else if(linked&&busy){state='syncing';title='Sincronizando…';sub='Salvando alterações…'}
  else if(linked&&conflict){state='warn';title='Nuvem conectada';sub='Revisões diferentes'}
  else if(linked&&cloudError){state='error';title='Falha na sincronização';sub='Tente sincronizar novamente'}

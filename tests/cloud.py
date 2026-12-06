@@ -44,6 +44,9 @@ try:
   page.goto(f'http://127.0.0.1:{srv.server_port}/');page.wait_for_function('!!navigator.serviceWorker.controller')
   page.evaluate("go('settings')");page.locator('[data-final=setting-tab][data-value=data]').click()
   check('local by default',not calls and page.locator('#focoCloudLogin').is_visible())
+  c.set_offline(True);page.wait_for_function("document.getElementById('sidebarStorage').dataset.cloudState==='offline'")
+  check('unauthenticated offline retains local label',page.locator('#sidebarStorageText').text_content()=='Dados locais' and page.locator('#focoCloudSideMeta').text_content()=='Dados locais disponíveis')
+  c.set_offline(False);page.wait_for_function("document.getElementById('sidebarStorage').dataset.cloudState==='idle'")
   def login(email):
    page.locator('#focoCloudEmail').fill(email);page.locator('#focoCloudPassword').fill('synthetic-password');page.locator('#focoCloudLogin button').click()
   login('invalid@example.test');page.wait_for_function("document.querySelector('#focoCloud [role=status]').textContent.includes('HTTP 400')")
