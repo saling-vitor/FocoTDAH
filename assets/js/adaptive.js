@@ -35,7 +35,7 @@ function periodAdvice(p=prefs()){
 }
 function eligible(c){return !c||!!course(c)&&(!course(c).exam||course(c).exam>today())}
 function ranked(){
- const spent=new Map();for(const s of records())if(s.topic)spent.set(s.topic,(spent.get(s.topic)||0)+s.seconds/60);
+ const spent=new Map();for(const s of (prefs().history?records():[]))if(s.topic)spent.set(s.topic,(spent.get(s.topic)||0)+s.seconds/60);
  return rankTopics('all').filter(x=>eligible(x.t.course)).map(x=>({...x,recent:spent.get(x.t.id)||0,adapted:x.score-Math.min(20,(spent.get(x.t.id)||0)/15)})).sort((a,b)=>b.adapted-a.adapted||a.recent-b.recent||a.t.id.localeCompare(b.t.id));
 }
 function cycleChoice(){
@@ -43,7 +43,7 @@ function cycleChoice(){
  if(!all.length)return null;
  if(!p.cycle)return all[0];
  // Finish partially studied blocks before selecting a less recently studied one. Never reorder stored cycle.
- const spent=new Map();for(const s of records())if(s.cycle)spent.set(s.cycle,(spent.get(s.cycle)||0)+s.seconds);
+ const spent=new Map();for(const s of (p.history?records():[]))if(s.cycle)spent.set(s.cycle,(spent.get(s.cycle)||0)+s.seconds);
  return all.slice().sort((a,b)=>Number(cycleSeconds(b)>0)-Number(cycleSeconds(a)>0)||(spent.get(a.id)||0)-(spent.get(b.id)||0)||db.cycle.indexOf(a)-db.cycle.indexOf(b))[0];
 }
 function candidates(){
@@ -68,7 +68,7 @@ function recommendation(){
  const bound=b?Math.floor((b.minutes*60-cycleSeconds(b))/60):t?Math.floor(t.minutes):a.minutes;
  const minutes=Math.max(0,Math.min(a.minutes,c.free,c.goal,bound));
  if(!minutes)return {kind:'limit',minutes:0,reason:'O bloco restante tem menos de um minuto. Use os controles do ciclo para encerrá-lo.',advice:a};
- return {kind:t?'task':b?'cycle':r?'topic':'free',id:t?.id||b?.id||r?.t.id||'',course:t?.course||b?.course||r?.t.course||'',topic:t?.topic||b?.topic||r?.t.id||'',title:t?.title||b?.title||r?.t.name||'Estudo livre no Goodnotes',type:t?.type||'study',minutes,advice:a,reason:t?.type==='review'?'Revisão pendente priorizada, sem mover a agenda.':t?'Atividade existente, sem criar nova pendência.':b?'Bloco incompleto do ciclo, sem reordenar sua fila.':r?'Prioridade do edital ajustada pelo tempo estudado recentemente.':'Nenhum assunto cadastrado: começo livre.'};
+ return {kind:t?'task':b?'cycle':r?'topic':'free',id:t?.id||b?.id||r?.t.id||'',course:t?.course||b?.course||r?.t.course||'',topic:t?.topic||b?.topic||r?.t.id||'',title:t?.title||b?.title||r?.t.name||'Estudo livre no Goodnotes',type:t?.type||'study',minutes,advice:a,reason:t?.type==='review'?'Revisão pendente priorizada, sem mover a agenda.':t?'Atividade existente, sem criar nova pendência.':b?'Bloco incompleto do ciclo, sem reordenar sua fila.':r?(p.history?'Prioridade do edital ajustada pelo tempo estudado recentemente.':'Prioridade do edital, sem usar o histórico recente.'):'Nenhum assunto cadastrado: começo livre.'};
 }
 function plan(){
  const p=prefs(),r=recommendation(),c=capacity(p),rest=routineDay().energy==='high'?10:5;
@@ -132,6 +132,7 @@ function panel(){
  const blockList=a.blocks.map(b=>'<div class="adaptive-plan-row"><span>'+esc(b.title)+'</span><span class="mono gold">'+b.minutes+' min</span></div>').join('');
  const total=a.blocks.reduce((n,b)=>n+b.minutes,0),rests=Math.max(0,a.blocks.length-1)*a.rest;
  el.innerHTML='<div class="tiny gold">SUGESTÃO ADAPTATIVA · OPCIONAL</div><h2>'+I('brain')+' '+esc(r.minutes?r.title:'Seu ritmo de hoje')+'</h2><p class="muted">'+esc(r.reason)+'</p>'+(r.minutes?'<div class="adaptive-actions"><button type="button" class="primary" data-adaptive="start">'+I('play')+' Estudar '+r.minutes+' min</button><button type="button" data-adaptive="steps">Personalizar passos</button></div>':'')+'<details><summary>Por que esta sugestão?</summary><p class="muted">'+esc(r.advice.reason)+'</p><p class="muted">Tempo diário informado: '+p.budget+' min · '+c.study+' min registrados · '+c.events+' min de compromissos pendentes · '+c.breaks+' min de pausas registradas. Meta restante: '+c.goal+' min.</p>'+(period?'<p class="muted">Entre horários com avaliações suficientes, '+period.label.toLowerCase()+' teve a maior média: '+period.avg.toFixed(1).replace('.',',')+'/5 ('+period.count+' avaliações). É uma observação, não uma previsão.</p>':'<p class="muted">Sem comparação confiável de horários no histórico recente.</p>')+'</details>'+(page!=='cycle'?'<details><summary>Planejar até três blocos</summary><p class="muted">'+esc(a.reason)+'</p>'+blockList+(a.blocks.length?'<p class="muted">'+total+' min líquidos + '+rests+' min de pausa entre blocos. Nada será criado sem confirmação.</p><button type="button" data-adaptive="plan">Adicionar plano à agenda</button>':'')+'</details>':'');
+ const micros=dayMicros();if(micros.length){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Micro-passos de hoje ('+micros.filter(x=>x.done).length+'/'+micros.length+')';details.append(summary);for(const m of micros){const label=document.createElement('label');label.className='routine-check';const input=document.createElement('input');input.type='checkbox';input.className='check';input.dataset.adhdMicro=m.id;input.checked=m.done;const span=document.createElement('span');span.textContent=m.text;if(m.done)span.className='adhd-done';label.append(input,span);details.append(label)}el.append(details)}
  const target=page==='home'?(root.querySelector('.daily-extra')||root.querySelector('.adhd-panel')||root.querySelector('.hero')):root.querySelector('.stack>.card');
  if(target)target.after(el);else root.append(el);
 }
@@ -141,7 +142,7 @@ function settings(){
  document.getElementById('content').append(el);
 }
 const oldRender=render;
-render=function(){oldRender();if(page==='settings')settings();else if(['home','week','cycle'].includes(page))panel()};
+render=function(){const prev=document.querySelector('#adaptivePanel');const opened=prev&&prev.dataset.page===page?[...prev.querySelectorAll('details')].map(x=>x.open):[];oldRender();if(page==='settings')settings();else if(['home','week','cycle'].includes(page)){panel();const next=document.querySelector('#adaptivePanel');if(next){next.dataset.page=page;[...next.querySelectorAll('details')].forEach((x,i)=>{if(opened[i])x.open=true})}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adaptive]');if(!b||b.disabled)return;if(b.dataset.adaptive==='start')start();else if(b.dataset.adaptive==='steps')editSteps();else if(b.dataset.adaptive==='plan')addPlan()});
 document.addEventListener('submit',e=>{if(e.target.id!=='adaptiveForm')return;e.preventDefault();const f=new FormData(e.target),p={enabled:f.has('enabled'),history:f.has('history'),cycle:f.has('cycle'),budget:Number(f.get('budget')),style:f.get('style')};if(!validAdaptive24(p)){toast('Confira o tempo disponível.');return}db.adaptive24=p;save();render();toast('Preferências adaptativas salvas.')});
 window.FocoAdaptive={recommendation,durationAdvice,periodAdvice,cycleChoice,capacity,plan,microSteps};
