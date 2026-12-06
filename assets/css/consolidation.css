@@ -65,3 +65,63 @@ body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm,.minimal)::before{dis
 .shell-data-status.storage-error .status-dot{background:var(--nq-oxido)}
 .shell-library-link{font-size:var(--fs-caption);color:var(--sub);line-height:1.4;min-height:44px;display:flex;align-items:center;gap:5px;padding:5px 0;overflow-wrap:anywhere;text-decoration:none;border-top:1px solid var(--line)}
 .shell-library-link:hover{text-decoration:underline;color:var(--light)}
+
+/* Home — canonical approved split panel. Native controls remain in the DOM. */
+#content .hero.home-approved{padding:0;overflow:visible;border-color:var(--line);background:var(--card)}
+#content .home-approved .ed-hero-grid{margin:0;gap:0;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);align-items:stretch}
+.home-approved-left{padding:24px;min-width:0}
+.home-approved-intro{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:13px}
+.home-approved-intro h1{margin:9px 0 4px}
+.home-approved-intro p{margin:0}
+#content .home-approved .daily-summary{padding:0;display:block}
+#content .home-approved .daily-action{display:block}
+#content .home-approved .daily-action h2{font-size:var(--fs-h2);line-height:1.2;margin:5px 0}
+#content .home-approved .daily-action p{margin:0 0 13px}
+.home-approved-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
+#content .home-approved .home-approved-actions>.primary{padding:12px 22px;min-height:48px;flex:0 0 auto;width:auto}
+.home-approved-actions .journey-daily-alternatives{min-width:0;flex:1 1 190px;margin:0}
+.home-approved-actions .journey-daily-alternatives>summary{min-height:48px;display:flex;justify-content:flex-start;gap:8px;padding:8px;color:var(--paper)}
+.home-approved-actions .journey-daily-alternatives>summary .ed-chevron{margin-left:4px}
+.home-approved-actions .journey-daily-alternatives>.row{margin:4px 0 0}
+#content .home-approved .ed-hero-metric{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;background:var(--control);border-radius:0 var(--radius) var(--radius) 0}
+.home-approved .ed-hero-metric>.tiny{display:flex;align-items:center;justify-content:space-between;color:var(--sub);gap:8px}
+.home-approved-icon{display:inline-flex;align-items:center;color:var(--brass);flex:none}
+.home-approved-icon .icon{width:19px;height:19px}
+#content .home-approved .daily-progress{display:grid;gap:14px}
+#content .home-approved .audit-time-value{font-size:clamp(1.5rem,2.8vw,2.4rem);line-height:1.25;white-space:nowrap}
+.home-approved .audit-time-value small{font:400 .60em var(--mono);color:var(--sub)}
+.home-approved-goal-line{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.home-approved .audit-time-goal{font-size:var(--fs-caption);white-space:nowrap}
+.home-percent{font-size:var(--fs-caption);color:var(--sub)}
+#content .home-link{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:4px 0;border:0;color:var(--brass);gap:8px;text-align:left}
+#content .home-link:hover{background:none;text-decoration:underline}
+#content .ed-home-grid{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:16px}
+#content .ed-home-left>.card:first-child>.row.between{padding-bottom:13px;border-bottom:1px solid var(--line)}
+#content .ed-home-left h2,.ed-home-right h2,.daily-extra b{display:flex;align-items:center;gap:8px}
+#content .ed-home-left>.card:first-child>.row .smallbtn{background:none;border-color:transparent}
+#content .home-approved-empty{display:grid;justify-items:start;text-align:left;padding:15px 2px 5px;border:0;gap:8px;color:var(--paper)}
+.home-approved-empty>.home-approved-icon{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--control);justify-content:center}
+.home-approved-empty>.home-approved-icon .icon{width:23px;height:23px}
+.home-approved-empty p{margin:0;max-width:44ch}
+.home-approved-folds{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+#content .home-approved-folds>.ui-disclosure{border:0;border-radius:0;background:none;margin:0;padding:0 18px}
+#content .home-approved-folds>.ui-disclosure+.ui-disclosure{border-top:1px solid var(--line)}
+#content .home-approved-folds summary{justify-content:flex-start;gap:9px;min-height:52px}
+#content .home-approved-folds summary::marker{content:""}
+#content .home-approved-folds .ed-chevron{margin-left:auto}
+#content .daily-extra>.row.between{margin-bottom:12px}
+.home-energy-prompt{margin:0 0 9px}
+#content .home-energy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#content .home-energy-grid button:not([data-energy=none]){min-height:64px;flex-direction:column;gap:6px;padding:8px 3px;font-size:var(--fs-body-sm)}
+#content .home-energy-grid button[data-energy=none]{grid-column:1/-1;justify-self:start;min-height:44px}
+#content .ed-home-right .ed-adaptive{padding-top:0}
+.home-approved-suggestion{background:var(--control);border-left:2px solid var(--brass);padding:12px;border-radius:0 7px 7px 0}
+#content .home-approved-suggestion h2{font-size:var(--fs-h3);margin:4px 0}
+#content .home-approved-suggestion p{margin:0}
+#content .ed-adaptive details{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;background:none}
+#content .ed-adaptive details>summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 0;list-style:none}
+#content .ed-adaptive summary::marker{content:""}
+#content .ed-adaptive .journey-alternatives>summary{font-size:var(--fs-caption);min-height:44px;color:var(--sub)}
+@media(max-width:1180px){.home-approved-left,#content .home-approved .ed-hero-metric{padding:18px}#content .ed-home-grid{gap:12px}#content .home-approved .audit-time-value{font-size:clamp(1.35rem,2.8vw,2rem)}}
+@media(max-width:700px){#content .home-approved .ed-hero-grid,#content .ed-home-grid{grid-template-columns:1fr}.home-approved-left,#content .home-approved .ed-hero-metric{padding:16px}#content .home-approved .ed-hero-metric{border-left:0;border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);gap:12px}#content .home-approved .home-approved-actions>.primary{width:100%}.home-approved-actions .journey-daily-alternatives{flex-basis:100%}#content .home-approved .audit-time-value{font-size:var(--fs-kpi)}}
+@media(max-width:355px){.home-approved .audit-time-goal{white-space:normal}.home-energy-grid button{overflow-wrap:anywhere}}

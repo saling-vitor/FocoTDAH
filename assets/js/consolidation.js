@@ -43,3 +43,54 @@ document.addEventListener('click',e=>{
 });
 enhance();
 })();
+
+/* Approved Hoje REV01 — reconstruct its actual two-column composition with live nodes. */
+(()=>{
+'use strict';
+Object.assign(icons,{"battery-low":"<rect width=\"16\" height=\"10\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" />\n  <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\" />\n  <line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\" />","battery-medium":"<rect width=\"16\" height=\"10\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" />\n  <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\" />\n  <line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\" />\n  <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"13\" />","battery-full":"<rect width=\"16\" height=\"10\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" />\n  <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\" />\n  <line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\" />\n  <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"13\" />\n  <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"13\" />","list-checks":"<path d=\"m3 17 2 2 4-4\" />\n  <path d=\"m3 7 2 2 4-4\" />\n  <path d=\"M13 6h8\" />\n  <path d=\"M13 12h8\" />\n  <path d=\"M13 18h8\" />"});
+const root=()=>document.getElementById('content');
+const make=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls});
+const icon=(name)=>{const e=make('span','home-approved-icon');e.setAttribute('aria-hidden','true');e.innerHTML=I(name);return e};
+const button=(key,label,glyph)=>{const b=make('button','ghost home-link');b.type='button';b.dataset.homeApproved=key;if(glyph)b.append(icon(glyph));b.append(document.createTextNode(label));return b};
+const prefix=(el,glyph)=>{if(el&&!el.querySelector(':scope > .home-approved-icon'))el.prepend(icon(glyph))};
+function apply(){
+ if(page!=='home')return;
+ const hero=root().querySelector('.hero'),wrap=hero?.querySelector('.ed-hero-grid'),summary=wrap?.querySelector('.daily-summary'),metric=wrap?.querySelector('.ed-hero-metric'),action=summary?.querySelector('.daily-action');
+ if(!action||!metric||hero.classList.contains('home-approved'))return;
+ hero.classList.add('home-approved');
+ const left=make('div','home-approved-left'),intro=make('div','home-approved-intro');
+ for(const n of Array.from(hero.children)){if(n!==wrap&&n.matches('.tiny,h1,p'))intro.append(n)}
+ const date=intro.querySelector('.tiny');if(date)date.textContent=date.textContent.replace(/\s*\/\s*CENTRAL DE ESTUDOS$/,'');
+ left.append(intro,summary);wrap.prepend(left);
+ const tools=make('div','home-approved-actions'),quick=action.querySelector('[data-daily=quick]');
+ if(quick){tools.append(quick);if(!db.timer)quick.innerHTML=I('play')+' Começar · 5 min'}
+ const title=action.querySelector('h2');if(!db.timer&&title?.textContent==='Estudo livre no Goodnotes'){title.textContent='Estudo livre';const note=action.querySelector('p');if(note)note.textContent='Comece com um pequeno trecho, sem precisar organizar tudo antes.'}
+ const rhythm=root().querySelector('.daily-extra'),adaptive=root().querySelector('#adaptivePanel');
+ const personalize=rhythm?.querySelector('.journey-daily-alternatives');
+ if(personalize){const s=personalize.querySelector('summary');s.textContent='Personalizar sessão';prefix(s,'settings');tools.append(personalize)}
+ action.append(tools);
+ const heading=metric.querySelector(':scope > .tiny');if(heading){heading.textContent='SEU TEMPO DE HOJE';heading.append(icon('timer'))}
+ const progress=metric.querySelector('.daily-progress'),goal=metric.querySelector('.audit-time-goal'),bar=progress?.querySelector('.bar'),value=metric.querySelector('.audit-time-value');
+ if(value){const match=value.textContent.match(/^(\d+)h\s+(\d+)min$/);if(match){value.replaceChildren(document.createTextNode(match[1].padStart(2,'0')+'h '),Object.assign(document.createElement('small'),{textContent:match[2]+'min'}))}}
+ if(progress&&goal&&bar){const line=make('div','home-approved-goal-line'),percent=make('span','mono home-percent');percent.textContent=bar.getAttribute('aria-valuenow')+'%';bar.after(line);line.append(goal,percent);const old=progress.querySelector(':scope > .muted');if(old){if(old.textContent==='Tempo líquido')old.hidden=true;else old.classList.add('home-goal-achieved')}metric.append(button('goal','Ajustar meta','editorial-down'))}
+ const homeLeft=root().querySelector('.ed-home-left'),homeRight=root().querySelector('.ed-home-right'),queue=homeLeft?.querySelector(':scope > .card'),header=queue?.querySelector(':scope > .row'),empty=queue?.querySelector(':scope > .empty');
+ prefix(header?.querySelector('h2'),'list-checks');
+ if(empty){empty.classList.add('home-approved-empty');empty.replaceChildren(icon('calendar'),Object.assign(make('strong',''),{textContent:'Nenhuma atividade planejada.'}),Object.assign(make('p','muted'),{textContent:'Comece livremente ou crie uma tarefa quando quiser organizar o dia.'}),button('plan','Planejar meu estudo','right'))}
+ if(rhythm){const row=rhythm.querySelector(':scope > .row.between'),label=row?.querySelector('b');prefix(label,'brain');const g=rhythm.querySelector('[role=group]');if(g){const prompt=make('p','muted home-energy-prompt');prompt.textContent='Como está sua energia agora?';g.before(prompt);g.classList.add('home-energy-grid');for(const [key,glyph] of [['low','battery-low'],['normal','battery-medium'],['high','battery-full']])prefix(g.querySelector('[data-energy='+key+']'),glyph)}
+ const ritual=[...rhythm.querySelectorAll(':scope > details')].find(d=>d.querySelector('summary')?.textContent.includes('Preparar ou encerrar'));if(ritual){ritual.classList.add('ui-disclosure','home-approved-ritual');prefix(ritual.querySelector('summary'),'brain');homeLeft?.append(ritual)}
+ }
+ if(adaptive){const top=make('div','home-approved-suggestion');const h=adaptive.querySelector(':scope > h2'),ey=adaptive.querySelector(':scope > .tiny'),p=adaptive.querySelector(':scope > p.muted');const r=FocoAdaptive.recommendation();
+ if(ey){ey.textContent='SUGESTÃO ADAPTATIVA';top.append(ey)}
+ if(h){if(r.kind==='free'&&!routineDay().energy&&r.minutes===5)h.textContent='Começo de 5 minutos';top.append(h)}
+ if(p){if(r.kind==='free'&&!routineDay().energy&&r.minutes===5)p.textContent='Um início pequeno é suficiente. Escolha seu ritmo quando quiser.';top.append(p)}
+ adaptive.prepend(top);
+ const details=[...adaptive.querySelectorAll(':scope > details')],plan=details.find(d=>d.querySelector('summary')?.textContent.includes('Planejar até três blocos')),why=details.find(d=>d.querySelector('summary')?.textContent.includes('Por que esta sugestão'));
+ if(plan){top.after(plan);prefix(plan.querySelector('summary'),'calendar')}if(why){(plan||top).after(why);prefix(why.querySelector('summary'),'brain')}
+ }
+ if(homeLeft){const folds=make('div','home-approved-folds');for(const key of ['home-routine','home-metrics','home-plan','home-next']){const d=homeLeft.querySelector('[data-ui-fold='+key+']');if(!d)continue;const s=d.querySelector('summary');if(key==='home-routine'){s.textContent='Micro-passos e preparação';prefix(s,'list-checks')}else prefix(s,key==='home-metrics'?'chart':'calendar');folds.append(d);if(key==='home-routine'){const ritual=homeLeft.querySelector('.home-approved-ritual');if(ritual)folds.append(ritual)}}const others=hero.querySelector('[data-ui-fold=home-actions]');if(others){prefix(others.querySelector('summary'),'list');folds.append(others)}if(folds.childElementCount)homeLeft.append(folds)}
+ const reward=homeRight?.querySelector('#rewardHome');if(reward)prefix(reward.querySelector('h2'),'compass');
+}
+const previous=render;render=function(){previous();apply()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-home-approved]');if(!b)return;let target;if(b.dataset.homeApproved==='goal')target=root().querySelector('[data-ui-fold=home-routine]');else target=[...root().querySelectorAll('#adaptivePanel details')].find(d=>d.querySelector('summary')?.textContent.includes('Planejar até três blocos'))||root().querySelector('[data-ui-fold=home-plan]');if(!target)return;target.open=true;const s=target.querySelector('summary');const goal=target.querySelector('[data-act=dailyGoal]');(b.dataset.homeApproved==='goal'&&goal?goal:s)?.focus({preventScroll:true});(b.dataset.homeApproved==='goal'&&goal?goal:target).scrollIntoView({block:'center',behavior:'instant'})});
+apply();
+})();

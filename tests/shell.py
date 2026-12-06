@@ -1,4 +1,4 @@
-"""V2.7.3-r3: three shell requests, exact canonical topography and accessible storage failure."""
+"""V2.7.3-r4: three shell requests, exact canonical topography and accessible storage failure."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -26,7 +26,7 @@ try:
   check('storage status concise',page.locator('#sidebarStorageText').inner_text()=='Dados locais')
   check('library destination retained',page.locator('.shell-library-link').get_attribute('href')=='https://saling-vitor.github.io/painelestudos/')
   check('library separate tab',page.locator('.shell-library-link').get_attribute('target')=='_blank')
-  check('release visible',page.locator('[data-update-status]').inner_text()=='Você está na V2.7.3-r3')
+  check('release visible',page.locator('[data-update-status]').inner_text()=='Você está na V2.7.3-r4')
   check('no duplicated hero texture',page.evaluate("getComputedStyle(document.querySelector('.hero'),'::after').display==='none'"))
   page.evaluate('demo()')
   for w,h in [(1440,900),(820,1180),(390,844)]:
@@ -63,5 +63,5 @@ try:
   check('zero JS errors',not errors)
   c.close();b.close()
 finally:srv.shutdown()
-print(f'V2.7.3-r3 shell: {len(checks)}/{len(checks)} checks passed')
+print(f'V2.7.3-r4 shell: {len(checks)}/{len(checks)} checks passed')
 print('\n'.join(checks))

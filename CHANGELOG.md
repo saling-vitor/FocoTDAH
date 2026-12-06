@@ -1,3 +1,8 @@
+# V2.7.3-r4 — fidelidade ao modelo Hoje REV01
+
+- Colunas integrais de cabeçalho e tempo, ação em linha inferior, atalhos nativos, fila vazia editorial, energia em três cartões, sugestão integrada e ferramentas recolhidas.
+- R3 incluída; preservação dos motores, dados, medalhas e 996 verificações precedentes. Cache distinto r4.
+
 # V2.7.3-r3 — acabamento do invólucro
 
 - Removida a linha de rodapé normal nas 12 telas; alerta de falha de armazenamento preservado.
