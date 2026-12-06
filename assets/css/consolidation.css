@@ -191,3 +191,32 @@ body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm,.minimal)::before{dis
 @media(max-width:355px){
  #content [data-rfc-fold=focus-interrupt] .adhd-quickform button{flex:1 1 100%}
 }
+
+/* r4 — reference shell and modal from painelestudos; retain original FOCO controls. */
+html{min-height:100%;background:#000}
+body{min-height:100vh;min-height:100dvh;background-attachment:fixed;background-repeat:no-repeat}
+.sidebar footer .app-update{box-sizing:border-box;width:100%;min-width:0;display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a0a09;color:var(--paper);font:inherit;text-align:left}
+.sidebar footer .app-update:hover:not(:disabled){border-color:var(--brass)}
+.sidebar footer .app-update-icon{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--brass)}
+.sidebar footer .app-update-icon svg{width:15px;height:15px}
+.sidebar footer .app-update-text{display:grid;flex:1;min-width:0;gap:2px;line-height:1.25}
+.sidebar footer .app-update-text strong{font-size:13px;font-weight:700}
+.sidebar footer .app-update-text small{font:400 12px/1.25 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar footer .app-update[data-ready=true]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,#0a0a09)}
+.sidebar footer .app-update[data-ready=true] .app-update-icon{background:var(--brass);color:#0a0a09}
+.sidebar footer .shell-data-status{padding-top:10px;border-top:1px solid var(--line);gap:8px}
+#content .final-count strong,#content .final-cycle-overview h2{font-family:var(--nq-font-display);font-weight:400}
+#content .tiny.gold{font-weight:500}
+#content .home-approved-actions>[data-daily=custom]{min-height:48px;align-self:flex-start}
+#content .home-approved-actions .journey-daily-alternatives{flex-basis:100%;margin-top:0}
+#content .home-approved-actions .journey-daily-alternatives>summary{min-height:44px}
+#dialog:has(#dailyCustomMinutes){max-width:520px;padding:22px;border:1px solid var(--dark);border-radius:16px;background:#0a0a09;box-shadow:0 20px 80px #0008}
+#dialog:has(#dailyCustomMinutes)::backdrop{background:rgba(0,0,0,.76)}
+#dialog:has(#dailyCustomMinutes)>.row{margin-bottom:16px}
+#dialog:has(#dailyCustomMinutes) h2{margin:0;font-size:var(--fs-h2);line-height:1.2}
+#dialog:has(#dailyCustomMinutes) #modalForm{gap:10px}
+#dialog:has(#dailyCustomMinutes) #modalForm>.row:last-child{margin-top:16px;gap:12px}
+#dialog:has(#dailyCustomMinutes) #modalForm>.row:last-child>button:first-child{background:transparent;border-color:transparent}
+#dialog:has(#dailyCustomMinutes) .field label{font-weight:550;color:var(--paper)}
+#dialog:has(#dailyCustomMinutes) .muted{margin:0;font-size:var(--fs-caption)}
+@media(max-width:700px){#dialog:has(#dailyCustomMinutes){padding:18px}#content .home-approved-actions>[data-daily=custom]{width:100%}}

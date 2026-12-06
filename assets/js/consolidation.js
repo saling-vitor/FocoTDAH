@@ -63,11 +63,11 @@ function apply(){
  const date=intro.querySelector('.tiny');if(date)date.textContent=date.textContent.replace(/\s*\/\s*CENTRAL DE ESTUDOS$/,'');
  left.append(intro,summary);wrap.prepend(left);
  const tools=make('div','home-approved-actions'),quick=action.querySelector('[data-daily=quick]');
- if(quick){tools.append(quick);if(!db.timer)quick.innerHTML=I('play')+' Começar · 5 min'}
+ if(quick){tools.append(quick);if(!db.timer)quick.innerHTML=I('play')+' Começar · '+FocoDailySession.minutes()+' min'}
  const title=action.querySelector('h2');if(!db.timer&&title?.textContent==='Estudo livre no Goodnotes'){title.textContent='Estudo livre';const note=action.querySelector('p');if(note)note.textContent='Comece com um pequeno trecho, sem precisar organizar tudo antes.'}
  const rhythm=root().querySelector('.daily-extra'),adaptive=root().querySelector('#adaptivePanel');
  const personalize=rhythm?.querySelector('.journey-daily-alternatives');
- if(personalize){const s=personalize.querySelector('summary');s.textContent='Personalizar sessão';prefix(s,'settings');tools.append(personalize)}
+ if(personalize){const custom=make('button','ghost');custom.type='button';custom.dataset.daily='custom';custom.setAttribute('aria-haspopup','dialog');custom.append(icon('settings'),document.createTextNode('Personalizar sessão'));tools.append(custom);const s=personalize.querySelector('summary');s.textContent='Outras opções de sessão';prefix(s,'settings');tools.append(personalize)}
  action.append(tools);
  const heading=metric.querySelector(':scope > .tiny');if(heading){heading.textContent='SEU TEMPO DE HOJE';heading.append(icon('timer'))}
  const progress=metric.querySelector('.daily-progress'),goal=metric.querySelector('.audit-time-goal'),bar=progress?.querySelector('.bar'),value=metric.querySelector('.audit-time-value');

@@ -77,7 +77,7 @@ async function checkPersist(request=false){
 }
 function updateControls(){
  const ready=!!registration?.waiting, label=applying?'Aplicando atualização…':checking?'Verificando…':ready?'Nova versão pronta':updateText||'Você está na V'+RELEASE;
- for(const b of document.querySelectorAll('[data-pwa=update]')){b.disabled=checking||applying;b.dataset.ready=String(ready);b.setAttribute('aria-label','Atualizar app — '+label);const sub=b.querySelector('[data-update-status]');if(sub)sub.textContent=label;else if(b.closest('#pwaPanel'))b.textContent=ready?'Aplicar atualização':'Verificar atualização';}
+ for(const b of document.querySelectorAll('[data-pwa=update]')){b.disabled=checking||applying;b.dataset.ready=String(ready);b.setAttribute('aria-label','Atualizar app — '+label);const sub=b.querySelector('[data-update-status]');if(sub){sub.textContent=label;b.title=label;}else if(b.closest('#pwaPanel'))b.textContent=ready?'Aplicar atualização':'Verificar atualização';}
 }
 function watch(r){
  registration=r;
@@ -153,6 +153,6 @@ document.addEventListener('click',async e=>{
  }
  }catch(err){toast('Não concluído: '+err.message);status()}finally{b.disabled=false;if(action==='update')updateControls()}
 });
-for(const el of document.querySelectorAll('.app-update-icon'))el.innerHTML=I('repeat');
+for(const el of document.querySelectorAll('.app-update-icon'))el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 capture();checkPersist();setup();if(page==='settings')addPanel();status();
 })();
