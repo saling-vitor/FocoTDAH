@@ -1,3 +1,9 @@
+# V2.3.1 — Atualização segura
+
+- Botão Atualizar app, versão atual, verificação e aplicação explícita com backup e proteção de sessões.
+- Nomes únicos de artefatos de deploy por tentativa, para evitar duplicidade em reexecuções.
+- Cache 2.3.1 e testes de atualização.
+
 # V2.3 — Motivação positiva opcional
 
 - XP por minuto líquido acumulado e níveis a cada 100 XP, incluindo histórico anterior.

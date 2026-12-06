@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.3
+# MEUS MAPAS FOCO — V2.3.1
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -44,3 +44,7 @@ Sons locais sintéticos marrom, rosa, branco e chuva suave; volume relativo 0–
 ## Motivação V2.3
 
 Opcional e desligada por padrão: Configurações → Motivação opcional. 1 XP por minuto líquido acumulado no histórico (inclui registros anteriores e manuais, soma frações), 100 XP por nível, conquistas por marcos pessoais e evolução visual estática. Sem sequência, punição, ranking, animações, sons, bônus por duração excessiva ou notificações externas. Confirmação discreta ao salvar estudo, resumo Hoje e evolução visual podem ser desligados independentemente. Progresso derivado de registros válidos, não há saldo duplicado na importação; apagar sessões ou restaurar histórico diferente recalcula indicadores. Pausas e sessões descartadas não pontuam. Preferências preservadas no backup local, cache 2.3.0. Teste `python tests/rewards.py`.
+
+## Atualização V2.3.1
+
+Botão Atualizar app no rodapé lateral e barra móvel, com indicação de versão e verificação do Service Worker. Aplicação explícita após confirmar, sem sessão aberta, com cópia IndexedDB e uma única janela do FOCO. Outras janelas ou sessões abertas impedem a ativação. O cache anterior permanece até a ativação. Em atualizações de versões mais antigas, feche todas as janelas e reabra para carregar o novo botão. Não apaga registros. Teste `python tests/update.py`. Artefatos do GitHub Pages têm nome único por tentativa para permitir reexecuções.

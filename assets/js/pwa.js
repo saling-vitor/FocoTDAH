@@ -4,6 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
+const RELEASE='2.3.1';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -43,6 +44,7 @@ function status(){const el=document.getElementById('pwaOnline');if(el)el.textCon
  const b=document.getElementById('pwaBackup');if(b)b.textContent=backupState;
  const i=document.getElementById('pwaInstallStatus');if(i)i.textContent=standalone()?'Aplicativo em janela independente.':installState;
  const button=document.getElementById('pwaInstall');if(button)button.hidden=standalone()||!promptEvent;
+ updateControls();
 }
 async function refreshList(){
  const select=document.getElementById('pwaCopies');if(!select)return;
@@ -68,15 +70,51 @@ async function checkPersist(request=false){
  try{if(!navigator.storage?.persisted){persistState='O navegador não oferece proteção contra remoção automática.'}
  else {const granted=request&&navigator.storage.persist?await navigator.storage.persist():await navigator.storage.persisted();persistState=granted?'Persistência concedida pelo navegador.':'Persistência não concedida; mantenha backups JSON externos.'}}catch{persistState='Não foi possível verificar a persistência.'}status()
 }
+function updateControls(){
+ const ready=!!registration?.waiting, label=applying?'Aplicando atualização…':checking?'Verificando…':ready?'Nova versão pronta':updateText||'Você está na V'+RELEASE;
+ for(const b of document.querySelectorAll('[data-pwa=update]')){b.disabled=checking||applying;b.dataset.ready=String(ready);b.setAttribute('aria-label','Atualizar app — '+label);const sub=b.querySelector('[data-update-status]');if(sub)sub.textContent=label;else if(b.closest('#pwaPanel'))b.textContent=ready?'Aplicar atualização':'Verificar atualização';}
+}
 function watch(r){
  registration=r;
- function inspect(){cacheState=r.waiting?'Atualização pronta. Encerre o cronômetro e feche todas as janelas do FOCO para aplicar.':r.active?'Cache offline instalado.':'Preparando cache offline…';status()}
+ function inspect(){cacheState=r.waiting?'Atualização pronta. Encerre o cronômetro antes de aplicar pelo botão Atualizar app.':r.active?'Cache offline instalado.':'Preparando cache offline…';status()}
  r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!r.active){cacheState='Falha na instalação offline. Verifique a rede e tente novamente.';status()}else inspect()});inspect()});
- navigator.serviceWorker.addEventListener('controllerchange',inspect);inspect();
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{inspect();if(applying){clearTimeout(applyTimeout);if(!db.timer){location.reload();return}applying=false;document.body.inert=false;status()}});inspect();
 }
 async function setup(){
  if(!('serviceWorker' in navigator)||!window.isSecureContext){cacheState='Offline PWA exige HTTPS ou localhost.';status();return}
  try{watch(await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}));await navigator.serviceWorker.ready;if(!registration.waiting){cacheState='Cache offline instalado.';status()}}catch{cacheState='Não foi possível preparar o cache offline.';status()}
+}
+function timerExists(){
+ try{return !!db.timer||!!JSON.parse(localStorage.getItem(KEY)||'null')?.timer}catch{return true}
+}
+async function waitForInstall(worker){
+ if(!worker||['installed','activated','redundant'].includes(worker.state))return;
+ await new Promise(resolve=>{const done=()=>{if(['installed','activated','redundant'].includes(worker.state)){clearTimeout(timer);worker.removeEventListener('statechange',done);resolve()}};const timer=setTimeout(()=>{worker.removeEventListener('statechange',done);resolve()},25000);worker.addEventListener('statechange',done);done()})
+}
+async function requestUpdate(){
+ if(checking||applying)return;
+ if(!navigator.onLine){updateText='Sem conexão · V'+RELEASE;status();toast('Sem conexão. Você pode continuar estudando offline.');return}
+ if(!navigator.serviceWorker||!window.isSecureContext){toast('Atualização PWA exige HTTPS ou localhost.');return}
+ checking=true;updateText='';status();
+ try{
+  if(!registration){registration=await navigator.serviceWorker.getRegistration('./');if(!registration)throw Error('Cache ainda não instalado. Tente novamente após o carregamento.')}
+  if(!registration.waiting){await registration.update();await waitForInstall(registration.installing)}
+  if(!registration.waiting){updateText=registration.installing?'Baixando nova versão…':'Você está na V'+RELEASE;toast(registration.installing?'Download em andamento. Confira novamente.':'Nenhuma atualização disponível nesta verificação.');return}
+  if(timerExists()){toast('Atualização pronta. Encerre ou descarte a sessão antes de aplicar.');return}
+  if(!confirm('Aplicar a nova versão agora? Uma cópia local será criada antes da atualização.'))return;
+  const raw=JSON.stringify(db);
+  if(!storageOK||!valid(raw))throw Error('Não foi possível validar os dados. Exporte um backup antes de atualizar.');
+  // Freeze this document during the handoff. Refuse any active timer or other FOCO window.
+  applying=true;document.body.inert=true;status();
+  localStorage.setItem(KEY,raw);
+  await queue(()=>snapshot(raw));
+  if(timerExists())throw Error('Uma sessão está aberta. Encerre antes de atualizar.');
+  const worker=registration.waiting;if(!worker)throw Error('A atualização mudou de estado. Feche e reabra o app.');
+  const reply=await new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(Error('Sem resposta da nova versão. Feche todas as janelas do FOCO e reabra.'))},8000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};worker.postMessage({type:'FOCO_APPLY_UPDATE'},[channel.port2])});
+  if(!reply?.ok)throw Error(reply?.reason||'Feche as outras janelas do FOCO e tente novamente.');
+  applyTimeout=setTimeout(()=>{applying=false;document.body.inert=false;status();toast('Atualização preparada. Feche e reabra o app se necessário.')},15000);
+ }catch(e){applying=false;document.body.inert=false;toast('Atualização não aplicada: '+e.message)}
+ finally{checking=false;status()}
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;installState='Instalação disponível neste navegador.';status()});
 window.addEventListener('appinstalled',()=>{promptEvent=null;installState='Instalação concluída.';status()});
@@ -92,7 +130,7 @@ document.addEventListener('click',async e=>{
  b.disabled=true;try{
  if(action==='install'){if(promptEvent){const event=promptEvent;promptEvent=null;await event.prompt();const choice=await event.userChoice;installState=choice.outcome==='accepted'?'Instalação solicitada.':'Instalação dispensada.'}status()}
  else if(action==='persist')await checkPersist(true);
- else if(action==='update'){if(!registration)await setup();else await registration.update();if(registration?.waiting)toast('Atualização pronta. Feche as janelas após concluir a sessão.');else toast('Verificação de atualização solicitada.');status()}
+ else if(action==='update')await requestUpdate()
  else if(action==='snapshot'){if(!storageOK||!valid(JSON.stringify(db)))throw Error('Dados não disponíveis para cópia');save();await pending;await refreshList()}
  else if(action==='refresh')await refreshList();
  else if(action==='erase'){if(confirm('Apagar as cópias automáticas? Os registros atuais serão mantidos.'))await eraseBackups()}
@@ -106,7 +144,8 @@ document.addEventListener('click',async e=>{
  // Write first, so a quota failure does not replace the in-memory records.
  localStorage.setItem(KEY,JSON.stringify(next));db=next;storageOK=true;focusCourse=focusTopic=focusTask=focusCycle='';courseFilter=weekCourse='all';save();go('home');toast('Cópia restaurada. Sessão antiga não retomada.')}
  }
- }catch(err){toast('Não concluído: '+err.message);status()}finally{b.disabled=false}
+ }catch(err){toast('Não concluído: '+err.message);status()}finally{b.disabled=false;if(action==='update')updateControls()}
 });
-capture();checkPersist();setup();if(page==='settings')addPanel();
+for(const el of document.querySelectorAll('.app-update-icon'))el.innerHTML=I('repeat');
+capture();checkPersist();setup();if(page==='settings')addPanel();status();
 })();

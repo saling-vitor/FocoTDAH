@@ -1,0 +1,13 @@
+/* Nanquim / Latão — update entry, reference layout; no animation. */
+.app-update{display:flex;width:100%;min-height:54px;align-items:center;justify-content:flex-start;gap:10px;padding:9px 11px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left;color:var(--paper)}
+.app-update-icon{display:inline-grid;place-items:center;width:26px;height:26px;flex-shrink:0;color:var(--brass)}
+.app-update-icon svg{width:19px;height:19px}
+.app-update-text{display:grid;gap:3px;min-width:0}
+.app-update-text strong{font-size:.9rem;font-weight:700}
+.app-update-text small{font: .71rem var(--mono);color:var(--sub);overflow-wrap:anywhere}
+.app-update[data-ready=true],.app-update-mobile[data-ready=true]{border-color:var(--brass)}
+.app-update-mobile{display:none;min-width:44px;min-height:44px;justify-content:center;padding:6px}
+.app-update:focus-visible,.app-update-mobile:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.app-update:disabled,.app-update-mobile:disabled{opacity:.65}
+@media(max-width:900px){.app-update-mobile{display:inline-flex}}
+.minimal .app-update-mobile{display:none}

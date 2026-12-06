@@ -1,8 +1,8 @@
-/* V2.3: atomic shell cache; never caches personal records or external requests. */
+/* V2.3.1: atomic shell cache; never caches personal records or external requests. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'2.3.0';
+const CACHE=PREFIX+'2.3.1';
 const SCOPE=self.registration.scope;
-const SHELL=["index.html","manifest.webmanifest","assets/css/app.css","assets/css/interface.css","assets/css/pwa.css","assets/js/app.js","assets/js/interface.js","assets/js/pwa.js","assets/js/daily.js","assets/js/environment.js","assets/js/rewards.js","assets/css/rewards.css","assets/css/environment.css","assets/css/daily.css","assets/brand/logo.svg","assets/brand/pwa-icon-192.png","assets/brand/pwa-icon-512.png","assets/brand/pwa-maskable-512.png","assets/brand/apple-touch-icon.png","assets/fonts/archivo-latin-wght-normal.woff2","assets/fonts/ibm-plex-mono-latin-400-normal.woff2","assets/ui/topographic-lines-v15-48-1.svg"].map(p=>new URL(p,SCOPE).href);
+const SHELL=["index.html","manifest.webmanifest","assets/css/app.css","assets/css/interface.css","assets/css/pwa.css","assets/js/app.js","assets/js/interface.js","assets/js/pwa.js","assets/js/daily.js","assets/js/environment.js","assets/js/rewards.js","assets/css/rewards.css","assets/css/update.css","assets/css/environment.css","assets/css/daily.css","assets/brand/logo.svg","assets/brand/pwa-icon-192.png","assets/brand/pwa-icon-512.png","assets/brand/pwa-maskable-512.png","assets/brand/apple-touch-icon.png","assets/fonts/archivo-latin-wght-normal.woff2","assets/fonts/ibm-plex-mono-latin-400-normal.woff2","assets/ui/topographic-lines-v15-48-1.svg"].map(p=>new URL(p,SCOPE).href);
 const INDEX=SHELL[0];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})));}catch(e){await caches.delete(CACHE);throw e}})());
@@ -10,6 +10,18 @@ self.addEventListener('install',event=>{
 });
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})());
+});
+// Explicit activation only for the sole FOCO window. Never touches other Pages paths.
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='FOCO_APPLY_UPDATE'||!event.ports[0])return;
+ const port=event.ports[0];
+ event.waitUntil((async()=>{
+  try{
+   const windows=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>c.url.startsWith(SCOPE));
+   if(windows.length!==1||windows[0].id!==event.source?.id){port.postMessage({ok:false,reason:'Feche as outras janelas do FOCO antes de atualizar.'});return}
+   port.postMessage({ok:true});await self.skipWaiting();
+  }catch{port.postMessage({ok:false,reason:'Não foi possível ativar a nova versão.'})}
+ })());
 });
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url);

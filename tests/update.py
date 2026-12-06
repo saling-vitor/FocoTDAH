@@ -1,0 +1,69 @@
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import os, tempfile, shutil
+ROOT=Path(__file__).resolve().parents[1]
+checks=[]
+def check(name,ok):
+    assert ok,name
+    checks.append(name)
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)/'FocoTDAH';root.mkdir()
+    for name in ['index.html','sw.js','manifest.webmanifest']:shutil.copy(ROOT/name,root/name)
+    shutil.copytree(ROOT/'assets',root/'assets')
+    srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp))
+    Thread(target=srv.serve_forever,daemon=True).start()
+    try:
+      with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
+        ctx=browser.new_context(viewport={'width':1280,'height':800})
+        page=ctx.new_page();errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        url=f'http://127.0.0.1:{srv.server_port}/FocoTDAH/'
+        page.goto(url);page.wait_for_function('!!navigator.serviceWorker.controller')
+        check('desktop update visible',page.locator('.app-update').is_visible())
+        check('version shown','V2.3.1' in page.locator('.app-update').inner_text())
+        page.locator('.app-update').click()
+        page.wait_for_function("!document.querySelector('.app-update').disabled")
+        check('no update no reload',page.locator('#toast').is_visible())
+        ctx.set_offline(True);page.locator('.app-update').click()
+        check('offline status','Sem conexão' in page.locator('#toast').inner_text())
+        ctx.set_offline(False)
+        page.evaluate("db.settings.goal=151;save();go('focus');duration=5;startTimer()")
+        page.evaluate("minimal=false;render()")
+        # Publish a test-only successor with a distinct cache version.
+        sw=root/'sw.js';sw.write_text(sw.read_text().replace("'2.3.1'","'2.3.1-test-next'"))
+        page.locator('.app-update').click()
+        page.wait_for_function("document.querySelector('.app-update').dataset.ready==='true'",timeout=35000)
+        page.wait_for_function("!document.querySelector('.app-update').disabled")
+        check('update waits for active timer',page.evaluate('!!db.timer') and 'sessão' in page.locator('#toast').inner_text())
+        page.evaluate("toggleTimer()")
+        page.locator('.app-update').click()
+        page.wait_for_function("!document.querySelector('.app-update').disabled")
+        check('paused timer protected',page.evaluate('db.timer && !db.timer.running'))
+        page.evaluate("db.timer=null;save();go('home')")
+        second=ctx.new_page();second.goto(url)
+        page.once('dialog',lambda d:d.accept())
+        page.locator('.app-update').click()
+        page.wait_for_function("!document.querySelector('.app-update').disabled")
+        check('other window protected','outras janelas' in page.locator('#toast').inner_text())
+        second.close()
+        page.once('dialog',lambda d:d.dismiss())
+        page.locator('.app-update').click()
+        page.wait_for_function("!document.querySelector('.app-update').disabled")
+        check('cancel leaves update waiting',page.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"))
+        page.once('dialog',lambda d:d.accept())
+        page.locator('.app-update').click()
+        page.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-2.3.1-test-next')&&!k.includes('foco-tdah-shell-2.3.1'))",timeout=35000)
+        page.wait_for_function("typeof db!=='undefined' && db.settings.goal===151 && !document.body.inert")
+        check('explicit activation preserves records',page.evaluate("db.settings.goal===151 && !db.timer"))
+        page.set_viewport_size({'width':390,'height':844})
+        check('mobile update visible',page.locator('.app-update-mobile').is_visible())
+        check('mobile no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+        check('no runtime errors',not errors)
+        ctx.close();browser.close()
+    finally:srv.shutdown()
+print(f'V2.3.1 update: {len(checks)}/{len(checks)} checks passed')
+print('\n'.join(checks))
