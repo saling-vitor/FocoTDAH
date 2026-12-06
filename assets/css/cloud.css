@@ -1,0 +1,14 @@
+/* Same Nanquim account-card hierarchy, no new visual theme. */
+#focoCloud{display:grid;gap:12px}
+.foco-cloud-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.foco-cloud-heading h2{margin:0;font-size:var(--fs-title)}
+.foco-cloud-heading .mono{color:var(--brass);font-size:var(--fs-caption)}
+.foco-cloud-account{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.foco-cloud-account p,#focoCloud>p{margin:0}
+.foco-cloud-actions{gap:8px;flex-wrap:wrap}
+#focoCloud details{padding:0 12px;border:1px solid var(--line);border-radius:10px}
+#focoCloud details summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+#focoCloud details p{margin:0 0 12px}
+.foco-cloud-conflict{border:1px solid var(--brass);padding:12px;border-radius:10px}
+.foco-cloud-conflict .row{flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.foco-cloud-actions button,.foco-cloud-conflict button{flex:1 1 auto}}

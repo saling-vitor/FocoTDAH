@@ -39,6 +39,7 @@ jobs:
           node --check assets/js/rfc.js
           node --check assets/js/final-editorial.js
           node --check assets/js/consolidation.js
+          node --check assets/js/cloud.js
           node --check sw.js
           python tests/smoke.py
           python tests/pwa.py
@@ -58,6 +59,7 @@ jobs:
           python tests/consolidation.py
           python tests/shell.py
           python tests/home_approved.py
+          python tests/cloud.py
       - uses: actions/upload-artifact@v4
         with:
           name: rfc-visual-${{ github.run_id }}-${{ github.run_attempt }}

@@ -1,0 +1,54 @@
+name: Cloud candidate regression
+on:
+  push:
+    branches: [r4-nuvem-isolada]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          node --check assets/js/app.js
+          node --check assets/js/interface.js
+          node --check assets/js/pwa.js
+          node --check assets/js/daily.js
+          node --check assets/js/environment.js
+          node --check assets/js/rewards.js
+          node --check assets/js/adaptive.js
+          node --check assets/js/exchange.js
+          node --check assets/js/spotify.js
+          node --check assets/js/journey.js
+          node --check assets/js/usability.js
+          node --check assets/js/editorial.js
+          node --check assets/js/rfc.js
+          node --check assets/js/final-editorial.js
+          node --check assets/js/consolidation.js
+          node --check assets/js/cloud.js
+          node --check sw.js
+          python tests/smoke.py
+          python tests/pwa.py
+          python tests/daily.py
+          python tests/environment.py
+          python tests/rewards.py
+          python tests/update.py
+          python tests/adaptive.py
+          python tests/exchange.py
+          python tests/visual.py
+          python tests/spotify.py
+          python tests/journey.py
+          python tests/usability.py
+          python tests/editorial.py
+          python tests/rfc.py
+          python tests/final_editorial.py
+          python tests/consolidation.py
+          python tests/shell.py
+          python tests/home_approved.py
+          python tests/cloud.py
