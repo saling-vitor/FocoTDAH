@@ -1,0 +1,22 @@
+/* V2.7.3 — presentation-only cross-screen consolidation, canonical Nanquim tokens. */
+.ed-hero-metric .daily-progress>.audit-time{display:grid;gap:3px;line-height:1.25;min-width:0;overflow-wrap:normal}
+.audit-time-value{display:block;font-size:clamp(1.25rem,2.6vw,var(--fs-kpi));font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.audit-time-goal{display:block;font-family:var(--nq-font-sans);font-size:var(--fs-body-sm);color:var(--sub);white-space:normal;font-weight:400}
+#content[data-final-page=errors] .final-error-detail .row>button{min-height:44px;min-width:44px}
+.audit-return{display:none}
+.audit-detail-heading:focus-visible{outline:2px solid var(--light);outline-offset:4px;border-radius:3px}
+#content :is(button,summary,input,select,textarea,a[href]){scroll-margin-block-start:90px;scroll-margin-block-end:96px}
+#content .final-error-detail .audit-detail-heading,#content .final-setting-body .audit-detail-heading{scroll-margin-top:90px}
+#content .final-stat-tabs button{min-height:44px}
+@media(max-width:700px){
+ #content[data-rfc-page=courses]>.pageheading{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+ #content[data-rfc-page=courses]>.pageheading>.grow{width:100%;min-width:0}
+ #content[data-rfc-page=courses]>.pageheading>.primary{justify-self:start;min-height:44px}
+ #content .audit-return{display:inline-flex;min-height:44px;align-items:center;margin:0 0 12px;gap:6px}
+ #content[data-final-page=errors] .final-error-detail .row{gap:6px}
+ #content .final-setting-body .audit-return{margin-bottom:6px}
+ .audit-time-value{font-size:var(--fs-kpi)}
+}
+@media(min-width:701px) and (max-width:1180px){
+ .audit-time-value{font-size:clamp(1.25rem,2.8vw,var(--fs-kpi))}
+}

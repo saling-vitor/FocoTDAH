@@ -1,3 +1,10 @@
+# V2.7.3 — Consolidação editorial
+
+- Hoje: indicador de tempo e meta separados, sem quebra isolada de unidade.
+- Concursos: título e ação em linhas independentes no celular.
+- Meus Erros e Ajustes: retorno contextual e foco de teclado nos detalhes; ações com alvo de 44px.
+- Regressão das 12 telas em cinco larguras e capturas de 36 estados.
+
 # V2.7.2 — renovação editorial integral
 
 - Lotes 03 e 04 REV02: seis telas finais, busca, filtros, painel de detalhes, abas de desempenho e categorias de ajustes.

@@ -86,3 +86,7 @@ Rotina, Foco e Concursos integrados à renovação editorial de Hoje, Agenda e S
 ## V2.7.2 — 12 telas integradas
 
 Lotes 03 e 04 REV02: Ciclos, Revisões, Meus Erros, Progresso, Ajustes e Mais. Motor original, armazenamento nativo, sem dados de demonstração em produção. Teste `python tests/final_editorial.py`. Cache 2.7.2. Categorias de Ajustes e abas de Progresso mantêm os controles anteriores.
+
+## V2.7.3 — Consolidação visual
+
+Correções transversais de tipografia, alvos de toque e navegação contextual. Sem alterações nos motores ou nas artes. Testes `python tests/consolidation.py` e cache 2.7.3.
