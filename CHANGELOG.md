@@ -1,3 +1,10 @@
+# V2.7.3-r3 — acabamento do invólucro
+
+- Removida a linha de rodapé normal nas 12 telas; alerta de falha de armazenamento preservado.
+- Rodapé lateral compacto: Dados locais e Biblioteca MEUS MAPAS, com estado de falha verdadeiro.
+- Fundo topográfico global do painel original, mesmo SVG e composição base, sem textura duplicada. Modos de baixa estimulação e imersivo continuam limpos.
+- Cache e versão de atualização r3; nenhuma alteração de motor ou arte de medalha.
+
 # V2.7.3 — Consolidação editorial
 
 - Revisão r2: alvo Limpar energia de pelo menos 44×44px em tablets; cache 2.7.3-r2 e regressão adicional.

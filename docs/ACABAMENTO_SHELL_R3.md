@@ -1,0 +1,3 @@
+# Acabamento solicitado — V2.7.3-r3
+
+Base 97e65a5 (860 verificações). Referência painelestudos 158c274, somente leitura. Mesmo SVG local b64854a11f4a36f4aace5f3f53fb0cd6d5384c3f, composição de camada 4/5 adaptada ao shell FOCO. Mantido fundo preto base e cards opacos. Intensidades responsivas por largura e ponteiro; sem duplicar a textura do hero. Rodapé normal retirado; alerta de falha permanece acessível em todas as telas, incluindo dispositivos móveis. A biblioteca permanece link externo, sem integração de conteúdo nem falsa indicação de nuvem. As cinco bases de insígnias recebidas separadamente não foram alteradas nem incorporadas neste commit. Testes em Chromium, não dispositivos físicos. Publicação condicionada à regressão e hashes HTTPS.

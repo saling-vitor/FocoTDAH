@@ -25,3 +25,43 @@
 @media(min-width:701px) and (max-width:1024px){
  #content[data-rfc-page=routine] .rfc-energy .routine-options button[data-energy=none]{min-height:44px;min-width:44px}
 }
+
+/* V2.7.3-r3 — shared shell. Original painelestudos 158c274,
+   camada-4-vidro-ambiente.css + camada-5-acabamento-final.css.
+   Identical local SVG; fixed continuous ambient layer, never on matte cards. */
+:root{--mm-topo-opacity:.20;--mm-topo-image:url("../ui/topographic-lines-v15-48-1.svg")}
+body{
+ isolation:isolate;
+ background:radial-gradient(1200px 820px at 4% -8%,rgba(36,35,32,.13),transparent 66%),radial-gradient(980px 700px at 98% 14%,rgba(216,197,158,.022),transparent 70%),linear-gradient(180deg,var(--nq-grafite-0),var(--nq-nanquim) 48%,#000000);
+ background-color:var(--nq-nanquim);
+}
+body::before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:var(--mm-topo-image);background-repeat:no-repeat;
+ background-position:center center;background-size:cover;
+ opacity:var(--mm-topo-opacity);
+}
+body .hero::after{display:none!important}
+@media(max-width:1180px){:root{--mm-topo-opacity:.21}}
+@media(max-width:600px){
+ :root{--mm-topo-opacity:.20}
+ body{background:radial-gradient(720px 520px at 8% -8%,rgba(36,35,32,.10),transparent 68%),linear-gradient(180deg,#050505,#050505 52%,#000000);background-color:var(--nq-nanquim)}
+ body::before{background-size:auto 112vh;background-position:center top}
+}
+@media(pointer:coarse) and (min-width:701px) and (max-width:1180px){:root{--mm-topo-opacity:.32}}
+@media(pointer:coarse) and (max-width:700px){:root{--mm-topo-opacity:.28}}
+body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm,.minimal){background:var(--nq-nanquim)}
+body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm,.minimal)::before{display:none!important}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){body::before{opacity:.025}}
+@media(forced-colors:active){body::before{display:none!important}}
+/* A normal footer is redundant; storage failures remain visible on every device. */
+#storageStatus[hidden]{display:none!important}
+.storage-warning{margin:16px auto 0;max-width:1250px;padding:12px 16px;border:1px solid var(--nq-oxido);background:var(--nq-grafite-1);border-radius:10px;color:#e19483;font-size:var(--fs-body-sm)}
+.sidebar footer{display:grid;gap:8px}
+.sidebar footer .app-update{margin:0 0 4px}
+.shell-data-status{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:var(--fs-caption);line-height:1.4;min-width:0}
+.shell-data-status .status-dot{flex-shrink:0}
+.shell-data-status.storage-error{color:#e19483}
+.shell-data-status.storage-error .status-dot{background:var(--nq-oxido)}
+.shell-library-link{font-size:var(--fs-caption);color:var(--sub);line-height:1.4;min-height:44px;display:flex;align-items:center;gap:5px;padding:5px 0;overflow-wrap:anywhere;text-decoration:none;border-top:1px solid var(--line)}
+.shell-library-link:hover{text-decoration:underline;color:var(--light)}

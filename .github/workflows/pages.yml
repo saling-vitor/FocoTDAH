@@ -56,6 +56,7 @@ jobs:
           python tests/rfc.py
           python tests/final_editorial.py
           python tests/consolidation.py
+          python tests/shell.py
       - uses: actions/upload-artifact@v4
         with:
           name: rfc-visual-${{ github.run_id }}-${{ github.run_attempt }}
@@ -63,6 +64,7 @@ jobs:
             rfc-captures/
             final-captures/
             consolidation-captures/
+            shell-captures/
           if-no-files-found: error
       - uses: actions/configure-pages@v5
       - run: |

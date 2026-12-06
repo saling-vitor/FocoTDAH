@@ -1,6 +1,6 @@
 /* V2.7.3: atomic shell cache; never caches personal records or external requests. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'2.7.3-r2';
+const CACHE=PREFIX+'2.7.3-r3';
 const SCOPE=self.registration.scope;
 const SHELL=["index.html","manifest.webmanifest","assets/css/app.css","assets/css/interface.css","assets/css/pwa.css","assets/js/app.js","assets/js/interface.js","assets/js/pwa.js","assets/js/daily.js","assets/js/environment.js","assets/js/rewards.js","assets/js/adaptive.js","assets/js/exchange.js","assets/css/exchange.css","assets/css/design-system/nanquim-tokens.css","assets/css/design-system/nanquim-typography.css","assets/css/design-system/nanquim-materials.css","assets/css/visual.css","assets/js/spotify.js","assets/css/spotify.css","assets/js/journey.js","assets/css/journey.css","assets/js/usability.js","assets/css/usability.css","assets/js/editorial.js","assets/css/editorial.css","assets/js/rfc.js","assets/css/rfc.css","assets/js/final-editorial.js","assets/css/final-editorial.css","assets/js/consolidation.js","assets/css/consolidation.css","assets/css/adaptive.css","assets/css/rewards.css","assets/css/update.css","assets/css/environment.css","assets/css/daily.css","assets/brand/logo.svg","assets/brand/pwa-icon-192.png","assets/brand/pwa-icon-512.png","assets/brand/pwa-maskable-512.png","assets/brand/apple-touch-icon.png","assets/fonts/archivo-latin-wght-normal.woff2","assets/fonts/ibm-plex-mono-latin-400-normal.woff2","assets/ui/topographic-lines-v15-48-1.svg"].map(p=>new URL(p,SCOPE).href);
 const INDEX=SHELL[0];

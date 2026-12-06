@@ -44,6 +44,11 @@ with sync_playwright() as p:
     assert page.locator("#adaptivePanel").is_visible()
     assert page.locator(".audit-time-value").is_visible()
     assert page.locator(".audit-time-goal").is_visible()
+    assert page.locator('#storageStatus').is_hidden()
+    assert page.evaluate("getComputedStyle(document.body,'::before').backgroundImage.includes('topographic-lines-v15-48-1.svg')")
+    assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
+    assert page.evaluate("getComputedStyle(document.querySelector('.hero'),'::after').display==='none'")
+    assert page.locator('#sidebarStorageText').text_content()=='Dados locais'
     assert page.evaluate("getComputedStyle(document.querySelector('.card:not(.hero)')).backgroundColor==='rgb(10, 10, 9)'")
     assert page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter.includes('blur(22px)')")
     assert page.evaluate("FocoAdaptive.recommendation().minutes===5")

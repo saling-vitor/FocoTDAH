@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as tmp:
         page.evaluate("db.settings.goal=151;save();go('focus');duration=5;startTimer()")
         page.evaluate("minimal=false;render()")
         # Publish a test-only successor with a distinct cache version.
-        sw=root/'sw.js';sw.write_text(sw.read_text().replace("'2.7.3-r2'","'2.7.3-r2-test-next'"))
+        sw=root/'sw.js';sw.write_text(sw.read_text().replace("'2.7.3-r3'","'2.7.3-r3-test-next'"))
         page.locator('.app-update').click()
         page.wait_for_function("document.querySelector('.app-update').dataset.ready==='true'",timeout=35000)
         page.wait_for_function("!document.querySelector('.app-update').disabled")
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check('cancel leaves update waiting',page.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"))
         page.once('dialog',lambda d:d.accept())
         page.locator('.app-update').click()
-        page.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-2.7.3-r2-test-next')&&!k.includes('foco-tdah-shell-2.7.3-r2'))",timeout=35000)
+        page.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-2.7.3-r3-test-next')&&!k.includes('foco-tdah-shell-2.7.3-r3'))",timeout=35000)
         page.wait_for_function("typeof db!=='undefined' && db.settings.goal===151 && !document.body.inert")
         check('explicit activation preserves records',page.evaluate("db.settings.goal===151 && !db.timer"))
         page.set_viewport_size({'width':390,'height':844})
