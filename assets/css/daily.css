@@ -1,0 +1,28 @@
+/* V2.1 / Nanquim: no new palette or glass layer. */
+.ui-simple .hero.daily-hero{padding:16px 20px}
+.ui-simple .hero.daily-hero h1{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2;margin:4px 0}
+.ui-simple .hero.daily-hero p{margin:4px 0}
+.daily-hero .row:empty{display:none}
+.ui-simple .ui-summary.daily-summary{display:block}
+.daily-action{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.daily-action h2{font-size:1.2rem;overflow-wrap:anywhere;margin:4px 0}
+.daily-action button{min-height:48px;white-space:normal}
+.daily-progress{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:.875rem}
+.daily-progress .bar{flex:1;min-width:80px}
+.daily-extra{margin-top:12px}
+.daily-extra .row{gap:8px}
+.daily-extra button,.daily-prefs button,.daily-audio button{min-height:44px}
+.daily-extra [aria-pressed=true]{border-color:var(--brass);color:var(--light)}
+.daily-prefs{margin-top:16px}
+.daily-prefs label{min-height:44px;align-items:center}
+.daily-prefs select{max-width:100%}
+.daily-soft *, .daily-soft *::before,.daily-soft *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.daily-soft .hero{background-image:none!important}
+.daily-soft .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--shell)!important}
+.daily-soft .ring,body.daily-clock-hidden .ring{background:var(--line)!important;box-shadow:none!important}
+.daily-audio{margin-top:12px;text-align:left}
+.daily-audio input{max-width:100%}
+.daily-prefs .check{flex-shrink:0}
+.daily-visual{max-width:320px;margin:10px auto;text-align:center}
+@media(max-width:600px){.daily-action{grid-template-columns:1fr}.daily-action button{width:100%}.ui-simple .hero.daily-hero{padding:14px}.daily-extra .row button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.daily-summary *, .daily-prefs *{animation:none!important;transition:none!important}}

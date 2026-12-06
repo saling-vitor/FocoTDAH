@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.0
+# MEUS MAPAS FOCO — V2.1
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -32,3 +32,7 @@ Execute `pip install playwright==1.56.0`, `python -m playwright install chromium
 Nanquim, Latão e Vidro Nanquim. Logo, topografia, ícones de instalação e fontes copiadas sem alteração de saling-vitor/painelestudos. Licenças das fontes em assets/fonts. Nenhum arquivo do painel original foi alterado.
 
 O workflow também compara os hashes SHA-256 dos arquivos publicados e executa um teste em Chromium no endereço HTTPS real após cada deploy. Os dados de teste usam um perfil descartável.
+
+## Experiência diária V2.1
+
+Só 5 minutos com um toque, retomada direta, micro-passos locais por modelo (sem IA), próxima matéria do ciclo opcional, extensão voluntária para hiperfoco, pausa automática opcional, ruído marrom gerado no dispositivo, recompensas acumuladas sem streak punitivo e conforto visual. Ajustes → Meu ritmo diário. Automações desligadas por padrão. O navegador não consegue bloquear outros aplicativos ou notificações do sistema; use o Não Perturbe nativo. Áudio pode ser suspenso pelo sistema em segundo plano. Sem promessas terapêuticas. Testes `python tests/daily.py`. Cache V2.1, mesma chave de dados. Goodnotes continua exclusivo para estudo.

@@ -1,3 +1,10 @@
+# V2.1 — Experiência diária
+
+- Início imediato, micro-passos, ciclo opcional e retomada direta.
+- Timer flexível, pausa opcional, ruído marrom local e conquistas cumulativas.
+- Rotina automática opt-in, conforto visual e atalhos.
+- Cache 2.1.0; testes de regressão, PWA e experiência diária.
+
 # V2.0 — PWA e proteção local
 
 - Manifesto, ícones originais, cache versionado e atualização sem recarga forçada.
