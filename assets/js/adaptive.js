@@ -142,7 +142,7 @@ function settings(){
  document.getElementById('content').append(el);
 }
 const oldRender=render;
-render=function(){const prev=document.querySelector('#adaptivePanel');const opened=prev&&prev.dataset.page===page?[...prev.querySelectorAll('details')].map(x=>x.open):[];oldRender();if(page==='settings')settings();else if(['home','week','cycle'].includes(page)){panel();const next=document.querySelector('#adaptivePanel');if(next){next.dataset.page=page;[...next.querySelectorAll('details')].forEach((x,i)=>{if(opened[i])x.open=true})}}};
+render=function(){const prev=document.querySelector('#adaptivePanel');const opened=prev&&prev.dataset.page===page?[...prev.querySelectorAll('details:not(.journey-alternatives)')].map(x=>x.open):[];oldRender();if(page==='settings')settings();else if(['home','week','cycle'].includes(page)){panel();const next=document.querySelector('#adaptivePanel');if(next){next.dataset.page=page;[...next.querySelectorAll('details')].forEach((x,i)=>{if(opened[i])x.open=true})}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adaptive]');if(!b||b.disabled)return;if(b.dataset.adaptive==='start')start();else if(b.dataset.adaptive==='steps')editSteps();else if(b.dataset.adaptive==='plan')addPlan()});
 document.addEventListener('submit',e=>{if(e.target.id!=='adaptiveForm')return;e.preventDefault();const f=new FormData(e.target),p={enabled:f.has('enabled'),history:f.has('history'),cycle:f.has('cycle'),budget:Number(f.get('budget')),style:f.get('style')};if(!validAdaptive24(p)){toast('Confira o tempo disponível.');return}db.adaptive24=p;save();render();toast('Preferências adaptativas salvas.')});
 window.FocoAdaptive={recommendation,durationAdvice,periodAdvice,cycleChoice,capacity,plan,microSteps};
