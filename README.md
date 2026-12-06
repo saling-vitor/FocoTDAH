@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.7
+# MEUS MAPAS FOCO — V2.7.1
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -78,3 +78,7 @@ Auditoria operacional em `docs/AUDITORIA_PROFUNDA_V2_6_1.md`. Acesso à sessão 
 ## V2.7 — integração das três telas aprovadas
 
 Hoje, Agenda e Semana REV01 em `assets/js/editorial.js` e `assets/css/editorial.css`. Sem dados fictícios novos, mesma chave de armazenamento, motor semanal e ICS preservados. Testes `python tests/editorial.py`. Cache 2.7.0.
+
+## V2.7.1 — Lote 02 REV02
+
+Rotina, Foco e Concursos integrados à renovação editorial de Hoje, Agenda e Semana. Camadas aprovadas `assets/js/rfc.js` e `assets/css/rfc.css`, sem fixtures, shim ou barra de demonstração no aplicativo. Testes nativos em `tests/rfc.py`; cache 2.7.1.

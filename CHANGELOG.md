@@ -1,3 +1,8 @@
+# V2.7.1 — Lotes 01 e 02
+
+- Rotina, Foco e Concursos REV02 sobre Hoje, Agenda e Semana homologadas.
+- Preservação dos motores, dados, Spotify, PWA e artes; novos testes e capturas de seis telas.
+
 # V2.7 — Hoje, Agenda e Semana
 
 - Composição editorial aprovada H01–H12, A01–A12 e S01–S12; filtros de agenda, visão mês/lista, navegação de datas, capacidade semanal e seleção de blocos.
