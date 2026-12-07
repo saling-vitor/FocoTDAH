@@ -136,6 +136,29 @@ function startFor(c,t,task='',min=25){if(db.timer){go('focus');toast('Já existe
 // Serialize interactive timer transitions within the same browser origin.
 let afLockDepth=0,afAutoPending=false;
 function afTimerIntent(){const t=db.timer;return t?JSON.stringify([t.id,t.running,t.started,t.accum,t.mode]):'idle'}
+// A readwrite IndexedDB transaction serializes timer actions even without Web Locks.
+// The store is only a mutex; no study data or session state is stored here.
+let afMutexDB=null;
+function afOpenMutex(){
+ if(afMutexDB)return afMutexDB;
+ afMutexDB=new Promise((resolve,reject)=>{
+  try{
+   const req=indexedDB.open('meus-mapas-foco-timer-mutex',1);
+   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('mutex'))req.result.createObjectStore('mutex')};
+   req.onsuccess=()=>{const conn=req.result;conn.onversionchange=()=>{conn.close();afMutexDB=null};resolve(conn)};
+   req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Coordenação local bloqueada'));
+  }catch(e){reject(e)}
+ }).catch(e=>{afMutexDB=null;throw e});
+ return afMutexDB;
+}
+function afIndexedMutex(work){
+ return afOpenMutex().then(conn=>new Promise((resolve,reject)=>{
+  const tx=conn.transaction('mutex','readwrite');let value;
+  tx.oncomplete=()=>resolve(value);tx.onabort=()=>reject(tx.error||Error('Coordenação interrompida'));
+  const req=tx.objectStore('mutex').get('timer');
+  req.onsuccess=()=>{try{value=work()}catch(e){try{tx.abort()}catch{}reject(e)}};
+ }));
+}
 function afWithTimerLock(work,expected=afTimerIntent()){
  const run=()=>{
   if(!afTimerFresh())return false;
@@ -143,8 +166,11 @@ function afWithTimerLock(work,expected=afTimerIntent()){
   afLockDepth++;try{return work()}finally{afLockDepth--}
  };
  const locks=globalThis.navigator?.locks;
- if(afLockDepth||!locks?.request){try{return Promise.resolve(run())}catch(err){return Promise.reject(err)}}
- return locks.request('meus-mapas-foco-timer-v1',{mode:'exclusive'},run).catch(()=>{toast('Não foi possível coordenar a sessão. Tente novamente.');return false});
+ if(afLockDepth){try{return Promise.resolve(run())}catch(err){return Promise.reject(err)}}
+ const guarded=()=>afIndexedMutex(run);
+ const failure=()=>{toast('Não foi possível coordenar a sessão. Nenhuma nova ação foi iniciada. Tente novamente.');return false};
+ // Use the same local mutex in both paths, including mixed browser capabilities.
+ try{return (locks?.request?locks.request('meus-mapas-foco-timer-v1',{mode:'exclusive'},guarded):guarded()).catch(failure)}catch{return Promise.resolve(failure())}
 }
 function afTimerTick(){
  const t=db.timer,due=t?.running&&t.mode==='countdown'&&elapsed(t)>=t.target;

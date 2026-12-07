@@ -63,3 +63,9 @@ Gate: não integrar na main enquanto qualquer requisito essencial estiver aberto
 - AF02: incluídos ensaios de fechamento/reabertura de aba com timer ativo, congelamento de página Chromium via CDP e encerramento único com aviso. Não equivalem à suspensão física do sistema operacional.
 - AF29: ensaio adicional com 5.000 sessões persistidas, recarga online/offline e invariantes de conteúdo; mantém comparação anterior de 20.000 sessões em memória e falha de quota. Não equivale a reinstalação física ou benchmark em todos os aparelhos.
 - Aprovação da nova candidata depende de CI. AF03 gravações gerais concorrentes e fallback; AF25 leitor de tela/zoom; AF28 validação real sem dados pessoais; AF29 reinstalação; AF30 HTTPS permanecem abertos. Main não integrada.
+
+
+## Nova candidata — AF03 e AF25
+- AF03: o fallback anterior executava diretamente sem exclusão mútua. Introduzida transação readwrite IndexedDB em store exclusiva de mutex, sem dados de estudo, compartilhada também pelo caminho Web Locks. Falha de coordenação impede nova ação de cronômetro em vez de executar sem proteção. Cinco ensaios adicionais cobrem abas com capacidades mistas e ambas sem Web Locks. Gravações gerais permanecem com comparação otimista e recuperação de conflito; não se alega atomicidade de todas as gravações.
+- AF25: seis ensaios adicionais sobre 24 artigos de medalhas, texto/nome/status, arte decorativa, árvore de acessibilidade, teclado e reflow com zoom CSS 200%. Sem substituição de arte, fonte ou motor. Zoom CSS é aproximação, não zoom nativo; leitor de tela físico ainda não ensaiado.
+- Workflow 47741066222 em andamento na consulta inicial; não antecipar aprovação. Nenhuma integração à main. Sem mudanças no Supabase.
