@@ -32,9 +32,30 @@ try:
     page.locator('#atlasStudioFamily').select_option(k)
     while page.locator('#atlasPanel [data-atlas=studio-more]').count():page.locator('#atlasPanel [data-atlas=studio-more]').click()
     imgs=page.locator('#atlasPanel .atlas-art-grid img');assert imgs.count()==count,(k,imgs.count())
-    actual=imgs.evaluate_all("async a=>{await Promise.all(a.map(i=>i.decode()));return a.map(i=>({p:i.getAttribute('src'),w:i.naturalWidth,h:i.naturalHeight}))}")
-    assert all(x['w']==620 and x['h']==1024 for x in actual)
+    # Images are lazy-loaded. Exercise the actual gallery as a user would,
+    # rather than issuing decode() on dozens of not-yet-loaded elements at once.
+    actual=[]
+    for index in range(count):
+     img=imgs.nth(index)
+     src=img.get_attribute('src')
+     assert src in {v['path'] for v in registry.values()}, (offline,k,index,src)
+     img.scroll_into_view_if_needed(timeout=10000)
+     page.wait_for_function("""({index,src})=>{
+       const i=document.querySelectorAll('#atlasPanel .atlas-art-grid img')[index];
+       return i&&i.getAttribute('src')===src&&i.complete&&i.naturalWidth>0;
+     }""",arg={'index':index,'src':src},timeout=10000)
+     try:
+      decoded=img.evaluate("""async i=>{
+        await i.decode();
+        return {p:i.getAttribute('src'),w:i.naturalWidth,h:i.naturalHeight};
+      }""")
+     except Exception as exc:
+      raise AssertionError(f'Image decode failed: offline={offline}, family={k}, index={index}, src={src}') from exc
+     assert decoded=={'p':src,'w':620,'h':1024}, (offline,k,index,decoded)
+     actual.append(decoded)
+    assert len({x['p'] for x in actual})==count,(offline,k)
     seen.update(x['p'] for x in actual)
+    print(f'{"offline" if offline else "online"} {k}: {len(actual)}/{count} gallery images decoded',flush=True)
     assert page.locator('#atlasPanel .atlas-art-grid a[download]').count()==count
    assert seen=={v['path'] for v in registry.values()}
    assert page.evaluate('JSON.stringify(db)')==original
