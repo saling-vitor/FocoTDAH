@@ -3,8 +3,11 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import os
+import os, hashlib
 ROOT=Path(__file__).resolve().parents[1]
+IDENTITY_ART={"assets/identidades/origem.webp":"a6551c7fe32368018be653f9b5b25c530f85a944325fa8c2c5e30335fc42dfb7","assets/identidades/explorador.webp":"4e9dfd975fb740cc71e6fbb95dd3e3074939be7c998f4699e0b76206879fab3c","assets/identidades/cartografo.webp":"89ba6a4fb5e9fa75afc10430a8ee7f56d189befae54c19b9856c9d1ffe112125","assets/identidades/navegador.webp":"85fe7e7782e113012ed4a6e035a981cfca640553878d154cd324113b2a3b8452","assets/identidades/estrategista.webp":"4d3984d9ee2d0273067189418de16334e02d033f0f00191ea89e713fe51613c6","assets/identidades/horizonte.webp":"a7cb40208f50e5f5c3a7e2bb46cf8801fafd32f997c8ac2ea203a3a9c3ec0559"}
+for identity_path,expected in IDENTITY_ART.items():
+ assert hashlib.sha256((ROOT/identity_path).read_bytes()).hexdigest()==expected, ('Original identity art mismatch',identity_path)
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=srv.serve_forever,daemon=True).start()
 checks=[]
@@ -43,6 +46,12 @@ try:
   check('nine time medals',page.locator('[data-medal]').count()==9)
   page.locator('[data-journey-tab=emblems]').click()
   check('six rendered',page.locator('[data-emblem]').count()==6)
+  page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(i=>i.decode()))")
+  check('six supplied identity arts mapped exactly',page.evaluate("""()=>FocoJourney.identities.every(x=>{const img=document.querySelector('[data-emblem="'+x[0]+'"] img.journey-identity-art');return img?.getAttribute('src')==='assets/identidades/'+x[0]+'.webp'&&img.naturalWidth===1254&&img.naturalHeight===1254&&img.alt===''&&img.parentElement.getAttribute('aria-hidden')==='true'})"""))
+  check('six original identity images cached',page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(async i=>!!await caches.match(i.src))).then(a=>a.length===6&&a.every(Boolean))"))
+  page.locator('[data-journey-tab=map]').click()
+  check('map uses six identities and current identity art',page.locator('.journey-route .journey-identity-art').count()==6 and page.locator('.journey-map img.journey-identity-art').get_attribute('src')=='assets/identidades/origem.webp')
+  page.locator('[data-journey-tab=emblems]').click()
   page.locator('[data-journey-emblem=explorador]').click()
   check('selection persistent',page.evaluate("JSON.parse(localStorage.getItem(KEY)).journey26.selectedEmblem==='explorador'"))
   page.locator('[data-journey-tab=missions]').click()
@@ -82,6 +91,10 @@ try:
   check('category navigation',page.locator('.final-setting-nav button').count()==6)
   ctx.set_offline(True);page.reload(wait_until='domcontentloaded');page.evaluate("go('stats')")
   check('offline preserved',page.evaluate('FocoJourney.progress().xp===512 && FocoJourney.missionProgress().done'))
+  page.locator('[data-final=stats-tab][data-value=journey]').click()
+  page.locator('[data-journey-tab=emblems]').click()
+  page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(i=>i.decode()))")
+  check('identity artwork available offline after reload',page.locator('.journey-identity-art').evaluate_all('a=>a.length===6&&a.every(i=>i.complete&&i.naturalWidth===1254&&i.naturalHeight===1254)'))
   check('no JS errors',not errors)
   ctx.close();browser.close()
 finally:srv.shutdown()

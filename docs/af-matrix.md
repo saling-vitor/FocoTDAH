@@ -167,3 +167,8 @@ Executar a candidata exata 14fa637 em ambiente de teste separado, jamais sobre h
 - AF30: somente após evidências suficientes dos controles precedentes, integrar a candidata aprovada à main sem reescrever histórico; workflow Pages deve aprovar regressão e tests/live.py deve comprovar 55/55 SHA-256 HTTPS e funcionamento público offline. Não homologar a candidata comparando-a com a versão antiga publicada.
 
 **Parecer:** fase automatizada encerrada com aprovação comprovada de 2.553/2.553. Homologação integral AF01–AF30 e publicação bloqueadas pela ausência das evidências externas e pela limitação da demonstração geral AF03. Nenhuma nova rodada especulativa de desenvolvimento autorizada. A aprovação dos testes não é autorização para publicar antes do gate.
+
+
+## Alteração visual solicitada — preparação isolada
+- Base 08b1bc77778b7658aa585cadadef4b3c5fb9bade; 2.553 verificações comprovadas, workflow 47750970563. Nova ramificação r4-identidades-artes: somente substituição dos ícones das seis identidades por artes WebP originais, preservando regras, XP, seleção, medalhas, missões, dados, versão e Supabase.
+- Transferência das seis imagens originais ainda pendente. NÃO executar publicação nem integrar esta ramificação enquanto os arquivos não forem carregados e a regressão aprovada. SHA-256 individuais exigidos por tests/journey.py e tests/live.py; cache offline passa a incluir as seis imagens; meta 2.557 verificações numeradas, 61 hashes HTTPS (55 anteriores + 6). Sem redução de asserções. A homologação AF externa permanece obrigatória antes da main. Nenhuma especialização nova introduzida nesta alteração.

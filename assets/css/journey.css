@@ -11,3 +11,10 @@
 .journey-seal.medal.artwork .journey-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:-1;pointer-events:none}
 .journey-seal.medal.artwork .icon{width:24px;height:24px;transform:translateY(-7px)}
 .journey-seal.medal.artwork .journey-seal-number{bottom:auto;top:54%;font-size:10px;line-height:1.1}
+
+/* Artes originais das seis identidades; sem recoloração ou recorte. */
+.journey-seal.identity-artwork{border:0;border-radius:0;background:none;box-shadow:none;max-width:100%;overflow:visible}
+.journey-seal.identity-artwork .journey-identity-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.journey-seal.identity-artwork.emblem{width:92px;height:92px}
+.journey-seal.identity-artwork.mini{width:64px;height:64px}
+@media(max-width:359px){.journey-seal.identity-artwork.emblem{width:80px;height:80px}.journey-seal.identity-artwork.mini{width:56px;height:56px}}

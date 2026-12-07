@@ -8,9 +8,14 @@ URL=os.environ.get('FOCO_LIVE_URL','https://saling-vitor.github.io/FocoTDAH/').r
 paths=['index.html','manifest.webmanifest','sw.js','assets/js/app.js','assets/js/interface.js','assets/js/pwa.js','assets/js/daily.js','assets/js/environment.js','assets/js/rewards.js','assets/js/adaptive.js','assets/js/exchange.js','assets/css/exchange.css','assets/css/visual.css','assets/js/spotify.js','assets/css/spotify.css','assets/js/journey.js','assets/css/journey.css','assets/css/usability.css','assets/js/usability.js','assets/js/editorial.js','assets/css/editorial.css','assets/js/rfc.js','assets/css/rfc.css','assets/js/final-editorial.js','assets/css/final-editorial.css','assets/js/consolidation.js','assets/css/consolidation.css','assets/css/design-system/nanquim-tokens.css','assets/css/design-system/nanquim-typography.css','assets/css/design-system/nanquim-materials.css','assets/css/adaptive.css','assets/css/rewards.css','assets/css/update.css','assets/css/environment.css','assets/css/daily.css','assets/css/app.css','assets/css/interface.css','assets/css/pwa.css','assets/brand/logo.svg','assets/brand/pwa-icon-192.png','assets/brand/pwa-icon-512.png','assets/brand/pwa-maskable-512.png','assets/brand/apple-touch-icon.png','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/ibm-plex-mono-latin-400-normal.woff2','assets/ui/topographic-lines-v15-48-1.svg','assets/medals/tempo.png','assets/medals/sessoes.png','assets/medals/dias.png','assets/medals/assuntos.png','assets/medals/revisoes.png','assets/fonts/anton-latin-400-normal.woff2','assets/fonts/ibm-plex-mono-latin-500-normal.woff2','assets/js/cloud.js','assets/css/cloud.css']
 def sha(data): return hashlib.sha256(data).hexdigest()
 assert len(paths)==55 and len(set(paths))==55
+paths.extend(["assets/identidades/origem.webp","assets/identidades/explorador.webp","assets/identidades/cartografo.webp","assets/identidades/navegador.webp","assets/identidades/estrategista.webp","assets/identidades/horizonte.webp"])
+assert len(paths)==61 and len(set(paths))==61
 original_art={"assets/medals/tempo.png":"35e0433c0539f90f7e9819f745aa60d136d15b486ad2d21aa9160a3aad9f8b29","assets/medals/sessoes.png":"4641e23e327f7967f8c2a8cc3d663ec86332279d2142bff55c3ee372e95791bc","assets/medals/dias.png":"2e4f32f7104066ea35a2f0ee5e27264d54bf319724a8183459e48595918a8407","assets/medals/assuntos.png":"00ebaf1e2c07da16d500d19f4dd4aab146345ed2fc7f41913b2a8d15809cf235","assets/medals/revisoes.png":"a513fcfcc9330e788889ff7a9e793905c8cc98b38c805761be024730ebd82e14"}
 for path,expected in original_art.items():
     assert sha((ROOT/path).read_bytes())==expected, ('Original art mismatch',path)
+identity_art={"assets/identidades/origem.webp":"a6551c7fe32368018be653f9b5b25c530f85a944325fa8c2c5e30335fc42dfb7","assets/identidades/explorador.webp":"4e9dfd975fb740cc71e6fbb95dd3e3074939be7c998f4699e0b76206879fab3c","assets/identidades/cartografo.webp":"89ba6a4fb5e9fa75afc10430a8ee7f56d189befae54c19b9856c9d1ffe112125","assets/identidades/navegador.webp":"85fe7e7782e113012ed4a6e035a981cfca640553878d154cd324113b2a3b8452","assets/identidades/estrategista.webp":"4d3984d9ee2d0273067189418de16334e02d033f0f00191ea89e713fe51613c6","assets/identidades/horizonte.webp":"a7cb40208f50e5f5c3a7e2bb46cf8801fafd32f997c8ac2ea203a3a9c3ec0559"}
+for path,expected in identity_art.items():
+    assert sha((ROOT/path).read_bytes())==expected, ('Original identity art mismatch',path)
 last=None
 for attempt in range(12):
     try:
@@ -49,6 +54,10 @@ with sync_playwright() as p:
     page.wait_for_function("Array.from(document.querySelectorAll('img.journey-art')).every(i=>i.complete&&i.naturalWidth===1254&&i.naturalHeight===1254)")
     assert page.evaluate("new Set(Array.from(document.querySelectorAll('img.journey-art'),i=>i.getAttribute('src'))).size===5")
     assert page.evaluate("FocoRewards.progress().xp===0")
+    page.locator('[data-journey-tab=emblems]').click()
+    assert page.locator('[data-emblem] img.journey-identity-art').count()==6
+    page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(i=>i.decode()))")
+    assert page.evaluate("""()=>FocoJourney.identities.every(x=>{const img=document.querySelector('[data-emblem="'+x[0]+'"] img.journey-identity-art');return img?.getAttribute('src')==='assets/identidades/'+x[0]+'.webp'&&img.naturalWidth===1254&&img.naturalHeight===1254})""")
     page.evaluate("go('home')")
     assert page.locator("#adaptivePanel").is_visible()
     assert page.locator(".audit-time-value").is_visible()
