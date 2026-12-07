@@ -1,0 +1,1146 @@
+{
+  "version": 1,
+  "base": "097066458f4f2b0757cc56ed329d5617f6f02ea7",
+  "items": [
+    {
+      "id": "medal-25",
+      "name": "Primeiro quarto de hora",
+      "family": "medals",
+      "category": "Tempo",
+      "key": "xp",
+      "target": 15,
+      "filename": "MMF_MEDAL-25.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-26",
+      "name": "Três horas de percurso",
+      "family": "medals",
+      "category": "Tempo",
+      "key": "xp",
+      "target": 180,
+      "filename": "MMF_MEDAL-26.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-27",
+      "name": "Quinze horas",
+      "family": "medals",
+      "category": "Tempo",
+      "key": "xp",
+      "target": 900,
+      "filename": "MMF_MEDAL-27.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-28",
+      "name": "Trinta horas",
+      "family": "medals",
+      "category": "Tempo",
+      "key": "xp",
+      "target": 1800,
+      "filename": "MMF_MEDAL-28.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-29",
+      "name": "Duzentas horas",
+      "family": "medals",
+      "category": "Tempo",
+      "key": "xp",
+      "target": 12000,
+      "filename": "MMF_MEDAL-29.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-30",
+      "name": "Quinhentas horas",
+      "family": "medals",
+      "category": "Tempo",
+      "key": "xp",
+      "target": 30000,
+      "filename": "MMF_MEDAL-30.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-31",
+      "name": "Cinco partidas",
+      "family": "medals",
+      "category": "Sessões",
+      "key": "count",
+      "target": 5,
+      "filename": "MMF_MEDAL-31.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-32",
+      "name": "Quinze sessões",
+      "family": "medals",
+      "category": "Sessões",
+      "key": "count",
+      "target": 15,
+      "filename": "MMF_MEDAL-32.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-33",
+      "name": "Setenta e cinco sessões",
+      "family": "medals",
+      "category": "Sessões",
+      "key": "count",
+      "target": 75,
+      "filename": "MMF_MEDAL-33.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-34",
+      "name": "Cento e cinquenta sessões",
+      "family": "medals",
+      "category": "Sessões",
+      "key": "count",
+      "target": 150,
+      "filename": "MMF_MEDAL-34.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-35",
+      "name": "Duzentas e cinquenta sessões",
+      "family": "medals",
+      "category": "Sessões",
+      "key": "count",
+      "target": 250,
+      "filename": "MMF_MEDAL-35.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-36",
+      "name": "Quinhentas sessões",
+      "family": "medals",
+      "category": "Sessões",
+      "key": "count",
+      "target": 500,
+      "filename": "MMF_MEDAL-36.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-37",
+      "name": "Cinco dias de presença",
+      "family": "medals",
+      "category": "Dias distintos",
+      "key": "days",
+      "target": 5,
+      "filename": "MMF_MEDAL-37.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-38",
+      "name": "Dez dias de estudo",
+      "family": "medals",
+      "category": "Dias distintos",
+      "key": "days",
+      "target": 10,
+      "filename": "MMF_MEDAL-38.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-39",
+      "name": "Quarenta e cinco dias",
+      "family": "medals",
+      "category": "Dias distintos",
+      "key": "days",
+      "target": 45,
+      "filename": "MMF_MEDAL-39.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-40",
+      "name": "Noventa dias de percurso",
+      "family": "medals",
+      "category": "Dias distintos",
+      "key": "days",
+      "target": 90,
+      "filename": "MMF_MEDAL-40.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-41",
+      "name": "Cento e oitenta dias",
+      "family": "medals",
+      "category": "Dias distintos",
+      "key": "days",
+      "target": 180,
+      "filename": "MMF_MEDAL-41.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-42",
+      "name": "Um ano de dias estudados",
+      "family": "medals",
+      "category": "Dias distintos",
+      "key": "days",
+      "target": 365,
+      "filename": "MMF_MEDAL-42.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-43",
+      "name": "Três territórios",
+      "family": "medals",
+      "category": "Assuntos",
+      "key": "topics",
+      "target": 3,
+      "filename": "MMF_MEDAL-43.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-44",
+      "name": "Atlas de quinze assuntos",
+      "family": "medals",
+      "category": "Assuntos",
+      "key": "topics",
+      "target": 15,
+      "filename": "MMF_MEDAL-44.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-45",
+      "name": "Vinte territórios",
+      "family": "medals",
+      "category": "Assuntos",
+      "key": "topics",
+      "target": 20,
+      "filename": "MMF_MEDAL-45.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-46",
+      "name": "Trinta territórios",
+      "family": "medals",
+      "category": "Assuntos",
+      "key": "topics",
+      "target": 30,
+      "filename": "MMF_MEDAL-46.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-47",
+      "name": "Cinquenta territórios",
+      "family": "medals",
+      "category": "Assuntos",
+      "key": "topics",
+      "target": 50,
+      "filename": "MMF_MEDAL-47.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-48",
+      "name": "Cem territórios",
+      "family": "medals",
+      "category": "Assuntos",
+      "key": "topics",
+      "target": 100,
+      "filename": "MMF_MEDAL-48.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-49",
+      "name": "Primeira revisão",
+      "family": "medals",
+      "category": "Revisões",
+      "key": "reviews",
+      "target": 1,
+      "filename": "MMF_MEDAL-49.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-50",
+      "name": "Cinco revisitas",
+      "family": "medals",
+      "category": "Revisões",
+      "key": "reviews",
+      "target": 5,
+      "filename": "MMF_MEDAL-50.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-51",
+      "name": "Quinze revisões",
+      "family": "medals",
+      "category": "Revisões",
+      "key": "reviews",
+      "target": 15,
+      "filename": "MMF_MEDAL-51.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-52",
+      "name": "Vinte e cinco revisões",
+      "family": "medals",
+      "category": "Revisões",
+      "key": "reviews",
+      "target": 25,
+      "filename": "MMF_MEDAL-52.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-53",
+      "name": "Cinquenta revisões",
+      "family": "medals",
+      "category": "Revisões",
+      "key": "reviews",
+      "target": 50,
+      "filename": "MMF_MEDAL-53.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-54",
+      "name": "Cem revisões",
+      "family": "medals",
+      "category": "Revisões",
+      "key": "reviews",
+      "target": 100,
+      "filename": "MMF_MEDAL-54.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-55",
+      "name": "Pequenos começos",
+      "family": "medals",
+      "category": "Foco",
+      "key": "short",
+      "target": 3,
+      "filename": "MMF_MEDAL-55.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-56",
+      "name": "Dez começos possíveis",
+      "family": "medals",
+      "category": "Foco",
+      "key": "short",
+      "target": 10,
+      "filename": "MMF_MEDAL-56.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-57",
+      "name": "Vinte e cinco começos",
+      "family": "medals",
+      "category": "Foco",
+      "key": "short",
+      "target": 25,
+      "filename": "MMF_MEDAL-57.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-58",
+      "name": "Cinco blocos atentos",
+      "family": "medals",
+      "category": "Foco",
+      "key": "medium",
+      "target": 5,
+      "filename": "MMF_MEDAL-58.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-59",
+      "name": "Vinte blocos atentos",
+      "family": "medals",
+      "category": "Foco",
+      "key": "medium",
+      "target": 20,
+      "filename": "MMF_MEDAL-59.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-60",
+      "name": "Concentração cultivada",
+      "family": "medals",
+      "category": "Foco",
+      "key": "deep",
+      "target": 25,
+      "filename": "MMF_MEDAL-60.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-61",
+      "name": "Estudo com destino",
+      "family": "medals",
+      "category": "Concursos e edital",
+      "key": "courseStudy",
+      "target": 1,
+      "filename": "MMF_MEDAL-61.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-62",
+      "name": "Dez sessões direcionadas",
+      "family": "medals",
+      "category": "Concursos e edital",
+      "key": "courseStudy",
+      "target": 10,
+      "filename": "MMF_MEDAL-62.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-63",
+      "name": "Duas horas com propósito",
+      "family": "medals",
+      "category": "Concursos e edital",
+      "key": "courseMin",
+      "target": 120,
+      "filename": "MMF_MEDAL-63.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-64",
+      "name": "Dez horas direcionadas",
+      "family": "medals",
+      "category": "Concursos e edital",
+      "key": "courseMin",
+      "target": 600,
+      "filename": "MMF_MEDAL-64.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-65",
+      "name": "Cinco assuntos conferidos",
+      "family": "medals",
+      "category": "Concursos e edital",
+      "key": "topicDone",
+      "target": 5,
+      "filename": "MMF_MEDAL-65.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-66",
+      "name": "Vinte assuntos conferidos",
+      "family": "medals",
+      "category": "Concursos e edital",
+      "key": "topicDone",
+      "target": 20,
+      "filename": "MMF_MEDAL-66.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-67",
+      "name": "Primeira dificuldade mapeada",
+      "family": "medals",
+      "category": "Meus erros",
+      "key": "errorLog",
+      "target": 1,
+      "filename": "MMF_MEDAL-67.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-68",
+      "name": "Mapa de cinco dificuldades",
+      "family": "medals",
+      "category": "Meus erros",
+      "key": "errorLog",
+      "target": 5,
+      "filename": "MMF_MEDAL-68.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-69",
+      "name": "Três erros para revisar",
+      "family": "medals",
+      "category": "Meus erros",
+      "key": "errorPlan",
+      "target": 3,
+      "filename": "MMF_MEDAL-69.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-70",
+      "name": "Primeiro erro recuperado",
+      "family": "medals",
+      "category": "Meus erros",
+      "key": "errorDone",
+      "target": 1,
+      "filename": "MMF_MEDAL-70.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-71",
+      "name": "Cinco obstáculos superados",
+      "family": "medals",
+      "category": "Meus erros",
+      "key": "errorDone",
+      "target": 5,
+      "filename": "MMF_MEDAL-71.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-72",
+      "name": "Vinte obstáculos superados",
+      "family": "medals",
+      "category": "Meus erros",
+      "key": "errorDone",
+      "target": 20,
+      "filename": "MMF_MEDAL-72.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-73",
+      "name": "Primeiro plano",
+      "family": "medals",
+      "category": "Planejamento",
+      "key": "taskPlan",
+      "target": 1,
+      "filename": "MMF_MEDAL-73.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-74",
+      "name": "Dez atividades planejadas",
+      "family": "medals",
+      "category": "Planejamento",
+      "key": "taskPlan",
+      "target": 10,
+      "filename": "MMF_MEDAL-74.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-75",
+      "name": "Plano em ação",
+      "family": "medals",
+      "category": "Planejamento",
+      "key": "taskDone",
+      "target": 1,
+      "filename": "MMF_MEDAL-75.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-76",
+      "name": "Cinco planos cumpridos",
+      "family": "medals",
+      "category": "Planejamento",
+      "key": "taskDone",
+      "target": 5,
+      "filename": "MMF_MEDAL-76.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-77",
+      "name": "Vinte planos cumpridos",
+      "family": "medals",
+      "category": "Planejamento",
+      "key": "taskDone",
+      "target": 20,
+      "filename": "MMF_MEDAL-77.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-78",
+      "name": "Ciclo estruturado",
+      "family": "medals",
+      "category": "Planejamento",
+      "key": "cyclePlan",
+      "target": 3,
+      "filename": "MMF_MEDAL-78.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-79",
+      "name": "Voltar ao caminho",
+      "family": "medals",
+      "category": "Rotina e retomada",
+      "key": "returns",
+      "target": 1,
+      "filename": "MMF_MEDAL-79.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-80",
+      "name": "Cinco novos recomeços",
+      "family": "medals",
+      "category": "Rotina e retomada",
+      "key": "returns",
+      "target": 5,
+      "filename": "MMF_MEDAL-80.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-81",
+      "name": "Trilha marcada em três dias",
+      "family": "medals",
+      "category": "Rotina e retomada",
+      "key": "nextPlan",
+      "target": 3,
+      "filename": "MMF_MEDAL-81.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-82",
+      "name": "Cinco preparações",
+      "family": "medals",
+      "category": "Rotina e retomada",
+      "key": "ritualStart",
+      "target": 5,
+      "filename": "MMF_MEDAL-82.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-83",
+      "name": "Cinco encerramentos",
+      "family": "medals",
+      "category": "Rotina e retomada",
+      "key": "ritualEnd",
+      "target": 5,
+      "filename": "MMF_MEDAL-83.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-84",
+      "name": "Três passos em baixa energia",
+      "family": "medals",
+      "category": "Rotina e retomada",
+      "key": "lowStart",
+      "target": 3,
+      "filename": "MMF_MEDAL-84.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-85",
+      "name": "Primeira pausa registrada",
+      "family": "medals",
+      "category": "Equilíbrio",
+      "key": "rest",
+      "target": 1,
+      "filename": "MMF_MEDAL-85.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-86",
+      "name": "Dez pausas conscientes",
+      "family": "medals",
+      "category": "Equilíbrio",
+      "key": "rest",
+      "target": 10,
+      "filename": "MMF_MEDAL-86.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-87",
+      "name": "Vinte e cinco recuperações",
+      "family": "medals",
+      "category": "Equilíbrio",
+      "key": "rest",
+      "target": 25,
+      "filename": "MMF_MEDAL-87.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-88",
+      "name": "Cinco dias de autoconsciência",
+      "family": "medals",
+      "category": "Equilíbrio",
+      "key": "energyDay",
+      "target": 5,
+      "filename": "MMF_MEDAL-88.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-89",
+      "name": "Cinco dias observando o foco",
+      "family": "medals",
+      "category": "Equilíbrio",
+      "key": "quality",
+      "target": 5,
+      "filename": "MMF_MEDAL-89.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-90",
+      "name": "Três dias de descanso planejado",
+      "family": "medals",
+      "category": "Equilíbrio",
+      "key": "restDay",
+      "target": 3,
+      "filename": "MMF_MEDAL-90.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-91",
+      "name": "Primeira missão guardada",
+      "family": "medals",
+      "category": "Missões",
+      "key": "missionBreadth",
+      "target": 1,
+      "filename": "MMF_MEDAL-91.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-92",
+      "name": "Três missões diferentes",
+      "family": "medals",
+      "category": "Missões",
+      "key": "missionBreadth",
+      "target": 3,
+      "filename": "MMF_MEDAL-92.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-93",
+      "name": "Cinco missões diferentes",
+      "family": "medals",
+      "category": "Missões",
+      "key": "missionBreadth",
+      "target": 5,
+      "filename": "MMF_MEDAL-93.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-94",
+      "name": "Dez missões diferentes",
+      "family": "medals",
+      "category": "Missões",
+      "key": "missionBreadth",
+      "target": 10,
+      "filename": "MMF_MEDAL-94.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-95",
+      "name": "Vinte missões diferentes",
+      "family": "medals",
+      "category": "Missões",
+      "key": "missionBreadth",
+      "target": 20,
+      "filename": "MMF_MEDAL-95.png",
+      "status": "pending"
+    },
+    {
+      "id": "medal-96",
+      "name": "Quarenta missões diferentes",
+      "family": "medals",
+      "category": "Missões",
+      "key": "missionBreadth",
+      "target": 40,
+      "filename": "MMF_MEDAL-96.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-7",
+      "name": "Desbravador",
+      "family": "identities",
+      "category": "Territórios avançados",
+      "key": "xp",
+      "target": 6500,
+      "filename": "MMF_IDENTITY-07.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-8",
+      "name": "Batedor de fronteiras",
+      "family": "identities",
+      "category": "Territórios avançados",
+      "key": "xp",
+      "target": 8000,
+      "filename": "MMF_IDENTITY-08.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-9",
+      "name": "Guia de trilhas",
+      "family": "identities",
+      "category": "Territórios avançados",
+      "key": "xp",
+      "target": 10000,
+      "filename": "MMF_IDENTITY-09.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-10",
+      "name": "Topógrafo",
+      "family": "identities",
+      "category": "Territórios avançados",
+      "key": "xp",
+      "target": 12500,
+      "filename": "MMF_IDENTITY-10.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-11",
+      "name": "Mestre de rotas",
+      "family": "identities",
+      "category": "Territórios avançados",
+      "key": "xp",
+      "target": 15000,
+      "filename": "MMF_IDENTITY-11.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-12",
+      "name": "Pioneiro",
+      "family": "identities",
+      "category": "Territórios avançados",
+      "key": "xp",
+      "target": 18000,
+      "filename": "MMF_IDENTITY-12.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-13",
+      "name": "Guardião do atlas",
+      "family": "identities",
+      "category": "Horizontes do atlas",
+      "key": "xp",
+      "target": 22000,
+      "filename": "MMF_IDENTITY-13.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-14",
+      "name": "Arquiteto de caminhos",
+      "family": "identities",
+      "category": "Horizontes do atlas",
+      "key": "xp",
+      "target": 26000,
+      "filename": "MMF_IDENTITY-14.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-15",
+      "name": "Mestre cartógrafo",
+      "family": "identities",
+      "category": "Horizontes do atlas",
+      "key": "xp",
+      "target": 30000,
+      "filename": "MMF_IDENTITY-15.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-16",
+      "name": "Faroleiro",
+      "family": "identities",
+      "category": "Horizontes do atlas",
+      "key": "xp",
+      "target": 35000,
+      "filename": "MMF_IDENTITY-16.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-17",
+      "name": "Vanguarda",
+      "family": "identities",
+      "category": "Horizontes do atlas",
+      "key": "xp",
+      "target": 40000,
+      "filename": "MMF_IDENTITY-17.png",
+      "status": "pending"
+    },
+    {
+      "id": "identity-18",
+      "name": "Lenda do atlas",
+      "family": "identities",
+      "category": "Horizontes do atlas",
+      "key": "xp",
+      "target": 50000,
+      "filename": "MMF_IDENTITY-18.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-7",
+      "name": "Iniciador",
+      "family": "specs",
+      "category": "Foco",
+      "key": "short",
+      "target": 20,
+      "filename": "MMF_SPEC-07.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-8",
+      "name": "Artesão da atenção",
+      "family": "specs",
+      "category": "Foco",
+      "key": "medium",
+      "target": 30,
+      "filename": "MMF_SPEC-08.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-9",
+      "name": "Atenção direcionada",
+      "family": "specs",
+      "category": "Foco",
+      "key": "named",
+      "target": 25,
+      "filename": "MMF_SPEC-09.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-10",
+      "name": "Revisor",
+      "family": "specs",
+      "category": "Memória",
+      "key": "reviews",
+      "target": 25,
+      "filename": "MMF_SPEC-10.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-11",
+      "name": "Memória distribuída",
+      "family": "specs",
+      "category": "Memória",
+      "key": "reviewDays",
+      "target": 10,
+      "filename": "MMF_SPEC-11.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-12",
+      "name": "Recuperador de conteúdo",
+      "family": "specs",
+      "category": "Memória",
+      "key": "reviewMix",
+      "target": 8,
+      "filename": "MMF_SPEC-12.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-13",
+      "name": "Analista do edital",
+      "family": "specs",
+      "category": "Edital",
+      "key": "topicPlan",
+      "target": 15,
+      "filename": "MMF_SPEC-13.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-14",
+      "name": "Especialista em edital",
+      "family": "specs",
+      "category": "Edital",
+      "key": "topicDone",
+      "target": 20,
+      "filename": "MMF_SPEC-14.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-15",
+      "name": "Preparador de concursos",
+      "family": "specs",
+      "category": "Edital",
+      "key": "courseStudy",
+      "target": 30,
+      "filename": "MMF_SPEC-15.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-16",
+      "name": "Investigador de erros",
+      "family": "specs",
+      "category": "Aprendizagem ativa",
+      "key": "errorLog",
+      "target": 10,
+      "filename": "MMF_SPEC-16.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-17",
+      "name": "Corretor de rota",
+      "family": "specs",
+      "category": "Aprendizagem ativa",
+      "key": "errorDone",
+      "target": 10,
+      "filename": "MMF_SPEC-17.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-18",
+      "name": "Revisor de dificuldades",
+      "family": "specs",
+      "category": "Aprendizagem ativa",
+      "key": "errorPlan",
+      "target": 5,
+      "filename": "MMF_SPEC-18.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-19",
+      "name": "Planejador",
+      "family": "specs",
+      "category": "Organização",
+      "key": "taskDone",
+      "target": 15,
+      "filename": "MMF_SPEC-19.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-20",
+      "name": "Gestor de ciclos",
+      "family": "specs",
+      "category": "Organização",
+      "key": "cyclePlan",
+      "target": 5,
+      "filename": "MMF_SPEC-20.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-21",
+      "name": "Guardião da retomada",
+      "family": "specs",
+      "category": "Autonomia",
+      "key": "nextPlan",
+      "target": 10,
+      "filename": "MMF_SPEC-21.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-22",
+      "name": "Ritualista",
+      "family": "specs",
+      "category": "Autonomia",
+      "key": "ritualStart",
+      "target": 10,
+      "filename": "MMF_SPEC-22.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-23",
+      "name": "Autoconhecimento",
+      "family": "specs",
+      "category": "Equilíbrio",
+      "key": "energyDay",
+      "target": 15,
+      "filename": "MMF_SPEC-23.png",
+      "status": "pending"
+    },
+    {
+      "id": "spec-24",
+      "name": "Explorador de missões",
+      "family": "specs",
+      "category": "Autonomia",
+      "key": "missionBreadth",
+      "target": 20,
+      "filename": "MMF_SPEC-24.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-1",
+      "name": "Primeira campanha",
+      "family": "specials",
+      "category": "Campanhas",
+      "key": "active",
+      "target": 1,
+      "filename": "MMF_SPECIAL-01.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-2",
+      "name": "Atlas de concursos",
+      "family": "specials",
+      "category": "Campanhas",
+      "key": "courses",
+      "target": 3,
+      "filename": "MMF_SPECIAL-02.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-3",
+      "name": "Rumo traçado",
+      "family": "specials",
+      "category": "Campanhas",
+      "key": "campaigns",
+      "target": 1,
+      "filename": "MMF_SPECIAL-03.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-4",
+      "name": "Horizontes múltiplos",
+      "family": "specials",
+      "category": "Campanhas",
+      "key": "campaigns",
+      "target": 3,
+      "filename": "MMF_SPECIAL-04.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-5",
+      "name": "Primeira expedição",
+      "family": "specials",
+      "category": "Expedições",
+      "key": "exp",
+      "target": 1,
+      "filename": "MMF_SPECIAL-05.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-6",
+      "name": "Exploração múltipla",
+      "family": "specials",
+      "category": "Expedições",
+      "key": "exp",
+      "target": 5,
+      "filename": "MMF_SPECIAL-06.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-7",
+      "name": "Atlas do conhecimento",
+      "family": "specials",
+      "category": "Expedições",
+      "key": "exp",
+      "target": 20,
+      "filename": "MMF_SPECIAL-07.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-8",
+      "name": "Guardião da memória",
+      "family": "specials",
+      "category": "Lendárias",
+      "key": "reviews",
+      "target": 150,
+      "filename": "MMF_SPECIAL-08.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-9",
+      "name": "Cartografia dos erros",
+      "family": "specials",
+      "category": "Lendárias",
+      "key": "errorDone",
+      "target": 50,
+      "filename": "MMF_SPECIAL-09.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-10",
+      "name": "Mestre das missões",
+      "family": "specials",
+      "category": "Lendárias",
+      "key": "missionBreadth",
+      "target": 52,
+      "filename": "MMF_SPECIAL-10.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-11",
+      "name": "Uma vida de estudo",
+      "family": "specials",
+      "category": "Lendárias",
+      "key": "xp",
+      "target": 60000,
+      "filename": "MMF_SPECIAL-11.png",
+      "status": "pending"
+    },
+    {
+      "id": "special-12",
+      "name": "Caminho que permanece",
+      "family": "specials",
+      "category": "Lendárias",
+      "key": "days",
+      "target": 500,
+      "filename": "MMF_SPECIAL-12.png",
+      "status": "pending"
+    }
+  ]
+}
