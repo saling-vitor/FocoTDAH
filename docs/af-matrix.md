@@ -45,3 +45,13 @@ Gate: não integrar na main enquanto qualquer requisito essencial estiver aberto
 - AF15: índice de conforto na categoria Interface, quatro preferências independentes preservadas; acesso por botão ao controle original, sem novos campos persistidos. Ensaio das 16 combinações e foco dos controles incluído.
 - AF16: navegação bidirecional entre o modo numérico e a representação visual original. Som local e Spotify permanecem independentes. Ensaios de navegação e seleção acrescentados.
 - As novas verificações ainda dependem de CI; inspeção manual e requisitos de acessibilidade não estão homologados.
+
+
+## Evidência do workflow 47738800588 — candidata c407846
+- Conclusão success: 2.519 verificações numeradas (inclui AF 58/58, UX 101/101, AG 899/899, FO 68/68, cloud mock 28/28), além de PWA OK e caracterização de risco. Nenhuma falha na candidata nessa execução.
+- AF13, AF15 e AF16: testes específicos aprovados, inclusive as 16 combinações independentes e preservação de pins.
+- AF02: workflow anterior 47738457368 falhou na edição de histórico (linha 76); execução atual passou. A fixação do relógio sintético ao meio-dia civil reduz interferência de eventual virada de dia; os testes de virada já existentes permanecem. A hipótese temporal não constitui diagnóstico definitivo da falha anterior.
+- Artefato 16024364207, ZIP 194.861.593 bytes, SHA-256 5eb1dc352dd82339b6eb881d7298b7c664edb1a2ef34840aa98ea7aeb8c311c6; 976 PNGs e 7 JSON, testzip sem erro. Revisão visual amostral de capturas em 320 px: Foco, conforto, Agenda, Revisões, Rotina, Progresso, Jornada, Mais, Interface, Concursos e Ciclos; não inspeção integral de todos os PNGs.
+- AF13: captura real revelou quebra da última letra de Progresso em 320 px, sem overflow global. Correção restrita à barra mobile estreita e teste geométrico de linha única, texto normal e maior, a 320/390 px. Revalidar.
+- AF11/12/17/18/19/20/21/22/23/24: revisão visual amostral, não auditoria exaustiva de todos os estados. AF22 apresenta truncamento natural em select de concurso longo, nome completo disponível na ficha.
+- AF02 suspensão real do SO; AF03 exclusão mútua de gravações gerais e fallback sem Web Locks; AF25 leitor de tela/zoom; AF28 conta real e conflitos interdispositivo; AF29 desempenho/reinstalação; AF30 nova regressão e HTTPS: permanecem limites/controles abertos. Não integrar prematuramente.
