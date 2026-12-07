@@ -16,7 +16,7 @@ function catalog(d=db){
  return {medals:medals.concat(extra(C.medals)),identities:identities.concat(extra(C.identities)),specs:specs.concat(extra(C.specs)),specials:extra(C.specials),metrics:v,level:m.level,xp:m.xp,within:m.within};
 }
 const achieved=x=>x.value>=x.target,ratio=x=>x.target===0?1:Math.min(1,Math.max(0,x.value/x.target));
-function currentIdentity(a,cat){const unlocked=cat.identities.filter(achieved),preferred=a.identity||db.journey26?.selectedEmblem;return unlocked.find(x=>x.id===preferred||x.legacyId===preferred)||unlocked.at(-1)}
+function currentIdentity(a,cat){const unlocked=cat.identities.filter(achieved),preferred=a.identity;return unlocked.find(x=>x.id===preferred||x.legacyId===preferred)||unlocked.at(-1)}
 function persist(next,message){
  if(!E.validate(next)||!storageOK){toast('Não foi possível salvar o Atlas. Confira o armazenamento.');return false}
  const previous=db.atlasV3;db.atlasV3=next;save();
@@ -113,7 +113,7 @@ function home(){
 }
 function settings(){if(page!=='settings')return;const n=el('rewardSettings');if(n){const p=document.createElement('div');p.className='atlas-opt';p.innerHTML='<strong>Atlas V3</strong><p class="muted">Expansão opcional da gamificação. Ative primeiro XP e conquistas.</p>'+button(state().enabled?'disable':'enable',state().enabled?'Desativar Atlas':'Ativar Atlas','',db.rewards23?.enabled?'':'disabled');n.append(p)}}
 const oldRender=render;render=function(){const focus=document.activeElement,aid=focus?.id,sel=focus?.selectionStart;oldRender();draw();home();settings();if(aid?.startsWith('atlas')&&!focus.isConnected){const q=el(aid);if(q){q.focus({preventScroll:true});if(q.type==='search'&&sel!==null)try{q.setSelectionRange(sel,sel)}catch{}}}};
-function redraw(){draw()}
+function redraw(){const focus=document.activeElement,action=focus?.dataset.atlas,value=focus?.dataset.value;draw();if(action&&!focus.isConnected){[...document.querySelectorAll('#focoAtlas button[data-atlas]')].find(b=>b.dataset.atlas===action&&b.dataset.value===value)?.focus({preventScroll:true})}}
 function exportFile(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function study(c,t,review=false){
  if(db.timer){go('focus');toast('Já existe uma sessão aberta.');return}
@@ -125,7 +125,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-atlas-home],[data-atlas]');if(!b||b.disabled)return;
  if(b.hasAttribute('data-atlas-home')){tab='map';return}
  const action=b.dataset.atlas,v=b.dataset.value,a=state();
- if(action==='enable'){if(db.rewards23?.enabled)persist({...a,enabled:true},'Atlas ativado.');return}
+ if(action==='enable'){if(db.rewards23?.enabled)persist({...a,enabled:true,identity:db.atlasV3===undefined?db.journey26?.selectedEmblem||null:a.identity},'Atlas ativado.');return}
  if(action==='disable'){persist({...a,enabled:false},'Atlas desativado. Histórico preservado.');return}
  if(!on())return;
  switch(action){

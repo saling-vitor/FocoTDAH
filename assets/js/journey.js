@@ -81,7 +81,7 @@ function persist(next){
  return true;
 }
 function accept(id){
- if(!enabled()||config().mission||!missions.some(x=>x[0]===id))return false;
+ if(db.atlasV3?.mission){toast('Conclua ou dispense a missão do Atlas primeiro.');return false}if(!enabled()||config().mission||!missions.some(x=>x[0]===id))return false;
  const rows=validSessions();return persist({...config(),mission:{id,accepted:Date.now(),baseline:rows.map(s=>s.id),topics:[...new Set(rows.map(s=>s.topic).filter(t=>typeof t==='string'&&t))]}});
 }
 function choose(id){if(!enabled()||id!==null&&!identities.some(x=>x[0]===id&&progress().xp>=x[2]))return false;return persist({...config(),selectedEmblem:id})}
