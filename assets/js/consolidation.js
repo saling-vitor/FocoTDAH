@@ -120,3 +120,26 @@ function paintStudyTime(){
 const foTick=tick;tick=function(){foTick();paintStudyTime()};
 const foRender=render;render=function(){foRender();paintStudyTime()};paintStudyTime();
 })();
+
+
+/* FO: the main rail starts with starting, studying, and seeing recorded time. */
+(()=>{
+function focusPriorities(){
+ const nav=document.getElementById('nav'),home=nav?.querySelector('[data-nav=home]'),focus=nav?.querySelector('[data-nav=focus]'),progress=nav?.querySelector('[data-nav=stats]');
+ if(home&&focus&&progress){home.after(focus);focus.after(progress)}
+ if(page==='stats'){
+  const host=document.querySelector('#content .final-stat-tabs');
+  if(host&&!document.getElementById('foStudyTotals')){
+   const box=document.createElement('section');box.className='card fo-study-totals';box.id='foStudyTotals';
+   const filter=courseFilter,now=today(),start=dateObj(now);start.setDate(start.getDate()-((start.getDay()+6)%7));const week=dayKey(start),month=now.slice(0,7)+'-01';
+   const sumPeriod=(from)=>sessionsInPeriod(from,now,filter).reduce((n,s)=>n+s.seconds,0);
+   box.innerHTML='<h2>Tempo líquido registrado</h2><div class="fo-study-totals-grid">'+[['Hoje',totalDay(now,filter)],['Esta semana',sumPeriod(week)],['Este mês',sumPeriod(month)]].map(([label,n])=>'<div><span class="muted">'+label+'</span><strong class="mono gold">'+fmtMin(n)+'</strong></div>').join('')+'</div><p class="muted">Somente sessões salvas · semana de segunda a domingo · mês civil.</p>';
+   host.before(box);
+  }
+ }
+ if(page==='focus'){
+  const b=document.querySelector('.rfc-timer [data-act=toggleTimer]');if(b)b.setAttribute('aria-label',db.timer?(db.timer.running?'Pausar sessão':'Retomar sessão'):'Começar a estudar');
+ }
+}
+const prior=render;render=function(){prior();focusPriorities()};focusPriorities();
+})();

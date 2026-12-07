@@ -333,7 +333,7 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 
 /* Desktop shell — Meu Curso: --nav 238px less 20px external inset = 218px.
    Mobile navigation and the immersive shell retain their original rules. */
-@media(min-width:761px){
+@media(min-width:951px){
  body:not(.minimal) #sidebar{inset:10px auto 10px 10px;width:200px;padding:14px 12px;border-radius:18px}
  body:not(.minimal) .main{margin-left:224px}
  #sidebar .brand{gap:8px;margin:4px 0 18px}
@@ -353,3 +353,11 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 #content .fo-time-detail{font-size:var(--fs-caption);line-height:1.45;margin:4px 0 0}
 #content .rfc-timer .rfc-disclosure .rfc-thought{margin-top:12px}
 @media(max-width:390px){#content .journey-tabs button{flex-basis:calc(50% - 8px)}}
+
+#content .fo-study-totals{margin-bottom:12px}
+#content .fo-study-totals h2{margin:0 0 12px}
+#content .fo-study-totals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#content .fo-study-totals-grid>div{display:grid;gap:4px;min-width:0}
+#content .fo-study-totals-grid strong{font-size:var(--fs-kpi-sm);font-variant-numeric:tabular-nums;overflow-wrap:normal}
+#content .fo-study-totals>p{margin:10px 0 0}
+@media(max-width:390px){#content .fo-study-totals-grid{grid-template-columns:1fr;gap:8px}#content .fo-study-totals-grid>div{display:flex;align-items:center;justify-content:space-between}}
