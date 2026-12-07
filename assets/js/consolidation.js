@@ -105,8 +105,9 @@ const old=render;render=function(){old();unifiedNavigation()};unifiedNavigation(
 /* FO: update only time readouts, never rerender forms on each tick. */
 (()=>{
 function paintStudyTime(){
+ if(page!=='home'&&page!=='focus')return;
  const saved=totalDay(today()),live=activeDay(today()),n=saved+live,g=effectiveGoal(),f=fmtMin(n);
- const detail='Salvo: '+fmtMin(saved)+(db.timer?.kind==='study'?' · Em andamento: '+secsFmt(live):'');
+ const detail='Salvo: '+fmtMin(saved)+(db.timer?.kind==='study'?(db.timer.running?' · Em andamento: ':' · Pausado: ')+secsFmt(live):'');
  const home=document.querySelector('.home-approved .audit-time-value');
  if(home){const match=f.match(/^(\d+)h\s+(\d+)min$/);if(match&&home.dataset.foTime!==f){home.dataset.foTime=f;const small=document.createElement('small');small.textContent=match[2]+'min';home.replaceChildren(document.createTextNode(match[1].padStart(2,'0')+'h '),small)}
   const metric=home.closest('.ed-hero-metric'),bar=metric?.querySelector('.bar'),pct=Math.min(100,Math.round(n/(g*60)*100));
@@ -114,11 +115,14 @@ function paintStudyTime(){
   const perc=metric?.querySelector('.home-percent');if(perc)perc.textContent=pct+'%';
   let label=metric?.querySelector('[data-fo-time-detail]');if(!label&&metric){label=document.createElement('p');label.className='muted fo-time-detail';label.dataset.foTimeDetail='';metric.querySelector('.home-approved-goal-line')?.after(label)}
  }
- const focus=document.querySelector('[data-fo-focus-total]');if(focus){focus.textContent=f;const b=focus.parentElement.querySelector('.bar i');if(b)b.style.width=Math.min(100,n/(g*60)*100)+'%'}
+ const focus=document.querySelector('[data-fo-focus-total]');if(focus){if(focus.textContent!==f)focus.textContent=f;const b=focus.parentElement.querySelector('.bar i');if(b)b.style.width=Math.min(100,n/(g*60)*100)+'%'}
  for(const label of document.querySelectorAll('[data-fo-time-detail]')){if(label.textContent!==detail)label.textContent=detail}
 }
 const foTick=tick;tick=function(){foTick();paintStudyTime()};
-const foRender=render;render=function(){foRender();paintStudyTime()};paintStudyTime();
+const foRender=render;render=function(){foRender();paintStudyTime()};
+// Original setInterval captured the original tick before this layer loaded.
+// Refresh readouts independently without rerendering or changing persisted state.
+setInterval(paintStudyTime,1000);paintStudyTime();
 })();
 
 
