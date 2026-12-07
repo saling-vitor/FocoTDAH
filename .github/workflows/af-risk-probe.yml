@@ -1,0 +1,26 @@
+name: AF baseline risk characterization
+on:
+  push:
+    branches: [r4-af-risk-probe]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          git fetch --depth=1 origin d93ebf9d07d5772818575892437ba7343444a149
+          mkdir -p "$RUNNER_TEMP/af-baseline"
+          git archive d93ebf9d07d5772818575892437ba7343444a149 | tar -x -C "$RUNNER_TEMP/af-baseline"
+          AF_BASELINE="$RUNNER_TEMP/af-baseline" python tests/af_risk_baseline.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: af-risk-evidence-${{ github.run_id }}
+          path: af-captures/baseline_risks.json
