@@ -171,6 +171,26 @@ try:
   check('AF03 three native concurrent manual submissions preserve all six sessions',len(observed)==3)
   (OUT/'af03-native-concurrency.json').write_text(json.dumps(observed,ensure_ascii=False,indent=2))
   generic.close()
+  # AF03: a genuine storage notification after a failed journal write must
+  # not discard the only unsaved copy held in the originating tab.
+  qc=b.new_context(viewport={'width':1440,'height':900})
+  qa=qc.new_page();qb=qc.new_page()
+  for tab in (qa,qb):
+   tab.on('pageerror',lambda e:errors.append(str(e)));tab.goto(f'http://127.0.0.1:{srv.server_port}/');tab.wait_for_function('!!navigator.serviceWorker.controller')
+  qa.evaluate("db=fresh();save()");qb.reload()
+  qa.evaluate("""()=>{const set=Storage.prototype.setItem;try{Storage.prototype.setItem=function(k,v){if(k.startsWith(AF_SESSION_RECOVERY))throw new DOMException('synthetic quota','QuotaExceededError');return set.call(this,k,v)};db.sessions.push({id:'af-unsaved-quota',date:today(),created:Date.now(),seconds:137,course:'',topic:'',label:'Unsaved after quota',manual:true});save()}finally{Storage.prototype.setItem=set}window.afOtherWrite=false;window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&JSON.parse(e.newValue).notes.some(n=>n.id==='af-other-write'))window.afOtherWrite=true})}""")
+  assert qa.evaluate("!storageOK&&db.sessions[0].id==='af-unsaved-quota'&&JSON.parse(localStorage.getItem(KEY)).sessions.length===0")
+  qb.evaluate("db.notes.push({id:'af-other-write',date:today(),text:'Other tab'});save()")
+  qa.wait_for_function('window.afOtherWrite===true')
+  check('AF03 quota failure survives actual storage event from another tab',qa.evaluate("!storageOK&&db.sessions.length===1&&db.sessions[0].id==='af-unsaved-quota'&&db.sessions[0].seconds===137&&JSON.parse(localStorage.getItem(KEY)).notes.some(n=>n.id==='af-other-write')"))
+  check('AF03 stale timer check cannot discard unsaved quota session',qa.evaluate("afTimerFresh()===false&&!storageOK&&db.sessions[0].id==='af-unsaved-quota'"))
+  qa.evaluate("go('settings')")
+  qa.locator('[data-final=setting-tab][data-value=data]').click()
+  with qa.expect_download() as dl:
+   qa.locator('[data-act=exportJSON]').click()
+  unsaved=json.loads(dl.value.path().read_text())
+  check('AF03 unsaved quota session remains exportable after cross-tab write',len(unsaved['sessions'])==1 and unsaved['sessions'][0]['id']=='af-unsaved-quota' and unsaved['sessions'][0]['seconds']==137)
+  qc.close()
   # New independent context: simultaneous UI transitions, held behind an actual Web Lock.
   lockctx=b.new_context(viewport={'width':1440,'height':900})
   lockctx.add_init_script("window.addEventListener('storage',e=>e.stopImmediatePropagation(),true)")
