@@ -142,3 +142,20 @@
 @media(max-width:850px){.atlas-exp-layout{grid-template-columns:1fr}}
 @media(max-width:600px){#focoAtlas .atlas-compass-grid,#focoAtlas .atlas-special-grid{grid-template-columns:1fr}#focoAtlas .atlas-art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-coursecards{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-event{grid-template-columns:38px minmax(0,1fr)}.atlas-event time{grid-column:2}}
 @media(max-width:360px){#focoAtlas .atlas-three,#focoAtlas .atlas-art-grid,.atlas-coursecards{grid-template-columns:1fr}}
+
+/* Single shared Progress navigation; native Overview and study records remain accessible. */
+#content .final-stat-tabs.atlas-unified-nav{padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--nq-surface-card)}
+#content .atlas-unified-nav .final-tabs{display:flex;flex-wrap:wrap;gap:7px}
+#content .atlas-unified-nav .final-tabs>button:not([hidden]),#content .atlas-unified-nav #atlasGlobalNav button{flex:1 1 125px;display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;font-size:var(--fs-body-sm);font-weight:500;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#content .atlas-unified-nav #atlasGlobalNav{display:contents}
+#content .atlas-unified-nav button[aria-pressed=true]{border-color:var(--brass);background:#241f16;color:var(--light)}
+#content .atlas-unified-nav button:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+#content .atlas-today-heading{display:block;padding:0 0 4px;border:0;margin:0}
+#content .atlas-today-main .daily-action>details{border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;margin:10px 0 0;background:transparent}
+#content .atlas-today-main .daily-action>details summary{min-height:44px;display:flex;align-items:center;color:var(--light)}
+#content .atlas-today-energy b{display:grid;gap:3px}.atlas-energy-title{font-size:var(--fs-h3);color:var(--paper)}
+.atlas-energy-options{margin:12px 0}.atlas-energy-options button{min-height:44px}
+#content .atlas-today-resume{padding:12px 16px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px}
+#content .atlas-today-resume summary{min-height:44px}
+@media(min-width:1001px){#content .atlas-today-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+@media(max-width:1000px){#content .atlas-today-grid{grid-template-columns:minmax(0,1fr)}#content .atlas-today-grid .ed-home-left,#content .atlas-today-grid .ed-home-right{display:contents}#content .atlas-today-main .ed-hero-grid{display:contents}#content .atlas-today-main .home-approved-left{order:0}#content .atlas-today-energy{order:1}#content .atlas-today-metrics{order:2}#content .atlas-today-queue{order:3}#rewardHome.atlas-today-journey{order:4}.atlas-today-mission{order:5}#content .atlas-today-resume{order:6}.atlas-today-adaptive,.atlas-today-grid .home-approved-folds{order:7}}

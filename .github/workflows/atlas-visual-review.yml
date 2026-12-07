@@ -105,3 +105,26 @@ jobs:
             sleep 1
           done
           FOCO_LIVE_URL=http://127.0.0.1:18766/ python tests/live.py
+
+  visual-fidelity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare production baseline and isolated visual candidate
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          git fetch --depth=1 origin 097066458f4f2b0757cc56ed329d5617f6f02ea7
+          mkdir -p "$RUNNER_TEMP/atlas-visual-base"
+          git archive 097066458f4f2b0757cc56ed329d5617f6f02ea7 | tar -x -C "$RUNNER_TEMP/atlas-visual-base"
+          ATLAS_VISUAL_BASE="$RUNNER_TEMP/atlas-visual-base" python tests/atlas_visual_fidelity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-visual-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: atlas-visual-captures/
+          if-no-files-found: error

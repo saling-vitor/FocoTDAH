@@ -52,7 +52,7 @@ function statsLayout(){
  const chart=overview.querySelector('.chart');if(chart){chart.setAttribute('aria-label','Tempo líquido registrado nos últimos sete dias');chart.setAttribute('role','group')}
  updateStats();
 }
-function updateStats(){for(const n of root().querySelectorAll('[data-final-panel]'))n.hidden=n.dataset.finalPanel!==statTab;const f=root().querySelector('.final-stats-filters');if(f)f.hidden=statTab==='journey';const totals=document.getElementById('foStudyTotals');if(totals)totals.hidden=statTab==='journey';for(const b of root().querySelectorAll('[data-final=stats-tab]'))b.setAttribute('aria-pressed',String(b.dataset.value===statTab))}
+function updateStats(){for(const n of root().querySelectorAll('[data-final-panel]'))n.hidden=n.dataset.finalPanel!==statTab;const f=root().querySelector('.final-stats-filters');if(f)f.hidden=statTab==='journey';const totals=document.getElementById('foStudyTotals');if(totals)totals.hidden=statTab==='journey';for(const b of root().querySelectorAll('[data-final=stats-tab]'))b.setAttribute('aria-pressed',String(b.dataset.value===statTab));window.FocoAtlas?.syncNav?.()}
 const settingGroups=[['study','Estudo','book','Meta padrão, pausas e revisões'],['interface','Interface','settings','Navegação e acessibilidade'],['rhythm','Ritmo e foco','brain','Duração inicial e sugestões opcionais'],['motivation','Motivação','chart','Jornada e recompensas'],['data','Dados e calendário','repeat','Conta, nuvem, backups e transferência'],['app','Aplicativo','download','Instalação e atualização']];
 function settingsLayout(){
  const r=root(),grid=r.querySelector(':scope>.grid'),sections=[...r.querySelectorAll(':scope>section')];if(!grid)return;
@@ -73,5 +73,5 @@ document.addEventListener('input',e=>{const t=e.target;switch(t.id){case 'finalR
 // Direct home CTA must open Journey, not the general statistics overview.
 document.addEventListener('click',e=>{if(e.target.closest('#rewardHome [data-nav=stats],.atlas-today-mission [data-nav=stats]'))statTab='journey'},true);
 window.addEventListener('resize',()=>{if(page==='more')updateTools()});
-window.FocoFinal={reset(){revTab='due';revQuery=errQuery=toolQuery=errSelected='';revCourse=errReason=errCourse='all';statTab='overview';settingTab='study'}};render();
+window.FocoFinal={showAtlas(){statTab='journey';updateStats()},reset(){revTab='due';revQuery=errQuery=toolQuery=errSelected='';revCourse=errReason=errCourse='all';statTab='overview';settingTab='study'}};render();
 })();

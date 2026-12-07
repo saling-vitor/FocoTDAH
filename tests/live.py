@@ -122,7 +122,7 @@ with sync_playwright() as p:
     page.locator('[data-final=stats-tab][data-value=journey]').click()
     page.locator('[data-atlas=enable]').click()
     assert page.evaluate("db.atlasV3.enabled&&validateBackup(db)&&Object.values(FocoAtlas.checks()).every(Boolean)")
-    assert page.locator('#focoAtlas .atlas-tabs button').count()==10
+    assert page.locator('#atlasGlobalNav button').count()==10
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("!!window.FocoAtlas&&db.atlasV3.enabled")
     assert page.evaluate("db.settings.goal===143&&FocoAtlas.catalog().xp===0")
