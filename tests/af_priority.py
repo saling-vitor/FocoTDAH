@@ -134,9 +134,9 @@ try:
   recovered=json.loads(dl.value.path().read_text())
   check('AF03 exported lost session retains exact ID and seconds',recovered['sessions'][0]['id']=='af-race-session' and recovered['sessions'][0]['seconds']==91 and len(recovered['sessions'])==1)
   # A journal quota failure must not publish the new session without protection.
-  rb.evaluate("""()=>{const set=Storage.prototype.setItem;window.afRestoreSet=()=>Storage.prototype.setItem=set;Storage.prototype.setItem=function(k,v){if(k.startsWith(AF_SESSION_RECOVERY))throw new DOMException('synthetic quota','QuotaExceededError');return set.call(this,k,v)};db.sessions.push({id:'af-quota-session',date:today(),created:Date.now(),seconds:60,course:'',topic:'',label:'Unsaved',manual:true});save()}""")
+  rb.evaluate("""()=>{const set=Storage.prototype.setItem;window.afRestoreSet=()=>{Storage.prototype.setItem=set;delete window.afRestoreSet;};Storage.prototype.setItem=function(k,v){if(k.startsWith(AF_SESSION_RECOVERY))throw new DOMException('synthetic quota','QuotaExceededError');return set.call(this,k,v)};db.sessions.push({id:'af-quota-session',date:today(),created:Date.now(),seconds:60,course:'',topic:'',label:'Unsaved',manual:true});save()}""")
   check('AF03 recovery quota failure blocks unprotected primary commit',rb.evaluate("!storageOK&&db.sessions.some(s=>s.id==='af-quota-session')&&JSON.parse(localStorage.getItem(KEY)).sessions.length===0"))
-  rb.evaluate("window.afRestoreSet()")
+  rb.evaluate("()=>{window.afRestoreSet()}")
   race.close()
   # New independent context: simultaneous UI transitions, held behind an actual Web Lock.
   lockctx=b.new_context(viewport={'width':1440,'height':900})
