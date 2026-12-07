@@ -118,7 +118,7 @@ try:
   # The first edit after adopting a remote revision must not be classified as stale.
   second.set_offline(True)
   pb.evaluate("db.notes.push({id:'after-restore',text:'After restore',date:today()});save()")
-  check('AF28 first edit after remote restore persists',pb.evaluate("db.notes.some(n=>n.id==='after-restore')&&JSON.parse(localStorage.getItem(KEY)).notes.some(n=>n.id==='after-restore')&&db.sessions[0].id==='device-A'"))
+  check('AF28 first edit after remote restore persists',pb.evaluate("db.notes.some(n=>n.id==='after-restore')&&JSON.parse(localStorage.getItem(KEY)).notes.some(n=>n.id==='after-restore')&&db.sessions[0].id==='device-A'") and pb.evaluate("Object.keys(localStorage).filter(k=>k.startsWith(AF_SESSION_RECOVERY)).some(k=>{const p=JSON.parse(localStorage.getItem(k));return validateBackup(p)&&p.sessions.some(s=>s.id==='device-A'&&s.seconds===90)})"))
   pb.reload(wait_until='domcontentloaded')
   pb.wait_for_function("typeof db!=='undefined'&&db.notes.some(n=>n.id==='after-restore')")
   check('AF28 first edit survives offline reload',pb.evaluate("db.sessions.length===1&&db.sessions[0].id==='device-A'&&validateBackup(db)"))

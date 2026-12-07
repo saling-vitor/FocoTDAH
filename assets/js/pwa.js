@@ -111,8 +111,11 @@ async function requestUpdate(){
   if(!storageOK||!valid(raw))throw Error('Não foi possível validar os dados. Exporte um backup antes de atualizar.');
   // Freeze this document during the handoff. Refuse any active timer or other FOCO window.
   applying=true;document.body.inert=true;status();
-  localStorage.setItem(KEY,raw);
+  const stored=localStorage.getItem(KEY);
+  if(stored!==afLastRaw||(stored!==raw&&!(stored===null&&raw===JSON.stringify(fresh()))))throw Error('Os dados locais mudaram ou ainda não foram gravados. Exporte e confira antes de atualizar.');
+  // The already-persisted state is not rewritten during an update.
   await queue(()=>snapshot(raw));
+  if(localStorage.getItem(KEY)!==stored)throw Error('Os dados locais mudaram durante a atualização. Confira novamente.');
   if(timerExists())throw Error('Uma sessão está aberta. Encerre antes de atualizar.');
   const worker=registration.waiting;if(!worker)throw Error('A atualização mudou de estado. Feche e reabra o app.');
   const reply=await new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(Error('Sem resposta da nova versão. Feche todas as janelas do FOCO e reabra.'))},8000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};worker.postMessage({type:'FOCO_APPLY_UPDATE'},[channel.port2])});
@@ -149,7 +152,7 @@ document.addEventListener('click',async e=>{
  if(db.timer||JSON.stringify(db)!==current||localStorage.getItem(KEY)!==stored)throw Error('Os dados mudaram durante a restauração. Confira novamente.');
  const next={...fresh(),...JSON.parse(row.raw),timer:null};if(!validateBackup(next))throw Error('Cópia incompatível.');
  // Write first, so a quota failure does not replace the in-memory records.
- localStorage.setItem(KEY,JSON.stringify(next));db=next;storageOK=true;focusCourse=focusTopic=focusTask=focusCycle='';courseFilter=weekCourse='all';save();go('home');toast('Cópia restaurada. Sessão antiga não retomada.')}
+ afReplaceLocal(next,stored);focusCourse=focusTopic=focusTask=focusCycle='';courseFilter=weekCourse='all';save();go('home');toast('Cópia restaurada. Sessão antiga não retomada.')}
  }
  }catch(err){toast('Não concluído: '+err.message);status()}finally{b.disabled=false;if(action==='update')updateControls()}
 });

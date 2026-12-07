@@ -73,7 +73,7 @@ try:
     check('cancel no mutation',dest.evaluate('db.sessions.length===0'))
     dest.once('dialog',lambda d:d.accept());dest.locator('[data-transfer=merge]').click()
     dest.wait_for_function('db.sessions.length===1')
-    check('merge preserves destination settings',dest.evaluate("db.settings.goal===111 && db.sessions[0].id==='s1' && db.tasks.length===0"))
+    check('merge preserves destination settings',dest.evaluate("db.settings.goal===111 && db.sessions[0].id==='s1' && db.tasks.length===0") and dest.evaluate("Object.keys(localStorage).filter(k=>k.startsWith(AF_SESSION_RECOVERY)).some(k=>{const p=JSON.parse(localStorage.getItem(k));return validateBackup(p)&&p.sessions.some(s=>s.id==='s1'&&s.seconds===300)})"))
     dest.wait_for_function("Array.from(document.querySelector('#pwaCopies').options).some(o=>o.value.endsWith(':transfer'))")
     check('pre-transfer backup',True)
     check('dedup merge',dest.evaluate("async ([raw,pw])=>FocoExchange.mergeSessions((await FocoExchange.unseal(raw,pw)).data).sameCount===1",[sealed,password]))

@@ -185,7 +185,7 @@ async function applyTransfer(kind){
  await window.focoPwa.beforeTransfer(initial);
  if(guard()!==initial||localStorage.getItem(KEY)!==stored)throw Error('Os dados mudaram durante a transferência. Confira novamente.');
  // Persist before replacing memory; a quota error leaves original data intact.
- localStorage.setItem(KEY,JSON.stringify(next));db=next;storageOK=true;
+ afReplaceLocal(next,stored);
  focusCourse=focusTopic=focusTask=focusCycle='';courseFilter=weekCourse='all';
  preview=null;save();go('settings');state('Transferência concluída. Dados anteriores disponíveis nas cópias locais.');
 }

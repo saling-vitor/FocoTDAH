@@ -41,6 +41,15 @@ function afSessionRecovery(raw,next){
  if(!validateBackup(copy))throw Error('invalid session recovery');
  localStorage.setItem(AF_SESSION_RECOVERY+id(),JSON.stringify(copy));
 }
+// Direct replacement paths must use the same pre-write recovery and stale-state checks.
+function afReplaceLocal(next,expectedRaw){
+ if(!validateBackup(next))throw Error('Dados de destino inválidos.');
+ if(localStorage.getItem(KEY)!==expectedRaw||afLastRaw!==expectedRaw)throw Error('Os dados locais mudaram. Confira novamente.');
+ const raw=JSON.stringify(next);
+ if(raw!==expectedRaw)afSessionRecovery(expectedRaw,next);
+ if(localStorage.getItem(KEY)!==expectedRaw)throw Error('Outra aba alterou os dados. Confira novamente.');
+ localStorage.setItem(KEY,raw);afLastRaw=raw;db=next;storageOK=true;
+}
 function afEraseSessionRecovery(){
  for(const key of Object.keys(localStorage))if(key.startsWith(AF_SESSION_RECOVERY))localStorage.removeItem(key);
 }
