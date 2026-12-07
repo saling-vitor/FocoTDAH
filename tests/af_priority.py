@@ -284,7 +284,7 @@ try:
   check('AF25 keyboard reaches medal status filter',ap.locator('#journeyFilter').evaluate('e=>e===document.activeElement'))
   # CSS zoom is a reflow stress proxy, not native browser zoom or a screen reader.
   ap.evaluate("document.documentElement.style.zoom='2'")
-  check('AF25 medal collection reflows at simulated 200 percent',ap.evaluate("()=>{const root=document.querySelector('.journey-collection'),r=root.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&[...root.children].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1})}"))
+  check('AF25 medal collection reflows at simulated 200 percent',ap.evaluate("()=>{const root=document.querySelector('.journey-collection'),r=root.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&[...root.children].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1})}") and ap.locator('#mobileNav [data-nav=stats]').evaluate("b=>{const s=b.querySelector('span'),r=document.createRange();r.selectNodeContents(s);const rects=[...r.getClientRects()],br=b.getBoundingClientRect();return s.textContent.trim()==='Progresso'&&rects.length===1&&rects[0].left>=br.left&&rects[0].right<=br.right&&br.height>=44}"))
   ap.screenshot(path=str(OUT/'medals_zoom200.png'),full_page=True)
   ac.close()
   page.evaluate("db=fresh()")
