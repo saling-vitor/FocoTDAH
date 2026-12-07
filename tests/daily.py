@@ -73,6 +73,7 @@ try:
     page.evaluate("db.timer.started=Date.now()-db.timer.target*1000;tick()")
     check('no automatic next study',page.evaluate("db.timer===null && db.sessions.length===2 && db.routine.breaks.length===1"))
     page.evaluate("db.daily21.cycle=true;db.cycle=[{id:'c1',title:'A',course:'',topic:'',minutes:1},{id:'c2',title:'B',course:'',topic:'',minutes:1}];db.daily21.finish='stop';save();go('home')")
+    check('FO01 cycle label matches effective duration','1 min' in page.locator('[data-daily=quick]').inner_text())
     page.locator('[data-daily=quick]').click()
     check('cycle attribution',page.evaluate("db.timer.cycle==='c1' && db.timer.target===60"))
     page.evaluate("db.timer.started=Date.now()-60000;tick();go('home')")

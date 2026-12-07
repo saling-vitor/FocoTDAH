@@ -85,7 +85,7 @@ try:
   check('FO19 optional routine never starts timer',page.evaluate('!db.timer'))
   page.evaluate("go('home')")
   check('FO14 no planner mutation on Hoje',page.locator('[data-act=generatePlan],[data-adaptive=plan]').count()==0)
-  page.locator('[data-ui-fold=home-plan] summary').click()
+  if not page.locator('[data-ui-fold=home-plan]').evaluate('e=>e.open'):page.locator('[data-ui-fold=home-plan] summary').click()
   page.locator('[data-fo-plan=manual]').click()
   check('FO14 native manual planner in Agenda',page.evaluate("page==='week'") and page.locator('#foManualPlan [data-act=generatePlan]').is_visible())
   page.locator('#available').fill('15');page.locator('#available').press('Tab')
