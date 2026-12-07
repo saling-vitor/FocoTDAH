@@ -138,6 +138,39 @@ try:
   check('AF03 recovery quota failure blocks unprotected primary commit',rb.evaluate("!storageOK&&db.sessions.some(s=>s.id==='af-quota-session')&&JSON.parse(localStorage.getItem(KEY)).sessions.length===0"))
   rb.evaluate("()=>{window.afRestoreSet()}")
   race.close()
+  # AF03: concurrent ordinary UI submissions without injected storage reads/writes.
+  # Delay storage notifications only, as in the already-approved timer scenarios.
+  generic=b.new_context(viewport={'width':1440,'height':900})
+  generic.add_init_script("window.addEventListener('storage',e=>e.stopImmediatePropagation(),true)")
+  ga=generic.new_page();gb=generic.new_page()
+  for tab in (ga,gb):
+   tab.on('pageerror',lambda e:errors.append(str(e)));tab.goto(f'http://127.0.0.1:{srv.server_port}/');tab.wait_for_function('!!navigator.serviceWorker.controller')
+  ga.evaluate("db=fresh();save()")
+  observed=[]
+  for round_no in range(3):
+   for tab in (ga,gb):tab.reload();tab.wait_for_function('typeof manualDialog==="function"')
+   expected={}
+   for idx,tab in enumerate((ga,gb)):
+    label=f'AF03 concorrente {round_no}-{idx}'
+    minutes=round_no*2+idx+1
+    expected[label]=minutes*60
+    tab.evaluate("manualDialog()")
+    tab.locator('#modalForm [name=minutes]').fill(str(minutes))
+    tab.locator('#modalForm [name=label]').fill(label)
+   deadline=ga.evaluate('Date.now()+800')
+   for tab in (ga,gb):
+    tab.evaluate("""deadline=>{window.afSubmitted=false;const form=document.querySelector('#modalForm');setTimeout(()=>{form.requestSubmit();window.afSubmitted=true},Math.max(0,deadline-Date.now()))}""",deadline)
+   for tab in (ga,gb):tab.wait_for_function('window.afSubmitted===true&&!document.querySelector("#dialog").open')
+   stored=ga.evaluate("""()=>{const primary=JSON.parse(localStorage.getItem(KEY)),copies=Object.keys(localStorage).filter(k=>k.startsWith(AF_SESSION_RECOVERY)||k.startsWith('meus-mapas-foco.history.recovery.')).map(k=>JSON.parse(localStorage.getItem(k)));return {valid:[primary,...copies].every(validateBackup),primary:primary.sessions,all:[primary,...copies].flatMap(p=>p.sessions)}}""")
+   assert stored['valid'],stored
+   for label,seconds in expected.items():
+    hits=[s for s in stored['all'] if s['label']==label]
+    assert hits and len({s['id'] for s in hits})==1 and all(s['seconds']==seconds for s in hits),(label,hits)
+   assert len({s['id'] for s in stored['primary']})==len(stored['primary']),stored
+   observed.append({'round':round_no,'expected':expected,'primary':[(s['id'],s['label'],s['seconds']) for s in stored['primary']],'recoverable':sorted({(s['id'],s['label'],s['seconds']) for s in stored['all']})})
+  check('AF03 three native concurrent manual submissions preserve all six sessions',len(observed)==3)
+  (OUT/'af03-native-concurrency.json').write_text(json.dumps(observed,ensure_ascii=False,indent=2))
+  generic.close()
   # New independent context: simultaneous UI transitions, held behind an actual Web Lock.
   lockctx=b.new_context(viewport={'width':1440,'height':900})
   lockctx.add_init_script("window.addEventListener('storage',e=>e.stopImmediatePropagation(),true)")
@@ -291,7 +324,30 @@ try:
   life.set_offline(True);lp.reload(wait_until='domcontentloaded')
   lp.wait_for_function('db.sessions.length===5000')
   check('AF29 large history survives offline reload',lp.evaluate("validateBackup(db)&&storageOK&&db.sessions.length===5000"))
+  # Export from the offline profile and restore the actual downloaded backup
+  # into a new empty browser profile, with a new service worker/cache.
+  lp.evaluate("go('settings')")
+  lp.locator('[data-final=setting-tab][data-value=data]').click()
+  with lp.expect_download() as dl:
+   lp.locator('[data-act=exportJSON]').click()
+  backup_bytes=dl.value.path().read_bytes()
+  backup=json.loads(backup_bytes)
+  assert len(backup['sessions'])==5000 and sum(s['seconds'] for s in backup['sessions'])==300000
   life.close()
+  restored=b.new_context(viewport={'width':390,'height':844})
+  rp=restored.new_page();rp.on('pageerror',lambda e:errors.append(str(e)))
+  rp.goto(url);rp.wait_for_function('!!navigator.serviceWorker.controller')
+  assert rp.evaluate("db.sessions.length===0&&db.timer===null")
+  rp.once('dialog',lambda d:d.accept())
+  rp.locator('#importFile').set_input_files({'name':'af29-backup.json','mimeType':'application/json','buffer':backup_bytes})
+  rp.wait_for_function('db.sessions.length===5000&&storageOK&&db.timer===null')
+  rp.reload();rp.wait_for_function('db.sessions.length===5000')
+  restored.set_offline(True);rp.reload(wait_until='domcontentloaded')
+  rp.wait_for_function('db.sessions.length===5000&&storageOK&&db.timer===null')
+  state=rp.evaluate("JSON.parse(localStorage.getItem(KEY))")
+  check('AF29 exported 5000 sessions restored exactly in fresh offline profile',state['sessions']==backup['sessions'] and state['settings']==backup['settings'] and state['timer'] is None and rp.evaluate("validateBackup(db)&&storageOK"))
+  (OUT/'af29-profile-recovery.json').write_text(json.dumps({'sessions':len(state['sessions']),'seconds':sum(s['seconds'] for s in state['sessions']),'first':state['sessions'][0]['id'],'last':state['sessions'][-1]['id'],'exact_sessions':state['sessions']==backup['sessions'],'offline':True},indent=2))
+  restored.close()
   # Accessibility tree and reflow tests use a separate synthetic context.
   ac=b.new_context(viewport={'width':640,'height':1000})
   ap=ac.new_page();ap.on('pageerror',lambda e:errors.append(str(e)));ap.goto(f'http://127.0.0.1:{srv.server_port}/')
