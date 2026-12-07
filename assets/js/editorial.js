@@ -80,11 +80,11 @@ function homeLayout(){
 }
 function navigation(){
  if(!document.body.classList.contains('ui-simple'))return;
- const nav=document.getElementById('nav'),pins=Array.isArray(db.ui?.pins)?db.ui.pins:['calendar','routine'];
- // Keep custom pins intact. Reviews and Progress are secondary desktop destinations.
- for(const k of ['reviews','stats'])if(!pins.includes(k)&&!nav.querySelector('[data-nav='+k+']')){const item=navs.find(n=>n[0]===k),b=document.createElement('button');b.dataset.nav=k;b.innerHTML=I(item[1])+'<span>'+item[2]+'</span>';nav.querySelector('[data-nav=more]')?.before(b)}
+ const nav=document.getElementById('nav'),customPins=Array.isArray(db.ui?.pins),pins=customPins?db.ui.pins:['stats','calendar'];
+ // AF13: mobile defaults include Progress; desktop retains Routine as an additional destination. Keep custom pins intact.
+ for(const k of (customPins?['reviews','stats']:['reviews','stats','routine']))if(!pins.includes(k)&&!nav.querySelector('[data-nav='+k+']')){const item=navs.find(n=>n[0]===k),b=document.createElement('button');b.dataset.nav=k;b.innerHTML=I(item[1])+'<span>'+item[2]+'</span>';nav.querySelector('[data-nav=more]')?.before(b)}
  for(const b of nav.querySelectorAll('[data-nav]')){const on=b.dataset.nav===page;if(on){b.classList.add('active');b.setAttribute('aria-current','page');b.removeAttribute('aria-label')}else if(b.dataset.nav==='more'&&nav.querySelector('[data-nav='+page+']')){b.classList.remove('active');b.removeAttribute('aria-current');b.removeAttribute('aria-label')}}
- const focus=nav.querySelector('[data-nav=focus]'),routine=nav.querySelector('[data-nav=routine]');if(focus&&routine)routine.before(focus);
+ const focus=nav.querySelector('[data-nav=focus]'),routine=nav.querySelector('[data-nav=routine]');if(customPins&&focus&&routine)routine.before(focus);
  const mn=document.getElementById('mobileNav'),f=mn.querySelector('[data-nav=focus]'),r=mn.querySelector('[data-nav=routine]');if(f&&r)r.before(f);
 }
 function discloseIcons(){for(const s of root().querySelectorAll('summary')){if(s.closest('#exchangeCalendar'))continue;if(!s.querySelector('.ed-chevron')){const span=document.createElement('span');span.className='ed-chevron';span.setAttribute('aria-hidden','true');span.innerHTML=I('editorial-down');s.append(span)}}}

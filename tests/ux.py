@@ -31,6 +31,11 @@ try:
    check('Agenda '+view+' title',page.locator('.pageheading h1').text_content()=='Agenda')
   page.evaluate("go('more')")
   check('default desktop More hides primary duplicates',page.locator('[data-final-tool]:visible').evaluate_all("a=>a.map(b=>b.dataset.nav).sort().join(',')==='courses,cycle,errors'"))
+  check('AF13 desktop retains Routine and Progress',page.locator('#nav [data-nav=routine]').is_visible() and page.locator('#nav [data-nav=stats]').is_visible())
+  page.set_viewport_size({'width':390,'height':844});page.evaluate("go('more')")
+  check('AF13 mobile default order',page.locator('#mobileNav [data-nav]').evaluate_all("a=>a.map(b=>b.dataset.nav).join(',')==='home,focus,stats,calendar,more'"))
+  check('AF13 mobile More exposes Routine but not primary duplicates',page.locator('[data-final-tool][data-nav=routine]').is_visible() and page.locator('[data-final-tool]:visible').evaluate_all("a=>a.every(b=>!document.querySelector('#mobileNav [data-nav='+b.dataset.nav+']'))"))
+  page.set_viewport_size({'width':1440,'height':900});page.evaluate("go('more')")
   page.locator('#finalToolSearch').fill('revisoes');check('explicit search can find secondary destination',page.locator('[data-final-tool]:visible').count()==1)
   page.locator('[data-final-tool]:visible').click();check('search opens real destination',page.evaluate("page==='reviews'"))
   for fixture in ['empty','populated']:
