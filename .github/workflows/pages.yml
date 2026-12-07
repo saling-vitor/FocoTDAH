@@ -66,6 +66,11 @@ jobs:
           git archive 986cadad19a6a25b9b78f6dfb7cd7536d5891f05 | tar -x -C "$RUNNER_TEMP/ag-baseline"
           AG_BASELINE="$RUNNER_TEMP/ag-baseline" python tests/graphic_audit.py
           python tests/focus_priority.py
+          git fetch --depth=1 origin d93ebf9d07d5772818575892437ba7343444a149
+          mkdir -p "$RUNNER_TEMP/af-baseline"
+          git archive d93ebf9d07d5772818575892437ba7343444a149 | tar -x -C "$RUNNER_TEMP/af-baseline"
+          AF_BASELINE="$RUNNER_TEMP/af-baseline" python tests/af_risk_baseline.py
+          python tests/af_priority.py
       - uses: actions/upload-artifact@v4
         with:
           name: rfc-visual-${{ github.run_id }}-${{ github.run_attempt }}
@@ -78,6 +83,7 @@ jobs:
             ux-captures/
             ag-captures/
             fo-captures/
+            af-captures/
           if-no-files-found: error
       - uses: actions/configure-pages@v5
       - run: |

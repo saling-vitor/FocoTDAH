@@ -371,3 +371,21 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 #content .fo-manual-plan{margin-top:12px}
 #content .fo-manual-plan>summary{cursor:pointer;min-height:44px;font-weight:600}
 #content .fo-manual-plan>div>.card{padding:12px 0 0;border:0;background:none;box-shadow:none}
+
+/* AF17/22/23: narrow layouts and natural date capitalization. */
+#content .ed-week-head h2{text-transform:none}
+#content .ed-week-head h2::first-letter{text-transform:uppercase}
+#content .af-partial{font-size:var(--fs-caption)}
+#content .af-recovery>summary{min-height:44px;cursor:pointer;font-weight:600}
+#content .af-recovery .task{flex-wrap:wrap}
+#content .af-recovery small{overflow-wrap:anywhere}
+@media(max-width:390px){
+ #content .pageheading{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+ #content .pageheading>.grow{min-width:0;width:100%}
+ #content .pageheading>button{justify-self:start;max-width:100%}
+ #content .ed-filters{grid-template-columns:minmax(0,1fr)!important}
+ #content .ed-filters>div{grid-column:1/-1;min-width:0}
+ #content .final-stats-filters{display:grid;grid-template-columns:minmax(0,1fr)}
+ #content .final-stats-filters>.field{min-width:0;width:100%}
+ #content .af-recovery .task>button{width:100%}
+}

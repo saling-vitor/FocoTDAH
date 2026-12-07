@@ -107,7 +107,7 @@ const old=render;render=function(){old();unifiedNavigation()};unifiedNavigation(
 function paintStudyTime(){
  if(page!=='home'&&page!=='focus')return;
  const saved=totalDay(today()),live=activeDay(today()),n=saved+live,g=effectiveGoal(),f=fmtMin(n);
- const detail='Salvo: '+fmtMin(saved)+(db.timer?.kind==='study'?(db.timer.running?' · Em andamento: ':' · Pausado: ')+secsFmt(live):'');
+ const detail='Salvo: '+fmtStudyTime(saved)+(db.timer?.kind==='study'?(db.timer.running?' · Em andamento: ':' · Pausado: ')+secsFmt(live):'');
  const home=document.querySelector('.home-approved .audit-time-value');
  if(home){const match=f.match(/^(\d+)h\s+(\d+)min$/);if(match&&home.dataset.foTime!==f){home.dataset.foTime=f;const small=document.createElement('small');small.textContent=match[2]+'min';home.replaceChildren(document.createTextNode(match[1].padStart(2,'0')+'h '),small)}
   const metric=home.closest('.ed-hero-metric'),bar=metric?.querySelector('.bar'),pct=Math.min(100,Math.round(n/(g*60)*100));
@@ -137,7 +137,7 @@ function focusPriorities(){
    const box=document.createElement('section');box.className='card fo-study-totals';box.id='foStudyTotals';
    const filter=courseFilter,now=today(),start=dateObj(now);start.setDate(start.getDate()-((start.getDay()+6)%7));const week=dayKey(start),month=now.slice(0,7)+'-01';
    const sumPeriod=(from)=>sessionsInPeriod(from,now,filter).reduce((n,s)=>n+s.seconds,0);
-   box.innerHTML='<h2>Tempo líquido registrado</h2><div class="fo-study-totals-grid">'+[['Hoje',totalDay(now,filter)],['Esta semana',sumPeriod(week)],['Este mês',sumPeriod(month)]].map(([label,n])=>'<div><span class="muted">'+label+'</span><strong class="mono gold">'+fmtMin(n)+'</strong></div>').join('')+'</div><p class="muted">Somente sessões salvas · '+esc(filter==='all'?'Todos os concursos':courseName(filter))+' · semana de segunda a domingo · mês civil.</p>';
+   box.innerHTML='<h2>Tempo líquido registrado</h2><div class="fo-study-totals-grid">'+[['Hoje',totalDay(now,filter)],['Esta semana',sumPeriod(week)],['Este mês',sumPeriod(month)]].map(([label,n])=>'<div><span class="muted">'+label+'</span><strong class="mono gold">'+fmtStudyTime(n)+'</strong></div>').join('')+'</div><p class="muted">Somente sessões salvas · '+esc(filter==='all'?'Todos os concursos':courseName(filter))+' · semana de segunda a domingo · mês civil.</p>';
    host.before(box);
   }
  }
@@ -157,7 +157,7 @@ const prior=render;render=function(){prior();focusPriorities()};focusPriorities(
   const box=document.createElement('div');box.className='fo-plan-shortcut';
   const p=document.createElement('p');p.className='muted';p.textContent=description;
   const b=document.createElement('button');b.type='button';b.className='ghost';b.dataset.foPlan=kind;
-  b.innerHTML=I('calendar')+' Abrir na Agenda';box.append(p,b);return box;
+  b.innerHTML=I('calendar')+(kind==='manual'?' Planejar manualmente na Agenda':' Ver plano sugerido na Agenda');box.append(p,b);return box;
  }
  function organize(){
   if(page==='home'){
@@ -185,4 +185,16 @@ const prior=render;render=function(){prior();focusPriorities()};focusPriorities(
   if(target){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
  });
  organize();
+})();
+
+
+/* AF26: local recovery exports; no automatic restoration or remote mutation. */
+(()=>{
+ const prefixes=['meus-mapas-foco.cloud.recovery.','meus-mapas-foco.history.recovery.'];
+ let opened=false;
+ function copies(){const result=[];try{for(const key of Object.keys(localStorage)){if(!prefixes.some(p=>key.startsWith(p)))continue;try{const raw=localStorage.getItem(key),value=JSON.parse(raw);if(validateBackup(value))result.push({key,raw,kind:key.startsWith(prefixes[0])?'Conflito de nuvem':'Alteração do histórico',count:value.sessions.length,seconds:value.sessions.reduce((n,s)=>n+s.seconds,0)})}catch{}}}catch{}return result}
+ function mount(){if(page!=='settings')return;const pane=document.querySelector('[data-setting-pane=data]');if(!pane)return;const records=copies(),card=document.createElement('details');card.className='card af-recovery';card.id='afRecovery';card.open=opened;card.innerHTML='<summary>Cópias de recuperação ('+records.length+')</summary><p class="muted">Exportações locais do navegador. Podem conter dados de uma conta anterior; confira o arquivo antes de importar. Nenhuma cópia é enviada ou restaurada automaticamente.</p>'+(records.length?records.map(x=>'<div class="task"><div class="grow"><strong>'+x.kind+'</strong><p class="muted">'+x.count+' sessões · '+fmtStudyTime(x.seconds)+'</p><small class="mono">'+esc(x.key.split('.').at(-1))+'</small></div><button type="button" data-af-export="'+esc(x.key)+'">'+I('download')+' Exportar JSON</button></div>').join(''):'<p class="muted">Nenhuma cópia válida encontrada neste navegador.</p>');pane.append(card);card.addEventListener('toggle',()=>{opened=card.open})}
+ const prior=render;render=function(){prior();mount()};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-af-export]');if(!b)return;const x=copies().find(x=>x.key===b.dataset.afExport);if(!x){toast('Cópia indisponível.');return}download('FOCO_RECUPERACAO_'+x.key.split('.').at(-1)+'.json',x.raw,'application/json')});
+ mount();
 })();

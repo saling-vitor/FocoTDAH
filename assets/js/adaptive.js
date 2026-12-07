@@ -8,8 +8,9 @@ const capFor={low:10,normal:25,high:50};
 const days28=d=>validDate(d)&&d>=plusDays(today(),-27)&&d<=today();
 function records(){
  const seen=new Set();
- return db.sessions.filter(s=>{if(!s||!validId(s)||seen.has(s.id)||!days28(s.date)||!Number.isFinite(s.seconds)||s.seconds<1||s.seconds>31536000)return false;seen.add(s.id);return true});
+ return db.sessions.filter(s=>{if(!s||!validId(s)||seen.has(s.id)||!Number.isFinite(s.seconds)||s.seconds<1||s.seconds>31536000||!sessionDayEntries(s).some(([date,n])=>days28(date)&&n>0))return false;seen.add(s.id);return true});
 }
+function recentSeconds(s){return sessionDayEntries(s).filter(([date])=>days28(date)).reduce((n,x)=>n+x[1],0)}
 function median(a){const b=a.slice().sort((x,y)=>x-y),i=Math.floor(b.length/2);return b.length%2?b[i]:(b[i-1]+b[i])/2}
 function durationAdvice(level=routineDay().energy,p=prefs()){
  const fallback=baseFor[level]||5,cap=capFor[level]||10;
@@ -35,7 +36,7 @@ function periodAdvice(p=prefs()){
 }
 function eligible(c){return !c||!!course(c)&&(!course(c).exam||course(c).exam>today())}
 function ranked(){
- const spent=new Map();for(const s of (prefs().history?records():[]))if(s.topic)spent.set(s.topic,(spent.get(s.topic)||0)+s.seconds/60);
+ const spent=new Map();for(const s of (prefs().history?records():[]))if(s.topic)spent.set(s.topic,(spent.get(s.topic)||0)+recentSeconds(s)/60);
  return rankTopics('all').filter(x=>eligible(x.t.course)).map(x=>({...x,recent:spent.get(x.t.id)||0,adapted:x.score-Math.min(20,(spent.get(x.t.id)||0)/15)})).sort((a,b)=>b.adapted-a.adapted||a.recent-b.recent||a.t.id.localeCompare(b.t.id));
 }
 function cycleChoice(){
@@ -43,7 +44,7 @@ function cycleChoice(){
  if(!all.length)return null;
  if(!p.cycle)return all[0];
  // Finish partially studied blocks before selecting a less recently studied one. Never reorder stored cycle.
- const spent=new Map();for(const s of (p.history?records():[]))if(s.cycle)spent.set(s.cycle,(spent.get(s.cycle)||0)+s.seconds);
+ const spent=new Map();for(const s of (p.history?records():[]))if(s.cycle)spent.set(s.cycle,(spent.get(s.cycle)||0)+recentSeconds(s));
  return all.slice().sort((a,b)=>Number(cycleSeconds(b)>0)-Number(cycleSeconds(a)>0)||(spent.get(a.id)||0)-(spent.get(b.id)||0)||db.cycle.indexOf(a)-db.cycle.indexOf(b))[0];
 }
 function candidates(){
