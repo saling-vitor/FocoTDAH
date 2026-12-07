@@ -28,7 +28,7 @@ try:
   check('update reference tile',page.locator('.sidebar .app-update-icon').evaluate("e=>e.getBoundingClientRect().width===28&&getComputedStyle(e).borderRadius==='8px'"))
   check('canonical Anton exact Git blob',blob(ROOT/'assets/fonts/anton-latin-400-normal.woff2')=='69d48b9af8be985ae9ac4808be7c70a2c833405a')
   check('canonical IBM medium exact Git blob',blob(ROOT/'assets/fonts/ibm-plex-mono-latin-500-normal.woff2')=='090f82f7ec7997047324e07650865305a099969a')
-  check('release visible',page.locator('[data-update-status]').inner_text()=='Você está na V2.7.3-r4')
+  check('release visible',page.locator('[data-update-status]').inner_text()=='Você está na V3.0 ATLAS')
   check('no duplicated hero texture',page.evaluate("getComputedStyle(document.querySelector('.hero'),'::after').display==='none'"))
   page.evaluate('demo()')
   for w,h in [(1440,900),(820,1180),(390,844)]:
