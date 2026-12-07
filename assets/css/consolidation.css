@@ -227,3 +227,104 @@ body{min-height:100vh;min-height:100dvh;background-attachment:fixed;background-r
 .ux-agenda-tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--brass) 18%,transparent);border-color:var(--brass);color:var(--brass)}
 .ux-session-secondary{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .ux-session-secondary button{flex:1 1 auto;min-height:44px}
+
+
+/* AG01–AG30 — shared visual contract, r4. Existing Nanquim identity, no new assets.
+   Geometry is stable between rest, hover, focus and selected states. */
+:root{
+ --ag-gap-xs:4px;--ag-gap-sm:8px;--ag-gap:12px;--ag-grid:16px;--ag-inset:16px;
+ --ag-control-radius:10px;--ag-card-radius:14px;--ag-target:44px;
+ --ag-readable-muted:#a29a8d;--ag-error:#e19483;--ag-control-edge:#665e51;
+ --ag-hover-edge:var(--nq-latao-escuro);
+ --ag-rail:1250px;
+}
+@media(max-width:760px){:root{--ag-grid:12px;--ag-inset:12px}}
+/* AG02–05, 19–20: a common rail and optical spacing; approved home split untouched. */
+#content{max-width:var(--ag-rail);--mm-ui-gap:var(--ag-gap);--mm-ui-small-gap:var(--ag-gap-sm)}
+#content .pageheading{margin-bottom:var(--ag-grid);gap:var(--ag-gap)}
+#content .pageheading .grow>h1{margin:4px 0 6px}
+#content .pageheading .grow>p{margin:0}
+#content :is(.final-split,.final-tools-grid,.final-settings,.ed-agenda,.ed-week-layout,.rfc-grid,.rfc-courses-grid){gap:var(--ag-grid)}
+#content :is(.final-filters,.ed-filters,.formgrid){row-gap:var(--ag-gap)}
+#content :is(.final-tool-group,.final-setting-nav,.ed-calendar-card,.ed-date-card,.ed-week-overview,.ed-week-detail,.ed-week-summary){min-width:0}
+#content .final-tools-grid{align-items:stretch}
+#content .final-tool-group{display:flex;flex-direction:column;gap:var(--ag-gap-xs)}
+#content .final-tool-group[hidden]{display:none!important}
+/* AG06–10: Archivo for labels, IBM Plex Mono for comparable data, Anton reserved for editorial cycle headline. */
+body:not(.ui-contrast){--muted:var(--ag-readable-muted)}
+#content .tiny:not(.gold),#content .weekday{color:var(--muted)}
+#content :is(.final-count strong,.metric .value,.routine-stat strong,.rfc-course-metrics strong,.ed-day-metrics strong,.ed-week-total){font-family:var(--nq-font-mono);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.02em}
+#content .final-count strong,#content .final-stat-section .metric .value{font-size:var(--fs-kpi)}
+#content .final-cycle-overview h2{font-family:var(--nq-font-display);font-weight:400;line-height:1.18}
+#content :is(.final-setting-nav,.final-tool-group) button strong{font-weight:650;line-height:1.3}
+#content :is(.final-setting-nav,.final-tool-group) button small{line-height:1.4}
+#content :is(.ed-legend,.final-state,.final-tool-group small,.final-setting-nav small){font-size:var(--fs-caption)}
+/* AG01, 11–15, 18: no missing bottom edge or radius change on the last row. */
+#content .final-tool-group button,
+#content .final-tool-group button:last-child,
+#content .final-setting-nav button{
+ border:1px solid transparent;border-radius:var(--ag-control-radius);
+ min-height:58px;align-items:center;gap:10px;
+}
+#content .final-tool-group button:not(:last-child):not(:hover):not(:focus-visible){border-bottom-color:var(--line)}
+#content :is(.final-tool-group,.final-setting-nav) button:hover:not(:disabled),
+#content :is(.final-tool-group,.final-setting-nav) button:focus-visible,
+#content .final-setting-nav button[aria-pressed=true]{
+ border:1px solid var(--ag-hover-edge);border-radius:var(--ag-control-radius);
+}
+#content .final-tool-group button:hover:not(:disabled){background:var(--control)}
+#content :is(.final-tool-group,.final-setting-nav) button>svg{align-self:center}
+#content :is(.final-tool-group,.final-setting-nav,.ed-calendar,.ed-week-strip,.final-error-list) button:focus-visible{outline:2px solid var(--light);outline-offset:-3px}
+#content :is(.final-tool-group,.final-setting-nav) button:active:not(:disabled){background:color-mix(in srgb,var(--brass) 15%,var(--control))}
+#content :is(.final-tabs,.final-stat-tabs,.journey-tabs,.ux-agenda-tabs){gap:var(--ag-gap-sm)}
+#content :is(.final-tabs,.final-stat-tabs,.journey-tabs,.ux-agenda-tabs) button{min-height:var(--ag-target);border-radius:var(--ag-control-radius)}
+#content :is(.final-tabs,.final-stat-tabs,.journey-tabs,.ux-agenda-tabs) button[aria-pressed=true]{border-color:var(--dark);background:color-mix(in srgb,var(--brass) 14%,var(--inset));color:var(--light)}
+#content .ux-agenda-tabs{margin:0 0 var(--ag-grid);width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#content .ux-agenda-tabs button{min-width:0}
+#content .field,dialog .field{gap:var(--ag-gap-sm)}
+#content .field label,dialog .field label{line-height:1.4;font-weight:500}
+/* AG16–17: readable text and visible field borders, without recoloring categories. */
+#content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),
+dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
+ border-color:var(--ag-control-edge);
+}
+#content :is(input,textarea)::placeholder,dialog :is(input,textarea)::placeholder{color:var(--ag-readable-muted);opacity:1}
+#content button.danger,dialog button.danger{color:var(--ag-error)}
+body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-muted)}
+/* AG21–24: preserve timer and artwork geometry, align surrounding metrics and cards. */
+#content .rfc-timer .ringinner{font-variant-numeric:tabular-nums}
+#content :is(.ed-day-metrics,.rfc-course-metrics){row-gap:var(--ag-gap)}
+#content .ed-week-tile{border-radius:var(--ag-control-radius)}
+#content .final-summary-grid{align-items:stretch}
+#content .journey-tabs{margin-bottom:var(--ag-gap)}
+#content .journey-medal{min-width:0;overflow-wrap:anywhere}
+#content .journey-medal .journey-art{object-fit:contain}
+/* AG25–26: stable modal edge and useful breathing room, without forcing equal content heights. */
+#dialog{border-radius:16px;max-width:min(680px,calc(100vw - 24px))}
+#dialog:has(#dailyCustomMinutes){max-width:min(520px,calc(100vw - 24px))}
+#dialog>.row.between{gap:var(--ag-gap);margin-bottom:var(--ag-grid)}
+#dialog>.row.between>h2{min-width:0;margin:0;line-height:1.25}
+#dialog #modalForm>.row:last-child{gap:var(--ag-gap-sm)}
+#content .empty:not(.home-approved-empty){line-height:1.5;padding:clamp(16px,2vw,24px)}
+#content .final-list>.empty,#content .ed-day-list>.empty{min-height:76px;display:grid;align-content:center}
+/* AG27–29: keep 44px interaction contract and avoid unnecessary truncation. */
+#content .final-tools-search{align-items:end}
+#content .final-tools-search #finalToolCount{font-size:var(--fs-body-sm)}
+#content .foco-cloud-heading{gap:var(--ag-gap)}
+#content .foco-cloud-actions{gap:var(--ag-gap-sm)}
+#content .foco-cloud-account{min-width:0}
+@media(max-width:700px){
+ #content .final-count strong{font-size:var(--fs-kpi-sm)}
+ #content .final-stat-section .metric .value{font-size:var(--fs-kpi-sm)}
+ #content .final-tools-search{align-items:stretch}
+ #content .final-tools-grid{align-items:start}
+ #content .final-setting-nav button{min-height:48px;gap:6px}
+ #dialog{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ #content :is(.final-tool-group,.final-setting-nav) button{transition:none}
+}
+@media(forced-colors:active){
+ #content :is(.final-tool-group,.final-setting-nav) button:hover,
+ #content :is(.final-tool-group,.final-setting-nav) button:focus-visible{border-color:Highlight}
+}

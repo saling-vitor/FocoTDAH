@@ -61,6 +61,10 @@ jobs:
           python tests/home_approved.py
           python tests/cloud.py
           python tests/ux.py
+          git fetch --depth=1 origin 986cadad19a6a25b9b78f6dfb7cd7536d5891f05
+          mkdir -p "$RUNNER_TEMP/ag-baseline"
+          git archive 986cadad19a6a25b9b78f6dfb7cd7536d5891f05 | tar -x -C "$RUNNER_TEMP/ag-baseline"
+          AG_BASELINE="$RUNNER_TEMP/ag-baseline" python tests/graphic_audit.py
       - uses: actions/upload-artifact@v4
         with:
           name: rfc-visual-${{ github.run_id }}-${{ github.run_attempt }}
@@ -71,6 +75,7 @@ jobs:
             shell-captures/
             home-approved-captures/
             ux-captures/
+            ag-captures/
           if-no-files-found: error
       - uses: actions/configure-pages@v5
       - run: |
