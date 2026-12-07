@@ -97,7 +97,7 @@ render=function(){const same=page===lastPage,active=document.activeElement,block
 };
 function detailFocus(id){if(innerWidth>700)return;const el=document.getElementById(id);el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.editorial;if(b.dataset.act==='selectDay'&&page==='calendar'&&e.detail>0){detailFocus('edDateTitle');return}if(!a)return;
- if(a==='agenda-week'){if(page!=='week')go('week')}else if(a==='agenda-month'||a==='agenda-list'){agendaView=a.split('-')[1];if(page==='week')go('calendar');else render()}else if(a==='calendar-back'){document.querySelector('#edCalendar .sel,#edCalendar [aria-pressed=true]')?.focus();document.getElementById('edCalendar')?.scrollIntoView({block:'start'})}
+ if(a==='agenda-week'){if(page!=='week'){weekStart=monday(selected);weekDay=selected;go('week')}}else if(a==='agenda-month'||a==='agenda-list'){agendaView=a.split('-')[1];if(page==='week'){if(validDate(weekDay)){selected=weekDay;month=dateObj(selected)}go('calendar')}else render()}else if(a==='calendar-back'){document.querySelector('#edCalendar .sel,#edCalendar [aria-pressed=true]')?.focus();document.getElementById('edCalendar')?.scrollIntoView({block:'start'})}
  else if(a==='week-day'){weekDay=b.dataset.date;render();if(e.detail>0)detailFocus('edWeekTitle')}else if(a==='week-back'){document.querySelector('.ed-week-tile.active')?.focus();document.querySelector('.ed-week-overview')?.scrollIntoView({block:'start'})}
  else if(a==='config'){configOpen=!configOpen;render()}else if(a==='select-all'||a==='select-none'){excluded=new Set(a==='select-none'?draft().flatMap(r=>r.blocks.map(b=>b.key)):[]);render()}
 });

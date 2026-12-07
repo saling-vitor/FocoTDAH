@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import os,json
+import os,json,csv
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'fo-captures';OUT.mkdir(exist_ok=True)
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)));Thread(target=srv.serve_forever,daemon=True).start()
 checks=[]
@@ -47,8 +47,15 @@ try:
   check('FO03 invalid sum rejected',page.evaluate("!validateBackup({...db,sessions:[{...db.sessions[0],daySeconds:[['2026-12-05',119]]}]})"))
   check('FO03 legacy backup retained',page.evaluate("validateBackup({...db,sessions:[{...db.sessions[0],daySeconds:undefined}]})"))
   check('FO26 day achievements keep session identity',page.evaluate("FocoRewards.progress().count===1&&FocoRewards.progress().days===2"))
+  page.evaluate("go('stats')")
+  with page.expect_download() as dl:
+   page.locator('[data-act=exportCSV]').click()
+  rows=list(csv.DictReader(dl.value.path().read_text(encoding='utf-8-sig').splitlines(),delimiter=';'))
+  check('FO29 CSV exact allocation',[(x['Data'],int(x['Segundos líquidos'])) for x in rows]==[('2026-12-05',60),('2026-12-06',60)] and page.evaluate('db.sessions.length===1'))
+  check('FO03 weekly plan uses allocated day',page.evaluate("buildWeek('2026-12-06',60,'normal',7,'all')[0].occupied>=1"))
   page.evaluate("db=fresh();save();go('settings')");page.locator('[data-final=setting-tab][data-value=app]').click()
   check('FO07 accurate cloud message',page.locator('#pwaPanel').inner_text().find('Conta e nuvem')>=0)
+  check('FO05 cloud limits explicit', 'não há fusão automática' in page.locator('#pwaPanel').inner_text())
   page.evaluate("go('home')")
   for w in [320,390,820,1024,1440]:
    page.set_viewport_size({'width':w,'height':900});page.screenshot(path=str(OUT/f'home_{w}.png'),full_page=True)
@@ -58,6 +65,25 @@ try:
     check(f'FO shell {w} content clear',page.evaluate("document.querySelector('.main').getBoundingClientRect().left>=document.getElementById('sidebar').getBoundingClientRect().right"))
    else:check(f'FO shell {w} mobile/tablet unchanged',page.locator('#sidebar').is_hidden() and page.locator('#mobileNav').is_visible() and page.locator('.main').evaluate('e=>getComputedStyle(e).marginLeft')=='0px')
    page.evaluate("go('focus')");page.screenshot(path=str(OUT/f'focus_{w}.png'),full_page=True);page.evaluate("go('home')")
+  page.set_viewport_size({'width':1440,'height':900})
+  page.evaluate("selected='2026-12-10';month=dateObj(selected);go('calendar')")
+  page.locator('[data-editorial=agenda-week]').click()
+  check('FO16 selected day preserved in week',page.locator('.ed-week-tile.active').get_attribute('data-date')=='2026-12-10')
+  page.locator('[data-editorial=week-day][data-date="2026-12-11"]').click()
+  page.locator('[data-editorial=agenda-list]').click()
+  check('FO16 selected day preserved in list',page.evaluate("selected==='2026-12-11'"))
+  page.locator('[data-editorial=agenda-month]').click()
+  check('FO16 selected day preserved in month',page.locator('.ed-calendar [data-act=selectDay][aria-pressed=true]').get_attribute('data-date')=='2026-12-11')
+  page.set_viewport_size({'width':820,'height':900});page.evaluate("go('more')")
+  check('FO20 tablet More uses visible navigation',page.locator('[data-final-tool]:visible').evaluate_all("a=>a.every(b=>!document.querySelector('#mobileNav [data-nav='+b.dataset.nav+']')&&b.dataset.nav!=='settings')"))
+  page.set_viewport_size({'width':1440,'height':900})
+  page.evaluate("go('home')")
+  page.locator('[data-home-approved=goal]').click()
+  page.locator('[data-ui-fold=home-routine] [data-act=dailyGoal][data-goal=minimum]').click()
+  check('FO13 shared daily goal',page.evaluate('effectiveGoal()===db.settings.minimum'))
+  page.evaluate("go('routine')")
+  check('FO19 optional routine never starts timer',page.evaluate('!db.timer'))
+  page.evaluate("go('home')")
   # Same-browser tabs share the stored timer; do not simulate unrelated accounts.
   page.set_viewport_size({'width':1440,'height':900})
   page.evaluate("db=fresh();save();go('home')")
@@ -78,8 +104,9 @@ try:
   page.screenshot(path=str(OUT/'progress_time.png'),full_page=True)
   page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();go('stats')")
   page.locator('[data-final=stats-tab][data-value=journey]').click();page.locator('[data-journey-tab=medals]').click()
+  page.locator('#journeyFilter').select_option('all')
   page.evaluate("Promise.all([...document.querySelectorAll('.journey-art')].map(x=>x.decode()))")
-  check('FO25 art decoded',page.locator('.journey-art').evaluate_all("a=>a.length>0&&a.every(x=>x.complete&&x.naturalWidth===1254)"))
+  check('FO25 art decoded',page.locator('.journey-art').evaluate_all("a=>a.length===24&&new Set(a.map(x=>x.getAttribute('src'))).size===5&&a.every(x=>x.complete&&x.naturalWidth===1254)"))
   page.screenshot(path=str(OUT/'medals_decoded.png'),full_page=True)
   check('FO30 no runtime errors',not errors)
   ctx.close();b.close()

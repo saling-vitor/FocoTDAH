@@ -361,3 +361,6 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 #content .fo-study-totals-grid strong{font-size:var(--fs-kpi-sm);font-variant-numeric:tabular-nums;overflow-wrap:normal}
 #content .fo-study-totals>p{margin:10px 0 0}
 @media(max-width:390px){#content .fo-study-totals-grid{grid-template-columns:1fr;gap:8px}#content .fo-study-totals-grid>div{display:flex;align-items:center;justify-content:space-between}}
+
+/* Compact desktop signature without wrapping. */
+@media(min-width:951px){#sidebar .brand-sub{font-size:10px;letter-spacing:.075em;white-space:nowrap}}
