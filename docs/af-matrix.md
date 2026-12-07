@@ -55,3 +55,11 @@ Gate: não integrar na main enquanto qualquer requisito essencial estiver aberto
 - AF13: captura real revelou quebra da última letra de Progresso em 320 px, sem overflow global. Correção restrita à barra mobile estreita e teste geométrico de linha única, texto normal e maior, a 320/390 px. Revalidar.
 - AF11/12/17/18/19/20/21/22/23/24: revisão visual amostral, não auditoria exaustiva de todos os estados. AF22 apresenta truncamento natural em select de concurso longo, nome completo disponível na ficha.
 - AF02 suspensão real do SO; AF03 exclusão mútua de gravações gerais e fallback sem Web Locks; AF25 leitor de tela/zoom; AF28 conta real e conflitos interdispositivo; AF29 desempenho/reinstalação; AF30 nova regressão e HTTPS: permanecem limites/controles abertos. Não integrar prematuramente.
+
+
+## Evidência do workflow 47739945759 — e0c719a
+- SUCCESS: 2.523/2.523 verificações numeradas, 22 suítes; PWA OK. AF 62/62, AG 899/899, FO 68/68, UX 101/101, Cloud Mock 28/28. Os quatro novos testes de geometria de Progresso em 320/390 px, texto normal/ampliado, passaram. Artefato 16024604676, SHA-256 informado pelo GitHub c456efda54f0ebb0b6a8721dba10d7135272761ea680af897bd45f58b7dc0dc6.
+- AF28: identificado risco de referência local desatualizada após restore da nuvem. Corrigida atualização de afLastRaw após gravação bem-sucedida; nenhum ajuste de banco, política, credenciais ou API Supabase. Testes da primeira edição, reload offline e preservação da cópia em perfil sintético independente acrescentados.
+- AF02: incluídos ensaios de fechamento/reabertura de aba com timer ativo, congelamento de página Chromium via CDP e encerramento único com aviso. Não equivalem à suspensão física do sistema operacional.
+- AF29: ensaio adicional com 5.000 sessões persistidas, recarga online/offline e invariantes de conteúdo; mantém comparação anterior de 20.000 sessões em memória e falha de quota. Não equivale a reinstalação física ou benchmark em todos os aparelhos.
+- Aprovação da nova candidata depende de CI. AF03 gravações gerais concorrentes e fallback; AF25 leitor de tela/zoom; AF28 validação real sem dados pessoais; AF29 reinstalação; AF30 HTTPS permanecem abertos. Main não integrada.

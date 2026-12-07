@@ -115,6 +115,15 @@ try:
   pb.wait_for_function("db.sessions[0]?.id==='device-A'")
   check('FO29 remote selection retains conflicting local session',pb.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('meus-mapas-foco.cloud.recovery.')).some(k=>JSON.parse(localStorage.getItem(k)).sessions.some(s=>s.id==='device-B'&&s.seconds===90))"))
   check('FO05 cloud retains exact day allocation',rows[-1]['payload']['sessions'][0]['daySeconds'][0][1]==90)
+  # The first edit after adopting a remote revision must not be classified as stale.
+  second.set_offline(True)
+  pb.evaluate("db.notes.push({id:'after-restore',text:'After restore',date:today()});save()")
+  check('AF28 first edit after remote restore persists',pb.evaluate("db.notes.some(n=>n.id==='after-restore')&&JSON.parse(localStorage.getItem(KEY)).notes.some(n=>n.id==='after-restore')&&db.sessions[0].id==='device-A'"))
+  pb.reload(wait_until='domcontentloaded')
+  pb.wait_for_function("typeof db!=='undefined'&&db.notes.some(n=>n.id==='after-restore')")
+  check('AF28 first edit survives offline reload',pb.evaluate("db.sessions.length===1&&db.sessions[0].id==='device-A'&&validateBackup(db)"))
+  check('AF28 displaced session recovery retained',pb.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('meus-mapas-foco.cloud.recovery.')).some(k=>JSON.parse(localStorage.getItem(k)).sessions.some(s=>s.id==='device-B'))"))
+
   for device,_ in profiles:device.close()
   check('no runtime errors',not errors)
   c.close();b.close()
