@@ -3,6 +3,8 @@ from playwright.sync_api import sync_playwright
 import sys, os, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 html=(ROOT/'index.html').read_text()
+for name in ('atlas-catalog','atlas-engine'):
+ html=html.replace(f'<script src="assets/js/{name}.js"></script>','<script>'+ (ROOT/f'assets/js/{name}.js').read_text()+'</script>')
 for name in ('app','interface'):
  html=html.replace(f'<link rel="stylesheet" href="assets/css/{name}.css">','<style>'+ (ROOT/f'assets/css/{name}.css').read_text()+'</style>').replace(f'<script src="assets/js/{name}.js"></script>','<script>'+ (ROOT/f'assets/js/{name}.js').read_text()+'</script>')
 checks=[]
@@ -13,7 +15,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':1440,'height':900})
  # Serve only the existing inlined smoke fixture at an isolated trustworthy origin.
- # All other requests remain blocked; only app/interface are loaded as before.
+ # All other requests remain blocked; only app/interface and their required Atlas validation dependencies are loaded.
  fixture_url='http://127.0.0.1:18765/__smoke__'
  context.route('**/*',lambda route:route.fulfill(status=200,content_type='text/html; charset=utf-8',body=html) if route.request.url==fixture_url else route.abort())
  page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
