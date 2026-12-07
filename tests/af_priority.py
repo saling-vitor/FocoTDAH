@@ -110,6 +110,34 @@ try:
   other.evaluate("save()")
   check('AF03 stale generic write preserves recovery',page.evaluate("JSON.parse(localStorage.getItem(KEY)).notes.some(n=>n.id==='first-note')&&Object.keys(localStorage).filter(k=>k.startsWith('meus-mapas-foco.history.recovery.')).some(k=>JSON.parse(localStorage.getItem(k)).notes.some(n=>n.id==='other-note'))"))
   other.close()
+  # AF03: deterministically inject the read/write interleaving on the real
+  # browser storage. The stale writer reads the previous snapshot once.
+  race=b.new_context(viewport={'width':1440,'height':900})
+  race.add_init_script("window.addEventListener('storage',e=>e.stopImmediatePropagation(),true)")
+  ra=race.new_page();rb=race.new_page()
+  for tab in (ra,rb):
+   tab.on('pageerror',lambda e:errors.append(str(e)));tab.goto(f'http://127.0.0.1:{srv.server_port}/');tab.wait_for_function('!!navigator.serviceWorker.controller')
+  ra.evaluate("db=fresh();save()")
+  rb.reload()
+  rb.evaluate("window.afRaceBase=localStorage.getItem(KEY)")
+  ra.evaluate("""()=>{db.sessions.push({id:'af-race-session',date:today(),created:Date.now(),seconds:91,course:'',topic:'',label:'Concurrent session',manual:true});save()}""")
+  check('AF03 new session has durable compact recovery before overwrite',ra.evaluate("Object.keys(localStorage).filter(k=>k.startsWith(AF_SESSION_RECOVERY)).some(k=>{const p=JSON.parse(localStorage.getItem(k));return validateBackup(p)&&p.sessions.length===1&&p.sessions[0].id==='af-race-session'&&p.sessions[0].seconds===91})"))
+  rb.evaluate("""()=>{const get=Storage.prototype.getItem;let once=true;Storage.prototype.getItem=function(k){if(k===KEY&&once){once=false;return window.afRaceBase}return get.call(this,k)};try{db.notes.push({id:'af-race-note',date:today(),text:'Concurrent note'});save()}finally{Storage.prototype.getItem=get}}""")
+  check('AF03 injected interleaving reproduces overwritten primary',rb.evaluate("JSON.parse(localStorage.getItem(KEY)).sessions.length===0&&JSON.parse(localStorage.getItem(KEY)).notes.some(n=>n.id==='af-race-note')"))
+  rb.reload()
+  rb.evaluate("go('settings')")
+  rb.locator('[data-final=setting-tab][data-value=data]').click()
+  rb.locator('#afRecovery summary').click()
+  check('AF03 overwritten session is visible in recovery after reload',rb.locator('#afRecovery [data-af-export^="meus-mapas-foco.session.recovery."]').count()==1 and rb.locator('#afRecovery').inner_text().find('cópia parcial')>=0)
+  with rb.expect_download() as dl:
+   rb.locator('#afRecovery [data-af-export^="meus-mapas-foco.session.recovery."]').click()
+  recovered=json.loads(dl.value.path().read_text())
+  check('AF03 exported lost session retains exact ID and seconds',recovered['sessions'][0]['id']=='af-race-session' and recovered['sessions'][0]['seconds']==91 and len(recovered['sessions'])==1)
+  # A journal quota failure must not publish the new session without protection.
+  rb.evaluate("""()=>{const set=Storage.prototype.setItem;window.afRestoreSet=()=>Storage.prototype.setItem=set;Storage.prototype.setItem=function(k,v){if(k.startsWith(AF_SESSION_RECOVERY))throw new DOMException('synthetic quota','QuotaExceededError');return set.call(this,k,v)};db.sessions.push({id:'af-quota-session',date:today(),created:Date.now(),seconds:60,course:'',topic:'',label:'Unsaved',manual:true});save()}""")
+  check('AF03 recovery quota failure blocks unprotected primary commit',rb.evaluate("!storageOK&&db.sessions.some(s=>s.id==='af-quota-session')&&JSON.parse(localStorage.getItem(KEY)).sessions.length===0"))
+  rb.evaluate("window.afRestoreSet()")
+  race.close()
   # New independent context: simultaneous UI transitions, held behind an actual Web Lock.
   lockctx=b.new_context(viewport={'width':1440,'height':900})
   lockctx.add_init_script("window.addEventListener('storage',e=>e.stopImmediatePropagation(),true)")
