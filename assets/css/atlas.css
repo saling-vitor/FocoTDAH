@@ -168,3 +168,7 @@
 #focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)) .atlas-item-text{grid-column:1}
 #focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)) .atlas-detail-action{grid-column:2}
 @media(max-width:420px){#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)){grid-template-columns:1fr}#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)) .atlas-detail-action{grid-column:1}}
+
+/* J04/J06/J15: legacy summary visibility and route geometry. */
+#rewardProgress.atlas-active > [hidden]{display:none!important}
+#focoAtlas .atlas-route:before{top:119px}

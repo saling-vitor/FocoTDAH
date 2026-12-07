@@ -59,6 +59,14 @@ try:
               check(f'H01 {kind} {w} independent cards',all(k in g for k in ['.atlas-today-grid','.home-approved-left','.ed-hero-metric','.atlas-today-energy','#rewardHome','.atlas-today-mission']))
               check(f'H06 {kind} {w} distinct mission and identity',pg.locator('#rewardHome .atlas-today-identity').count()==1 and pg.locator('.atlas-today-mission').count()==1 and pg.locator('#rewardHome .atlas-today-mission').count()==0)
               check(f'H07 {kind} {w} next art',pg.locator('#rewardHome .atlas-home-next img').count()>=1)
+              check(f'H02 {kind} {w} one native quick action',pg.locator('.atlas-today-main [data-daily=quick]').count()==1 and pg.locator('.atlas-today-main [data-daily=quick]').is_visible())
+              check(f'H03 {kind} {w} native energy choices',pg.locator('.atlas-today-energy [data-energy=low]').count()==1 and pg.locator('.atlas-today-energy [data-energy=normal]').count()==1 and pg.locator('.atlas-today-energy [data-energy=high]').count()==1)
+              check(f'H04 {kind} {w} three metric cells',pg.locator('.atlas-today-status > div').count()==3)
+              check(f'H05 {kind} {w} queue independent',pg.locator('.atlas-today-queue').is_visible())
+              check(f'H08 {kind} {w} mission navigation',pg.locator('.atlas-today-mission [data-atlas-home=missions]').count()>=1)
+              check(f'H09 {kind} {w} distinct journey/gallery links',pg.locator('#rewardHome [data-atlas-home=true]').count()==1 and pg.locator('#rewardHome [data-atlas-home=gallery]').count()==1)
+              check(f'H10 {kind} {w} complementary controls',pg.locator('.home-approved-folds [data-ui-fold=home-routine]').count()==1)
+              check(f'H11 {kind} {w} resume control',pg.locator('[data-ui-fold=home-next]').count()==1)
               if w>=1194:
                 cols=[float(x.replace('px','')) for x in g['.atlas-today-grid']['cols'].split()]
                 check(f'H01 {kind} {w} column ratio',len(cols)==2 and abs(cols[0]/cols[1]-1.45)<.03)
@@ -69,12 +77,27 @@ try:
           raw=pg.evaluate('JSON.stringify(db)')
           for tab in tabs:
             if stage=='before' and tab=='specials':continue
-            nav(pg,stage,tab);data=snap(pg,stage,kind,w,'atlas_'+tab)
+            nav(pg,stage,tab)
+            if stage=='after' and tab=='gallery':
+              pg.locator('[data-atlas=family][data-value=medals]').click()
+              pg.locator('[data-atlas=gallery-clear]').click()
+              pg.locator('#atlasGalleryMode').select_option('grid')
+            data=snap(pg,stage,kind,w,'atlas_'+tab)
             if stage=='after' and tab=='map':
               check(f'J04 {kind} {w} legacy summary hidden',pg.locator('#rewardProgress > .reward-level').is_hidden())
               check(f'J05 {kind} {w} 3 regions / 18 nodes',pg.locator('.atlas-route').count()==3 and pg.locator('.atlas-route-node').count()==18)
               check(f'J07 {kind} {w} one identity current',pg.locator('.atlas-route-node.atlas-current').count()==1)
               check(f'J08 {kind} {w} future states',pg.locator('.atlas-route-node.atlas-future').count()==18-pg.evaluate('FocoAtlas.catalog().identities.filter(x=>x.value>=x.target).length'))
+              check(f'J01 {kind} {w} title and preferences',pg.locator('.atlas-page-head [data-atlas=prefs]').is_visible())
+              check(f'J02 {kind} {w} hero',pg.locator('.atlas-map-hero').is_visible())
+              check(f'J06 {kind} {w} milestone circles',pg.locator('.atlas-route .atlas-dot').count()==18)
+              check(f'J09 {kind} {w} three region labels',pg.locator('.atlas-phase h3').all_text_contents()==['Expedição inicial','Territórios avançados','Horizontes do atlas'])
+              check(f'J10 {kind} {w} choose identity',pg.locator('[data-atlas=choose-identity]').is_visible())
+              check(f'J11 {kind} {w} missions action',pg.locator('.atlas-map-hero [data-value=missions]').is_visible())
+              check(f'J12 {kind} {w} XP separate from route',pg.locator('.atlas-map-hero [role=progressbar]').count()==1 and pg.locator('.atlas-next-territory [role=progressbar]').count()<=1)
+              check(f'J13 {kind} {w} showcase',pg.locator('#atlasPanel').get_by_text('Vitrine pessoal',exact=True).is_visible())
+              check(f'J14 {kind} {w} next specialization',pg.locator('[data-atlas=open-specs]').is_visible())
+              check(f'J16 {kind} {w} unified navigation',pg.locator('#atlasGlobalNav').count()==1 and pg.locator('#focoAtlas .atlas-tabs').count()==0)
               if w>=1440:
                 check(f'J03 {kind} {w} hero dimensions',abs(data['geometry']['.atlas-hero-art .atlas-art-button']['w']-185)<1 and abs(data['geometry']['.atlas-hero-art .atlas-art-button']['h']-210)<1)
                 check(f'J05 {kind} {w} six columns',len(data['geometry']['.atlas-route']['cols'].split())==6)
