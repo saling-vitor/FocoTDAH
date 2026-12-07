@@ -11,7 +11,7 @@ Ramo: `atlas-v3-review`. Não publicar nem mesclar sem homologação.
 - Nuvem mantém o protocolo original de snapshots; precisa de teste de regressão e homologação com ambiente controlado. Não usar conta real nos testes.
 - Os seis critérios de especializações originais seguem o aplicativo publicado, não os critérios experimentais divergentes do HTML.
 - Pausas: o registro nativo não possui ID de sessão associado. A métrica usa pareamento conservador de pausas concluídas e sessões no mesmo dia. Não afirma causalidade.
-- Artes originais em produção intactas; novos emblemas provisórios em SVG, não artes definitivas. Os 24 SVG individuais do HTML aprovado ainda precisam de importação verificável.
+- Artes originais em produção intactas; novos emblemas provisórios em SVG, não artes definitivas. Os 24 SVG individuais aprovados foram importados sem redesenho, com SHA-256 de referência em tests/atlas.py. Os 12 WebP de produção permanecem intactos.
 - A interface não cria sessões fictícias. Ações reais usam os módulos nativos.
 - O cache candidato contém os novos arquivos; o rótulo público de versão é mantido até homologação.
 - Workflow exclusivo de revisão: sem permissão de Pages, sem publicação, sem uso de credenciais reais.

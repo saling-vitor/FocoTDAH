@@ -36,7 +36,8 @@ function svg(x){
 }
 function art(x,force=false){
  if(!visual()&&!force)return '';
- if(x.legacy){if(x.family==='identities')return '<img class="atlas-art" src="assets/identidades/'+x.legacy[0]+'.webp" alt="" loading="lazy">';if(x.family==='specs')return '<img class="atlas-art" src="assets/especializacoes/'+x.legacy[0]+'.webp" alt="" loading="lazy">';const k={'Tempo':'tempo','Sessões':'sessoes','Dias distintos':'dias','Assuntos':'assuntos','Revisões':'revisoes'}[x.category];return '<span class="atlas-art atlas-original-medal"><img src="assets/medals/'+k+'.png" alt="" loading="lazy">'+I(x.legacy[5])+'<small>'+x.target+'</small></span>'}
+ if(x.legacy){if(x.family==='identities')return '<img class="atlas-art" src="assets/identidades/'+x.legacy[0]+'.webp" alt="" loading="lazy">';if(x.family==='specs')return '<img class="atlas-art" src="assets/especializacoes/'+x.legacy[0]+'.webp" alt="" loading="lazy">';return '<img class="atlas-art" src="assets/atlas-medals/'+x.id.split('-')[1].padStart(2,'0')+'.svg" alt="" loading="lazy">'}
+
  return '<img class="atlas-art" alt="" loading="lazy" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(x)).replace(/'/g,'%27')+'">';
 }
 const criterion=x=>x.description||num(x.target)+' '+(C.units[x.key]||'unidades');
