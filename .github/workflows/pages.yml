@@ -44,7 +44,9 @@ jobs:
           node --check assets/js/consolidation.js
           node --check assets/js/cloud.js
           node --check sw.js
+          python tests/atlas_integration_manifest.py
           python tests/atlas.py
+          python tests/atlas_integrated_art.py
           python tests/smoke.py
           python tests/pwa.py
           python tests/daily.py
@@ -89,6 +91,22 @@ jobs:
             fo-captures/
             af-captures/
           if-no-files-found: error
+      - name: Verify integrated visual fidelity before deployment
+        run: |
+          git fetch --depth=1 origin 097066458f4f2b0757cc56ed329d5617f6f02ea7
+          mkdir -p "$RUNNER_TEMP/atlas-visual-base"
+          git archive 097066458f4f2b0757cc56ed329d5617f6f02ea7 | tar -x -C "$RUNNER_TEMP/atlas-visual-base"
+          ATLAS_VISUAL_BASE="$RUNNER_TEMP/atlas-visual-base" python tests/atlas_visual_fidelity.py
+      - name: Verify integrated offline distribution before deployment
+        run: |
+          python -m http.server 18766 --bind 127.0.0.1 > "$RUNNER_TEMP/atlas-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:18766/index.html > /dev/null; then break; fi
+            sleep 1
+          done
+          FOCO_LIVE_URL=http://127.0.0.1:18766/ python tests/live.py
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site

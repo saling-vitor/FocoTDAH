@@ -1,0 +1,45 @@
+"""Real browser acceptance of the integrated assets; synthetic isolated profile only."""
+import os,json,hashlib,re
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+registry=json.loads(re.search(r'const FINAL_ART=Object.freeze\((\{.*?\})\);',(ROOT/'assets/js/atlas-ui.js').read_text()).group(1))
+assert len(registry)==114
+for v in registry.values():assert hashlib.sha256((ROOT/v['path']).read_bytes()).hexdigest()==v['sha256']
+srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+Thread(target=srv.serve_forever,daemon=True).start()
+checks=[]
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
+  ctx=browser.new_context(viewport={'width':1440,'height':900},accept_downloads=True)
+  ctx.route('https://**/*',lambda route:route.abort())
+  page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+  page.goto(f'http://127.0.0.1:{srv.server_port}/');page.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
+  page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();go('stats')")
+  page.locator('[data-final=stats-tab][data-value=journey]').click();page.locator('[data-atlas=enable]').click()
+  assert page.evaluate('validateBackup(db)&&FocoAtlas.catalog().xp===0')
+  original=page.evaluate('JSON.stringify(db)')
+  for offline in (False,True):
+   if offline:
+    ctx.set_offline(True);page.reload(wait_until='domcontentloaded');page.wait_for_function('!!window.FocoAtlas&&db.atlasV3.enabled');page.evaluate("go('stats')")
+   page.locator('#atlasGlobalNav [data-value=studio]').click()
+   seen=set()
+   for k,count in [('medals',72),('identities',12),('specs',18),('specials',12)]:
+    page.locator('#atlasStudioFamily').select_option(k)
+    while page.locator('#atlasPanel [data-atlas=studio-more]').count():page.locator('#atlasPanel [data-atlas=studio-more]').click()
+    imgs=page.locator('#atlasPanel .atlas-art-grid img');assert imgs.count()==count,(k,imgs.count())
+    actual=imgs.evaluate_all("async a=>{await Promise.all(a.map(i=>i.decode()));return a.map(i=>({p:i.getAttribute('src'),w:i.naturalWidth,h:i.naturalHeight}))}")
+    assert all(x['w']==620 and x['h']==1024 for x in actual)
+    seen.update(x['p'] for x in actual)
+    assert page.locator('#atlasPanel .atlas-art-grid a[download]').count()==count
+   assert seen=={v['path'] for v in registry.values()}
+   assert page.evaluate('JSON.stringify(db)')==original
+   checks.append(f'{len(seen)}/114 art renders decoded {"offline" if offline else "online"}')
+  assert not errors,errors
+  ctx.set_offline(False);browser.close()
+finally:srv.shutdown()
+print('; '.join(checks))

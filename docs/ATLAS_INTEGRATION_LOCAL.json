@@ -1,0 +1,1716 @@
+{
+  "base": "cd1f217b3eeeab7af0bc6df047c9705112222e20",
+  "status": "release candidate authorized by user; deployment gated by Pages checks; no remote deployment claimed",
+  "registry": {
+    "medal-25": {
+      "path": "assets/atlas-final/medal-25.webp",
+      "sha256": "84fb814fbdb509a79fb6edd53551a0e4b01acbb3731fc3230ae86487d1d9c782",
+      "master_sha256": "a92812c3bef56f4990a32653db6e72f6634c2c061e81fff190791116979d1abf",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-25 Primeiro quarto de hora.png",
+      "bytes": 303164
+    },
+    "medal-26": {
+      "path": "assets/atlas-final/medal-26.webp",
+      "sha256": "27a641695a4fefb852bfbc83032e462db2bcd895bb91ba01d3044a079e550ce3",
+      "master_sha256": "9005cb8f43687c6f24cdc76b8da5343b65eed476faa8c3705a632d993b1a070b",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-26 Três horas de percurso.png",
+      "bytes": 330112
+    },
+    "medal-27": {
+      "path": "assets/atlas-final/medal-27.webp",
+      "sha256": "a45dc97883fe9fc7102512f715a5294a806cdcc51034757522593634625db292",
+      "master_sha256": "ca0a84699db9d066be852763a45cf9a7052aa4b569a330470ee9c31bc5db5d39",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-27 Quinze horas.png",
+      "bytes": 305528
+    },
+    "medal-28": {
+      "path": "assets/atlas-final/medal-28.webp",
+      "sha256": "974f7a249357cd33ede94e941c4fb88cc1e51e42ddbae00501d9c8b662ad9efe",
+      "master_sha256": "a19a988348d7215241b7ca99b66bcc1e0375b0f76eb9087200d83e5ca0fed70d",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-28 Trinta horas.png",
+      "bytes": 313386
+    },
+    "medal-29": {
+      "path": "assets/atlas-final/medal-29.webp",
+      "sha256": "ffc5a37850d029aab92198598871be4f6b7bcf380d675a00e8f982ebab374fbe",
+      "master_sha256": "1084bb9d5a3013f8846da38788535e75dc577d34a96eaede18bd1bc415777d03",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-29 Duzentas horas.png",
+      "bytes": 309146
+    },
+    "medal-30": {
+      "path": "assets/atlas-final/medal-30.webp",
+      "sha256": "e41509732e625674d919573aac8101ce4463c8e1e2736723aa8b011893de8776",
+      "master_sha256": "52c978cba238e2bd9278318c58b52ed06ea534c2df6e722a4855c5ee11724e71",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-30 Quinhentas horas.png",
+      "bytes": 320230
+    },
+    "medal-31": {
+      "path": "assets/atlas-final/medal-31.webp",
+      "sha256": "2725ccebc1d7c6d715f791fe9469cb5464f1b13a8e4d93d4d5686f035ccdcc6f",
+      "master_sha256": "9938c8346d32e1e2fc6942fc4e8ac3a46f84dd2f9e6087c60d7d2a6a4ef07c8c",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-31 Cinco partidas.png",
+      "bytes": 313478
+    },
+    "medal-32": {
+      "path": "assets/atlas-final/medal-32.webp",
+      "sha256": "9724af641e4cc91cef6fab77260f9e43d1eec3d6a5ffdae61479781f1a75a92c",
+      "master_sha256": "a36b60938bf40ecebdc841d7818ef5043a8c8e35fc5d8a74f79a896fea2a8a9f",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-32 Quinze sessões.png",
+      "bytes": 302294
+    },
+    "medal-33": {
+      "path": "assets/atlas-final/medal-33.webp",
+      "sha256": "fc1b461c2130784345db317c12feb85054036524cab1f2da778138e465a2a20a",
+      "master_sha256": "ef9d43162e53aad2cf3cf505b8879714b39648920b8bbcddd82ad5333437957e",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-33 Setenta e cinco sessões.png",
+      "bytes": 309174
+    },
+    "medal-34": {
+      "path": "assets/atlas-final/medal-34.webp",
+      "sha256": "6c897509c414fdea8a858218b7b63869adca234e72a371f2132164371402e4c9",
+      "master_sha256": "289192eef1b71ff1bfdd61e76a6a9ddb4ad680bcfbbd921301e2bde49d63e105",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-34 Cento e cinquenta sessões.png",
+      "bytes": 303248
+    },
+    "medal-35": {
+      "path": "assets/atlas-final/medal-35.webp",
+      "sha256": "d28c840e50eba0965551ab25d052e417766998a5bf59c1e01e68929217442e19",
+      "master_sha256": "da88fcb367436102043509b1358ef5751f90b53d933795331811abd3c5a3e3b9",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-35 Duzentas e cinquenta sessões.png",
+      "bytes": 293322
+    },
+    "medal-36": {
+      "path": "assets/atlas-final/medal-36.webp",
+      "sha256": "0b89df801d393e35e09ffb3dde1907a23619ac7f94b98f5769accba5db92a18f",
+      "master_sha256": "dafb409e2e007aa9aa2d3c8af66bab47ebf9cf033319405e286be49fc3192c26",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-36 Quinhentas sessões.png",
+      "bytes": 303578
+    },
+    "medal-37": {
+      "path": "assets/atlas-final/medal-37.webp",
+      "sha256": "84f69f39ef7ce051fffcafc103910a3200704bca3da694402b81affce30271f0",
+      "master_sha256": "f8e89c4d93470b8e9e73afe7d7e5799aa4f54b011bd0e4c53db168f6caaa1989",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-37 Cinco dias de presença.png",
+      "bytes": 303436
+    },
+    "medal-38": {
+      "path": "assets/atlas-final/medal-38.webp",
+      "sha256": "8b89ab037c5b91c3e5f552878dc11277914290f41c1b050bb02a3a7bebfe09ec",
+      "master_sha256": "21ad70f01045a2837b27214f0c0df823f786101b3a0930597287cb7e05869156",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-38 Dez dias de estudo.png",
+      "bytes": 324760
+    },
+    "medal-39": {
+      "path": "assets/atlas-final/medal-39.webp",
+      "sha256": "69eaf3de0fda10692b07abd573b44a5bd7ef385876f87f7c2a24dba3b1463b57",
+      "master_sha256": "9e34bb9a7d6341cbc9139b9b461434c21a274fa9f938cba418e226598c634c32",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-39 Quarenta e cinco dias.png",
+      "bytes": 319456
+    },
+    "medal-40": {
+      "path": "assets/atlas-final/medal-40.webp",
+      "sha256": "48d3c1dd5d7543f20d57465adec128b52298ae8be817e940f53cc58d58dd1133",
+      "master_sha256": "ef79b1b2c552973be0ac933469968fd19bbfc25ec854ef95e0dd6d6f3c478eb1",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-40 Noventa dias de percurso.png",
+      "bytes": 331054
+    },
+    "medal-41": {
+      "path": "assets/atlas-final/medal-41.webp",
+      "sha256": "da0f0653ef5a49f1d816d010b56fef8de5c131eedf30d77e434c8edd63ebbe84",
+      "master_sha256": "8f4794074e71286dd63e46f11e7d7df7eec7c6c11cfd4efcdc3c1192105d8b69",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-41 Cento e oitenta dias.png",
+      "bytes": 326680
+    },
+    "medal-42": {
+      "path": "assets/atlas-final/medal-42.webp",
+      "sha256": "975fc0cb35164d2c0ee7531bcf5c2766ff626d21892a9b895ca43aef153cfa9a",
+      "master_sha256": "0d2f310451bf05f268a21e652b2621ce2724647f11fafd0ac5077705f1bd92d4",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-42 Um ano de dias estudados.png",
+      "bytes": 311756
+    },
+    "medal-43": {
+      "path": "assets/atlas-final/medal-43.webp",
+      "sha256": "e1fc62f63fbc486e39fa1219135d7a1b6f9e7ef8a5074c8a10389f37a70d9dab",
+      "master_sha256": "ba99222d7b0dcaf32bf88806f8b8f33f8475a5327b4f40eedada03ae7cd96d61",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-43 Três territórios.png",
+      "bytes": 330178
+    },
+    "medal-44": {
+      "path": "assets/atlas-final/medal-44.webp",
+      "sha256": "d4ba179c66b361e992349db7aab541aa6a08c174dcae86ca0235c2ed6e55dea8",
+      "master_sha256": "403616fae70d3f848f143259659d5a95b5cd93d13b53e9b0ede6e1b35fd304c9",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-44 Atlas de quinze assuntos.png",
+      "bytes": 330806
+    },
+    "medal-45": {
+      "path": "assets/atlas-final/medal-45.webp",
+      "sha256": "b1b146d7eaed266dd755a097d89ed2eaa71682ab903c5e65b5bd9a32e2d09779",
+      "master_sha256": "ec092a42210592533430e96a9ac9590a95c2cca01aa3f8c8d31fe68f55d369b8",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-45 Vinte territórios.png",
+      "bytes": 332796
+    },
+    "medal-46": {
+      "path": "assets/atlas-final/medal-46.webp",
+      "sha256": "091ae1cf0480ba6adcf31576d6880eabab09d9cf0c840395601af691a5ce2d95",
+      "master_sha256": "53c28609108d06cbc1fdc4e9bebab84ad362639859f2c7b7e7b657ac0743f387",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-46 Trinta territórios.png",
+      "bytes": 336960
+    },
+    "medal-47": {
+      "path": "assets/atlas-final/medal-47.webp",
+      "sha256": "377ad90adbf260b9181e2b7b37e42eb9a74db7b5e50f972f1af0c7bb63da61a1",
+      "master_sha256": "a77c00150e60bcf1f7158dd79f9544a731f811820e87511f56af9b5f836e8e7c",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-47 Cinquenta territórios.png",
+      "bytes": 336050
+    },
+    "medal-48": {
+      "path": "assets/atlas-final/medal-48.webp",
+      "sha256": "e5c89993186d1126b202c2411443c81ca342352fc92fb04355b0a1139596eba0",
+      "master_sha256": "fcdf3ce82219d981cce4b80b87f82f1834588f876fb6528c67e78b4b70d36907",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-48 Cem territórios.png",
+      "bytes": 354986
+    },
+    "medal-49": {
+      "path": "assets/atlas-final/medal-49.webp",
+      "sha256": "611f0f651064fece7a85f468012887702df532a6747be674efc9ed20b281d4f1",
+      "master_sha256": "a085d52840f72e0673f4dd6ca8107ad8e2e005f3b69a8d025861a266a1d7300e",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-49 Primeira revisão.png",
+      "bytes": 306262
+    },
+    "medal-50": {
+      "path": "assets/atlas-final/medal-50.webp",
+      "sha256": "9a1ae6272886d42b9be33cd0fc94e5c0e584907778e3089af8e342998c52dc23",
+      "master_sha256": "d6a405be22e88155b9ca107e8189bbff94711dc9961e7a6ad09d0db85d9cabf9",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-50 Cinco revisitas.png",
+      "bytes": 313480
+    },
+    "medal-51": {
+      "path": "assets/atlas-final/medal-51.webp",
+      "sha256": "edeb47875424d396221d1a62a130d0f142ab7c497d352f0b03b78f25660effe1",
+      "master_sha256": "3e03c114bac38a602d25435f29ff5bf47273c897026f877dc9a7174803ad8065",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-51 Quinze revisões.png",
+      "bytes": 319124
+    },
+    "medal-52": {
+      "path": "assets/atlas-final/medal-52.webp",
+      "sha256": "74f73aacb898f98087e30e566f043f6d1668eab5cbd6e3d9f8e4ba3d7ffefae9",
+      "master_sha256": "993f2d987a32fa2bd0ab6a2ca2293242a4b3014c2ea68fc0ade0ec616b8bccb8",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-52 Vinte e cinco revisões.png",
+      "bytes": 307106
+    },
+    "medal-53": {
+      "path": "assets/atlas-final/medal-53.webp",
+      "sha256": "0e22c9f4f1f6cfe1e1a7a299f30dee77b2a822e5f8f5a48b7364a45a17220acb",
+      "master_sha256": "63ee6837e32e5066898b3ba3e3f857a3f1aab353e9967b5e1ebf4635c414290d",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-53 Cinquenta revisões.png",
+      "bytes": 322480
+    },
+    "medal-54": {
+      "path": "assets/atlas-final/medal-54.webp",
+      "sha256": "197012f07b414720ab0371969e257f4b28c2dbebb836d79ef2d19588fd58ded7",
+      "master_sha256": "be73849f745296f16cbc52e8932b955d005b0e98bbe81ea2847fd0900e88fa94",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-54 Cem revisões.png",
+      "bytes": 337034
+    },
+    "medal-55": {
+      "path": "assets/atlas-final/medal-55.webp",
+      "sha256": "bc729a9e0059d09dd441d78f7162d7159fe554b11c6bd9638799c88f7ab44c1d",
+      "master_sha256": "cecdad85994e9b1d91c0dcf3708c9e9d922bfbb4a6afcf88bbc808e9f8ab8459",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-55 Pequenos começos.png",
+      "bytes": 302936
+    },
+    "medal-56": {
+      "path": "assets/atlas-final/medal-56.webp",
+      "sha256": "d471a41b082e8401e42bc9b48907171bc7dfd41c00a35c2819ca140ad9fa0d22",
+      "master_sha256": "7557d41a45ca1254ab36514fbe71d2c2bc9da78c7eb5afb859e292910dbb90a2",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-56 Dez começos possíveis.png",
+      "bytes": 308846
+    },
+    "medal-57": {
+      "path": "assets/atlas-final/medal-57.webp",
+      "sha256": "bbaf4bb75482aeaf522542c32e59503e0eca71b25bec4cb2088382d99800ecbb",
+      "master_sha256": "e23b355a4ced799a5c10baac11c82c460531dea1bc04f17d27f4577205c6b350",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-57 Vinte e cinco começos.png",
+      "bytes": 305768
+    },
+    "medal-58": {
+      "path": "assets/atlas-final/medal-58.webp",
+      "sha256": "44322f77960c5ebb95f20499b108504798b47d9c1b1b8a4aefb10b8368e432cd",
+      "master_sha256": "c018e43bb9b916ff115d700927f1982c07e6f0c6f9901dd9c2eb34971aa03880",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-58 Cinco blocos atentos.png",
+      "bytes": 316096
+    },
+    "medal-59": {
+      "path": "assets/atlas-final/medal-59.webp",
+      "sha256": "0abac454ca801834580eaec3186438a432e6ff83601a5dd58468ef2fb733defd",
+      "master_sha256": "1e0f571b98bb8a3fb8f68394c4fca48becca2c39cc61edd5830ae95ef6c54023",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-59 Vinte blocos atentos.png",
+      "bytes": 325494
+    },
+    "medal-60": {
+      "path": "assets/atlas-final/medal-60.webp",
+      "sha256": "47e362ff9a2d769016646116e05c109064271187b1b4f34ef755996299bc46ee",
+      "master_sha256": "19b2f5cd97e3193647143aa8eea4c3bd8f2466dfdd651cc83a0e9bbfc0d748b6",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-60 Concentração cultivada.png",
+      "bytes": 310354
+    },
+    "medal-61": {
+      "path": "assets/atlas-final/medal-61.webp",
+      "sha256": "5d75b939fe58d30dcc69c14a64a71103212ccbcf914df221dcc978e25f13fbd6",
+      "master_sha256": "b1363b3fcbd430c48183b4da3ba82dd285ebc7f8c0e565e46485e14881b6765f",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-61 Estudo com destino.png",
+      "bytes": 303020
+    },
+    "medal-62": {
+      "path": "assets/atlas-final/medal-62.webp",
+      "sha256": "17eb3207c7e4c543e66f3a896d5da13ee2253fda5935857a0183d79de8773c85",
+      "master_sha256": "9b1d95726caaca62fe0ff856d8082ce9ffeae0338fabd1d028b8551b80dd84fe",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-62 Dez sessões direcionadas.png",
+      "bytes": 315966
+    },
+    "medal-63": {
+      "path": "assets/atlas-final/medal-63.webp",
+      "sha256": "15d6801d6ea6f07def732c64f457afc4a3bb8ad568d0473556db9ae71b15cb53",
+      "master_sha256": "1974c0df724bab7a2ffb446becb628f1fd733246d74d4ad2a80928753a1d5f01",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-63 Duas horas com propósito.png",
+      "bytes": 300100
+    },
+    "medal-64": {
+      "path": "assets/atlas-final/medal-64.webp",
+      "sha256": "c91974a19656a083dcd4e7a446d210bbaf44e82e3dff86a0e440b373893a45bf",
+      "master_sha256": "02c69ff8a932ca603aace720fde0ff63e59c3b7c0a9d6924e2eb0468ab5b758d",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-64 Dez horas direcionadas.png",
+      "bytes": 322404
+    },
+    "medal-65": {
+      "path": "assets/atlas-final/medal-65.webp",
+      "sha256": "4bda67d8199d7b8afeda800f137adeb5823c64d174b78f51c19a7a6618a3ec5e",
+      "master_sha256": "965c0f9880d35d2e73ae717741c28954069e09e8b209ca23008fc024270d94a3",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-65 Cinco assuntos conferidos.png",
+      "bytes": 299540
+    },
+    "medal-66": {
+      "path": "assets/atlas-final/medal-66.webp",
+      "sha256": "698fdc260d313d2100894bf3dae3e8ad89f3a66c9b64ed37bbb1c1e4be8f6ebc",
+      "master_sha256": "d3977f27bb9c7e3784a07c24a19ece0b3b8c315846a8a7ea2e0e5d2450e783d6",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-66 Vinte assuntos conferidos.png",
+      "bytes": 325594
+    },
+    "medal-67": {
+      "path": "assets/atlas-final/medal-67.webp",
+      "sha256": "ac74ebeb4a6f3255a0c23caefb995e2f11d38c3c9f04318fb619f16591b97ec5",
+      "master_sha256": "78fdea695ea0de4ee7df278b205645fb2aedf6d34378f9309e5d0b865f9a9741",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-67 Primeira dificuldade mapeada.png",
+      "bytes": 306678
+    },
+    "medal-68": {
+      "path": "assets/atlas-final/medal-68.webp",
+      "sha256": "ffd8d19ff904b3c60af88f36f83636d063ae6ac69bc26f58bc6806c12a72b6f5",
+      "master_sha256": "21f9ce9c57e35aef676856e04555c9bd4d52b9d874d2e6cf1ae65a4e90824d96",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-68 Mapa de cinco dificuldades.png",
+      "bytes": 308786
+    },
+    "medal-69": {
+      "path": "assets/atlas-final/medal-69.webp",
+      "sha256": "1f808c849f7148d939a926ae29b83433214a40810abd702123d8494fc63c7227",
+      "master_sha256": "8e970d19267ae093e9a4d69e3b9b02f92b9ba59ec60db7c931829af8bdae80f1",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-69 Três erros para revisar.png",
+      "bytes": 326496
+    },
+    "medal-70": {
+      "path": "assets/atlas-final/medal-70.webp",
+      "sha256": "27fcfb53e3e77eb009690edf82975d693da15b4b9bb0231fd20d67518fc1759d",
+      "master_sha256": "87dfbe436ab011219e8ae45d1f875a0f2e3b7191b7f369928754aa260093bd9c",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-70 Primeiro erro recuperado.png",
+      "bytes": 300756
+    },
+    "medal-71": {
+      "path": "assets/atlas-final/medal-71.webp",
+      "sha256": "6a282d1fb1a6ad292b278892562ffb0f6348f7cd35b1f5816a16ba21f855b357",
+      "master_sha256": "39bc8ccae0fcdf3459faea40bacd952845dd17dc5a4de67f88ee3466ba87e8bb",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-71 Cinco obstáculos superados.png",
+      "bytes": 311880
+    },
+    "medal-72": {
+      "path": "assets/atlas-final/medal-72.webp",
+      "sha256": "1605e79657609eeeba25f80c467920688b66390691aef63805684ff9c0e1545f",
+      "master_sha256": "23d6464da27575342f29b1ebbdd13ec1f667d56e55ac49f5834cd613bf7ad4e7",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-72 Vinte obstáculos superados.png",
+      "bytes": 306460
+    },
+    "medal-73": {
+      "path": "assets/atlas-final/medal-73.webp",
+      "sha256": "67e9345888e729742f164a69aeceb8b5fbe5214ef4b1a959845d24f2996cdeb9",
+      "master_sha256": "7596de5baea25a1a5c19a2eff61eb03cbd927c7e5152ccb5092e3148bfbe8c9f",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-73 Primeiro plano.png",
+      "bytes": 289644
+    },
+    "medal-74": {
+      "path": "assets/atlas-final/medal-74.webp",
+      "sha256": "12fadb93ae610f375d6bacc9842330ee1eeec72e254059fc09a62037a95dc8cd",
+      "master_sha256": "a195a652aa61e251c497c06687501d38aab9704a88facc1406a9c09151cc11dd",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-74 Dez atividades planejadas.png",
+      "bytes": 306968
+    },
+    "medal-75": {
+      "path": "assets/atlas-final/medal-75.webp",
+      "sha256": "fc0937007f03092ab9076cd3d10ff3dc98901a1726be05e28b973b1022226a92",
+      "master_sha256": "b5d1f9af83342dab9d846240e7497d9fef3b93d31658f171337902492b824d90",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-75 Plano em ação.png",
+      "bytes": 305526
+    },
+    "medal-76": {
+      "path": "assets/atlas-final/medal-76.webp",
+      "sha256": "64c2519fa3cfa5bc7eb718666a1cd14f94c97d1fc309c1c7cd1b8ba8f599fc2f",
+      "master_sha256": "70256ad06536449a3b678bbdfdb51ab0e3e48eb527603f9859d9242dc8ce4150",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-76 Cinco planos cumpridos.png",
+      "bytes": 317836
+    },
+    "medal-77": {
+      "path": "assets/atlas-final/medal-77.webp",
+      "sha256": "befdfdc3d5fe9106f9474f95b26db54ec5d809ebd0d1abfad52fd82adaeecc3a",
+      "master_sha256": "4e6f0c0349356d77facdad54c2bb7ca8f6b3dcd8133517ce498621fd6f211783",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-77 Vinte planos cumpridos.png",
+      "bytes": 294208
+    },
+    "medal-78": {
+      "path": "assets/atlas-final/medal-78.webp",
+      "sha256": "734e52fb5da1cceaf6f231577eb90f2c8d0663f8f3ec9de73c7f6d34d7d0bb3b",
+      "master_sha256": "da428dfd15e8915150853aad157929501f28b93f129e62fc2ba41720b5b525bf",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-78 Ciclo estruturado.png",
+      "bytes": 296836
+    },
+    "medal-79": {
+      "path": "assets/atlas-final/medal-79.webp",
+      "sha256": "527e3820fd2101ee41d0094d208c6b8895aee46b048c09c7ca4711b6753afc2f",
+      "master_sha256": "02f6d76f8a41cffdccc5637f7b57c1ea9bf0d44cb778f221864611204d7c3fc0",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-79 Voltar ao caminho.png",
+      "bytes": 303764
+    },
+    "medal-80": {
+      "path": "assets/atlas-final/medal-80.webp",
+      "sha256": "20b89b00cce8c04d44904247e099ddede7902ba0327923ea0e80a96ba1550f4f",
+      "master_sha256": "265e33a3360734fe17a39072deac794febb3430c401348933f960b37cbd904cf",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-80 Cinco novos recomeços.png",
+      "bytes": 314558
+    },
+    "medal-81": {
+      "path": "assets/atlas-final/medal-81.webp",
+      "sha256": "6c3eb73c2789e01168cb439a57b97238cf4c9634839fec265b840eb9b420489b",
+      "master_sha256": "0aaa9566379c57d41033d031f948c718cddd9af10e44256dbd686248953cfe1b",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-81 Trilha marcada em três dias.png",
+      "bytes": 293796
+    },
+    "medal-82": {
+      "path": "assets/atlas-final/medal-82.webp",
+      "sha256": "88f09a5c7d3b628ece8412f767a635a9298c6b76341a7486a0db38a006409f4e",
+      "master_sha256": "d36cb6bdcc40a7cb73f31744b0d5170a45c002ce661006603a48bb00635ba092",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-82 Cinco preparações.png",
+      "bytes": 320636
+    },
+    "medal-83": {
+      "path": "assets/atlas-final/medal-83.webp",
+      "sha256": "0f5bb6378bde9e66014d152895cefce032edcab2a640caa7d1c46a0e770c54a2",
+      "master_sha256": "de840bb6775f05601b6703cd84e3e530b23132d93e05a0fb21af850685b57449",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-83 Cinco encerramentos.png",
+      "bytes": 313078
+    },
+    "medal-84": {
+      "path": "assets/atlas-final/medal-84.webp",
+      "sha256": "eabdc84ada4c3260f6810304f2015c9ddb194c028333e5322c1b676eb9d9547e",
+      "master_sha256": "049a6df4be8d83d32e06b6848801a3e0e6a33583b3ba5ad5de8518804181b0bc",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-84 Três passos em baixa energia.png",
+      "bytes": 307308
+    },
+    "medal-85": {
+      "path": "assets/atlas-final/medal-85.webp",
+      "sha256": "4ad037e04c1cacd716662872e7645c861dbc4dd7ef3394801f69ce022c75d0e9",
+      "master_sha256": "3773a7bb30cbb0064d4a6a4869f626c8daed29f16f9342ae3c566c18231a543a",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-85 Primeira pausa registrada.png",
+      "bytes": 296454
+    },
+    "medal-86": {
+      "path": "assets/atlas-final/medal-86.webp",
+      "sha256": "b928e54cbe900e42c0a686ca895288fe5a3296bfacc55849353ebf3d0b62070f",
+      "master_sha256": "cfde20fdc4d160d6400d9a8c3cd9165f3d390402a9b1eacc063d982fec838a4c",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-86 Dez pausas conscientes.png",
+      "bytes": 329870
+    },
+    "medal-87": {
+      "path": "assets/atlas-final/medal-87.webp",
+      "sha256": "ca4a3488e1079a9e63056564c0c63b77a27c1da9f057436f8a7de3870878570e",
+      "master_sha256": "def78f66e210f552e2d38d6acbfda993e9b555d02d9a7e70dace33c540eeab81",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-87 Vinte e cinco recuperações.png",
+      "bytes": 314192
+    },
+    "medal-88": {
+      "path": "assets/atlas-final/medal-88.webp",
+      "sha256": "1a0f6c6707d0880ec0a3480078124008c5813828b9bf3d52359e7022be04abc5",
+      "master_sha256": "2be229a0867074bb8d7d0e0c83709cc534e4124af8494a0d064a7abb0fc4351a",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-88 Cinco dias de autoconsciência.png",
+      "bytes": 314690
+    },
+    "medal-89": {
+      "path": "assets/atlas-final/medal-89.webp",
+      "sha256": "6c487cda9b0dfbe8848254c656ef580d081b6d7f0d60644f62aae5c09330a4fb",
+      "master_sha256": "edbcd1a8a2eb36a03db12a566c3899f5212f354a0d2d4650ceb25fca38eeda3c",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-89 Cinco dias observando o foco.png",
+      "bytes": 308954
+    },
+    "medal-90": {
+      "path": "assets/atlas-final/medal-90.webp",
+      "sha256": "02e19383b3411c22418e319a6a7bf3018e739dd35cfccade62c36b94da75fefb",
+      "master_sha256": "efb5d314598cec24def61895b732cab211812a52f1ab01707983253d076359a1",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-90 Três dias de descanso planejado.png",
+      "bytes": 311146
+    },
+    "medal-91": {
+      "path": "assets/atlas-final/medal-91.webp",
+      "sha256": "08d4e90220e543713fac2774d3f52303cfae98ae1c7d14fad26364a366d4ee16",
+      "master_sha256": "cdbbe2b629a5cfe444ef381e522263ba7585f26362eb3ebc7b3a1b8328a8a1e3",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-91 Primeira missão guardada.png",
+      "bytes": 298602
+    },
+    "medal-92": {
+      "path": "assets/atlas-final/medal-92.webp",
+      "sha256": "77d5a468ae0e687fed4893642ba7d72d79efb71aec465a8792c5a7cace7f3f90",
+      "master_sha256": "39b41e1c773c1c0d61611514c467d60ca7d7b59bb25de399165f8a36e86350c0",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-92 Três missões diferentes.png",
+      "bytes": 302910
+    },
+    "medal-93": {
+      "path": "assets/atlas-final/medal-93.webp",
+      "sha256": "d389581790a75be3e5890323809b6330d49a245df1fdb715586ef8fabef5e341",
+      "master_sha256": "71815228286770fa05fd0975fbf249280f951f65f38b90406e4de7c4848cce96",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-93 Cinco missões diferentes.png",
+      "bytes": 311378
+    },
+    "medal-94": {
+      "path": "assets/atlas-final/medal-94.webp",
+      "sha256": "2555c4f86cbc9054790fbfcad1bc2e7a30064ad86b1ab2cd36c7f415b36450e8",
+      "master_sha256": "38fc8962380aa9ff2fb9c16b2e639bb18e27a2dadce9e98606267ddb5341be91",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-94 Dez missões diferentes.png",
+      "bytes": 312684
+    },
+    "medal-95": {
+      "path": "assets/atlas-final/medal-95.webp",
+      "sha256": "68d13d406ccb25c8b3a403b35da9c27d83973f3750c184e08ffb6c2d97fb6ddd",
+      "master_sha256": "4c9d8b169cb7ad2f48ccced958278a18227b9d5bf0d1ccc0f91de757f50ad11c",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-95 Vinte missões diferentes.png",
+      "bytes": 326080
+    },
+    "medal-96": {
+      "path": "assets/atlas-final/medal-96.webp",
+      "sha256": "2f73e22c7ce1485739482cec7c2ae609a82e784ccdbab62d548021d63e81f74a",
+      "master_sha256": "9c4c91128145414929f7eb0548a303a4733b3818b0e8becb8fe7115e3490bd99",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "MEDAL-96 Quarenta missões diferentes.png",
+      "bytes": 333482
+    },
+    "identity-7": {
+      "path": "assets/atlas-final/identity-7.webp",
+      "sha256": "0afd062b0a88df7dbc63671d0f5937fa53c8f0b92b78a7dc40542487850780ef",
+      "master_sha256": "9fe969b6ed65d2d7de4123e2c500b22eca5e9eb8dac00635ada47534c4f412e9",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-07 Desbravador.png",
+      "bytes": 300218
+    },
+    "identity-8": {
+      "path": "assets/atlas-final/identity-8.webp",
+      "sha256": "be41d58c99bdb31cde80997aef245fa34e373e531443503814c62e611e501bff",
+      "master_sha256": "60d0ec69f8148c6a31b8ebff97d9fe92130681053376a0fe9b1069c7fb18fea9",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-08 Batedor de fronteiras.png",
+      "bytes": 316444
+    },
+    "identity-9": {
+      "path": "assets/atlas-final/identity-9.webp",
+      "sha256": "82cbb39a720587f0c431b7ae31e61b95d7ad3d312a6832db2a788bf32c66bb5f",
+      "master_sha256": "dfd707253e4473820d5757c87f55d77d85dd2b73805f0550c2eb4ab3844ba55e",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-09 Guia de trilhas.png",
+      "bytes": 294886
+    },
+    "identity-10": {
+      "path": "assets/atlas-final/identity-10.webp",
+      "sha256": "d4d2a361cab13b5e4ee10d7895de51c4c52a9d92962e6741874cbf86627500dd",
+      "master_sha256": "959a78839a058c5402b8057fa8aac527dc2083ccfe3f59f07f80e7fbf5ab7553",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-10 Topógrafo.png",
+      "bytes": 330064
+    },
+    "identity-11": {
+      "path": "assets/atlas-final/identity-11.webp",
+      "sha256": "82bbbce42dd012ffe0787c73023b31d9b223b0140319404bef9e10d5d41fd9bd",
+      "master_sha256": "5f810d0ee1035b50984b3f641697e8ad74934b4fa481639fb22f901daa4538a9",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-11 Mestre de rotas.png",
+      "bytes": 310606
+    },
+    "identity-12": {
+      "path": "assets/atlas-final/identity-12.webp",
+      "sha256": "6102dcdcc0e16bed99b7200990a49dc499cafc715243a3db0f3a5bfe6be23b38",
+      "master_sha256": "9b240fac14b843b0ccae97e27dc8cad60dea84ea411647e739f90bffd7e4dfcd",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-12 Pioneiro.png",
+      "bytes": 299214
+    },
+    "identity-13": {
+      "path": "assets/atlas-final/identity-13.webp",
+      "sha256": "31bc37fc9103365ab0e874aec159367ced298e46a83b9ee708f85d9e7317f041",
+      "master_sha256": "04e46b6e963b24da21bc359e1223e754b02541b89cb71462297eabc2d1b57c14",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-13 Guardião do atlas.png",
+      "bytes": 343880
+    },
+    "identity-14": {
+      "path": "assets/atlas-final/identity-14.webp",
+      "sha256": "6c6934b910807aa0e8089d45563315959a149a1b0bf6578124fc8c5a31e73d51",
+      "master_sha256": "9c6a234477de728e3e37f37f32b1cff5259f32147efcf75599179bee3aed9570",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-14 Arquiteto de caminhos.png",
+      "bytes": 321850
+    },
+    "identity-15": {
+      "path": "assets/atlas-final/identity-15.webp",
+      "sha256": "c86c445d18b8486c500c5be1d76090d6c8fc912f09f59ffa02da0dfee5935ca1",
+      "master_sha256": "1e8806ecba8e26acfb5be0967d2ab11f6db3b0a2c71f685eca8891997af87476",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-15 Mestre cartógrafo.png",
+      "bytes": 337866
+    },
+    "identity-16": {
+      "path": "assets/atlas-final/identity-16.webp",
+      "sha256": "ef9bafe8f6b3136419d7b415dc2f00609f9a44edf94887e68568a0a3c9e87ecf",
+      "master_sha256": "f8d57e1f223c917ea42b9adc1b2115b4066898364521f908fcb4a56a5b98c1c0",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-16 Faroleiro.png",
+      "bytes": 314048
+    },
+    "identity-17": {
+      "path": "assets/atlas-final/identity-17.webp",
+      "sha256": "ddd71ba8adf6781def909361a91c81fd0c19b586c6fad5faa6939c991905193d",
+      "master_sha256": "155b8a1313b572544823f73dc0adf0f72b97677a4d070c5b15b8709485fc9f0c",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-17 Vanguarda.png",
+      "bytes": 306618
+    },
+    "identity-18": {
+      "path": "assets/atlas-final/identity-18.webp",
+      "sha256": "9c6f566ae8def51bf4caa8ace5905b6c8128ecf50393c1be82a86e5412c81052",
+      "master_sha256": "41d51d9a29a7d2dded19cf9abc7261b64efa362ead95ae1a3e3b257a4f4d190f",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "IDENTITY-18 Lenda do atlas.png",
+      "bytes": 337950
+    },
+    "spec-7": {
+      "path": "assets/atlas-final/spec-7.webp",
+      "sha256": "e96efed55e2b16fb8f9f95c1f87469098fd792d1f89f40712c96c4a5ed98b710",
+      "master_sha256": "dbf1801793813b58cacc8457d51f37179768ed48d92feb622ca760a1e69fdbb0",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-07 Iniciador.png",
+      "bytes": 305042
+    },
+    "spec-8": {
+      "path": "assets/atlas-final/spec-8.webp",
+      "sha256": "4307285eaa59745aaf3da83d609f7f6ed4905d49a73636f9f7e5cc373770aba8",
+      "master_sha256": "552775905f11fb9d6105c7856425fa784e9fb6766e49d0e2018b0f1e45673e25",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-08 Artesão da atenção.png",
+      "bytes": 314768
+    },
+    "spec-9": {
+      "path": "assets/atlas-final/spec-9.webp",
+      "sha256": "64481ee58463d038436c2b667a3a46206869f8350771524ac1a40d1c3d6dbaa0",
+      "master_sha256": "4f60f1ff0de1307423c41122052c9b6884dd14e9121f8bbb103e664561dcf328",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-09 Atenção direcionada.png",
+      "bytes": 322704
+    },
+    "spec-10": {
+      "path": "assets/atlas-final/spec-10.webp",
+      "sha256": "8635a26ab4ac6bc55f55f2cbd2c3026e0568f76e40ed6d311a8e9ada35dfd103",
+      "master_sha256": "ba030c86ff26ab3d23af308f49ceb328e893f6ba12ff8bdb82ec5b5bf7ec4b81",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-10 Revisor.png",
+      "bytes": 318000
+    },
+    "spec-11": {
+      "path": "assets/atlas-final/spec-11.webp",
+      "sha256": "4e8927db3bc50a798035db3e16e197c691787c3dd588b0fd5734f17e502513b9",
+      "master_sha256": "c826f17fed808f666daa98bf23d35f0eeea5a8ba69c4aa8e9694f9ced400c9bc",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-11 Memória distribuída.png",
+      "bytes": 312684
+    },
+    "spec-12": {
+      "path": "assets/atlas-final/spec-12.webp",
+      "sha256": "64808b7efe00394f37870bc64eb66b8ae91ac4be49ae959fce2d0b08ff35e50d",
+      "master_sha256": "9b6f9f04c661d9b34823d0ab7db379ec0e01cce1219da6157e8afe4b8c52f4bd",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-12 Recuperador de conteúdo.png",
+      "bytes": 327748
+    },
+    "spec-13": {
+      "path": "assets/atlas-final/spec-13.webp",
+      "sha256": "8b045dd3d0e17b92343c27b0964dc9118f8f8346c99c0316b1effafd2ede9098",
+      "master_sha256": "1e988845f40308cfaf50618ae8cb468d053533aad6fa52b5c126e60cb13c21ec",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-13 Analista do edital.png",
+      "bytes": 335334
+    },
+    "spec-14": {
+      "path": "assets/atlas-final/spec-14.webp",
+      "sha256": "47a52b2450752a2d711572769e5540177e9b7b27771d504a5f73930b133aed52",
+      "master_sha256": "a0d90c328efefdec6f3d8073e6de834179b6136e498a4e1ecc9fae3c00665156",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-14 Especialista em edital.png",
+      "bytes": 335400
+    },
+    "spec-15": {
+      "path": "assets/atlas-final/spec-15.webp",
+      "sha256": "acc4c69299752c71fc3c8e36e9f3789c8542a72cd221d4de288069eba3aac502",
+      "master_sha256": "d04ad4c5c671e429a3e9b7e556a05b975e4e8af675cfd246046f80e3a633e2c1",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-15 Preparador de concursos.png",
+      "bytes": 321938
+    },
+    "spec-16": {
+      "path": "assets/atlas-final/spec-16.webp",
+      "sha256": "4844f37ba84bbc3c8a10c077fa01a25f7df554cb36ce7eee5faf5e02c3f71faf",
+      "master_sha256": "0bc5bea34b5e8e02cd07d5b9b36760b3c37baf479fb5fc5455223a32571c24c8",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-16 Investigador de erros.png",
+      "bytes": 309028
+    },
+    "spec-17": {
+      "path": "assets/atlas-final/spec-17.webp",
+      "sha256": "d3e035f0c648bbe8932865a565654385b618b540701d41796077158c38326ce4",
+      "master_sha256": "57442fe992a2e54e73d280d0452fa5ec92c65c89e1c929134cba1ff82d01cd1b",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-17 Corretor de rota.png",
+      "bytes": 314444
+    },
+    "spec-18": {
+      "path": "assets/atlas-final/spec-18.webp",
+      "sha256": "28d579a7ffc02dbe4daa169b96facfedbc39db16b3e5d18e9600b5885859c9e6",
+      "master_sha256": "340d5fb09e6819e9e0bcdf3c0bcd6b5d396fd8e36b1c10a9ec9101082e8155e7",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-18 Revisor de dificuldades.png",
+      "bytes": 310252
+    },
+    "spec-19": {
+      "path": "assets/atlas-final/spec-19.webp",
+      "sha256": "887f3cd44e34ed8454a02298deb0bccf2cbbb5bb420c4adcd1a087c568f576e7",
+      "master_sha256": "ebff963385065506037a3c8aed2e9bcd379f20ce3e97fef55f01a3e5d95c95d7",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-19 Planejador.png",
+      "bytes": 306784
+    },
+    "spec-20": {
+      "path": "assets/atlas-final/spec-20.webp",
+      "sha256": "76c7f22244ccebfec0f596b31ab9b50f724d5dbff2829d35900628eb03230ede",
+      "master_sha256": "61f4b52fbef4c6261852f1a30bf36d7597a5b1ea1ccd65e70bb0c8eb3aa75f8e",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-20 Gestor de ciclos.png",
+      "bytes": 303810
+    },
+    "spec-21": {
+      "path": "assets/atlas-final/spec-21.webp",
+      "sha256": "f74b925df1f9c16b2a7783faf90c9d54bccfcd7456ee8a15e616eb9032a06e40",
+      "master_sha256": "7a58b8c8f4e695f4052b797a5873e176f12fba7f212285555766bfef3e88e154",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-21 Guardião da retomada.png",
+      "bytes": 311786
+    },
+    "spec-22": {
+      "path": "assets/atlas-final/spec-22.webp",
+      "sha256": "44f59f15caf1c45df412660017fa7875e85a6b5b83cfb498e42f1766e7fe542b",
+      "master_sha256": "e5438180a374dfb8bad3fc9d794ecb0be4b4708b71ae43b9f24d0515b60677f3",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-22 Ritualista.png",
+      "bytes": 304348
+    },
+    "spec-23": {
+      "path": "assets/atlas-final/spec-23.webp",
+      "sha256": "99e1b14acb60cf443ba27798db70077d1efb59ee50b12bdeaa15aa0917391967",
+      "master_sha256": "8625a35b839b878338f2e24b744af30c785a9bbba0e9497676958fb0c85f0f76",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-23 Autoconhecimento.png",
+      "bytes": 320496
+    },
+    "spec-24": {
+      "path": "assets/atlas-final/spec-24.webp",
+      "sha256": "7e1ebc4594eb0b7403e5cf981887e1294265b921729bf544e2dab32fac9e2ad3",
+      "master_sha256": "b1c96be8b02ea44de860f3025bd11b6a71e467dbdd4193234e290e3b180f6cef",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPEC-24 Explorador de missões.png",
+      "bytes": 325280
+    },
+    "special-1": {
+      "path": "assets/atlas-final/special-1.webp",
+      "sha256": "88b00b6c1e61f500d666e71f94b54247fbcee57976344ab5e205952eff20a339",
+      "master_sha256": "ae3ec12eb6c44b2a34ebdff1e9726c0f56c9fea8fd9a675c887ddc0b09b5fcbc",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-01 Primeira campanha.png",
+      "bytes": 325964
+    },
+    "special-2": {
+      "path": "assets/atlas-final/special-2.webp",
+      "sha256": "794ac3bf51878f46156fae72edaa3c73062035171803cbbab42764b1aec0b478",
+      "master_sha256": "6014f91530e0bee4c97dd28c083c0e1f8afb18a881e792b20022b38fb46103d0",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-02 Atlas de concursos.png",
+      "bytes": 332194
+    },
+    "special-3": {
+      "path": "assets/atlas-final/special-3.webp",
+      "sha256": "c86a990ff6550474ac400c9b90b67ac2f78248a059851672b15302918bb45433",
+      "master_sha256": "e0c11127bf5518e55d4b399205c122b2d9dde2d1a19ac70be409e0cdd7477f50",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-03 Rumo traçado.png",
+      "bytes": 309994
+    },
+    "special-4": {
+      "path": "assets/atlas-final/special-4.webp",
+      "sha256": "e0be3ae3a9baab180b3cae26120b854a4b6b8d325f0d954693e91a926a5e0a5e",
+      "master_sha256": "81566e5769da983bdeb8f63485432767b75189d866a995ccf514efd105937e54",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-04 Horizontes múltiplos.png",
+      "bytes": 333974
+    },
+    "special-5": {
+      "path": "assets/atlas-final/special-5.webp",
+      "sha256": "4d9e5ff93f5c7f835aac3a974ccfe377e5cc4ddf66096c5c188636da53bae19b",
+      "master_sha256": "452c79c4af5f9d5f5123f86b0ab29827a584cc1f73ce4c92a905cb7d81ddc7bd",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-05 Primeira expedição.png",
+      "bytes": 319304
+    },
+    "special-6": {
+      "path": "assets/atlas-final/special-6.webp",
+      "sha256": "42a083b10d7e281bc6771b52cfb5b0d4103b5f2d04e83755b3ecd24d5d2c8382",
+      "master_sha256": "341fe32289cc6c0ee5a2adb6aba8d3efa80287a69988eb407f24a64c595c683a",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-06 Exploração múltipla.png",
+      "bytes": 346732
+    },
+    "special-7": {
+      "path": "assets/atlas-final/special-7.webp",
+      "sha256": "481b37a59b90439e191f8e2b7a3ff77f70729f9cb0777887dcdffd4cf006bbae",
+      "master_sha256": "642471f85a5e2959dc61fa611e543e4011f8d7f26c50b718c37d2521f9668937",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-07 Atlas do conhecimento.png",
+      "bytes": 332630
+    },
+    "special-8": {
+      "path": "assets/atlas-final/special-8.webp",
+      "sha256": "54c8e612e231be0c28ec7087c69b9f54fe3b379d3d3fb0d81d2d00b4f9968d9e",
+      "master_sha256": "e92ae49de573bc8201f303774960cadceeb6af24d42634696c507c9cebb57354",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-08 Guardião da memória.png",
+      "bytes": 344972
+    },
+    "special-9": {
+      "path": "assets/atlas-final/special-9.webp",
+      "sha256": "f0ac2e8dc91fe16e08df6149a103e21b73e2e6fcd2a2981982400c8208fdcf00",
+      "master_sha256": "fd3d5346ed8784f33eff78de6f223e37dc3e3b1175b92e0dfbf61a8179a103ae",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-09 Cartografia dos erros.png",
+      "bytes": 326710
+    },
+    "special-10": {
+      "path": "assets/atlas-final/special-10.webp",
+      "sha256": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
+      "master_sha256": "f5818f9068b550b4fa5beecd16d76f9492f95d14d81d8afb1ef89274677e4e01",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-10 Mestre das missões.png",
+      "bytes": 337392
+    },
+    "special-11": {
+      "path": "assets/atlas-final/special-11.webp",
+      "sha256": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
+      "master_sha256": "df10c232e08227f502f965f829f52fa05d5cf6d2e608cd15cb65c9bb351e536f",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-11 Uma vida de estudo.png",
+      "bytes": 345244
+    },
+    "special-12": {
+      "path": "assets/atlas-final/special-12.webp",
+      "sha256": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
+      "master_sha256": "56a1a803bf85cb69bfdda0d38151239bf7da70de74bd665a90d97f613fc1ff03",
+      "master_size": [
+        2325,
+        3838
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "source": "SPECIAL-12 Caminho que permanece.png",
+      "bytes": 330132
+    }
+  }
+}
