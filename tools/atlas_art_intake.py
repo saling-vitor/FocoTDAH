@@ -49,17 +49,21 @@ def main():
         if record.get('sha256')!=h: raise SystemExit('Hash de aprovação divergente: '+ident)
         if h in seen: raise SystemExit('Arte duplicada: '+ident)
         seen.add(h)
-        validated[ident]=(src,h,validate(src))
+        with validate(src) as im:
+            validated[ident]=(src,h,list(im.size))
     a.output.mkdir(parents=True)
     try:
-        for ident,(src,h,im) in validated.items():
+        for ident,(src,h,original_size) in validated.items():
+            if digest(src)!=h: raise ValueError('PNG alterado após aprovação: '+ident)
+            im=validate(src)
             rel='assets/atlas-final/'+ident+'.webp'
             dst=a.output/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-            original_size=list(im.size)
             im.thumbnail((1024,1024),Image.Resampling.LANCZOS)
             im.save(dst,'WEBP',lossless=True,method=6,exact=True)
             with Image.open(dst) as result:
                 assert result.mode=='RGBA' and result.getchannel('A').getextrema()==(0,255)
+            if digest(dst) in {v['sha256'] for v in registry.values()}: raise ValueError('Derivada duplicada: '+ident)
+            im.close()
             registry[ident]={'path':rel,'sha256':digest(dst),'master_sha256':h,'master_size':original_size,'web_size':list(im.size)}
         (a.output/'registry.json').write_text(json.dumps(registry,sort_keys=True,indent=2)+'\n',encoding='utf-8')
         (a.output/'integration.json').write_text(json.dumps({'base':json.loads(PLAN.read_text(encoding='utf-8'))['base'],'approved_now':sorted(validated),'approved_total':len(registry),'pending':sorted(set(allowed)-set(registry)),'cache_files':sorted(v['path'] for v in registry.values()),'distribution_hashes':95+len(registry)},indent=2)+'\n',encoding='utf-8')

@@ -9,7 +9,7 @@
       "category": "Tempo",
       "key": "xp",
       "target": 15,
-      "filename": "MMF_MEDAL-25.png",
+      "filename": "MMF_ATLAS_MEDAL_25.png",
       "status": "pending"
     },
     {
@@ -19,7 +19,7 @@
       "category": "Tempo",
       "key": "xp",
       "target": 180,
-      "filename": "MMF_MEDAL-26.png",
+      "filename": "MMF_ATLAS_MEDAL_26.png",
       "status": "pending"
     },
     {
@@ -29,7 +29,7 @@
       "category": "Tempo",
       "key": "xp",
       "target": 900,
-      "filename": "MMF_MEDAL-27.png",
+      "filename": "MMF_ATLAS_MEDAL_27.png",
       "status": "pending"
     },
     {
@@ -39,7 +39,7 @@
       "category": "Tempo",
       "key": "xp",
       "target": 1800,
-      "filename": "MMF_MEDAL-28.png",
+      "filename": "MMF_ATLAS_MEDAL_28.png",
       "status": "pending"
     },
     {
@@ -49,7 +49,7 @@
       "category": "Tempo",
       "key": "xp",
       "target": 12000,
-      "filename": "MMF_MEDAL-29.png",
+      "filename": "MMF_ATLAS_MEDAL_29.png",
       "status": "pending"
     },
     {
@@ -59,7 +59,7 @@
       "category": "Tempo",
       "key": "xp",
       "target": 30000,
-      "filename": "MMF_MEDAL-30.png",
+      "filename": "MMF_ATLAS_MEDAL_30.png",
       "status": "pending"
     },
     {
@@ -69,7 +69,7 @@
       "category": "Sessões",
       "key": "count",
       "target": 5,
-      "filename": "MMF_MEDAL-31.png",
+      "filename": "MMF_ATLAS_MEDAL_31.png",
       "status": "pending"
     },
     {
@@ -79,7 +79,7 @@
       "category": "Sessões",
       "key": "count",
       "target": 15,
-      "filename": "MMF_MEDAL-32.png",
+      "filename": "MMF_ATLAS_MEDAL_32.png",
       "status": "pending"
     },
     {
@@ -89,7 +89,7 @@
       "category": "Sessões",
       "key": "count",
       "target": 75,
-      "filename": "MMF_MEDAL-33.png",
+      "filename": "MMF_ATLAS_MEDAL_33.png",
       "status": "pending"
     },
     {
@@ -99,7 +99,7 @@
       "category": "Sessões",
       "key": "count",
       "target": 150,
-      "filename": "MMF_MEDAL-34.png",
+      "filename": "MMF_ATLAS_MEDAL_34.png",
       "status": "pending"
     },
     {
@@ -109,7 +109,7 @@
       "category": "Sessões",
       "key": "count",
       "target": 250,
-      "filename": "MMF_MEDAL-35.png",
+      "filename": "MMF_ATLAS_MEDAL_35.png",
       "status": "pending"
     },
     {
@@ -119,7 +119,7 @@
       "category": "Sessões",
       "key": "count",
       "target": 500,
-      "filename": "MMF_MEDAL-36.png",
+      "filename": "MMF_ATLAS_MEDAL_36.png",
       "status": "pending"
     },
     {
@@ -129,7 +129,7 @@
       "category": "Dias distintos",
       "key": "days",
       "target": 5,
-      "filename": "MMF_MEDAL-37.png",
+      "filename": "MMF_ATLAS_MEDAL_37.png",
       "status": "pending"
     },
     {
@@ -139,7 +139,7 @@
       "category": "Dias distintos",
       "key": "days",
       "target": 10,
-      "filename": "MMF_MEDAL-38.png",
+      "filename": "MMF_ATLAS_MEDAL_38.png",
       "status": "pending"
     },
     {
@@ -149,7 +149,7 @@
       "category": "Dias distintos",
       "key": "days",
       "target": 45,
-      "filename": "MMF_MEDAL-39.png",
+      "filename": "MMF_ATLAS_MEDAL_39.png",
       "status": "pending"
     },
     {
@@ -159,7 +159,7 @@
       "category": "Dias distintos",
       "key": "days",
       "target": 90,
-      "filename": "MMF_MEDAL-40.png",
+      "filename": "MMF_ATLAS_MEDAL_40.png",
       "status": "pending"
     },
     {
@@ -169,7 +169,7 @@
       "category": "Dias distintos",
       "key": "days",
       "target": 180,
-      "filename": "MMF_MEDAL-41.png",
+      "filename": "MMF_ATLAS_MEDAL_41.png",
       "status": "pending"
     },
     {
@@ -179,7 +179,7 @@
       "category": "Dias distintos",
       "key": "days",
       "target": 365,
-      "filename": "MMF_MEDAL-42.png",
+      "filename": "MMF_ATLAS_MEDAL_42.png",
       "status": "pending"
     },
     {
@@ -189,7 +189,7 @@
       "category": "Assuntos",
       "key": "topics",
       "target": 3,
-      "filename": "MMF_MEDAL-43.png",
+      "filename": "MMF_ATLAS_MEDAL_43.png",
       "status": "pending"
     },
     {
@@ -199,7 +199,7 @@
       "category": "Assuntos",
       "key": "topics",
       "target": 15,
-      "filename": "MMF_MEDAL-44.png",
+      "filename": "MMF_ATLAS_MEDAL_44.png",
       "status": "pending"
     },
     {
@@ -209,7 +209,7 @@
       "category": "Assuntos",
       "key": "topics",
       "target": 20,
-      "filename": "MMF_MEDAL-45.png",
+      "filename": "MMF_ATLAS_MEDAL_45.png",
       "status": "pending"
     },
     {
@@ -219,7 +219,7 @@
       "category": "Assuntos",
       "key": "topics",
       "target": 30,
-      "filename": "MMF_MEDAL-46.png",
+      "filename": "MMF_ATLAS_MEDAL_46.png",
       "status": "pending"
     },
     {
@@ -229,7 +229,7 @@
       "category": "Assuntos",
       "key": "topics",
       "target": 50,
-      "filename": "MMF_MEDAL-47.png",
+      "filename": "MMF_ATLAS_MEDAL_47.png",
       "status": "pending"
     },
     {
@@ -239,7 +239,7 @@
       "category": "Assuntos",
       "key": "topics",
       "target": 100,
-      "filename": "MMF_MEDAL-48.png",
+      "filename": "MMF_ATLAS_MEDAL_48.png",
       "status": "pending"
     },
     {
@@ -249,7 +249,7 @@
       "category": "Revisões",
       "key": "reviews",
       "target": 1,
-      "filename": "MMF_MEDAL-49.png",
+      "filename": "MMF_ATLAS_MEDAL_49.png",
       "status": "pending"
     },
     {
@@ -259,7 +259,7 @@
       "category": "Revisões",
       "key": "reviews",
       "target": 5,
-      "filename": "MMF_MEDAL-50.png",
+      "filename": "MMF_ATLAS_MEDAL_50.png",
       "status": "pending"
     },
     {
@@ -269,7 +269,7 @@
       "category": "Revisões",
       "key": "reviews",
       "target": 15,
-      "filename": "MMF_MEDAL-51.png",
+      "filename": "MMF_ATLAS_MEDAL_51.png",
       "status": "pending"
     },
     {
@@ -279,7 +279,7 @@
       "category": "Revisões",
       "key": "reviews",
       "target": 25,
-      "filename": "MMF_MEDAL-52.png",
+      "filename": "MMF_ATLAS_MEDAL_52.png",
       "status": "pending"
     },
     {
@@ -289,7 +289,7 @@
       "category": "Revisões",
       "key": "reviews",
       "target": 50,
-      "filename": "MMF_MEDAL-53.png",
+      "filename": "MMF_ATLAS_MEDAL_53.png",
       "status": "pending"
     },
     {
@@ -299,7 +299,7 @@
       "category": "Revisões",
       "key": "reviews",
       "target": 100,
-      "filename": "MMF_MEDAL-54.png",
+      "filename": "MMF_ATLAS_MEDAL_54.png",
       "status": "pending"
     },
     {
@@ -309,7 +309,7 @@
       "category": "Foco",
       "key": "short",
       "target": 3,
-      "filename": "MMF_MEDAL-55.png",
+      "filename": "MMF_ATLAS_MEDAL_55.png",
       "status": "pending"
     },
     {
@@ -319,7 +319,7 @@
       "category": "Foco",
       "key": "short",
       "target": 10,
-      "filename": "MMF_MEDAL-56.png",
+      "filename": "MMF_ATLAS_MEDAL_56.png",
       "status": "pending"
     },
     {
@@ -329,7 +329,7 @@
       "category": "Foco",
       "key": "short",
       "target": 25,
-      "filename": "MMF_MEDAL-57.png",
+      "filename": "MMF_ATLAS_MEDAL_57.png",
       "status": "pending"
     },
     {
@@ -339,7 +339,7 @@
       "category": "Foco",
       "key": "medium",
       "target": 5,
-      "filename": "MMF_MEDAL-58.png",
+      "filename": "MMF_ATLAS_MEDAL_58.png",
       "status": "pending"
     },
     {
@@ -349,7 +349,7 @@
       "category": "Foco",
       "key": "medium",
       "target": 20,
-      "filename": "MMF_MEDAL-59.png",
+      "filename": "MMF_ATLAS_MEDAL_59.png",
       "status": "pending"
     },
     {
@@ -359,7 +359,7 @@
       "category": "Foco",
       "key": "deep",
       "target": 25,
-      "filename": "MMF_MEDAL-60.png",
+      "filename": "MMF_ATLAS_MEDAL_60.png",
       "status": "pending"
     },
     {
@@ -369,7 +369,7 @@
       "category": "Concursos e edital",
       "key": "courseStudy",
       "target": 1,
-      "filename": "MMF_MEDAL-61.png",
+      "filename": "MMF_ATLAS_MEDAL_61.png",
       "status": "pending"
     },
     {
@@ -379,7 +379,7 @@
       "category": "Concursos e edital",
       "key": "courseStudy",
       "target": 10,
-      "filename": "MMF_MEDAL-62.png",
+      "filename": "MMF_ATLAS_MEDAL_62.png",
       "status": "pending"
     },
     {
@@ -389,7 +389,7 @@
       "category": "Concursos e edital",
       "key": "courseMin",
       "target": 120,
-      "filename": "MMF_MEDAL-63.png",
+      "filename": "MMF_ATLAS_MEDAL_63.png",
       "status": "pending"
     },
     {
@@ -399,7 +399,7 @@
       "category": "Concursos e edital",
       "key": "courseMin",
       "target": 600,
-      "filename": "MMF_MEDAL-64.png",
+      "filename": "MMF_ATLAS_MEDAL_64.png",
       "status": "pending"
     },
     {
@@ -409,7 +409,7 @@
       "category": "Concursos e edital",
       "key": "topicDone",
       "target": 5,
-      "filename": "MMF_MEDAL-65.png",
+      "filename": "MMF_ATLAS_MEDAL_65.png",
       "status": "pending"
     },
     {
@@ -419,7 +419,7 @@
       "category": "Concursos e edital",
       "key": "topicDone",
       "target": 20,
-      "filename": "MMF_MEDAL-66.png",
+      "filename": "MMF_ATLAS_MEDAL_66.png",
       "status": "pending"
     },
     {
@@ -429,7 +429,7 @@
       "category": "Meus erros",
       "key": "errorLog",
       "target": 1,
-      "filename": "MMF_MEDAL-67.png",
+      "filename": "MMF_ATLAS_MEDAL_67.png",
       "status": "pending"
     },
     {
@@ -439,7 +439,7 @@
       "category": "Meus erros",
       "key": "errorLog",
       "target": 5,
-      "filename": "MMF_MEDAL-68.png",
+      "filename": "MMF_ATLAS_MEDAL_68.png",
       "status": "pending"
     },
     {
@@ -449,7 +449,7 @@
       "category": "Meus erros",
       "key": "errorPlan",
       "target": 3,
-      "filename": "MMF_MEDAL-69.png",
+      "filename": "MMF_ATLAS_MEDAL_69.png",
       "status": "pending"
     },
     {
@@ -459,7 +459,7 @@
       "category": "Meus erros",
       "key": "errorDone",
       "target": 1,
-      "filename": "MMF_MEDAL-70.png",
+      "filename": "MMF_ATLAS_MEDAL_70.png",
       "status": "pending"
     },
     {
@@ -469,7 +469,7 @@
       "category": "Meus erros",
       "key": "errorDone",
       "target": 5,
-      "filename": "MMF_MEDAL-71.png",
+      "filename": "MMF_ATLAS_MEDAL_71.png",
       "status": "pending"
     },
     {
@@ -479,7 +479,7 @@
       "category": "Meus erros",
       "key": "errorDone",
       "target": 20,
-      "filename": "MMF_MEDAL-72.png",
+      "filename": "MMF_ATLAS_MEDAL_72.png",
       "status": "pending"
     },
     {
@@ -489,7 +489,7 @@
       "category": "Planejamento",
       "key": "taskPlan",
       "target": 1,
-      "filename": "MMF_MEDAL-73.png",
+      "filename": "MMF_ATLAS_MEDAL_73.png",
       "status": "pending"
     },
     {
@@ -499,7 +499,7 @@
       "category": "Planejamento",
       "key": "taskPlan",
       "target": 10,
-      "filename": "MMF_MEDAL-74.png",
+      "filename": "MMF_ATLAS_MEDAL_74.png",
       "status": "pending"
     },
     {
@@ -509,7 +509,7 @@
       "category": "Planejamento",
       "key": "taskDone",
       "target": 1,
-      "filename": "MMF_MEDAL-75.png",
+      "filename": "MMF_ATLAS_MEDAL_75.png",
       "status": "pending"
     },
     {
@@ -519,7 +519,7 @@
       "category": "Planejamento",
       "key": "taskDone",
       "target": 5,
-      "filename": "MMF_MEDAL-76.png",
+      "filename": "MMF_ATLAS_MEDAL_76.png",
       "status": "pending"
     },
     {
@@ -529,7 +529,7 @@
       "category": "Planejamento",
       "key": "taskDone",
       "target": 20,
-      "filename": "MMF_MEDAL-77.png",
+      "filename": "MMF_ATLAS_MEDAL_77.png",
       "status": "pending"
     },
     {
@@ -539,7 +539,7 @@
       "category": "Planejamento",
       "key": "cyclePlan",
       "target": 3,
-      "filename": "MMF_MEDAL-78.png",
+      "filename": "MMF_ATLAS_MEDAL_78.png",
       "status": "pending"
     },
     {
@@ -549,7 +549,7 @@
       "category": "Rotina e retomada",
       "key": "returns",
       "target": 1,
-      "filename": "MMF_MEDAL-79.png",
+      "filename": "MMF_ATLAS_MEDAL_79.png",
       "status": "pending"
     },
     {
@@ -559,7 +559,7 @@
       "category": "Rotina e retomada",
       "key": "returns",
       "target": 5,
-      "filename": "MMF_MEDAL-80.png",
+      "filename": "MMF_ATLAS_MEDAL_80.png",
       "status": "pending"
     },
     {
@@ -569,7 +569,7 @@
       "category": "Rotina e retomada",
       "key": "nextPlan",
       "target": 3,
-      "filename": "MMF_MEDAL-81.png",
+      "filename": "MMF_ATLAS_MEDAL_81.png",
       "status": "pending"
     },
     {
@@ -579,7 +579,7 @@
       "category": "Rotina e retomada",
       "key": "ritualStart",
       "target": 5,
-      "filename": "MMF_MEDAL-82.png",
+      "filename": "MMF_ATLAS_MEDAL_82.png",
       "status": "pending"
     },
     {
@@ -589,7 +589,7 @@
       "category": "Rotina e retomada",
       "key": "ritualEnd",
       "target": 5,
-      "filename": "MMF_MEDAL-83.png",
+      "filename": "MMF_ATLAS_MEDAL_83.png",
       "status": "pending"
     },
     {
@@ -599,7 +599,7 @@
       "category": "Rotina e retomada",
       "key": "lowStart",
       "target": 3,
-      "filename": "MMF_MEDAL-84.png",
+      "filename": "MMF_ATLAS_MEDAL_84.png",
       "status": "pending"
     },
     {
@@ -609,7 +609,7 @@
       "category": "Equilíbrio",
       "key": "rest",
       "target": 1,
-      "filename": "MMF_MEDAL-85.png",
+      "filename": "MMF_ATLAS_MEDAL_85.png",
       "status": "pending"
     },
     {
@@ -619,7 +619,7 @@
       "category": "Equilíbrio",
       "key": "rest",
       "target": 10,
-      "filename": "MMF_MEDAL-86.png",
+      "filename": "MMF_ATLAS_MEDAL_86.png",
       "status": "pending"
     },
     {
@@ -629,7 +629,7 @@
       "category": "Equilíbrio",
       "key": "rest",
       "target": 25,
-      "filename": "MMF_MEDAL-87.png",
+      "filename": "MMF_ATLAS_MEDAL_87.png",
       "status": "pending"
     },
     {
@@ -639,7 +639,7 @@
       "category": "Equilíbrio",
       "key": "energyDay",
       "target": 5,
-      "filename": "MMF_MEDAL-88.png",
+      "filename": "MMF_ATLAS_MEDAL_88.png",
       "status": "pending"
     },
     {
@@ -649,7 +649,7 @@
       "category": "Equilíbrio",
       "key": "quality",
       "target": 5,
-      "filename": "MMF_MEDAL-89.png",
+      "filename": "MMF_ATLAS_MEDAL_89.png",
       "status": "pending"
     },
     {
@@ -659,7 +659,7 @@
       "category": "Equilíbrio",
       "key": "restDay",
       "target": 3,
-      "filename": "MMF_MEDAL-90.png",
+      "filename": "MMF_ATLAS_MEDAL_90.png",
       "status": "pending"
     },
     {
@@ -669,7 +669,7 @@
       "category": "Missões",
       "key": "missionBreadth",
       "target": 1,
-      "filename": "MMF_MEDAL-91.png",
+      "filename": "MMF_ATLAS_MEDAL_91.png",
       "status": "pending"
     },
     {
@@ -679,7 +679,7 @@
       "category": "Missões",
       "key": "missionBreadth",
       "target": 3,
-      "filename": "MMF_MEDAL-92.png",
+      "filename": "MMF_ATLAS_MEDAL_92.png",
       "status": "pending"
     },
     {
@@ -689,7 +689,7 @@
       "category": "Missões",
       "key": "missionBreadth",
       "target": 5,
-      "filename": "MMF_MEDAL-93.png",
+      "filename": "MMF_ATLAS_MEDAL_93.png",
       "status": "pending"
     },
     {
@@ -699,7 +699,7 @@
       "category": "Missões",
       "key": "missionBreadth",
       "target": 10,
-      "filename": "MMF_MEDAL-94.png",
+      "filename": "MMF_ATLAS_MEDAL_94.png",
       "status": "pending"
     },
     {
@@ -709,7 +709,7 @@
       "category": "Missões",
       "key": "missionBreadth",
       "target": 20,
-      "filename": "MMF_MEDAL-95.png",
+      "filename": "MMF_ATLAS_MEDAL_95.png",
       "status": "pending"
     },
     {
@@ -719,7 +719,7 @@
       "category": "Missões",
       "key": "missionBreadth",
       "target": 40,
-      "filename": "MMF_MEDAL-96.png",
+      "filename": "MMF_ATLAS_MEDAL_96.png",
       "status": "pending"
     },
     {
@@ -729,7 +729,7 @@
       "category": "Territórios avançados",
       "key": "xp",
       "target": 6500,
-      "filename": "MMF_IDENTITY-07.png",
+      "filename": "MMF_ATLAS_IDENTITY_07.png",
       "status": "pending"
     },
     {
@@ -739,7 +739,7 @@
       "category": "Territórios avançados",
       "key": "xp",
       "target": 8000,
-      "filename": "MMF_IDENTITY-08.png",
+      "filename": "MMF_ATLAS_IDENTITY_08.png",
       "status": "pending"
     },
     {
@@ -749,7 +749,7 @@
       "category": "Territórios avançados",
       "key": "xp",
       "target": 10000,
-      "filename": "MMF_IDENTITY-09.png",
+      "filename": "MMF_ATLAS_IDENTITY_09.png",
       "status": "pending"
     },
     {
@@ -759,7 +759,7 @@
       "category": "Territórios avançados",
       "key": "xp",
       "target": 12500,
-      "filename": "MMF_IDENTITY-10.png",
+      "filename": "MMF_ATLAS_IDENTITY_10.png",
       "status": "pending"
     },
     {
@@ -769,7 +769,7 @@
       "category": "Territórios avançados",
       "key": "xp",
       "target": 15000,
-      "filename": "MMF_IDENTITY-11.png",
+      "filename": "MMF_ATLAS_IDENTITY_11.png",
       "status": "pending"
     },
     {
@@ -779,7 +779,7 @@
       "category": "Territórios avançados",
       "key": "xp",
       "target": 18000,
-      "filename": "MMF_IDENTITY-12.png",
+      "filename": "MMF_ATLAS_IDENTITY_12.png",
       "status": "pending"
     },
     {
@@ -789,7 +789,7 @@
       "category": "Horizontes do atlas",
       "key": "xp",
       "target": 22000,
-      "filename": "MMF_IDENTITY-13.png",
+      "filename": "MMF_ATLAS_IDENTITY_13.png",
       "status": "pending"
     },
     {
@@ -799,7 +799,7 @@
       "category": "Horizontes do atlas",
       "key": "xp",
       "target": 26000,
-      "filename": "MMF_IDENTITY-14.png",
+      "filename": "MMF_ATLAS_IDENTITY_14.png",
       "status": "pending"
     },
     {
@@ -809,7 +809,7 @@
       "category": "Horizontes do atlas",
       "key": "xp",
       "target": 30000,
-      "filename": "MMF_IDENTITY-15.png",
+      "filename": "MMF_ATLAS_IDENTITY_15.png",
       "status": "pending"
     },
     {
@@ -819,7 +819,7 @@
       "category": "Horizontes do atlas",
       "key": "xp",
       "target": 35000,
-      "filename": "MMF_IDENTITY-16.png",
+      "filename": "MMF_ATLAS_IDENTITY_16.png",
       "status": "pending"
     },
     {
@@ -829,7 +829,7 @@
       "category": "Horizontes do atlas",
       "key": "xp",
       "target": 40000,
-      "filename": "MMF_IDENTITY-17.png",
+      "filename": "MMF_ATLAS_IDENTITY_17.png",
       "status": "pending"
     },
     {
@@ -839,7 +839,7 @@
       "category": "Horizontes do atlas",
       "key": "xp",
       "target": 50000,
-      "filename": "MMF_IDENTITY-18.png",
+      "filename": "MMF_ATLAS_IDENTITY_18.png",
       "status": "pending"
     },
     {
@@ -849,7 +849,7 @@
       "category": "Foco",
       "key": "short",
       "target": 20,
-      "filename": "MMF_SPEC-07.png",
+      "filename": "MMF_ATLAS_SPEC_07.png",
       "status": "pending"
     },
     {
@@ -859,7 +859,7 @@
       "category": "Foco",
       "key": "medium",
       "target": 30,
-      "filename": "MMF_SPEC-08.png",
+      "filename": "MMF_ATLAS_SPEC_08.png",
       "status": "pending"
     },
     {
@@ -869,7 +869,7 @@
       "category": "Foco",
       "key": "named",
       "target": 25,
-      "filename": "MMF_SPEC-09.png",
+      "filename": "MMF_ATLAS_SPEC_09.png",
       "status": "pending"
     },
     {
@@ -879,7 +879,7 @@
       "category": "Memória",
       "key": "reviews",
       "target": 25,
-      "filename": "MMF_SPEC-10.png",
+      "filename": "MMF_ATLAS_SPEC_10.png",
       "status": "pending"
     },
     {
@@ -889,7 +889,7 @@
       "category": "Memória",
       "key": "reviewDays",
       "target": 10,
-      "filename": "MMF_SPEC-11.png",
+      "filename": "MMF_ATLAS_SPEC_11.png",
       "status": "pending"
     },
     {
@@ -899,7 +899,7 @@
       "category": "Memória",
       "key": "reviewMix",
       "target": 8,
-      "filename": "MMF_SPEC-12.png",
+      "filename": "MMF_ATLAS_SPEC_12.png",
       "status": "pending"
     },
     {
@@ -909,7 +909,7 @@
       "category": "Edital",
       "key": "topicPlan",
       "target": 15,
-      "filename": "MMF_SPEC-13.png",
+      "filename": "MMF_ATLAS_SPEC_13.png",
       "status": "pending"
     },
     {
@@ -919,7 +919,7 @@
       "category": "Edital",
       "key": "topicDone",
       "target": 20,
-      "filename": "MMF_SPEC-14.png",
+      "filename": "MMF_ATLAS_SPEC_14.png",
       "status": "pending"
     },
     {
@@ -929,7 +929,7 @@
       "category": "Edital",
       "key": "courseStudy",
       "target": 30,
-      "filename": "MMF_SPEC-15.png",
+      "filename": "MMF_ATLAS_SPEC_15.png",
       "status": "pending"
     },
     {
@@ -939,7 +939,7 @@
       "category": "Aprendizagem ativa",
       "key": "errorLog",
       "target": 10,
-      "filename": "MMF_SPEC-16.png",
+      "filename": "MMF_ATLAS_SPEC_16.png",
       "status": "pending"
     },
     {
@@ -949,7 +949,7 @@
       "category": "Aprendizagem ativa",
       "key": "errorDone",
       "target": 10,
-      "filename": "MMF_SPEC-17.png",
+      "filename": "MMF_ATLAS_SPEC_17.png",
       "status": "pending"
     },
     {
@@ -959,7 +959,7 @@
       "category": "Aprendizagem ativa",
       "key": "errorPlan",
       "target": 5,
-      "filename": "MMF_SPEC-18.png",
+      "filename": "MMF_ATLAS_SPEC_18.png",
       "status": "pending"
     },
     {
@@ -969,7 +969,7 @@
       "category": "Organização",
       "key": "taskDone",
       "target": 15,
-      "filename": "MMF_SPEC-19.png",
+      "filename": "MMF_ATLAS_SPEC_19.png",
       "status": "pending"
     },
     {
@@ -979,7 +979,7 @@
       "category": "Organização",
       "key": "cyclePlan",
       "target": 5,
-      "filename": "MMF_SPEC-20.png",
+      "filename": "MMF_ATLAS_SPEC_20.png",
       "status": "pending"
     },
     {
@@ -989,7 +989,7 @@
       "category": "Autonomia",
       "key": "nextPlan",
       "target": 10,
-      "filename": "MMF_SPEC-21.png",
+      "filename": "MMF_ATLAS_SPEC_21.png",
       "status": "pending"
     },
     {
@@ -999,7 +999,7 @@
       "category": "Autonomia",
       "key": "ritualStart",
       "target": 10,
-      "filename": "MMF_SPEC-22.png",
+      "filename": "MMF_ATLAS_SPEC_22.png",
       "status": "pending"
     },
     {
@@ -1009,7 +1009,7 @@
       "category": "Equilíbrio",
       "key": "energyDay",
       "target": 15,
-      "filename": "MMF_SPEC-23.png",
+      "filename": "MMF_ATLAS_SPEC_23.png",
       "status": "pending"
     },
     {
@@ -1019,7 +1019,7 @@
       "category": "Autonomia",
       "key": "missionBreadth",
       "target": 20,
-      "filename": "MMF_SPEC-24.png",
+      "filename": "MMF_ATLAS_SPEC_24.png",
       "status": "pending"
     },
     {
@@ -1029,7 +1029,7 @@
       "category": "Campanhas",
       "key": "active",
       "target": 1,
-      "filename": "MMF_SPECIAL-01.png",
+      "filename": "MMF_ATLAS_SPECIAL_01.png",
       "status": "pending"
     },
     {
@@ -1039,7 +1039,7 @@
       "category": "Campanhas",
       "key": "courses",
       "target": 3,
-      "filename": "MMF_SPECIAL-02.png",
+      "filename": "MMF_ATLAS_SPECIAL_02.png",
       "status": "pending"
     },
     {
@@ -1049,7 +1049,7 @@
       "category": "Campanhas",
       "key": "campaigns",
       "target": 1,
-      "filename": "MMF_SPECIAL-03.png",
+      "filename": "MMF_ATLAS_SPECIAL_03.png",
       "status": "pending"
     },
     {
@@ -1059,7 +1059,7 @@
       "category": "Campanhas",
       "key": "campaigns",
       "target": 3,
-      "filename": "MMF_SPECIAL-04.png",
+      "filename": "MMF_ATLAS_SPECIAL_04.png",
       "status": "pending"
     },
     {
@@ -1069,7 +1069,7 @@
       "category": "Expedições",
       "key": "exp",
       "target": 1,
-      "filename": "MMF_SPECIAL-05.png",
+      "filename": "MMF_ATLAS_SPECIAL_05.png",
       "status": "pending"
     },
     {
@@ -1079,7 +1079,7 @@
       "category": "Expedições",
       "key": "exp",
       "target": 5,
-      "filename": "MMF_SPECIAL-06.png",
+      "filename": "MMF_ATLAS_SPECIAL_06.png",
       "status": "pending"
     },
     {
@@ -1089,7 +1089,7 @@
       "category": "Expedições",
       "key": "exp",
       "target": 20,
-      "filename": "MMF_SPECIAL-07.png",
+      "filename": "MMF_ATLAS_SPECIAL_07.png",
       "status": "pending"
     },
     {
@@ -1099,7 +1099,7 @@
       "category": "Lendárias",
       "key": "reviews",
       "target": 150,
-      "filename": "MMF_SPECIAL-08.png",
+      "filename": "MMF_ATLAS_SPECIAL_08.png",
       "status": "pending"
     },
     {
@@ -1109,7 +1109,7 @@
       "category": "Lendárias",
       "key": "errorDone",
       "target": 50,
-      "filename": "MMF_SPECIAL-09.png",
+      "filename": "MMF_ATLAS_SPECIAL_09.png",
       "status": "pending"
     },
     {
@@ -1119,7 +1119,7 @@
       "category": "Lendárias",
       "key": "missionBreadth",
       "target": 52,
-      "filename": "MMF_SPECIAL-10.png",
+      "filename": "MMF_ATLAS_SPECIAL_10.png",
       "status": "pending"
     },
     {
@@ -1129,7 +1129,7 @@
       "category": "Lendárias",
       "key": "xp",
       "target": 60000,
-      "filename": "MMF_SPECIAL-11.png",
+      "filename": "MMF_ATLAS_SPECIAL_11.png",
       "status": "pending"
     },
     {
@@ -1139,7 +1139,7 @@
       "category": "Lendárias",
       "key": "days",
       "target": 500,
-      "filename": "MMF_SPECIAL-12.png",
+      "filename": "MMF_ATLAS_SPECIAL_12.png",
       "status": "pending"
     }
   ]

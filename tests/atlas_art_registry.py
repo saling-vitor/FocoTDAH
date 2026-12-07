@@ -8,6 +8,8 @@ items=[x for k in ('medals','identities','specs','specials') for x in c[k]]
 plan=json.loads(read('docs/atlas_art_catalog.json'))['items']
 assert len(items)==len(plan)==114
 assert len({x['id'] for x in items})==114
+assert all(x['filename']==('MMF_ATLAS_'+x['id'].split('-')[0].upper()+'_'+x['id'].split('-')[1].zfill(2)+'.png') for x in plan)
+assert len({x['filename'] for x in plan})==114
 assert [(x['id'],x['name'],x['family'],x['category'],x['key'],x['target']) for x in items]==[(x['id'],x['name'],x['family'],x['category'],x['key'],x['target']) for x in plan]
 registry=json.loads(re.search(r'const FINAL_ART=Object.freeze\((\{.*?\})\);',read('assets/js/atlas-ui.js')).group(1))
 cache=json.loads(re.search(r'const FINAL_ART_FILES=(\[.*?\]);',read('sw.js')).group(1))
