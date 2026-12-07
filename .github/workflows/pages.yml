@@ -5,25 +5,22 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  integrity:
+    name: Release integrity and syntax
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
-          python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+      - name: Check all JavaScript syntax
+        timeout-minutes: 3
+        run: |
           node --check assets/js/atlas-catalog.js
           node --check assets/js/atlas-engine.js
           node --check assets/js/atlas-ui.js
@@ -44,42 +41,150 @@ jobs:
           node --check assets/js/consolidation.js
           node --check assets/js/cloud.js
           node --check sw.js
+      - name: Verify 209 files and 114 final arts
+        timeout-minutes: 3
+        run: |
           python tests/atlas_integration_manifest.py
-          python tests/atlas.py
-          python tests/atlas_integrated_art.py
-          python tests/smoke.py
-          python tests/pwa.py
-          python tests/daily.py
-          python tests/environment.py
-          python tests/rewards.py
-          python tests/update.py
-          python tests/adaptive.py
-          python tests/exchange.py
-          python tests/visual.py
-          python tests/spotify.py
-          python tests/journey.py
-          python tests/usability.py
-          python tests/editorial.py
-          python tests/rfc.py
-          python tests/final_editorial.py
-          python tests/consolidation.py
-          python tests/shell.py
-          python tests/home_approved.py
-          python tests/cloud.py
-          python tests/ux.py
-          git fetch --depth=1 origin 986cadad19a6a25b9b78f6dfb7cd7536d5891f05
-          mkdir -p "$RUNNER_TEMP/ag-baseline"
-          git archive 986cadad19a6a25b9b78f6dfb7cd7536d5891f05 | tar -x -C "$RUNNER_TEMP/ag-baseline"
-          AG_BASELINE="$RUNNER_TEMP/ag-baseline" python tests/graphic_audit.py
-          python tests/focus_priority.py
-          git fetch --depth=1 origin d93ebf9d07d5772818575892437ba7343444a149
-          mkdir -p "$RUNNER_TEMP/af-baseline"
-          git archive d93ebf9d07d5772818575892437ba7343444a149 | tar -x -C "$RUNNER_TEMP/af-baseline"
-          AF_BASELINE="$RUNNER_TEMP/af-baseline" python tests/af_risk_baseline.py
-          python tests/af_priority.py
-      - uses: actions/upload-artifact@v4
+
+  atlas_core:
+    name: Atlas, art and core regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          name: rfc-visual-${{ github.run_id }}-${{ github.run_attempt }}
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
+      - name: Test atlas
+        timeout-minutes: 8
+        run: |
+          python tests/atlas.py
+      - name: Test atlas_integrated_art
+        timeout-minutes: 8
+        run: |
+          python tests/atlas_integrated_art.py
+      - name: Test smoke
+        timeout-minutes: 8
+        run: |
+          python tests/smoke.py
+      - name: Test pwa
+        timeout-minutes: 8
+        run: |
+          python tests/pwa.py
+      - name: Test update
+        timeout-minutes: 8
+        run: |
+          python tests/update.py
+
+  daily_features:
+    name: Daily study and productivity regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
+      - name: Test daily
+        timeout-minutes: 8
+        run: |
+          python tests/daily.py
+      - name: Test environment
+        timeout-minutes: 8
+        run: |
+          python tests/environment.py
+      - name: Test rewards
+        timeout-minutes: 8
+        run: |
+          python tests/rewards.py
+      - name: Test adaptive
+        timeout-minutes: 8
+        run: |
+          python tests/adaptive.py
+      - name: Test exchange
+        timeout-minutes: 8
+        run: |
+          python tests/exchange.py
+      - name: Test visual
+        timeout-minutes: 8
+        run: |
+          python tests/visual.py
+      - name: Test spotify
+        timeout-minutes: 8
+        run: |
+          python tests/spotify.py
+      - name: Test journey
+        timeout-minutes: 8
+        run: |
+          python tests/journey.py
+
+  editorial:
+    name: Editorial and usability regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
+      - name: Test usability
+        timeout-minutes: 8
+        run: |
+          python tests/usability.py
+      - name: Test editorial
+        timeout-minutes: 8
+        run: |
+          python tests/editorial.py
+      - name: Test rfc
+        timeout-minutes: 8
+        run: |
+          python tests/rfc.py
+      - name: Test final_editorial
+        timeout-minutes: 8
+        run: |
+          python tests/final_editorial.py
+      - name: Test consolidation
+        timeout-minutes: 8
+        run: |
+          python tests/consolidation.py
+      - name: Test shell
+        timeout-minutes: 8
+        run: |
+          python tests/shell.py
+      - name: Test home_approved
+        timeout-minutes: 8
+        run: |
+          python tests/home_approved.py
+      - name: Test cloud
+        timeout-minutes: 8
+        run: |
+          python tests/cloud.py
+      - name: Test ux
+        timeout-minutes: 8
+        run: |
+          python tests/ux.py
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 8
+        with:
+          name: rfc-visual-editorial-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             rfc-captures/
             final-captures/
@@ -87,17 +192,117 @@ jobs:
             shell-captures/
             home-approved-captures/
             ux-captures/
+          if-no-files-found: error
+
+  graphic_audit:
+    name: Global graphic audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
+      - name: AG original baseline and graphic audit
+        timeout-minutes: 18
+        run: |
+          git fetch --depth=1 origin 986cadad19a6a25b9b78f6dfb7cd7536d5891f05
+          mkdir -p "$RUNNER_TEMP/ag-baseline"
+          git archive 986cadad19a6a25b9b78f6dfb7cd7536d5891f05 | tar -x -C "$RUNNER_TEMP/ag-baseline"
+          AG_BASELINE="$RUNNER_TEMP/ag-baseline" python tests/graphic_audit.py
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 8
+        with:
+          name: rfc-visual-ag-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
             ag-captures/
+          if-no-files-found: error
+
+  focus_and_risk:
+    name: Focus and data regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
+      - name: Test focus_priority
+        timeout-minutes: 8
+        run: |
+          python tests/focus_priority.py
+      - name: AF original baseline risk
+        timeout-minutes: 10
+        run: |
+          git fetch --depth=1 origin d93ebf9d07d5772818575892437ba7343444a149
+          mkdir -p "$RUNNER_TEMP/af-baseline"
+          git archive d93ebf9d07d5772818575892437ba7343444a149 | tar -x -C "$RUNNER_TEMP/af-baseline"
+          AF_BASELINE="$RUNNER_TEMP/af-baseline" python tests/af_risk_baseline.py
+      - name: Test af_priority
+        timeout-minutes: 12
+        run: |
+          python tests/af_priority.py
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 8
+        with:
+          name: rfc-visual-fo-af-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
             fo-captures/
             af-captures/
           if-no-files-found: error
-      - name: Verify integrated visual fidelity before deployment
+
+  visual_fidelity:
+    name: Integrated visual fidelity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
+      - name: Compare against published baseline
+        timeout-minutes: 20
         run: |
           git fetch --depth=1 origin 097066458f4f2b0757cc56ed329d5617f6f02ea7
           mkdir -p "$RUNNER_TEMP/atlas-visual-base"
           git archive 097066458f4f2b0757cc56ed329d5617f6f02ea7 | tar -x -C "$RUNNER_TEMP/atlas-visual-base"
           ATLAS_VISUAL_BASE="$RUNNER_TEMP/atlas-visual-base" python tests/atlas_visual_fidelity.py
-      - name: Verify integrated offline distribution before deployment
+
+  offline:
+    name: Integrated offline and distribution checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
+      - name: Verify local HTTP distribution
+        timeout-minutes: 12
         run: |
           python -m http.server 18766 --bind 127.0.0.1 > "$RUNNER_TEMP/atlas-http.log" 2>&1 &
           server=$!
@@ -107,20 +312,57 @@ jobs:
             sleep 1
           done
           FOCO_LIVE_URL=http://127.0.0.1:18766/ python tests/live.py
+
+  deploy:
+    name: Deploy only after all eight gates pass
+    needs: [integrity, atlas_core, daily_features, editorial, graphic_audit, focus_and_risk, visual_fidelity, offline]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: |
+      - name: Assemble exact distribution
+        run: |
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js _site/
           cp -r assets _site/
       - uses: actions/upload-pages-artifact@v3
+        timeout-minutes: 5
         with:
           path: _site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        timeout-minutes: 8
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+  verify_https:
+    name: Verify published HTTPS site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    needs: deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Playwright
+        timeout-minutes: 5
+        run: python -m pip install playwright==1.56.0
+      - name: Install Chromium and system dependencies
+        timeout-minutes: 12
+        run: python -m playwright install --with-deps chromium
       - name: Verify published HTTPS site
+        timeout-minutes: 15
         env:
           FOCO_LIVE_URL: https://saling-vitor.github.io/FocoTDAH/
         run: python tests/live.py
+

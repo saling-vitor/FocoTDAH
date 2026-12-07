@@ -2076,6 +2076,6 @@
     }
   },
   "release_controls": {
-    ".github/workflows/pages.yml": "5c173e9f522379c81c47cb348bb5414812a090a077fc38b6e052f0bdd8241fbd"
+    ".github/workflows/pages.yml": "e2dae16a5f788a4043d312f86bc18b45e3e3bdfa0427cc4b3d1abd60624e0fda"
   }
 }
