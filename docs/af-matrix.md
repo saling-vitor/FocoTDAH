@@ -1,0 +1,40 @@
+# AF01–AF30 — matriz de continuidade (V2.7.3-r4)
+
+Base da auditoria: RELATORIO_AUDITORIA_POS_FO.md, commit publicado d93ebf9d07d5772818575892437ba7343444a149. Base da retomada: 7baaa1609364eb5b149c99dbbb4e1880efec3bf7. A matriz abaixo distingue implementação/teste identificado de execução aprovada. Não constitui homologação.
+
+O workflow 47737584121 confirmou Smoke 37/37 e PWA OK; parou em tests/daily.py linha 30, antes das demais suítes. O commit 3b4524e69cc39b8e6a1dbb1df64c4bfa1b68bd86 acrescenta barreiras de conclusão Web Locks em nove suítes, sem eliminar as asserções. Workflow 47737879797 aberto quando consultado. Novas verificações AF02 e AF27 adicionadas sem substituir os testes anteriores.
+
+| ID | Requisito original | Evidência e estado da candidata |
+|---|---|---|
+| AF01 | Frações de segundo e arredondamento | app.js elapsedPrecise/wholeDayEntries; AF priority: dez intervalos e virada do dia; revalidar |
+| AF02 | Ajuste de relógio, suspensão, segundo plano e recuperação | performance.now, clockReview, testes de saltos e recarga pausada; validar suspensão real e comportamento após fechamento |
+| AF03 | Concorrência, gravações e idempotência | afWithTimerLock e testes simultâneos/lock retido; revalidar; gravações gerais e clientes sem Web Locks não são atomicamente coordenados |
+| AF04 | Alocação por dia e recorte adaptativo | teste de sessão que atravessa janela de 28 dias; revalidar sem alterar mediana |
+| AF05 | Segundos visíveis e coerentes | fmtStudyTime, histórico e detalhe; revalidar |
+| AF06 | Edição do histórico com trilha e ID | AF priority, edição e snapshot original; revalidar |
+| AF07 | Parcela versus sessão integral | rótulo parcial e confirmação de exclusão; revalidar |
+| AF08 | CSV completo e filtrado | AF priority, confronto de segundos por dia; revalidar |
+| AF09 | Reset explícito da duração personalizada | AF priority, alteração de preferência e reset; revalidar |
+| AF10 | Duração compartilhada e contextos | AF priority e FO01; revalidar |
+| AF11 | Prioridade do cronômetro e ações, pensamento e interrupção | FO10/FO11 e testes RFC existentes; inspeção de capturas atual pendente |
+| AF12 | Foco compacto em 320px | CSS AF12; geometria e capturas pendentes |
+| AF13 | Acesso mobile a Progresso e pins | default de interface e dois testes AF13; revalidar |
+| AF14 | Agenda manual e sugerida | rótulos distintos, FO14; revalidar |
+| AF15 | Consolidar controles de redução de estímulos | calm, quiet, soft e env calm permanecem independentes; consolidação e validação de combinações pendentes |
+| AF16 | Exibição do tempo e ambiente, som local e Spotify | rótulos de ambiente refinados; integração e inspeção pendentes |
+| AF17 | Agenda estreita, filtros e datas | testes cinco larguras e ação separada; revisar capturas |
+| AF18 | Revisões, status e ação contextual | controles existentes; revisão visual e funcional pendente |
+| AF19 | Rotina opcional e recuperação | FO19 impede início involuntário; revisão visual pendente |
+| AF20 | Ferramentas de apoio sem ampliação de escopo | sem módulos novos no diff; revisão visual pendente |
+| AF21 | Semântica dos filtros e jornada global | rótulo explícito da jornada global; revisar combinações |
+| AF22 | Seletores estreitos | CSS AF17/22/23; inspeção em 320px pendente |
+| AF23 | Tipografia e capitalização das datas | CSS AF17/22/23; verificar capturas e fontes |
+| AF24 | Menu, hover, foco, raias e destaques | graphic_audit mede bordas, geometria e teclado; revalidar e inspecionar Configurações |
+| AF25 | Medalhas e acessibilidade | artes intactas; FO25/decode e graphic_audit; contraste, zoom, texto maior, teclado e leitor de tela ainda exigem revisão, sem alegar certificação |
+| AF26 | Recuperação assistida de cópias | afRecovery e testes de listagem/exportação; revalidar |
+| AF27 | Importação segura com timer ativo | testes de recusa, cópia anterior e não retomada de timer importado; revalidar |
+| AF28 | Conflitos de dispositivos offline | cloud.py mock: escolha local/remota, revisões, cópia e isolamento; sem exclusão mútua global; revalidar, login real separado |
+| AF29 | Desempenho, quota, reinstalação e backup | teste de 20 mil sessões, bloqueio por quota e PWA; desempenho real e reinstalação pendentes |
+| AF30 | Regressão e HTTPS | preservar 2485 verificações da candidata anterior e 55 hashes; regressão, capturas e publicação ainda pendentes |
+
+Gate: não integrar na main enquanto qualquer requisito essencial estiver aberto. Não alterar Supabase, dados, artes, fontes, identidade Nanquim ou versão pública. As melhorias propostas precisam de aprovação com evidência, não de contagem artificial. Nenhuma execução de teste com conta real foi feita nesta retomada.
