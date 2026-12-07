@@ -6,36 +6,36 @@ O workflow 47737584121 confirmou Smoke 37/37 e PWA OK; parou em tests/daily.py l
 
 | ID | Requisito original | Evidência e estado da candidata |
 |---|---|---|
-| AF01 | Frações de segundo e arredondamento | app.js elapsedPrecise/wholeDayEntries; AF priority: dez intervalos e virada do dia; revalidar |
-| AF02 | Ajuste de relógio, suspensão, segundo plano e recuperação | performance.now, clockReview, testes de saltos e recarga pausada; validar suspensão real e comportamento após fechamento |
-| AF03 | Concorrência, gravações e idempotência | afWithTimerLock e testes simultâneos/lock retido; revalidar; gravações gerais e clientes sem Web Locks não são atomicamente coordenados |
-| AF04 | Alocação por dia e recorte adaptativo | teste de sessão que atravessa janela de 28 dias; revalidar sem alterar mediana |
-| AF05 | Segundos visíveis e coerentes | fmtStudyTime, histórico e detalhe; revalidar |
-| AF06 | Edição do histórico com trilha e ID | AF priority, edição e snapshot original; revalidar |
-| AF07 | Parcela versus sessão integral | rótulo parcial e confirmação de exclusão; revalidar |
-| AF08 | CSV completo e filtrado | AF priority, confronto de segundos por dia; revalidar |
-| AF09 | Reset explícito da duração personalizada | AF priority, alteração de preferência e reset; revalidar |
-| AF10 | Duração compartilhada e contextos | AF priority e FO01; revalidar |
-| AF11 | Prioridade do cronômetro e ações, pensamento e interrupção | FO10/FO11 e testes RFC existentes; inspeção de capturas atual pendente |
-| AF12 | Foco compacto em 320px | CSS AF12; geometria e capturas pendentes |
-| AF13 | Acesso mobile a Progresso e pins | default de interface e dois testes AF13; revalidar |
-| AF14 | Agenda manual e sugerida | rótulos distintos, FO14; revalidar |
-| AF15 | Consolidar controles de redução de estímulos | calm, quiet, soft e env calm permanecem independentes; consolidação e validação de combinações pendentes |
-| AF16 | Exibição do tempo e ambiente, som local e Spotify | rótulos de ambiente refinados; integração e inspeção pendentes |
-| AF17 | Agenda estreita, filtros e datas | testes cinco larguras e ação separada; revisar capturas |
-| AF18 | Revisões, status e ação contextual | controles existentes; revisão visual e funcional pendente |
-| AF19 | Rotina opcional e recuperação | FO19 impede início involuntário; revisão visual pendente |
-| AF20 | Ferramentas de apoio sem ampliação de escopo | sem módulos novos no diff; revisão visual pendente |
-| AF21 | Semântica dos filtros e jornada global | rótulo explícito da jornada global; revisar combinações |
-| AF22 | Seletores estreitos | CSS AF17/22/23; inspeção em 320px pendente |
-| AF23 | Tipografia e capitalização das datas | CSS AF17/22/23; verificar capturas e fontes |
-| AF24 | Menu, hover, foco, raias e destaques | graphic_audit mede bordas, geometria e teclado; revalidar e inspecionar Configurações |
-| AF25 | Medalhas e acessibilidade | artes intactas; FO25/decode e graphic_audit; contraste, zoom, texto maior, teclado e leitor de tela ainda exigem revisão, sem alegar certificação |
-| AF26 | Recuperação assistida de cópias | afRecovery e testes de listagem/exportação; revalidar |
-| AF27 | Importação segura com timer ativo | testes de recusa, cópia anterior e não retomada de timer importado; revalidar |
-| AF28 | Conflitos de dispositivos offline | cloud.py mock: escolha local/remota, revisões, cópia e isolamento; sem exclusão mútua global; revalidar, login real separado |
-| AF29 | Desempenho, quota, reinstalação e backup | teste de 20 mil sessões, bloqueio por quota e PWA; desempenho real e reinstalação pendentes |
-| AF30 | Regressão e HTTPS | preservar 2485 verificações da candidata anterior e 55 hashes; regressão, capturas e publicação ainda pendentes |
+| AF01 | Frações de segundo e arredondamento | Aprovado no escopo automatizado: frações e virada do dia. |
+| AF02 | Ajuste de relógio, suspensão, segundo plano e recuperação | Aprovação parcial: relógio monotônico, saltos, recarga, fechamento e congelamento de página aprovados; suspensão/bloqueio físico do SO sem evidência. |
+| AF03 | Concorrência, gravações e idempotência | Aprovação parcial: mutex com/sem Web Locks, idempotência, recuperação preventiva, quota e exportação aprovados; caminhos diretos revalidados; atomicidade geral não comprovada. |
+| AF04 | Alocação por dia e recorte adaptativo | Aprovado: alocação por dia e recorte adaptativo, mediana preservada. |
+| AF05 | Segundos visíveis e coerentes | Aprovado: segundos visíveis e coerentes. |
+| AF06 | Edição do histórico com trilha e ID | Aprovado: edição, ID e cópia anterior. |
+| AF07 | Parcela versus sessão integral | Aprovado: duração parcial/integral e confirmação de exclusão. |
+| AF08 | CSV completo e filtrado | Aprovado: CSV integral e filtrado. |
+| AF09 | Reset explícito da duração personalizada | Aprovado: preferência preservada e reset explícito. |
+| AF10 | Duração compartilhada e contextos | Aprovado: duração compartilhada e contextos. |
+| AF11 | Prioridade do cronômetro e ações, pensamento e interrupção | Aprovado no escopo automatizado e inspeção visual amostral anterior. |
+| AF12 | Foco compacto em 320px | Aprovado no escopo geométrico e inspeção amostral em 320 px. |
+| AF13 | Acesso mobile a Progresso e pins | Aprovado: navegação, pins, geometria e rótulo com zoom CSS. |
+| AF14 | Agenda manual e sugerida | Aprovado: distinção manual/sugerido. |
+| AF15 | Consolidar controles de redução de estímulos | Aprovado: índice de conforto, 16 combinações e acesso a controles originais. |
+| AF16 | Exibição do tempo e ambiente, som local e Spotify | Aprovado: navegação bidirecional, opções visuais e áudio independente. |
+| AF17 | Agenda estreita, filtros e datas | Aprovado no escopo geométrico e amostral: Agenda estreita e datas. |
+| AF18 | Revisões, status e ação contextual | Aprovado no escopo automatizado e visual amostral: revisões. |
+| AF19 | Rotina opcional e recuperação | Aprovado no escopo automatizado e visual amostral: rotina opcional. |
+| AF20 | Ferramentas de apoio sem ampliação de escopo | Aprovado no escopo do diff e inspeção amostral; sem novos módulos. |
+| AF21 | Semântica dos filtros e jornada global | Aprovado no escopo automatizado e amostral: filtros e jornada global. |
+| AF22 | Seletores estreitos | Aprovado no escopo geométrico e amostral; truncamento natural de nome longo no select registrado. |
+| AF23 | Tipografia e capitalização das datas | Aprovado no escopo automatizado e amostral; fontes e tokens preservados. |
+| AF24 | Menu, hover, foco, raias e destaques | Aprovado no escopo das medições AG e inspeção amostral. |
+| AF25 | Medalhas e acessibilidade | Aprovação parcial: 24 medalhas, cinco artes, decode, contraste, teclado, árvore de acessibilidade e zoom CSS aprovados; leitor de tela real e zoom nativo sem evidência. |
+| AF26 | Recuperação assistida de cópias | Aprovado: listagem e exportação de recuperação local. |
+| AF27 | Importação segura com timer ativo | Aprovado: importação segura e não retomada do timer importado. |
+| AF28 | Conflitos de dispositivos offline | Aprovação parcial: 31/31 Cloud Mock, conflitos offline, cópia e escolha aprovados; login/serviço real não ensaiados, conforme separação original. |
+| AF29 | Desempenho, quota, reinstalação e backup | Aprovação parcial: 20 mil em memória, 5 mil persistidas, quota, recarga offline, backup e update aprovados; reinstalação física sem evidência. |
+| AF30 | Regressão e HTTPS | Regressão aprovada 2.548/2.548 no HEAD 3f1a608; publicação e 55 hashes HTTPS da candidata bloqueados por requisitos ainda abertos. |
 
 Gate: não integrar na main enquanto qualquer requisito essencial estiver aberto. Não alterar Supabase, dados, artes, fontes, identidade Nanquim ou versão pública. As melhorias propostas precisam de aprovação com evidência, não de contagem artificial. Nenhuma execução de teste com conta real foi feita nesta retomada.
 
@@ -115,3 +115,21 @@ AF01, AF04–AF10, AF13–AF16, AF26–AF27: testes dirigidos aprovados; AF13 de
 - SUCCESS: 2.548/2.548 verificações numeradas em 22 suítes, AF 84/84, AG 899/899, FO 68/68, UX 101/101, Cloud Mock 31/31, PWA OK. Cinco ensaios AF03 aprovados, inclusive recuperação, exportação e quota. Artefato 16028486405, 197.092.561 bytes, SHA-256 informado pelo GitHub 6cb5ea6a719b1c8112794324272d3895e81ebb6433ab1b1ef2fed439673cf47e.
 - Cotejo dos caminhos diretos: restauração da nuvem, transferência e cópias PWA ainda gravavam KEY fora da cópia preventiva; atualização PWA regravava o estado em memória antes de confirmar a ausência de outra janela. Aplicado helper local afReplaceLocal com validação, comparação do estado esperado, cópia pré-gravação de sessões novas/alteradas, nova comparação e atualização de afLastRaw. Atualização PWA deixa de regravar o estado e verifica a referência antes/depois da cópia. Sem mudança de Supabase remoto, versão ou arte. Asserções de transferência e nuvem reforçadas com exigência de cópia preventiva, sem eliminar predicados ou aumentar a contagem. Regressão necessária.
 - AF03: ainda não se alega atomicidade universal do localStorage; existe janela entre comparação e commit. A proteção de recuperação não substitui a serialização geral. AF02 suspensão/bloqueio de SO, AF25 leitor de tela/zoom nativo, AF28 serviço real e AF29 reinstalação física continuam sem evidência direta. Gate de publicação permanece fechado; não iniciar novas funcionalidades.
+
+
+## Consolidação da retomada — workflow 47746961660 / 3f1a6088ba8779023ee41a89f41131dc39abd56a
+- SUCCESS: 2.548/2.548 verificações numeradas nas 22 suítes, AF 84/84, AG 899/899, FO 68/68, UX 101/101, Cloud Mock 31/31, Exchange 34/34, Update 12/12, Smoke 37/37 e PWA OK. Os predicados reforçados de recuperação nos caminhos diretos passaram. Artefato 16028776422, 197.188.977 bytes, SHA-256 informado pelo GitHub 283f1d406b45e84400b9825aa6847e925884d2be67d530e0d37f497e90f38923. Nesta retomada, metadados/logs conferidos; não alegada nova inspeção local do ZIP.
+- Comparação com main d93ebf9d07d5772818575892437ba7343444a149: 19 commits à frente, nenhum atrás antes deste registro documental. Nenhum arquivo de artes, fontes, tokens Nanquim, fundo topográfico ou infraestrutura Supabase no diff; há alterações de comportamento do cliente, CSS de consolidação, service worker, testes, workflows e documentos. Nenhuma intervenção em dados reais.
+- A tabela inicial foi atualizada para refletir a evidência aprovada. Os registros históricos abaixo dela permanecem como trilha. Nenhuma nova funcionalidade, ajuste de produto, alteração de teste ou workflow nesta retomada. O presente registro é exclusivamente documental; a evidência executada pertence a 3f1a6088ba8779023ee41a89f41131dc39abd56a, não a um commit posterior.
+
+### Bloqueios e critério de fechamento (sem ampliação de escopo)
+| Controle | Ensaio/evidência faltante | Critério de aceitação |
+|---|---|---|
+| AF02 | Suspensão/bloqueio real em ambiente físico, sessão sintética | Identidade preservada, intervalo tratado explicitamente, nenhuma duplicação nem perda no encerramento. |
+| AF03 | Coordenação das gravações gerais em concorrência efetiva | Demonstrar proteção das sessões sob interleavings dos caminhos relevantes, sem perda não recuperável; não confundir recuperação aprovada com atomicidade universal. |
+| AF25 | Zoom nativo e leitor de tela real, sem alegar certificação | Nomes, critérios, status e controles anunciados, navegação por teclado e legibilidade a 200%. |
+| AF28 | Serviço remoto real em perfil de teste separado, sem dados pessoais e sem modificar Supabase | Preservar revisões e recuperação na escolha de conflitos offline; distinguir mock de autenticação real. |
+| AF29 | Reinstalação em perfil de teste isolado | Backup exportável, restauração exata dos registros, identidade e durações; distinguir reinstalação de recarga offline. |
+| AF30 | Depois do gate: integração e publicação; tests/live.py intacto | 55/55 SHA-256 HTTPS correspondentes à candidata publicada, teste público e ausência de regressão. |
+
+Gate permanece fechado. Não iniciar melhorias opcionais, não criar rodadas de código sem defeito demonstrado e não reduzir os critérios para declarar aprovação. Os testes físicos e do serviço real exigem ambiente isolado apropriado e não foram executados nesta sessão. Não há autorização para usar a conta ou os dados reais como fixture. Main preservada; nenhuma publicação efetuada.
