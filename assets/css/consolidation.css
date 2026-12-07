@@ -392,3 +392,8 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 
 /* AF12: essential active controls retain original touch size, with less vertical overhead. */
 @media(max-width:390px){#content .rfc-timer .rfc-timer-note{font-size:var(--fs-caption)}#content .rfc-timer .ring{width:min(100%,180px);height:auto;aspect-ratio:1}#content .rfc-timer .timeractions{gap:6px}}
+
+/* AF: compact focus guidance, accessible study/history surfaces. */
+#content .af-focus-note,#content .af-journey-scope{font-size:var(--fs-caption);line-height:1.5;margin:8px 0 0}
+#content .af-recovery summary{padding-block:10px}
+@media(max-width:390px){#content .rfc-timer .rfc-target{margin-block:8px}#content .rfc-timer .rfc-focus-links{margin-block:4px}#content .rfc-timer .adhd-shortcut{font-size:var(--fs-caption)}#content .final-stat-section .task{flex-wrap:wrap}#content .final-stat-section .task>.grow{flex-basis:100%}}

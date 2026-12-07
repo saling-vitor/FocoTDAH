@@ -43,7 +43,7 @@ try:
   task=page.locator('[data-toggle]').first
   task.focus();page.keyboard.press('Space')
   check('task keyboard continuity',task.evaluate('e=>e===document.activeElement') and task.is_checked())
-  page.evaluate("go('stats')")
+  page.evaluate("go('routine')")
   check('more active when module unpinned',page.locator('#mobileNav [data-nav=more]').get_attribute('aria-current')=='location')
   page.evaluate("go('calendar')")
   check('pinned current exact',page.locator('#mobileNav [data-nav=calendar]').get_attribute('aria-current')=='page')

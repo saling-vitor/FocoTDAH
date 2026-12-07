@@ -138,7 +138,7 @@ function focusPriorities(){
    const filter=courseFilter,now=today(),start=dateObj(now);start.setDate(start.getDate()-((start.getDay()+6)%7));const week=dayKey(start),month=now.slice(0,7)+'-01';
    const sumPeriod=(from)=>sessionsInPeriod(from,now,filter).reduce((n,s)=>n+s.seconds,0);
    box.innerHTML='<h2>Tempo líquido registrado</h2><div class="fo-study-totals-grid">'+[['Hoje',totalDay(now,filter)],['Esta semana',sumPeriod(week)],['Este mês',sumPeriod(month)]].map(([label,n])=>'<div><span class="muted">'+label+'</span><strong class="mono gold">'+fmtStudyTime(n)+'</strong></div>').join('')+'</div><p class="muted">Somente sessões salvas · '+esc(filter==='all'?'Todos os concursos':courseName(filter))+' · semana de segunda a domingo · mês civil.</p>';
-   host.before(box);
+   host.before(box);box.hidden=!!host.querySelector('[data-value=journey][aria-pressed=true]');
   }
  }
  if(page==='focus'){
