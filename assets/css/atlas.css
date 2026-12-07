@@ -159,3 +159,12 @@
 #content .atlas-today-resume summary{min-height:44px}
 @media(min-width:1001px){#content .atlas-today-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
 @media(max-width:1000px){#content .atlas-today-grid{grid-template-columns:minmax(0,1fr)}#content .atlas-today-grid .ed-home-left,#content .atlas-today-grid .ed-home-right{display:contents}#content .atlas-today-main .ed-hero-grid{display:contents}#content .atlas-today-main .home-approved-left{order:0}#content .atlas-today-energy{order:1}#content .atlas-today-metrics{order:2}#content .atlas-today-queue{order:3}#rewardHome.atlas-today-journey{order:4}.atlas-today-mission{order:5}#content .atlas-today-resume{order:6}.atlas-today-adaptive,.atlas-today-grid .home-approved-folds{order:7}}
+
+/* AV: reuse the real topographic texture without altering native assets. */
+#content .atlas-today-main .home-approved-left{position:relative;isolation:isolate;overflow:hidden}
+#content .atlas-today-main .home-approved-left:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('../ui/topographic-lines-v15-48-1.svg') right center/auto 140% no-repeat;opacity:.13}
+#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)){grid-template-columns:minmax(0,1fr) 130px}
+#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)) .atlas-collect-top{grid-column:1/-1}
+#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)) .atlas-item-text{grid-column:1}
+#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)) .atlas-detail-action{grid-column:2}
+@media(max-width:420px){#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)){grid-template-columns:1fr}#focoAtlas .atlas-list .atlas-collect:not(:has(.atlas-art)) .atlas-detail-action{grid-column:1}}
