@@ -53,7 +53,7 @@ function statsLayout(){
  updateStats();
 }
 function updateStats(){for(const n of root().querySelectorAll('[data-final-panel]'))n.hidden=n.dataset.finalPanel!==statTab;const f=root().querySelector('.final-stats-filters');if(f)f.hidden=statTab==='journey';for(const b of root().querySelectorAll('[data-final=stats-tab]'))b.setAttribute('aria-pressed',String(b.dataset.value===statTab))}
-const settingGroups=[['study','Estudo','book','Metas, pausas e revisões'],['interface','Interface','settings','Navegação e acessibilidade'],['rhythm','Ritmo e foco','brain','Automação e inteligência adaptativa'],['motivation','Motivação','chart','Jornada e recompensas'],['data','Dados e calendário','repeat','Backups e transferência protegida'],['app','Aplicativo','download','Instalação e atualização']];
+const settingGroups=[['study','Estudo','book','Meta padrão, pausas e revisões'],['interface','Interface','settings','Navegação e acessibilidade'],['rhythm','Ritmo e foco','brain','Duração inicial e sugestões opcionais'],['motivation','Motivação','chart','Jornada e recompensas'],['data','Dados e calendário','repeat','Conta, nuvem, backups e transferência'],['app','Aplicativo','download','Instalação e atualização']];
 function settingsLayout(){
  const r=root(),grid=r.querySelector(':scope>.grid'),sections=[...r.querySelectorAll(':scope>section')];if(!grid)return;
  const panels={study:[...grid.children].filter(n=>n.querySelector('#settingsForm')),interface:[],rhythm:[],motivation:[],data:[...grid.children].filter(n=>!n.querySelector('#settingsForm')),app:[]};

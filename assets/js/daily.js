@@ -11,7 +11,8 @@ function block(){
 const recommended=()=>({low:10,normal:25,high:50})[routineDay().energy]||5;
 const quickMinutes=()=>prefs().quick==='adaptive'?recommended():prefs().quick;
 const quickOverride=()=>prefs().customMinutes??quickMinutes();
-window.FocoDailySession={minutes:quickOverride};
+function nextMinutes(){const b=block();if(!b)return quickOverride();const complete=db.cycle.every(x=>cycleSeconds(x)>=x.minutes*60);return Math.min(quickOverride(),complete?b.minutes:Math.max(1,Math.ceil((b.minutes*60-cycleSeconds(b))/60)))}
+window.FocoDailySession={minutes:quickOverride,nextMinutes};
 function customize(){
  if(db.timer)return;
  modal('Personalizar sessão','<div class="field"><label for="dailyCustomMinutes">Duração (min)</label><input id="dailyCustomMinutes" name="minutes" type="number" min="1" max="720" step="1" required autofocus value="'+quickOverride()+'"></div><p class="muted">A duração escolhida será lembrada. Para voltar à sugestão automática, salve a duração sugerida em Ajustes.</p><div class="ux-session-secondary" role="group" aria-label="Ações da sessão"><button type="button" data-daily="planned">'+I('play')+' '+(block()||task()?'Iniciar sessão planejada':'Iniciar sessão de '+quickMinutes()+' min')+'</button><button type="button" data-daily="split">Dividir tarefa em micro-passos</button></div>',f=>{const n=Number(f.get('minutes'));if(!Number.isInteger(n)||n<1||n>720)return false;db.daily21={...prefs(),customMinutes:n};},'Aplicar');

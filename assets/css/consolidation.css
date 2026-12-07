@@ -364,3 +364,10 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 
 /* Compact desktop signature without wrapping. */
 @media(min-width:951px){#sidebar .brand-sub{font-size:10px;letter-spacing:.075em;white-space:nowrap}}
+
+#content .fo-plan-shortcut{display:grid;gap:8px;padding:12px 0 4px}
+#content .fo-plan-shortcut p{margin:0}
+#content .fo-plan-shortcut button{justify-self:start}
+#content .fo-manual-plan{margin-top:12px}
+#content .fo-manual-plan>summary{cursor:pointer;min-height:44px;font-weight:600}
+#content .fo-manual-plan>div>.card{padding:12px 0 0;border:0;background:none;box-shadow:none}

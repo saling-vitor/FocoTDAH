@@ -63,7 +63,7 @@ function apply(){
  const date=intro.querySelector('.tiny');if(date)date.textContent=date.textContent.replace(/\s*\/\s*CENTRAL DE ESTUDOS$/,'');
  left.append(intro,summary);wrap.prepend(left);
  const tools=make('div','home-approved-actions'),quick=action.querySelector('[data-daily=quick]');
- if(quick){tools.append(quick);if(!db.timer)quick.innerHTML=I('play')+' Começar · '+FocoDailySession.minutes()+' min'}
+ if(quick){tools.append(quick);if(!db.timer)quick.innerHTML=I('play')+' Começar · '+FocoDailySession.nextMinutes()+' min'}
  const title=action.querySelector('h2');if(!db.timer&&title?.textContent==='Estudo livre no Goodnotes'){title.textContent='Estudo livre';const note=action.querySelector('p');if(note)note.textContent='Comece com um pequeno trecho, sem precisar organizar tudo antes.'}
  const rhythm=root().querySelector('.daily-extra'),adaptive=root().querySelector('#adaptivePanel');
  const personalize=rhythm?.querySelector('.journey-daily-alternatives');
@@ -137,7 +137,7 @@ function focusPriorities(){
    const box=document.createElement('section');box.className='card fo-study-totals';box.id='foStudyTotals';
    const filter=courseFilter,now=today(),start=dateObj(now);start.setDate(start.getDate()-((start.getDay()+6)%7));const week=dayKey(start),month=now.slice(0,7)+'-01';
    const sumPeriod=(from)=>sessionsInPeriod(from,now,filter).reduce((n,s)=>n+s.seconds,0);
-   box.innerHTML='<h2>Tempo líquido registrado</h2><div class="fo-study-totals-grid">'+[['Hoje',totalDay(now,filter)],['Esta semana',sumPeriod(week)],['Este mês',sumPeriod(month)]].map(([label,n])=>'<div><span class="muted">'+label+'</span><strong class="mono gold">'+fmtMin(n)+'</strong></div>').join('')+'</div><p class="muted">Somente sessões salvas · semana de segunda a domingo · mês civil.</p>';
+   box.innerHTML='<h2>Tempo líquido registrado</h2><div class="fo-study-totals-grid">'+[['Hoje',totalDay(now,filter)],['Esta semana',sumPeriod(week)],['Este mês',sumPeriod(month)]].map(([label,n])=>'<div><span class="muted">'+label+'</span><strong class="mono gold">'+fmtMin(n)+'</strong></div>').join('')+'</div><p class="muted">Somente sessões salvas · '+esc(filter==='all'?'Todos os concursos':courseName(filter))+' · semana de segunda a domingo · mês civil.</p>';
    host.before(box);
   }
  }
@@ -146,4 +146,43 @@ function focusPriorities(){
  }
 }
 const prior=render;render=function(){prior();focusPriorities()};focusPriorities();
+})();
+
+
+/* FO14: centralized planning, preserving native engines and the approved Hoje layout. */
+(()=>{
+ let manualOpen=false;
+ const root=()=>document.getElementById('content');
+ function shortcut(kind,description){
+  const box=document.createElement('div');box.className='fo-plan-shortcut';
+  const p=document.createElement('p');p.className='muted';p.textContent=description;
+  const b=document.createElement('button');b.type='button';b.className='ghost';b.dataset.foPlan=kind;
+  b.innerHTML=I('calendar')+' Abrir na Agenda';box.append(p,b);return box;
+ }
+ function organize(){
+  if(page==='home'){
+   const fold=root().querySelector('[data-ui-fold=home-plan]');
+   if(fold){const summary=fold.querySelector(':scope > summary');if(summary){fold.replaceChildren(summary,shortcut('manual','Organize blocos e pausas na Agenda quando quiser. Nenhum planejamento é necessário para começar.'))}}
+   const plan=[...root().querySelectorAll('#adaptivePanel details')].find(x=>x.querySelector('summary')?.textContent.includes('Planejar até três blocos'));
+   if(plan){const summary=plan.querySelector(':scope > summary');plan.replaceChildren(summary,shortcut('adaptive','Veja e confirme os blocos sugeridos na Agenda.'))}
+  }
+  if(page==='week'){
+   const host=root().querySelector('#adaptivePanel')||root().querySelector('.ed-week-layout');
+   if(host){
+    const fold=document.createElement('details');fold.className='card fo-manual-plan';fold.id='foManualPlan';fold.open=manualOpen;
+    const summary=document.createElement('summary');summary.textContent='Planejamento manual de hoje';
+    const body=document.createElement('div');body.innerHTML=manualPlanning();
+    fold.append(summary,body);host.after(fold);fold.addEventListener('toggle',()=>{manualOpen=fold.open});previewPlan();
+   }
+  }
+ }
+ const original=render;
+ render=function(){const timerFocus=page==='focus'&&document.activeElement?.dataset.act==='toggleTimer';original();organize();if(timerFocus&&page==='focus')root().querySelector('[data-act=toggleTimer]')?.focus({preventScroll:true})};
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-fo-plan]');if(!b)return;
+  const kind=b.dataset.foPlan;weekStart=monday(today());if(kind==='manual')manualOpen=true;go('week');
+  const target=kind==='manual'?root().querySelector('#foManualPlan'):[...root().querySelectorAll('#adaptivePanel details')].find(x=>x.querySelector('summary')?.textContent.includes('Planejar até três blocos'));
+  if(target){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
+ });
+ organize();
 })();
