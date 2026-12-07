@@ -1,0 +1,22 @@
+name: Atlas isolated integration source
+on:
+  push:
+    branches: [atlas-integration-review]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package exact homologated visual source for local integration
+        run: |
+          git fetch --depth=1 origin cd1f217b3eeeab7af0bc6df047c9705112222e20
+          git archive --format=zip --output="$RUNNER_TEMP/atlas-visual-source.zip" cd1f217b3eeeab7af0bc6df047c9705112222e20
+          sha256sum "$RUNNER_TEMP/atlas-visual-source.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-visual-source
+          path: ${{ runner.temp }}/atlas-visual-source.zip
+          if-no-files-found: error
