@@ -30,7 +30,7 @@ try:
   check('no default gamification',page.locator('#rewardHome').count()==0)
   page.evaluate("db.rewards23={enabled:true,feedback:true,visual:true,home:true};save();go('stats')")
   check('origin',page.evaluate("FocoJourney.emblem()[0]==='origem'"))
-  page.evaluate("""window.spRow=(id,date,seconds=60,topic='',studyKind='study')=>({id,date,seconds,topic,studyKind,created:Date.now(),course:'',label:'',manual:true});window.sp=(a)=>FocoJourney.specializationProgress(a).earned""")
+  page.evaluate("""()=>{window.spRow=(id,date,seconds=60,topic='',studyKind='study')=>({id,date,seconds,topic,studyKind,created:Date.now(),course:'',label:'',manual:true});window.sp=(a)=>FocoJourney.specializationProgress(a).earned;}""")
   check('specializations empty history',page.evaluate("sp([]).length===0"))
   check('deep focus exact threshold and no summing',page.evaluate("sp([spRow('a','2026-01-01',3600)]).includes('foco-profundo')&&!sp([spRow('a','2026-01-01',3599),spRow('b','2026-01-01',1)]).includes('foco-profundo')"))
   check('consistency rolling week and distinct days',page.evaluate("sp([0,2,4,6].map((n,i)=>spRow('a'+i,plusDays('2026-01-01',n)))).includes('constancia')&&!sp([0,2,4,7].map((n,i)=>spRow('a'+i,plusDays('2026-01-01',n)))).includes('constancia')&&!sp([0,1,2,3].map(i=>spRow('a'+i,'2026-01-01'))).includes('constancia')"))

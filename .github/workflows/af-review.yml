@@ -3,11 +3,41 @@ on:
   push:
     branches: [r4-af-integrity, r4-identidades-artes, r4-especializacoes-artes]
   workflow_dispatch:
+# A newer candidate on the same branch supersedes its previous regression.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
+  cancel-obsolete-47865570834:
+    # One-time, specifically authorized cancellation. Other runs and branches are excluded.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/r4-especializacoes-artes' && github.event.before == '4f1ebccfbcbbbbdb4610105ddec320ae00f7d465'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel only obsolete run 47865570834
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id=47865570834
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run_id"
+          run="$(gh api "$endpoint")"
+          jq -e --argjson id "$run_id" '.id == $id and .head_branch == "r4-especializacoes-artes" and .head_sha == "9baaa7af93eeba529dd3d81956837df76c69477f" and .workflow_id == 443597227' <<< "$run" >/dev/null
+          if [ "$(jq -r .status <<< "$run")" = completed ]; then
+            echo "Obsolete run already completed; no cancellation necessary."
+          else
+            gh api --method POST "$endpoint/cancel"
+            echo "Cancellation requested exclusively for $run_id."
+          fi
   regression:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
