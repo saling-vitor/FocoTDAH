@@ -1,7 +1,7 @@
 name: AF priority candidate regression
 on:
   push:
-    branches: [r4-af-integrity]
+    branches: [r4-af-integrity, r4-identidades-artes, r4-especializacoes-artes]
   workflow_dispatch:
 permissions:
   contents: read
