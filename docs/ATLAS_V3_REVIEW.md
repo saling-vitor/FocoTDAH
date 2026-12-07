@@ -17,3 +17,5 @@ Ramo: `atlas-v3-review`. Não publicar nem mesclar sem homologação.
 - Workflow exclusivo de revisão: sem permissão de Pages, sem publicação, sem uso de credenciais reais.
 
 - Revisão de fidelidade: paletas e glifos provisórios restaurados segundo o HTML aprovado; objetivo, energia, histórico das missões, série e apresentação em grade/lista adicionados. A Bússola considera o concurso selecionado, assuntos menos estudados e pendências. Testes de nuvem mockados cobrem o estado Atlas.
+
+- SHA-256 do conjunto JSON dos 114 SVG provisórios extraídos do HTML aprovado: `719a4ec4d4c6e0bec58a47771de24b8215e279df1e4d722dd4801a8fc2969611`. O teste coteja os SVG gerados na candidata. A missão de quinze minutos em três dias considera minutos pós-aceite inclusive em data já estudada antes do aceite.

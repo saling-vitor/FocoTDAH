@@ -53,7 +53,7 @@ function missionProgress(db,m=config(db).mission){
  const original=new Set(m.sessions),recent=validSessions(db).filter(s=>!original.has(s.id)&&Number.isFinite(s.created)&&s.created>=m.accepted),e=evidence(db,recent),key=def.key;
  let v;
  if(['xp','courseMin','reviewMin'].includes(key))v=e.values[key];
- else{const base=new Set(key==='newtopics'?m.topics:key==='days'||key==='dayMin'?m.days:sessionMetrics.has(key)&&!['returns','rest'].includes(key)?[]:m.baseline);v=(e.keys[key]||[]).filter(x=>!base.has(x)).length}
+ else{const base=new Set(key==='newtopics'?m.topics:key==='days'?m.days:sessionMetrics.has(key)&&!['returns','rest'].includes(key)?[]:m.baseline);v=(e.keys[key]||[]).filter(x=>!base.has(x)).length}
  return {def,value:Math.min(def.target,v||0),done:(v||0)>=def.target};
 }
 function archive(db,now){const a=config(db),m=a.mission,p=missionProgress(db);if(!m||!p?.done||!safe(now,1,8640000000000000)||now<m.accepted)return null;const next={...a,mission:null,completed:[...a.completed,{id:m.id,at:now,run:m.run}]};return validate(next)?next:null}
