@@ -18,6 +18,15 @@ const medals=[
  ['half-hour','Meia hora','Tempo',30,'xp','clock'],['twohours','Duas horas','Tempo',120,'xp','timer'],['twentyhours','Vinte horas','Tempo',1200,'xp','mountain'],['hundredhours','Cem horas','Tempo',6000,'xp','award'],['three-sessions','Três passos','Sessões',3,'count','route'],['fifty-sessions','Cinquenta sessões','Sessões',50,'count','award'],['two-days','Dois dias distintos','Dias distintos',2,'days','calendar'],['fifteen-days','Quinze dias distintos','Dias distintos',15,'days','calendar'],['thirty-days','Trinta dias distintos','Dias distintos',30,'days','calendar'],['sixty-days','Sessenta dias distintos','Dias distintos',60,'days','calendar'],['two-topics','Novos territórios','Assuntos',2,'topics','map-pin'],['five-topics','Mapa de assuntos','Assuntos',5,'topics','map'],['ten-topics','Horizontes de estudo','Assuntos',10,'topics','flag'],['three-reviews','Revisão em ação','Revisões',3,'reviews','repeat']
 ];
 const missions=[['start','Começo possível',5,'xp','Acumular cinco minutos líquidos'],['one','Um passo de cada vez',1,'count','Registrar uma sessão'],['three','Três pequenos passos',3,'count','Registrar três sessões'],['review','Revisitar o conteúdo',1,'reviews','Registrar uma revisão'],['topic','Explorar outro assunto',1,'newtopics','Estudar um assunto novo para seu histórico']];
+// Conquistas complementares, derivadas exclusivamente das sessões salvas.
+const specializations=[
+ ['foco-profundo','Foco profundo','Uma sessão de 60 minutos líquidos',3600,'foco'],
+ ['constancia','Constância','Quatro dias de estudo em qualquer período de sete dias',4,'dias'],
+ ['multidisciplinar','Multidisciplinar','Três assuntos distintos no mesmo dia',3,'assuntos'],
+ ['memoria-ativa','Memória ativa','Dez sessões de revisão registradas',10,'revisoes'],
+ ['recomeco','Recomeço','Retornar após sete dias completos sem estudar',7,'intervalo'],
+ ['equilibrio','Equilíbrio','Estudo e revisão no mesmo dia',1,'equilibrio']
+];
 const palette={'Tempo':'#C3AA84','Sessões':'#A3AD8A','Dias distintos':'#8FA1B3','Assuntos':'#A294B4','Revisões':'#B98A8A'};
 const config=()=>db.journey26||{v:1,selectedEmblem:null,mission:null};
 const enabled=()=>db.rewards23?.enabled===true;
@@ -30,6 +39,33 @@ function measure(rows=db.sessions){
  return {seconds,xp:Math.floor(seconds/60),count:a.length,days:new Set(a.flatMap(s=>sessionDayEntries(s).map(x=>x[0]))).size,topics:topics.size,reviews:a.filter(s=>s.studyKind==='review').length};
 }
 function progress(rows=db.sessions){const m=measure(rows);return {...m,level:1+Math.floor(m.xp/100),within:m.xp%100,earned:medals.filter(x=>m[x[4]]>=x[3]).map(x=>x[0])}}
+function specializationProgress(rows=db.sessions){
+ const sessions=validSessions(rows),daily=new Map();
+ let foco=0,revisoes=0,assuntos=0,equilibrio=0;
+ for(const s of sessions){
+  foco=Math.max(foco,s.seconds);
+  if(s.studyKind==='review')revisoes++;
+  for(const [date,seconds] of sessionDayEntries(s)){
+   if(seconds<=0)continue;
+   let day=daily.get(date);
+   if(!day){day={topics:new Set(),study:false,review:false};daily.set(date,day)}
+   if(typeof s.topic==='string'&&s.topic)day.topics.add(s.topic);
+   if(s.studyKind==='study')day.study=true;
+   if(s.studyKind==='review')day.review=true;
+   assuntos=Math.max(assuntos,day.topics.size);
+  }
+ }
+ const dates=[...daily.keys()].sort().map(date=>Date.parse(date+'T00:00:00Z')/86400000);
+ let dias=0,intervalo=0,left=0;
+ for(let right=0;right<dates.length;right++){
+  while(dates[right]-dates[left]>6)left++;
+  dias=Math.max(dias,right-left+1);
+  if(right)intervalo=Math.max(intervalo,dates[right]-dates[right-1]-1);
+ }
+ for(const day of daily.values())if(day.study&&day.review)equilibrio++;
+ const values={foco,dias,assuntos,revisoes,intervalo,equilibrio};
+ return {values,earned:specializations.filter(x=>values[x[4]]>=x[3]).map(x=>x[0])};
+}
 function emblem(m=progress()){return identities.find(x=>x[0]===config().selectedEmblem&&x[2]<=m.xp)||identities.filter(x=>x[2]<=m.xp).at(-1)}
 function missionProgress(m=config().mission,rows=db.sessions){
  if(!m)return null;const def=missions.find(x=>x[0]===m.id);if(!def)return null;
@@ -50,8 +86,8 @@ function accept(id){
 }
 function choose(id){if(!enabled()||id!==null&&!identities.some(x=>x[0]===id&&progress().xp>=x[2]))return false;return persist({...config(),selectedEmblem:id})}
 function dismiss(){return enabled()&&persist({...config(),mission:null})}
-let tab='map',category='Todas',filter='earned',homeAlternatives=false,dailyAlternatives=false;
-const tabs=[['map','Mapa'],['medals','Medalhas'],['emblems','Identidades'],['missions','Missões']];
+let tab='map',category='Todas',filter='all',homeAlternatives=false,dailyAlternatives=false;
+const tabs=[['map','Mapa'],['medals','Medalhas'],['emblems','Identidades'],['specializations','Especializações'],['missions','Missões']];
 function seal(glyph,color,kind='medal',number=''){return '<span class="journey-seal '+kind+'" style="--pigment:'+color+'" aria-hidden="true">'+I(glyph)+(number!==''?'<span class="journey-seal-number">'+number+'</span>':'')+'</span>'}
 // Artes originais fornecidas pelo usuário; regras e XP permanecem intactos.
 function identitySeal(x,kind='emblem'){
@@ -62,15 +98,35 @@ const medalArt={'Tempo':'tempo','Sessões':'sessoes','Dias distintos':'dias','As
 function artSeal(x){
  return '<span class="journey-seal medal artwork" aria-hidden="true"><img class="journey-art" alt="" src="assets/medals/'+medalArt[x[2]]+'.png" width="1254" height="1254" decoding="sync">'+I(x[5])+'<span class="journey-seal-number">'+x[3]+'</span></span>';
 }
+function specializationSeal(x){
+ return '<span class="journey-seal specialization-artwork" aria-hidden="true"><img class="journey-specialization-art" src="assets/especializacoes/'+x[0]+'.webp" alt="" width="1254" height="1254" decoding="sync"></span>';
+}
+function specializationCard(x,sp,visual){
+ const achieved=sp.earned.includes(x[0]),value=Math.min(x[3],sp.values[x[4]]),unit=x[4]==='foco'?'min':x[4]==='dias'||x[4]==='intervalo'?'dias':x[4]==='assuntos'?'assuntos':x[4]==='revisoes'?'revisões':'dia';
+ const display=x[4]==='foco'?Math.floor(value/60)+' / 60 '+unit:value+' / '+x[3]+' '+unit;
+ return '<article class="journey-medal journey-specialization '+(achieved?'earned':'pending')+'" data-specialization="'+x[0]+'">'+(visual?specializationSeal(x):'')+'<strong>'+x[1]+'</strong><small>'+x[2]+'</small><span class="journey-status '+(achieved?'complete':'')+'">'+(achieved?'Conquistada':'Marco disponível')+'</span><div class="journey-mini-meter" role="progressbar" aria-label="Progresso de '+x[1]+'" aria-valuemin="0" aria-valuemax="'+x[3]+'" aria-valuenow="'+value+'" aria-valuetext="'+display+'"><span style="width:'+Math.min(100,value/x[3]*100)+'%"></span></div><small class="mono">'+display+'</small></article>';
+}
+function sectionHead(name,summary,target,label){
+ return '<div class="journey-section-head"><div><h3>'+name+'</h3><p class="muted">'+summary+'</p></div><button type="button" data-journey-open="'+target+'">'+label+'</button></div>';
+}
+function mapContent(m,p,e){
+ const sp=specializationProgress(),next=identities.find(x=>x[2]>m.xp);
+ const n=identities.filter(x=>m.xp>=x[2]).length;
+ const sorted=[...medals.filter(x=>m.earned.includes(x[0])),...medals.filter(x=>!m.earned.includes(x[0]))].slice(0,6);
+ const route=identities.map(x=>'<div class="journey-node '+(m.xp>=x[2]?'earned':'')+(e[0]===x[0]?' current':'')+'">'+(p.visual?identitySeal(x,'mini'):'')+'<strong>'+x[1]+'</strong><small class="mono">'+x[2].toLocaleString('pt-BR')+' XP</small><span class="journey-status '+(m.xp>=x[2]?'complete':'')+'">'+(e[0]===x[0]?'Identidade atual':m.xp>=x[2]?'Disponível':'Marco futuro')+'</span></div>').join('');
+ const preview=sorted.map(x=>'<article class="journey-medal '+(m.earned.includes(x[0])?'earned':'pending')+'" data-medal-preview="'+x[0]+'">'+(p.visual?artSeal(x):'')+'<strong>'+x[1]+'</strong><small>'+criterion(x)+'</small><span class="journey-status '+(m.earned.includes(x[0])?'complete':'')+'">'+(m.earned.includes(x[0])?'Conquistada':'Marco disponível')+'</span></article>').join('');
+ return '<div class="journey-map">'+(p.visual?identitySeal(e):'')+'<div class="journey-hero-text"><div class="tiny gold">IDENTIDADE ATUAL</div><h3>'+e[1]+'</h3><p class="muted">'+m.earned.length+' de 24 medalhas · '+m.count+' sessões · '+m.days+' dias distintos</p><p class="journey-next">'+(next?'Próxima identidade: '+next[1]+' · faltam '+(next[2]-m.xp).toLocaleString('pt-BR')+' XP':'Todas as identidades disponíveis')+'</p></div></div><div class="journey-overview-metrics"><div><strong class="mono">'+n+'/6</strong><small>Identidades</small></div><div><strong class="mono">'+m.earned.length+'/24</strong><small>Medalhas</small></div><div><strong class="mono">'+sp.earned.length+'/6</strong><small>Especializações</small></div></div>'+sectionHead('Identidades','Sua evolução pelo tempo líquido.','emblems','Escolher identidade')+'<div class="journey-route">'+route+'</div>'+sectionHead('Medalhas',m.earned.length+' de 24 conquistadas. Catálogo disponível desde o início.','medals','Ver todas')+'<div class="journey-preview-grid">'+preview+'</div>'+sectionHead('Especializações',sp.earned.length+' de 6 conquistadas. Sem XP extra, prazo ou penalidade.','specializations','Ver conquistas')+'<div class="journey-preview-grid">'+specializations.map(x=>specializationCard(x,sp,p.visual)).join('')+'</div>';
+}
 function criterion(x){return x[3].toLocaleString('pt-BR')+' '+({xp:'min líquidos',count:'sessões',days:'dias distintos',topics:'assuntos',reviews:'revisões'}[x[4]])}
 function content(m){
  const p=db.rewards23,e=emblem(m),mp=missionProgress();
- if(tab==='map')return '<div class="journey-map">'+(p.visual?identitySeal(e):'')+'<div><div class="tiny gold">IDENTIDADE ATUAL</div><h3>'+e[1]+'</h3><p class="muted">'+m.earned.length+' de 24 medalhas · '+m.count+' sessões · '+m.days+' dias distintos</p></div></div><div class="journey-route">'+identities.map(x=>'<div class="journey-node '+(m.xp>=x[2]?'earned':'')+'">'+(p.visual?identitySeal(x,'mini'):'')+'<strong>'+x[1]+'</strong><small>'+x[2].toLocaleString('pt-BR')+' XP · '+(m.xp>=x[2]?'Disponível':'Marco')+'</small></div>').join('')+'</div>';
+ if(tab==='map')return mapContent(m,p,e);
  if(tab==='medals'){
   const a=medals.filter(x=>(category==='Todas'||category===x[2])&&(filter==='all'||m.earned.includes(x[0])));
   return '<div class="row"><label for="journeyCategory">Categoria</label><select id="journeyCategory">'+['Todas',...Object.keys(palette)].map(x=>'<option '+(category===x?'selected':'')+'>'+x+'</option>').join('')+'</select><label for="journeyFilter">Mostrar</label><select id="journeyFilter"><option value="earned" '+(filter==='earned'?'selected':'')+'>Conquistadas</option><option value="all" '+(filter==='all'?'selected':'')+'>Catálogo completo</option></select></div><div class="journey-collection">'+a.map(x=>'<article class="journey-medal '+(m.earned.includes(x[0])?'earned':'pending')+'" data-medal="'+x[0]+'">'+(p.visual?artSeal(x):'')+'<strong>'+x[1]+'</strong><small>'+criterion(x)+'</small><small>'+(m.earned.includes(x[0])?'Conquistada':'Marco disponível')+'</small></article>').join('')+'</div>'+(a.length?'':'<p class="muted">Ainda não há medalhas neste filtro. O primeiro passo pode ser pequeno.</p>')+'<p class="muted">Revisões anteriores sem classificação explícita não contam para esta categoria.</p>';
  }
  if(tab==='emblems')return '<div class="journey-collection">'+identities.map(x=>'<article class="journey-medal" data-emblem="'+x[0]+'">'+(p.visual?identitySeal(x):'')+'<strong>'+x[1]+'</strong><small>'+x[2].toLocaleString('pt-BR')+' XP</small><button type="button" data-journey-emblem="'+x[0]+'" '+(m.xp<x[2]?'disabled':'')+' aria-pressed="'+(config().selectedEmblem===x[0])+'">'+(m.xp<x[2]?'Marco futuro':config().selectedEmblem===x[0]?'Selecionado':'Usar emblema')+'</button></article>').join('')+'</div><button data-journey-emblem="auto" aria-pressed="'+(config().selectedEmblem===null)+'">Usar automaticamente o mais recente</button>';
+ if(tab==='specializations'){const sp=specializationProgress();return '<div class="journey-section-head"><div><h3>Especializações</h3><p class="muted">'+sp.earned.length+' de 6 conquistadas. Calculadas pelo histórico completo, sem XP adicional ou prazo.</p></div></div><div class="journey-collection">'+specializations.map(x=>specializationCard(x,sp,p.visual)).join('')+'</div><p class="muted">Constância considera qualquer janela de sete dias. Recomeço exige retorno após sete dias completos sem estudo; não é uma meta de ausência. Equilíbrio utiliza registros explicitamente classificados como estudo e revisão. Alterações do histórico recalculam as conquistas.</p>'}
  return mp?'<div class="journey-mission"><h3>'+missions.find(x=>x[0]===mp.id)[1]+'</h3><p>'+mp.value+' / '+mp.target+' · '+(mp.done?'Concluída':'Em andamento, sem prazo')+'</p><button data-journey-dismiss>'+(mp.done?'Encerrar missão':'Dispensar missão')+'</button></div>':'<p class="muted">Escolha uma missão se fizer sentido. Sem XP extra, prazo ou penalidade.</p><div class="journey-missions">'+missions.map(x=>'<div class="journey-mission"><strong>'+x[1]+'</strong><p class="muted">'+x[4]+'</p><button data-journey-mission="'+x[0]+'">Escolher</button></div>').join('')+'</div>';
 }
 function draw(){
@@ -92,7 +148,7 @@ function organize(){
   const main=root.querySelector('.daily-action .primary')||root.querySelector('.hero [data-act=startTask],.hero [data-act=goFocus]');
   if(main)for(const b of root.querySelectorAll('button.primary'))if(b!==main)b.classList.remove('primary');
   const extra=root.querySelector('.daily-extra');if(extra)foldActions(extra.querySelector('[data-daily=planned]')?.parentElement,'journey-daily-alternatives','Preparar outra sessão',dailyAlternatives);
-  const reward=root.querySelector('#rewardHome');if(reward){reward.querySelector('.reward-evolution')?.remove();const m=progress();reward.querySelector('.reward-level')?.before(Object.assign(document.createElement('p'),{className:'muted',textContent:emblem(m)[1]+' · '+m.earned.length+' medalhas'}));const mp=missionProgress();if(mp){const line=document.createElement('p');line.className='muted';line.textContent=missions.find(x=>x[0]===mp.id)[1]+' · '+mp.value+'/'+mp.target+(mp.done?' · Concluída':' · Sem prazo');reward.append(line)}}
+  const reward=root.querySelector('#rewardHome');if(reward){reward.querySelector('.reward-evolution')?.remove();const m=progress(),e=emblem(m),sp=specializationProgress(),summary=document.createElement('div');summary.className='journey-home-summary';summary.innerHTML=(db.rewards23.visual?identitySeal(e,'mini'):'')+'<div><strong>'+e[1]+'</strong><small class="muted">'+m.earned.length+' de 24 medalhas · '+sp.earned.length+' de 6 especializações</small></div>';reward.querySelector('.reward-level')?.before(summary);const mp=missionProgress();if(mp){const line=document.createElement('p');line.className='muted';line.textContent=missions.find(x=>x[0]===mp.id)[1]+' · '+mp.value+'/'+mp.target+(mp.done?' · Concluída':' · Sem prazo');reward.append(line)}}
  }else if(page==='reviews'){
   const grid=document.querySelector('#content>.grid');if(grid&&!db.tasks.some(t=>t.type==='review')){const notice=document.createElement('p');notice.className='muted';notice.textContent='Nenhuma revisão cadastrada. Você pode criar uma atividade de revisão quando quiser.';grid.before(notice);for(const e of grid.querySelectorAll('.empty'))e.remove()}
  }else if(page==='routine'){
@@ -127,12 +183,12 @@ const oldRender=render;render=function(){
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled||!enabled())return;
- if(b.dataset.journeyTab){tab=b.dataset.journeyTab;draw();document.querySelector('[data-journey-tab="'+tab+'"]')?.focus();return}
+ if(b.dataset.journeyTab||b.dataset.journeyOpen){tab=b.dataset.journeyTab||b.dataset.journeyOpen;if(b.dataset.journeyOpen==='medals'){category='Todas';filter='all'}draw();document.querySelector('[data-journey-tab="'+tab+'"]')?.focus();return}
  if(b.dataset.journeyEmblem){choose(b.dataset.journeyEmblem==='auto'?null:b.dataset.journeyEmblem);draw();document.querySelector('[data-journey-emblem="'+b.dataset.journeyEmblem+'"]')?.focus();return}
  if(b.dataset.journeyMission){if(accept(b.dataset.journeyMission)){draw();document.querySelector('[data-journey-dismiss]')?.focus()}return}
  if(b.hasAttribute('data-journey-dismiss')){dismiss();draw();document.querySelector('[data-journey-mission]')?.focus()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='journeyCategory'){category=e.target.value;draw();document.getElementById('journeyCategory')?.focus()}if(e.target.id==='journeyFilter'){filter=e.target.value;draw();document.getElementById('journeyFilter')?.focus()}});
-window.FocoJourney={progress,emblem,missionProgress,accept,choose,dismiss,medals,identities,missions};
+window.FocoJourney={progress,emblem,missionProgress,accept,choose,dismiss,medals,identities,missions,specializations,specializationProgress};
 render();
 })();

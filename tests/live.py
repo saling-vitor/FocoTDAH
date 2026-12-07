@@ -10,12 +10,17 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 assert len(paths)==55 and len(set(paths))==55
 paths.extend(["assets/identidades/origem.webp","assets/identidades/explorador.webp","assets/identidades/cartografo.webp","assets/identidades/navegador.webp","assets/identidades/estrategista.webp","assets/identidades/horizonte.webp"])
 assert len(paths)==61 and len(set(paths))==61
+paths.extend(["assets/especializacoes/constancia.webp","assets/especializacoes/memoria-ativa.webp","assets/especializacoes/multidisciplinar.webp","assets/especializacoes/recomeco.webp","assets/especializacoes/foco-profundo.webp","assets/especializacoes/equilibrio.webp"])
+assert len(paths)==67 and len(set(paths))==67
 original_art={"assets/medals/tempo.png":"35e0433c0539f90f7e9819f745aa60d136d15b486ad2d21aa9160a3aad9f8b29","assets/medals/sessoes.png":"4641e23e327f7967f8c2a8cc3d663ec86332279d2142bff55c3ee372e95791bc","assets/medals/dias.png":"2e4f32f7104066ea35a2f0ee5e27264d54bf319724a8183459e48595918a8407","assets/medals/assuntos.png":"00ebaf1e2c07da16d500d19f4dd4aab146345ed2fc7f41913b2a8d15809cf235","assets/medals/revisoes.png":"a513fcfcc9330e788889ff7a9e793905c8cc98b38c805761be024730ebd82e14"}
 for path,expected in original_art.items():
     assert sha((ROOT/path).read_bytes())==expected, ('Original art mismatch',path)
 identity_art={"assets/identidades/origem.webp":"a6551c7fe32368018be653f9b5b25c530f85a944325fa8c2c5e30335fc42dfb7","assets/identidades/explorador.webp":"4e9dfd975fb740cc71e6fbb95dd3e3074939be7c998f4699e0b76206879fab3c","assets/identidades/cartografo.webp":"89ba6a4fb5e9fa75afc10430a8ee7f56d189befae54c19b9856c9d1ffe112125","assets/identidades/navegador.webp":"85fe7e7782e113012ed4a6e035a981cfca640553878d154cd324113b2a3b8452","assets/identidades/estrategista.webp":"4d3984d9ee2d0273067189418de16334e02d033f0f00191ea89e713fe51613c6","assets/identidades/horizonte.webp":"a7cb40208f50e5f5c3a7e2bb46cf8801fafd32f997c8ac2ea203a3a9c3ec0559"}
 for path,expected in identity_art.items():
     assert sha((ROOT/path).read_bytes())==expected, ('Original identity art mismatch',path)
+specialization_art={"assets/especializacoes/constancia.webp":"bcb685ab7e8b938d477a18a4dc6adefc301561db6a31a7d8395331f490e872f0","assets/especializacoes/memoria-ativa.webp":"0dfbdf10e5e9d86b2b57a690b18134dd87fa86870be108eb6391a8287d235ffa","assets/especializacoes/multidisciplinar.webp":"238221c30380a414ea6c798efcfd847cd9ba4023d2fd468d5e6a3e2b10fd191a","assets/especializacoes/recomeco.webp":"8472fa0a74004a079291aa15890707ae1100619a653fec1e5169977e30a616eb","assets/especializacoes/foco-profundo.webp":"6a65abbdd021753d230bf08d3eea129d283346dac137bf8c56986180b752deb9","assets/especializacoes/equilibrio.webp":"e1a7fcde32cec7e51ecda11bafd0fecd3b8db28ca37fdbb0dcd89ad6e5eb292e"}
+for path,expected in specialization_art.items():
+    assert sha((ROOT/path).read_bytes())==expected, ('Original specialization art mismatch',path)
 last=None
 for attempt in range(12):
     try:
@@ -58,6 +63,10 @@ with sync_playwright() as p:
     assert page.locator('[data-emblem] img.journey-identity-art').count()==6
     page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(i=>i.decode()))")
     assert page.evaluate("""()=>FocoJourney.identities.every(x=>{const img=document.querySelector('[data-emblem="'+x[0]+'"] img.journey-identity-art');return img?.getAttribute('src')==='assets/identidades/'+x[0]+'.webp'&&img.naturalWidth===1254&&img.naturalHeight===1254})""")
+    page.locator('[data-journey-tab=specializations]').click()
+    assert page.locator('[data-specialization] img.journey-specialization-art').count()==6
+    page.evaluate("Promise.all([...document.querySelectorAll('.journey-specialization-art')].map(i=>i.decode()))")
+    assert page.evaluate("""()=>FocoJourney.specializations.every(x=>{const img=document.querySelector('[data-specialization="'+x[0]+'"] img.journey-specialization-art');return img?.getAttribute('src')==='assets/especializacoes/'+x[0]+'.webp'&&img.naturalWidth===1254&&img.naturalHeight===1254})""")
     page.evaluate("go('home')")
     assert page.locator("#adaptivePanel").is_visible()
     assert page.locator(".audit-time-value").is_visible()

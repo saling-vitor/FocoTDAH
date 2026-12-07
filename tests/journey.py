@@ -10,6 +10,9 @@ for identity_path,expected in IDENTITY_ART.items():
  assert hashlib.sha256((ROOT/identity_path).read_bytes()).hexdigest()==expected, ('Original identity art mismatch',identity_path)
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=srv.serve_forever,daemon=True).start()
+SPECIALIZATION_ART={"assets/especializacoes/constancia.webp":"bcb685ab7e8b938d477a18a4dc6adefc301561db6a31a7d8395331f490e872f0","assets/especializacoes/memoria-ativa.webp":"0dfbdf10e5e9d86b2b57a690b18134dd87fa86870be108eb6391a8287d235ffa","assets/especializacoes/multidisciplinar.webp":"238221c30380a414ea6c798efcfd847cd9ba4023d2fd468d5e6a3e2b10fd191a","assets/especializacoes/recomeco.webp":"8472fa0a74004a079291aa15890707ae1100619a653fec1e5169977e30a616eb","assets/especializacoes/foco-profundo.webp":"6a65abbdd021753d230bf08d3eea129d283346dac137bf8c56986180b752deb9","assets/especializacoes/equilibrio.webp":"e1a7fcde32cec7e51ecda11bafd0fecd3b8db28ca37fdbb0dcd89ad6e5eb292e"}
+for specialization_path,expected in SPECIALIZATION_ART.items():
+ assert hashlib.sha256((ROOT/specialization_path).read_bytes()).hexdigest()==expected, ('Original specialization art mismatch',specialization_path)
 checks=[]
 def check(n,v):
  assert v,n
@@ -27,6 +30,16 @@ try:
   check('no default gamification',page.locator('#rewardHome').count()==0)
   page.evaluate("db.rewards23={enabled:true,feedback:true,visual:true,home:true};save();go('stats')")
   check('origin',page.evaluate("FocoJourney.emblem()[0]==='origem'"))
+  page.evaluate("""window.spRow=(id,date,seconds=60,topic='',studyKind='study')=>({id,date,seconds,topic,studyKind,created:Date.now(),course:'',label:'',manual:true});window.sp=(a)=>FocoJourney.specializationProgress(a).earned""")
+  check('specializations empty history',page.evaluate("sp([]).length===0"))
+  check('deep focus exact threshold and no summing',page.evaluate("sp([spRow('a','2026-01-01',3600)]).includes('foco-profundo')&&!sp([spRow('a','2026-01-01',3599),spRow('b','2026-01-01',1)]).includes('foco-profundo')"))
+  check('consistency rolling week and distinct days',page.evaluate("sp([0,2,4,6].map((n,i)=>spRow('a'+i,plusDays('2026-01-01',n)))).includes('constancia')&&!sp([0,2,4,7].map((n,i)=>spRow('a'+i,plusDays('2026-01-01',n)))).includes('constancia')&&!sp([0,1,2,3].map(i=>spRow('a'+i,'2026-01-01'))).includes('constancia')"))
+  check('multidisciplinary distinct same day',page.evaluate("sp(['a','b','c'].map((t,i)=>spRow('a'+i,'2026-01-01',60,t))).includes('multidisciplinar')&&!sp(['a','a','b',''].map((t,i)=>spRow('a'+i,'2026-01-01',60,t))).includes('multidisciplinar')"))
+  check('active memory only ten unique reviews',page.evaluate("sp(Array.from({length:10},(_,i)=>spRow('a'+i,'2026-01-01',60,'','review'))).includes('memoria-ativa')&&!sp(Array.from({length:10},()=>spRow('a','2026-01-01',60,'','review'))).includes('memoria-ativa')"))
+  check('restart requires seven entire empty days and return',page.evaluate("sp([spRow('a','2026-01-01'),spRow('b','2026-01-09')]).includes('recomeco')&&!sp([spRow('a','2026-01-01'),spRow('b','2026-01-08')]).includes('recomeco')&&!sp([spRow('a','2026-01-01')]).includes('recomeco')"))
+  check('balance same date explicit study and review',page.evaluate("sp([spRow('a','2026-01-01'),spRow('b','2026-01-01',60,'','review')]).includes('equilibrio')&&!sp([spRow('a','2026-01-01'),spRow('b','2026-01-02',60,'','review')]).includes('equilibrio')&&!sp([{...spRow('a','2026-01-01'),studyKind:undefined},spRow('b','2026-01-01',60,'','review')]).includes('equilibrio')"))
+  check('cross midnight allocated dates used',page.evaluate("sp([{...spRow('a','2026-01-01',120),daySeconds:[['2026-01-01',60],['2026-01-02',60]]},spRow('b','2026-01-02',60,'','review')]).includes('equilibrio')"))
+
   check('locked cannot select',page.evaluate("!FocoJourney.choose('horizonte')"))
   page.evaluate("""window.jsession=(id,seconds,topic='',studyKind='study',created=Date.now())=>({id,seconds,topic,studyKind,created,date:today(),course:'',label:'',manual:true});db.sessions=[jsession('a',59),jsession('b',1)];save();render()""")
   check('fraction parity',page.evaluate('FocoJourney.progress().xp===1 && FocoRewards.progress().xp===1'))
@@ -35,7 +48,13 @@ try:
   check('500 XP threshold',page.evaluate("FocoJourney.progress().level===6&&FocoJourney.emblem()[0]==='cartografo'"))
   check('choose earlier emblem',page.evaluate("FocoJourney.choose('origem')&&FocoJourney.emblem()[0]==='origem'"))
   page.locator('[data-final=stats-tab][data-value=journey]').click()
+  check('map galleries visible without opening other tabs',page.locator('.journey-route .journey-identity-art').count()==6 and page.locator('[data-medal-preview] img.journey-art').count()==6 and page.locator('[data-specialization] img.journey-specialization-art').count()==6)
+  page.locator('[data-journey-open=specializations]').click()
+  page.evaluate("Promise.all([...document.querySelectorAll('.journey-specialization-art')].map(i=>i.decode()))")
+  check('six original specialization arts and accessible criteria',page.evaluate("""()=>FocoJourney.specializations.every(x=>{const node=document.querySelector('[data-specialization="'+x[0]+'"]'),img=node?.querySelector('img');return img?.getAttribute('src')==='assets/especializacoes/'+x[0]+'.webp'&&img.naturalWidth===1254&&img.naturalHeight===1254&&img.alt===''&&node.innerText.includes(x[1])&&node.innerText.includes(x[2])&&!!node.querySelector('[role=progressbar]')})"""))
+  check('six specialization images cached',page.evaluate("Promise.all([...document.querySelectorAll('.journey-specialization-art')].map(async i=>!!await caches.match(i.src))).then(a=>a.length===6&&a.every(Boolean))"))
   page.locator('[data-journey-tab=medals]').click()
+  check('default catalog shows all medals',page.locator('[data-medal]').count()==24 and page.locator('#journeyFilter').input_value()=='all')
   page.locator('#journeyFilter').select_option('all')
   check('all 24 rendered',page.locator('[data-medal]').count()==24)
   check('all 24 use original family artwork',page.evaluate("""(()=>{const families={'Tempo':'tempo','Sessões':'sessoes','Dias distintos':'dias','Assuntos':'assuntos','Revisões':'revisoes'};return FocoJourney.medals.every(m=>document.querySelector('[data-medal="'+m[0]+'"] img.journey-art')?.getAttribute('src')==='assets/medals/'+families[m[2]]+'.png')})()"""))
@@ -82,9 +101,14 @@ try:
   page.evaluate("go('stats')")
   for w in [320,390,820,1024,1440]:
    page.set_viewport_size({'width':w,'height':850})
-   for t in ['map','medals','emblems','missions']:
+   for t in ['map','medals','emblems','missions','specializations']:
     page.locator('[data-journey-tab='+t+']').click()
     check(f'{w} {t} overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+  page.evaluate("db.rewards23.visual=false;save();render()")
+  page.locator('[data-journey-tab=map]').click()
+  check('comfort preference hides art but preserves content',page.locator('#journeyContent img').count()==0 and page.locator('.journey-node').count()==6 and page.locator('[data-specialization]').count()==6 and page.locator('[data-medal-preview]').count()==6)
+  page.evaluate("db.rewards23.visual=true;save();render()")
+  check('specializations do not change XP or stored schema',page.evaluate("FocoJourney.progress().xp===512&&validateBackup(db)&&!Object.hasOwn(db,'specializations')"))
   page.evaluate("db.rewards23.enabled=false;save();render()")
   check('disable preserves data',page.locator('#rewardProgress').count()==0 and page.evaluate('FocoJourney.progress().xp===512'))
   page.evaluate("db.rewards23.enabled=true;save();go('settings')")
@@ -95,6 +119,9 @@ try:
   page.locator('[data-journey-tab=emblems]').click()
   page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(i=>i.decode()))")
   check('identity artwork available offline after reload',page.locator('.journey-identity-art').evaluate_all('a=>a.length===6&&a.every(i=>i.complete&&i.naturalWidth===1254&&i.naturalHeight===1254)'))
+  page.locator('[data-journey-tab=specializations]').click()
+  page.evaluate("Promise.all([...document.querySelectorAll('.journey-specialization-art')].map(i=>i.decode()))")
+  check('specialization artwork available offline after reload',page.locator('.journey-specialization-art').evaluate_all('a=>a.length===6&&a.every(i=>i.complete&&i.naturalWidth===1254&&i.naturalHeight===1254)'))
   check('no JS errors',not errors)
   ctx.close();browser.close()
 finally:srv.shutdown()
