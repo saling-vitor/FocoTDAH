@@ -198,3 +198,40 @@ const prior=render;render=function(){prior();focusPriorities()};focusPriorities(
  document.addEventListener('click',e=>{const b=e.target.closest('[data-af-export]');if(!b)return;const x=copies().find(x=>x.key===b.dataset.afExport);if(!x){toast('Cópia indisponível.');return}download('FOCO_RECUPERACAO_'+x.key.split('.').at(-1)+'.json',x.raw,'application/json')});
  mount();
 })();
+
+
+/* AF15/16: one preference index, existing independent controls remain authoritative. */
+(()=>{
+ const choices=[
+  {key:'calm',label:'Baixa estimulação',description:'Vidro e textura globais',active:()=>db.settings.calm===true,tab:'study',selector:'#settingsForm [name=calm]'},
+  {key:'quiet',label:'Menos estímulos',description:'Interface, textura e anel colorido',active:()=>db.ui?.quiet===true,tab:'interface',selector:'#uiForm [name=quiet]'},
+  {key:'soft',label:'Conforto visual diário',description:'Movimento e apresentação do ritmo',active:()=>db.daily21?.soft===true,tab:'rhythm',selector:'#dailyForm [name=soft]'},
+  {key:'environment',label:'Conforto sensorial no Foco',description:'Ambiente e movimento',active:()=>db.env22?.calm===true,selector:'#envCalm'}
+ ];
+ function reveal(selector){const target=document.querySelector(selector);if(!target)return;let parent=target.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement}target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
+ function mount(){
+  if(page==='settings'){
+   const pane=document.querySelector('[data-setting-pane=interface]');
+   if(pane&&!document.getElementById('afComfortIndex')){
+    const card=document.createElement('section');card.className='card af-comfort';card.id='afComfortIndex';card.setAttribute('aria-labelledby','afComfortTitle');
+    card.innerHTML='<h2 id="afComfortTitle">Conforto e estímulos</h2><p class="muted">As quatro preferências podem ser combinadas. O efeito de uma opção não cancela as outras. Abra o controle original para alterar apenas o que deseja.</p><div class="stack">'+choices.map(c=>'<button type="button" class="af-comfort-link" data-af-comfort="'+c.key+'"><span><strong>'+esc(c.label)+'</strong><small class="muted">'+esc(c.description)+'</small></span><span class="af-comfort-state">'+(c.active()?'Ativo':'Inativo')+'</span>'+I('right')+'</button>').join('')+'</div>';
+    pane.querySelector('.ui-prefs')?.before(card);if(!card.isConnected)pane.append(card);
+   }
+  }
+  if(page==='focus'){
+   const body=document.querySelector('.rfc-clock-mode .rfc-foldbody');
+   if(body&&!body.querySelector('[data-af-display=visual]'))body.insertAdjacentHTML('beforeend','<button type="button" class="ghost af-display-link" data-af-display="visual">Barra, círculo e conforto visual '+I('right')+'</button>');
+   const visual=document.querySelector('#envVisual');
+   if(visual&&!document.querySelector('[data-af-display=numeric]'))visual.insertAdjacentHTML('afterend','<button type="button" class="ghost af-display-link" data-af-display="numeric">Restante, decorrido e ocultar números '+I('right')+'</button>');
+  }
+ }
+ const original=render;render=function(){original();mount()};
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-af-comfort],[data-af-display]');if(!b)return;
+  if(b.dataset.afDisplay){reveal(b.dataset.afDisplay==='visual'?'#envVisual':'.rfc-clock-mode [data-act=clockView][aria-pressed=true]');return}
+  const choice=choices.find(c=>c.key===b.dataset.afComfort);if(!choice)return;
+  if(choice.tab){document.querySelector('[data-final=setting-tab][data-value='+choice.tab+']')?.click()}else go('focus');
+  reveal(choice.selector);
+ });
+ mount();
+})();

@@ -397,3 +397,12 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 #content .af-focus-note,#content .af-journey-scope{font-size:var(--fs-caption);line-height:1.5;margin:8px 0 0}
 #content .af-recovery summary{padding-block:10px}
 @media(max-width:390px){#content .rfc-timer .rfc-target{margin-block:8px}#content .rfc-timer .rfc-focus-links{margin-block:4px}#content .rfc-timer .adhd-shortcut{font-size:var(--fs-caption)}#content .final-stat-section .task{flex-wrap:wrap}#content .final-stat-section .task>.grow{flex-basis:100%}}
+
+
+/* AF15/16: native preference links, no duplicated toggles or new theme tokens. */
+#content .af-comfort-link{display:flex;align-items:center;gap:10px;text-align:left;min-height:44px;width:100%;white-space:normal}
+#content .af-comfort-link>span:first-child{display:grid;gap:3px;flex:1;min-width:0}
+#content .af-comfort-link small{font-size:var(--fs-caption);line-height:1.4;overflow-wrap:anywhere}
+#content .af-comfort-state{font-size:var(--fs-caption);flex-shrink:0}
+#content .af-display-link{min-height:44px;white-space:normal;text-align:left;width:100%}
+@media(max-width:390px){#content .af-comfort-link{gap:6px;padding-inline:8px}}

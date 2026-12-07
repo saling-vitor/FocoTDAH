@@ -38,3 +38,10 @@ O workflow 47737584121 confirmou Smoke 37/37 e PWA OK; parou em tests/daily.py l
 | AF30 | Regressão e HTTPS | preservar 2485 verificações da candidata anterior e 55 hashes; regressão, capturas e publicação ainda pendentes |
 
 Gate: não integrar na main enquanto qualquer requisito essencial estiver aberto. Não alterar Supabase, dados, artes, fontes, identidade Nanquim ou versão pública. As melhorias propostas precisam de aprovação com evidência, não de contagem artificial. Nenhuma execução de teste com conta real foi feita nesta retomada.
+
+
+## Continuidade da candidata
+- Workflow 47738457368: ainda em execução na consulta inicial desta retomada; não antecipar resultado.
+- AF15: índice de conforto na categoria Interface, quatro preferências independentes preservadas; acesso por botão ao controle original, sem novos campos persistidos. Ensaio das 16 combinações e foco dos controles incluído.
+- AF16: navegação bidirecional entre o modo numérico e a representação visual original. Som local e Spotify permanecem independentes. Ensaios de navegação e seleção acrescentados.
+- As novas verificações ainda dependem de CI; inspeção manual e requisitos de acessibilidade não estão homologados.
