@@ -94,7 +94,7 @@ try:
     check('offline UI',page.locator('#rewardHome').is_visible())
     page.evaluate("go('stats')")
     page.locator('[data-final=stats-tab][data-value=journey]').click()
-    check('accessible progressbar',page.locator('#rewardProgress [role=progressbar]').get_attribute('aria-valuenow')=='11')
+    check('accessible progressbar',page.locator('#rewardProgress .reward-meter[role=progressbar][aria-label="XP dentro do nível atual"]').get_attribute('aria-valuenow')=='11')
     page.evaluate("db.sessions=db.sessions.filter(s=>s.id!=='old1');save();render()")
     check('deletion recomputes',page.evaluate('FocoRewards.progress().xp===51'))
     check('no JS errors',not errors)
