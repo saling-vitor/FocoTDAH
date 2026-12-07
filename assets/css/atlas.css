@@ -43,3 +43,5 @@
 @media(max-width:800px){.atlas-grid,.atlas-route{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.atlas-filters{grid-template-columns:1fr}.atlas-hero{padding:14px;gap:10px}.atlas-hero>.atlas-art{width:62px;height:82px;flex-basis:62px}.atlas-item,.atlas-route-node{padding:10px}.atlas-tabs button,.atlas-choices button{flex-basis:110px}}
 @media(max-width:350px){.atlas-grid,.atlas-route{grid-template-columns:1fr}}
+
+.atlas-grid.atlas-list{grid-template-columns:1fr}.atlas-list .atlas-item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center}.atlas-list .atlas-art{width:64px;height:82px}.atlas-list .atlas-item:not(:has(.atlas-art)){grid-template-columns:minmax(0,1fr) auto}@media(max-width:420px){.atlas-list .atlas-item{grid-template-columns:54px minmax(0,1fr)}.atlas-list .atlas-item>button{grid-column:1/-1}.atlas-list .atlas-art{width:50px;height:70px}}

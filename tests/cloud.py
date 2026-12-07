@@ -64,12 +64,13 @@ try:
   page.evaluate("updateStorage();go('settings')");page.locator('[data-final=setting-tab][data-value=data]').click()
   check('storage refresh retains connected label',page.locator('#sidebarStorageText').text_content()=='Nuvem conectada')
   page.set_viewport_size({'width':390,'height':844})
-  c.set_offline(True);page.evaluate("db.settings.goal=200;save()")
+  c.set_offline(True);page.evaluate("db.settings.goal=200;db.rewards23={enabled:true,feedback:true,visual:true,home:true};db.atlasV3={...FocoAtlasEngine.defaults(),enabled:true};db.atlasV3=FocoAtlasEngine.begin(db,'start',Date.now(),'cloud-fixture');save()")
   check('offline reference status',page.locator('#sidebarStorage').get_attribute('data-cloud-state')=='offline' and page.locator('#focoCloudSideMeta').text_content()=='Alterações salvas neste aparelho')
   check('offline edit queued',page.evaluate("JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).pending") and len(rows)==1)
   c.set_offline(False);page.wait_for_function("JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).revision===2")
   check('queue sends on reconnect',len(rows)==2 and rows[1]['parent_revision']==1 and rows[1]['payload']['settings']['goal']==200)
   check('previous snapshot preserved',rows[0]['payload']['settings']['goal']==180)
+  check('Atlas snapshot synced without extra XP',rows[1]['payload']['atlasV3']['mission']['id']=='start' and not rows[1]['payload']['sessions'] and page.evaluate('validateBackup(db)&&FocoAtlas.catalog().xp===0'))
   def external(goal):
    remote=copy.deepcopy(rows[-1]);remote['parent_revision']=rows[-1]['revision'];remote['revision']=len(rows)+1;remote['payload']['settings']['goal']=goal
    remote['payload_hash']=page.evaluate("""async v=>{const c=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(c).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+c(x[k])).join(',')+'}';return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c(v))))].map(n=>n.toString(16).padStart(2,'0')).join('')}""",remote['payload'])
@@ -86,6 +87,7 @@ try:
   check('remote choice restores with recovery copy',len(rows)==5 and page.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('meus-mapas-foco.cloud.recovery.')).some(k=>JSON.parse(localStorage.getItem(k)).settings.goal===230)"))
   external(250);page.locator('[data-cloud=sync]').click();page.wait_for_function("db.settings.goal===250 && JSON.parse(localStorage.getItem('meus-mapas-foco.cloud.meta.v1')).revision===6")
   check('clean local replica adopts remote revision',len(rows)==6)
+  check('Atlas state preserved by remote restore',page.evaluate("db.atlasV3.enabled&&db.atlasV3.mission.run==='cloud-fixture'&&validateBackup(db)"))
   seed=page.evaluate("Object.fromEntries([KEY,'meus-mapas-foco.cloud.auth.v1','meus-mapas-foco.cloud.meta.v1'].map(k=>[k,localStorage.getItem(k)]))")
   page.locator('[data-cloud=logout]').click();page.locator('#focoCloudLogin').wait_for()
   check('logout resets reference status',page.locator('#sidebarStorageText').text_content()=='Dados locais' and page.locator('#focoCloudSideMeta').text_content()=='Entre para sincronizar')

@@ -15,3 +15,5 @@ Ramo: `atlas-v3-review`. Não publicar nem mesclar sem homologação.
 - A interface não cria sessões fictícias. Ações reais usam os módulos nativos.
 - O cache candidato contém os novos arquivos; o rótulo público de versão é mantido até homologação.
 - Workflow exclusivo de revisão: sem permissão de Pages, sem publicação, sem uso de credenciais reais.
+
+- Revisão de fidelidade: paletas e glifos provisórios restaurados segundo o HTML aprovado; objetivo, energia, histórico das missões, série e apresentação em grade/lista adicionados. A Bússola considera o concurso selecionado, assuntos menos estudados e pendências. Testes de nuvem mockados cobrem o estado Atlas.
