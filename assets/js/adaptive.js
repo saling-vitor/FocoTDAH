@@ -98,6 +98,7 @@ function microSteps(r=recommendation(),style=prefs().style){
  return [first,second,'Marcar o ponto de retomada no Goodnotes'].map(x=>x.slice(0,200));
 }
 function start(){
+ if(!afTimerFresh())return;
  const r=recommendation();if(!r.minutes){toast(r.reason);return}
  startFor(r.course,r.topic,r.kind==='task'?r.id:'',r.minutes);
  if(r.kind==='cycle')focusCycle=r.id;

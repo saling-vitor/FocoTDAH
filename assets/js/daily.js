@@ -19,6 +19,7 @@ function customize(){
 }
 const focusButton=()=>document.querySelector('[data-act=toggleTimer]')?.focus({preventScroll:true});
 function begin(minutes=5){
+ if(!afTimerFresh())return;
  if(db.timer){go('focus');minimal=prefs().immersive;if(!db.timer.running)toggleTimer();else render();focusButton();return}
  const b=block(),t=b?null:task();
  if(b&&db.cycle.every(x=>cycleSeconds(x)>=x.minutes*60)){db.cycleRound++;save()}
@@ -80,7 +81,7 @@ render=function(){oldRender();document.body.classList.toggle('daily-soft',prefs(
 const oldTick=tick;
 tick=function(){oldTick();visual();FocoEnvironment.applyVisual()};
 const oldFinish=finishTimer;
-finishTimer=function(auto=false){const t=db.timer,p=prefs(),ended=auto&&t?.kind==='study'&&t.mode==='countdown'&&currentElapsed()>=t.target;
+finishTimer=function(auto=false){if(!afTimerFresh())return;const t=db.timer,p=prefs(),ended=auto&&t?.kind==='study'&&t.mode==='countdown'&&currentElapsed()>=t.target;
  if(ended&&p.finish==='extend'){t.mode='free';save();render();toast('Tempo previsto alcançado. Continue ou encerre quando quiser.');return}
  oldFinish(auto);FocoEnvironment.stop();
  if(ended&&p.finish==='pause'&&page==='focus'&&document.visibilityState==='visible'&&!db.timer){startTimer('break',suggestedBreak(t.target,routineDay().energy||'normal'));toast('Estudo registrado. Pausa iniciada.')}

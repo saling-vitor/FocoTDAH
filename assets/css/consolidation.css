@@ -389,3 +389,6 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
  #content .final-stats-filters>.field{min-width:0;width:100%}
  #content .af-recovery .task>button{width:100%}
 }
+
+/* AF12: essential active controls retain original touch size, with less vertical overhead. */
+@media(max-width:390px){#content .rfc-timer .rfc-timer-note{font-size:var(--fs-caption)}#content .rfc-timer .ring{width:min(100%,180px);height:auto;aspect-ratio:1}#content .rfc-timer .timeractions{gap:6px}}

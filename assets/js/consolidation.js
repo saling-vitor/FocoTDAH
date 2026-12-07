@@ -107,7 +107,7 @@ const old=render;render=function(){old();unifiedNavigation()};unifiedNavigation(
 function paintStudyTime(){
  if(page!=='home'&&page!=='focus')return;
  const saved=totalDay(today()),live=activeDay(today()),n=saved+live,g=effectiveGoal(),f=fmtMin(n);
- const detail='Salvo: '+fmtStudyTime(saved)+(db.timer?.kind==='study'?(db.timer.running?' · Em andamento: ':' · Pausado: ')+secsFmt(live):'');
+ const detail='Salvo: '+fmtStudyTime(saved)+(db.timer?.kind==='study'?(db.timer.running?' · Em andamento: ':' · Pausado: ')+secsFmt(live):'')+(afClockReview()?' · Confira a duração recuperada ou a mudança do relógio.':'');
  const home=document.querySelector('.home-approved .audit-time-value');
  if(home){const match=f.match(/^(\d+)h\s+(\d+)min$/);if(match&&home.dataset.foTime!==f){home.dataset.foTime=f;const small=document.createElement('small');small.textContent=match[2]+'min';home.replaceChildren(document.createTextNode(match[1].padStart(2,'0')+'h '),small)}
   const metric=home.closest('.ed-hero-metric'),bar=metric?.querySelector('.bar'),pct=Math.min(100,Math.round(n/(g*60)*100));
