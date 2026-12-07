@@ -45,7 +45,7 @@ try:
    check(f'{w} primary visible',page.locator('.daily-action .primary').is_visible())
    if w in [390,820,1440]:
     page.evaluate('document.fonts.ready');page.screenshot(path=str(out/f'home_empty_{w}.png'),full_page=True)
-  page.locator('.daily-action .primary').click();check('one-click actual session',page.evaluate("page==='focus'&&db.timer.running"))
+  page.locator('.daily-action .primary').click();page.evaluate("navigator.locks.request('meus-mapas-foco-timer-v1',()=>{})");check('one-click actual session',page.evaluate("page==='focus'&&db.timer.running"))
   page.evaluate("db.timer=null;save();db.tasks.push({id:'ref-real',title:'Legislação',date:today(),time:'',minutes:25,type:'study',priority:2,done:false,course:'',topic:''});save();go('home')")
   check('populated queue retains real record',page.locator('.ed-home-left .task').count()==1)
   check('next action real title',page.locator('.daily-action h2').inner_text()=='Legislação')

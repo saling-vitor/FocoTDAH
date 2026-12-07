@@ -26,7 +26,7 @@ try:
   check('today goal semantic unchanged',page.locator('.daily-progress [role=progressbar]').get_attribute('aria-valuenow')=='0')
   check('today no unit line split at 820',page.locator('.audit-time-goal').evaluate("e=>{let r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1}"))
   check('today one primary',page.locator('#content button.primary:visible').count()==1)
-  page.locator('.daily-action .primary').click();check('today one click starts real session',page.evaluate("page==='focus'&&!!db.timer&&db.timer.running"))
+  page.locator('.daily-action .primary').click();page.evaluate("navigator.locks.request('meus-mapas-foco-timer-v1',()=>{})");check('today one click starts real session',page.evaluate("page==='focus'&&!!db.timer&&db.timer.running"))
   page.evaluate("db.timer=null;save();go('courses')")
   page.set_viewport_size({'width':390,'height':844})
   check('courses mobile title independent row',page.evaluate("let a=document.querySelector('.pageheading h1').getBoundingClientRect(),b=document.querySelector('.pageheading .primary').getBoundingClientRect();b.top>=a.bottom"))

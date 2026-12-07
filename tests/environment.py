@@ -61,7 +61,7 @@ try:
     page.locator('#dailySound').click()
     page.wait_for_function("FocoEnvironment.info().playing")
     check('offline audio',page.evaluate('FocoEnvironment.info().type==="rain"'))
-    page.locator('[data-act=finishTimer]').click()
+    page.locator('[data-act=finishTimer]').click();page.evaluate("navigator.locks.request('meus-mapas-foco-timer-v1',()=>{})")
     check('audio stops on finish',page.evaluate('!FocoEnvironment.info().playing && db.timer===null'))
     check('mobile no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     check('official icon geometry',page.evaluate("icons.headphones.includes('M3 14h3')"))
