@@ -71,7 +71,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-final]');i
 document.addEventListener('change',e=>{const t=e.target;switch(t.id){case 'finalReviewCourse':revCourse=t.value;break;case 'finalErrorCourse':errCourse=t.value;break;case 'finalErrorReason':errReason=t.value;break;default:return}render()});
 document.addEventListener('input',e=>{const t=e.target;switch(t.id){case 'finalReviewSearch':revQuery=t.value;break;case 'finalErrorSearch':errQuery=t.value;break;case 'finalToolSearch':toolQuery=t.value;updateTools();return;default:return}render()});
 // Direct home CTA must open Journey, not the general statistics overview.
-document.addEventListener('click',e=>{if(e.target.closest('#rewardHome [data-nav=stats]'))statTab='journey'},true);
+document.addEventListener('click',e=>{if(e.target.closest('#rewardHome [data-nav=stats],.atlas-today-mission [data-nav=stats]'))statTab='journey'},true);
 window.addEventListener('resize',()=>{if(page==='more')updateTools()});
 window.FocoFinal={reset(){revTab='due';revQuery=errQuery=toolQuery=errSelected='';revCourse=errReason=errCourse='all';statTab='overview';settingTab='study'}};render();
 })();

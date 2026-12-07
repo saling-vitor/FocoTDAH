@@ -92,7 +92,7 @@ try:
         page.wait_for_function('!!window.FocoAtlas')
         check('persistent atlas state after reload',page.evaluate('JSON.stringify(db.atlasV3)')==raw)
         check('compact home preserved',page.locator('#rewardHome .atlas-home-next').is_visible())
-        page.locator('[data-atlas-home]').click()
+        page.locator('[data-atlas-home=true]').click()
         check('home shortcut opens Atlas',page.locator('#focoAtlas').is_visible())
         for width in [320,390,768,1024,1440]:
             page.set_viewport_size({'width':width,'height':900})
