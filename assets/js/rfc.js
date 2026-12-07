@@ -47,7 +47,7 @@ function focusLayout(){
  const timerActions=section.querySelector('.timeractions');if(!clock||!timerActions)return;
  if(target){target.classList.add('rfc-target');clock.before(target)}
  if(setup){setup.classList.add('rfc-setup');const sum=setup.querySelector('summary');if(sum){sum.classList.add('rfc-chevron-summary');sum.innerHTML='<span>Matéria e duração</span>'+I('rfc-chevron')}timerActions.after(setup);if(setup.tagName==='DETAILS'&&!db.timer&&!opened.has('focus-setup'))setup.open=false;}
- const modeGroup=tools?.querySelector('[aria-label="Exibição do tempo"]');if(modeGroup){const panel=el('details','rfc-disclosure rfc-clock-mode');panel.dataset.rfcFold='focus-mode';panel.open=opened.get('focus-mode')||false;panel.append(el('summary','','<span>Exibição do tempo</span>'+icon('rfc-chevron')));const inner=el('div','rfc-foldbody');inner.append(modeGroup);panel.append(inner);tools.prepend(panel)}
+ const modeGroup=tools?.querySelector('[aria-label="Exibição do tempo"]');if(modeGroup){const panel=el('details','rfc-disclosure rfc-clock-mode');panel.dataset.rfcFold='focus-mode';panel.open=opened.get('focus-mode')||false;panel.append(el('summary','','<span>Exibição do tempo</span>'+icon('rfc-chevron')));const inner=el('div','rfc-foldbody');inner.append(modeGroup);inner.insertAdjacentHTML('beforeend','<p class="muted af-focus-note">Restante e decorrido exibem números. Para barra ou círculo sem números, use os controles de ambiente.</p>');panel.append(inner);tools.prepend(panel)}
  const interruption=tools?.querySelector('details:not(.rfc-clock-mode)');if(interruption){interruption.classList.add('rfc-disclosure');interruption.dataset.rfcFold='focus-interrupt';const sum=interruption.querySelector('summary');if(sum)sum.innerHTML='<span>Distrações e retomada</span>'+I('rfc-chevron');interruption.open=opened.get('focus-interrupt')||false;}
  const oldExtra=extras.querySelector('[data-ui-fold=focus-extras]');const items=oldExtra?[...oldExtra.querySelector('.ui-content').children]:[...extras.children];
  const thought=items.find(n=>n.querySelector('#noteForm')),daily=items.find(n=>heading(n)==='Hoje');
@@ -58,7 +58,7 @@ function focusLayout(){
  // The stable Spotify iframe stays OUTSIDE the rerendered content. No reparenting.
  document.getElementById('spotifyPanel')?.classList.add('rfc-audio');
  for(const b of extras.querySelectorAll('.primary'))b.classList.remove('primary');section.querySelector('[data-act=smartBreak]')?.classList.remove('primary');
- const links=el('div','rfc-focus-links',action('audio',I('headphones')+' Ambiente sonoro'));if(!minimal)timerActions.after(links);
+ const links=el('div','rfc-focus-links',action('audio',I('headphones')+' Sons locais e conforto'));if(!minimal)timerActions.after(links);
  // Preserve the original audio panel, form actions and timer nodes; only reorder presentation.
  section.classList.toggle('rfc-session-active',!!db.timer);
  const modePanel=section.querySelector('.rfc-clock-mode');if(modePanel&&setup){setup.after(modePanel);modePanel.classList.add('rfc-mode-adjacent')}
