@@ -115,7 +115,7 @@ function paintStudyTime(){
   const perc=metric?.querySelector('.home-percent');if(perc)perc.textContent=pct+'%';
   let label=metric?.querySelector('[data-fo-time-detail]');if(!label&&metric){label=document.createElement('p');label.className='muted fo-time-detail';label.dataset.foTimeDetail='';metric.querySelector('.home-approved-goal-line')?.after(label)}
  }
- const focus=document.querySelector('[data-fo-focus-total]');if(focus){if(focus.textContent!==f)focus.textContent=f;const b=focus.parentElement.querySelector('.bar i');if(b)b.style.width=Math.min(100,n/(g*60)*100)+'%'}
+ const focus=document.querySelector('[data-fo-focus-total]');if(focus){const exact=fmtStudyTime(n);if(focus.textContent!==exact)focus.textContent=exact;const b=focus.parentElement.querySelector('.bar i');if(b)b.style.width=Math.min(100,n/(g*60)*100)+'%'}
  for(const label of document.querySelectorAll('[data-fo-time-detail]')){if(label.textContent!==detail)label.textContent=detail}
 }
 const foTick=tick;tick=function(){foTick();paintStudyTime()};
