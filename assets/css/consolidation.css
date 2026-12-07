@@ -266,7 +266,8 @@ body:not(.ui-contrast){--muted:var(--ag-readable-muted)}
  border:1px solid transparent;border-radius:var(--ag-control-radius);
  min-height:58px;align-items:center;gap:10px;
 }
-#content .final-tool-group button:not(:last-child):not(:hover):not(:focus-visible){border-bottom-color:var(--line)}
+/* No residual divider on idle rows: the reserved 1px border stays transparent on every edge. */
+#content .final-tool-group button:not(:hover):not(:focus-visible):not(:active){border-color:transparent}
 #content :is(.final-tool-group,.final-setting-nav) button:hover:not(:disabled),
 #content :is(.final-tool-group,.final-setting-nav) button:focus-visible,
 #content .final-setting-nav button[aria-pressed=true]{
