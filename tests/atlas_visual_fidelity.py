@@ -66,7 +66,7 @@ try:
               check(f'H08 {kind} {w} mission navigation',pg.locator('.atlas-today-mission [data-atlas-home=missions]').count()>=1)
               check(f'H09 {kind} {w} distinct journey/gallery links',pg.locator('#rewardHome [data-atlas-home=true]').count()==1 and pg.locator('#rewardHome [data-atlas-home=gallery]').count()==1)
               check(f'H10 {kind} {w} complementary controls',pg.locator('.home-approved-folds [data-ui-fold=home-routine]').count()==1)
-              check(f'H11 {kind} {w} resume control',pg.locator('[data-ui-fold=home-next]').count()==1)
+              check(f'H11 {kind} {w} resume control',pg.locator('.atlas-today-resume #routineNext').count()==1 and pg.locator('.atlas-today-resume summary').is_visible())
               if w>=1194:
                 cols=[float(x.replace('px','')) for x in g['.atlas-today-grid']['cols'].split()]
                 check(f'H01 {kind} {w} column ratio',len(cols)==2 and abs(cols[0]/cols[1]-1.45)<.03)
@@ -120,7 +120,16 @@ try:
           pg.locator('#atlasDetail [data-atlas=close-detail]').click()
           check('J15 filter retained',pg.locator('#atlasQuery').input_value()=='Origem')
       if stage=='after':
+        pg.set_viewport_size({'width':390,'height':844})
         fixture(pg,'mid')
+        check('special states actual viewport',pg.evaluate('innerWidth')==390)
+        pg.locator('.atlas-today-resume summary').click()
+        pg.locator('#atlasNextStep').fill('Continuar na página 12')
+        pg.locator('#routineNext button').click()
+        check('H11 native save and validation',pg.evaluate("routineDay().next==='Continuar na página 12'&&validateBackup(db)"))
+        pg.reload(wait_until='domcontentloaded');pg.wait_for_function('!!window.FocoAtlas')
+        check('H11 native reload',pg.evaluate("routineDay().next==='Continuar na página 12'"))
+        pg.evaluate("go('home')")
         pg.evaluate("db.rewards23.visual=false;db.atlasV3.numbers=false;save();go('home')")
         check('visual preference respected on Today',pg.locator('#rewardHome img').count()==0)
         snap(pg,stage,'visual_off',390,'home')

@@ -172,3 +172,6 @@
 /* J04/J06/J15: legacy summary visibility and route geometry. */
 #rewardProgress.atlas-active > [hidden]{display:none!important}
 #focoAtlas .atlas-route:before{top:119px}
+
+/* H11: existing native routineNext form remains available even with an empty queue. */
+#content .atlas-today-resume form{min-width:0;gap:8px}#content .atlas-today-resume input{width:100%;min-width:0;max-width:100%}#content .atlas-today-resume p{overflow-wrap:anywhere}#content .atlas-today-resume button{min-height:44px}
