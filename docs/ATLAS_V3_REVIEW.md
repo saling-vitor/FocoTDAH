@@ -1,0 +1,17 @@
+# Atlas V3 — candidata isolada
+
+Base oficial: `42eef7b49919286feaa5c47d51fe17c476e0d220`.
+Ramo: `atlas-v3-review`. Não publicar nem mesclar sem homologação.
+
+- Catálogo original FocoJourney preservado (24/6/6 e cinco missões legadas).
+- Expansão opt-in: 96 medalhas, 18 identidades, 24 especializações, 12 especiais e 52 missões; uma missão ativa por vez.
+- XP exclusivamente pelo tempo líquido já registrado pelo motor original. Sem XP por cadastrar ou cumprir missões.
+- Campanhas e expedições vinculadas por IDs, não nomes.
+- Estado opcional `atlasV3` no backup já existente; validação estrita do campo; histórico observado após ativação.
+- Nuvem mantém o protocolo original de snapshots; precisa de teste de regressão e homologação com ambiente controlado. Não usar conta real nos testes.
+- Os seis critérios de especializações originais seguem o aplicativo publicado, não os critérios experimentais divergentes do HTML.
+- Pausas: o registro nativo não possui ID de sessão associado. A métrica usa pareamento conservador de pausas concluídas e sessões no mesmo dia. Não afirma causalidade.
+- Artes originais em produção intactas; novos emblemas provisórios em SVG, não artes definitivas. Os 24 SVG individuais do HTML aprovado ainda precisam de importação verificável.
+- A interface não cria sessões fictícias. Ações reais usam os módulos nativos.
+- O cache candidato contém os novos arquivos; o rótulo público de versão é mantido até homologação.
+- Workflow exclusivo de revisão: sem permissão de Pages, sem publicação, sem uso de credenciais reais.

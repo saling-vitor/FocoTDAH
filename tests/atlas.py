@@ -1,0 +1,101 @@
+"""Atlas candidate contracts: synthetic records only; no real account or network."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import os, json
+ROOT=Path(__file__).resolve().parents[1]
+srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+Thread(target=srv.serve_forever,daemon=True).start()
+checks=[]
+def check(name,ok):
+    assert ok,name
+    checks.append(name)
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
+        ctx=browser.new_context(viewport={'width':1280,'height':900})
+        ctx.route('https://**/*',lambda r:r.abort())
+        page=ctx.new_page()
+        errs=[]
+        page.on('pageerror',lambda e:errs.append(str(e)))
+        page.goto(f'http://127.0.0.1:{srv.server_port}/')
+        page.wait_for_function('!!navigator.serviceWorker.controller')
+        check('atlas scripts available',page.evaluate('!!window.FocoAtlas && !!window.FocoAtlasEngine'))
+        check('legacy defaults accepted',page.evaluate('validateBackup(fresh()) && !FocoAtlasEngine.config(fresh()).enabled'))
+        check('malformed extension rejected',page.evaluate('!validateBackup({...fresh(),atlasV3:{v:1,enabled:true}})'))
+        check('legacy catalog unchanged',page.evaluate('FocoJourney.medals.length===24&&FocoJourney.identities.length===6&&FocoJourney.specializations.length===6&&FocoJourney.missions.length===5'))
+        page.evaluate("""()=>{db.rewards23={enabled:true,feedback:true,visual:true,home:true};save();go('stats')}""")
+        page.locator('[data-final=stats-tab][data-value=journey]').click()
+        check('opt-in visible',page.locator('[data-atlas=enable]').is_visible())
+        check('original journey retained before activation',page.locator('#journey26').is_visible())
+        page.locator('[data-atlas=enable]').click()
+        check('atlas enabled via UI',page.evaluate('db.atlasV3.enabled&&validateBackup(db)'))
+        check('catalog counts and unique IDs',page.evaluate('Object.values(FocoAtlas.checks()).every(Boolean)'))
+        check('nine atlas tabs',page.locator('#focoAtlas .atlas-tabs button').count()==9)
+        page.locator('[data-atlas=tab][data-value=missions]').click()
+        page.locator('#atlasMissionQuery').fill('Começo possível')
+        check('search result visible',page.locator('#atlasPanel').get_by_text('Começo possível',exact=True).count()>=1)
+        page.locator('[data-atlas=accept][data-value=start]').first.click()
+        check('mission persisted',page.evaluate("db.atlasV3.mission?.id==='start'"))
+        check('legacy mission cannot run concurrently',page.evaluate("!FocoJourney.accept('one')"))
+        page.evaluate("""()=>{window.fixtureSession=(id,seconds,course='',topic='',kind='study',date=today(),created=Date.now())=>({id,date,seconds,course,topic,studyKind:kind,created,label:'Fixture',manual:true});db.sessions.push(fixtureSession('s1',300));save();render()}""")
+        check('one XP per liquid minute',page.evaluate('FocoJourney.progress().xp===5&&FocoAtlas.catalog().xp===5'))
+        check('mission completed on real saved session',page.evaluate('FocoAtlasEngine.missionProgress(db).done'))
+        page.locator('[data-atlas=archive]').click()
+        check('archived once',page.evaluate("db.atlasV3.completed.length===1&&db.atlasV3.completed[0].id==='start'&&!db.atlasV3.mission"))
+        page.evaluate("""()=>{db.courses=[{id:'c1',name:'Concurso 1',board:'FUNDATEC',role:'Arquiteto',exam:today()},{id:'c2',name:'Concurso 2',board:'FUNDATEC',role:'Arquiteto',exam:''}];db.topics=[{id:'t1',course:'c1',name:'Legislação',subject:'Direito',material:'',weight:3,difficulty:3,status:'studied',reviewCreated:false},{id:'t2',course:'c2',name:'Legislação',subject:'Direito',material:'',weight:3,difficulty:3,status:'studied',reviewCreated:false}];db.sessions.push(fixtureSession('s2',1200,'c1','t1'),fixtureSession('s3',1200,'c1','t1'),fixtureSession('s4',1200,'c1','t1','review'),fixtureSession('s5',3600,'c2','t2'));save();render()}""")
+        page.locator('[data-atlas=tab][data-value=campaigns]').click()
+        page.locator('#atlasCourse').select_option('c1')
+        page.locator('[data-atlas=activate]').click()
+        page.locator('#atlasGoals [name=minutes]').fill('60')
+        page.locator('#atlasGoals [name=sessions]').fill('3')
+        page.locator('#atlasGoals [name=reviews]').fill('1')
+        page.locator('#atlasGoals button[type=submit]').click()
+        check('campaign criteria separate same-name topics',page.evaluate("FocoAtlasEngine.campaign(db,'c1').done===5&&FocoAtlasEngine.campaign(db,'c2').done<5"))
+        check('expedition matches course and topic IDs',page.evaluate("FocoAtlasEngine.expedition(db,'c1','t1').done&&!FocoAtlasEngine.expedition(db,'c2','t2').done&&FocoAtlasEngine.expedition(db,'c2','t1')===null"))
+        check('specials derived and XP unchanged',page.evaluate("FocoAtlas.catalog().metrics.campaigns===1&&FocoAtlas.catalog().metrics.exp===1&&FocoAtlas.catalog().xp===125"))
+        page.locator('[data-atlas=tab][data-value=missions]').click()
+        page.locator('#atlasMissionQuery').fill('Três obstáculos superados')
+        page.locator('[data-atlas=accept][data-value=errdone3]').click()
+        page.evaluate("""()=>{db.errors.push({id:'e1',title:'Teste',course:'c1',topic:'t1',reason:'other',correction:'A',date:today(),resolved:true});save();db.errors[0].resolved=false;save();db.errors[0].resolved=true;db.errors[0].correction='B';save();render()}""")
+        check('same error toggled or edited counts once',page.evaluate('FocoAtlasEngine.missionProgress(db).value===1'))
+        page.locator('[data-atlas=dismiss]').click()
+        page.locator('[data-atlas=tab][data-value=gallery]').click()
+        page.locator('[data-atlas=family][data-value=identities]').click()
+        page.locator('#atlasQuery').fill('Origem')
+        page.locator('[data-atlas=detail][data-value=identity-1]').click()
+        page.locator('[data-atlas=favorite][data-value=identity-1]').click()
+        check('original identity selectable in new collection',page.evaluate("db.atlasV3.identity==='identity-1'&&validateBackup(db)"))
+        page.locator('[data-atlas=tab][data-value=studio]').click()
+        with page.expect_download() as dl:
+            page.locator('[data-atlas=export-art]').first.click()
+        check('SVG exported',dl.value.suggested_filename.endswith('.svg'))
+        page.locator('[data-atlas=tab][data-value=audit]').click()
+        check('validation pane visible',page.locator('#atlasPanel').get_by_text('Validação interna',exact=True).is_visible())
+        with page.expect_download() as dl:
+            page.locator('[data-atlas=audit-export]').click()
+        check('diagnostic exported',dl.value.suggested_filename.endswith('.json'))
+        raw=page.evaluate('JSON.stringify(db.atlasV3)')
+        page.reload()
+        page.wait_for_function('!!window.FocoAtlas')
+        check('persistent atlas state after reload',page.evaluate('JSON.stringify(db.atlasV3)')==raw)
+        check('compact home preserved',page.locator('#rewardHome .atlas-home-next').is_visible())
+        page.locator('[data-atlas-home]').click()
+        check('home shortcut opens Atlas',page.locator('#focoAtlas').is_visible())
+        for width in [320,390,768,1024,1440]:
+            page.set_viewport_size({'width':width,'height':900})
+            for tab in ['map','missions','gallery','campaigns','expeditions','compass','history','studio','audit']:
+                page.locator(f'[data-atlas=tab][data-value={tab}]').click()
+                check(f'{width}px {tab} visible and no page overflow',page.locator('#atlasPanel').is_visible() and page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        ctx.set_offline(True)
+        page.reload()
+        page.wait_for_function('!!window.FocoAtlas')
+        check('offline atlas state retained',page.evaluate('db.atlasV3.enabled&&db.atlasV3.completed.length===1'))
+        ctx.set_offline(False)
+        check('no JavaScript exceptions',not errs)
+        browser.close()
+finally:
+    srv.shutdown()
+print(f'Atlas: {len(checks)}/{len(checks)} checks passed')
