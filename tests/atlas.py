@@ -39,7 +39,7 @@ try:
         arts=page.evaluate("()=>['medals','identities','specs','specials'].flatMap(k=>FocoAtlas.catalog()[k].filter(x=>!x.legacy).map(x=>FocoAtlas.svg(x)))")
         check('114 provisional art designs exactly match approved source',len(arts)==114 and hashlib.sha256(json.dumps(arts,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()=='719a4ec4d4c6e0bec58a47771de24b8215e279df1e4d722dd4801a8fc2969611')
         check('15 minute mission uses post-accept time on an already studied date',page.evaluate("""()=>{const d={...fresh(),atlasV3:{...FocoAtlasEngine.defaults(),enabled:true},sessions:[{id:'pre',date:today(),created:1,seconds:120,course:'',topic:''}]};d.atlasV3=FocoAtlasEngine.begin(d,'pace15',2,'test-day-min');d.sessions.push({id:'post',date:today(),created:3,seconds:900,course:'',topic:''});return FocoAtlasEngine.missionProgress(d).value===1}"""))
-        check('nine atlas tabs',page.locator('#focoAtlas .atlas-tabs button').count()==9)
+        check('ten atlas tabs including specials',page.locator('#focoAtlas .atlas-tabs button').count()==10 and page.locator('#focoAtlas .atlas-tabs [data-value=specials]').count()==1)
         page.locator('#focoAtlas .atlas-tabs [data-value=missions]').click()
         page.locator('#atlasObjective').select_option('Avançar no edital')
         check('goal-specific missions',page.locator('#atlasPanel').get_by_text('Ponto no mapa',exact=True).count()>0 and page.locator('#atlasPanel .atlas-item').get_by_text('Começo possível',exact=True).count()==0)
@@ -96,7 +96,7 @@ try:
         check('home shortcut opens Atlas',page.locator('#focoAtlas').is_visible())
         for width in [320,390,768,1024,1440]:
             page.set_viewport_size({'width':width,'height':900})
-            for tab in ['map','missions','gallery','campaigns','expeditions','compass','history','studio','audit']:
+            for tab in ['map','missions','gallery','campaigns','expeditions','compass','history','specials','studio','audit']:
                 page.locator(f'#focoAtlas .atlas-tabs [data-atlas=tab][data-value={tab}]').click()
                 check(f'{width}px {tab} visible and no page overflow',page.locator('#atlasPanel').is_visible() and page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
         ctx.set_offline(True)
