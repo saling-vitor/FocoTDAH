@@ -27,7 +27,7 @@ function validSessions(rows=db.sessions){
 }
 function measure(rows=db.sessions){
  const a=validSessions(rows),seconds=a.reduce((n,s)=>n+s.seconds,0),topics=new Set(a.map(s=>s.topic).filter(t=>typeof t==='string'&&t));
- return {seconds,xp:Math.floor(seconds/60),count:a.length,days:new Set(a.map(s=>s.date)).size,topics:topics.size,reviews:a.filter(s=>s.studyKind==='review').length};
+ return {seconds,xp:Math.floor(seconds/60),count:a.length,days:new Set(a.flatMap(s=>sessionDayEntries(s).map(x=>x[0]))).size,topics:topics.size,reviews:a.filter(s=>s.studyKind==='review').length};
 }
 function progress(rows=db.sessions){const m=measure(rows);return {...m,level:1+Math.floor(m.xp/100),within:m.xp%100,earned:medals.filter(x=>m[x[4]]>=x[3]).map(x=>x[0])}}
 function emblem(m=progress()){return identities.find(x=>x[0]===config().selectedEmblem&&x[2]<=m.xp)||identities.filter(x=>x[2]<=m.xp).at(-1)}
@@ -56,7 +56,7 @@ function seal(glyph,color,kind='medal',number=''){return '<span class="journey-s
 // V2.7.3-r4: original artwork by family; thresholds, glyphs and labels unchanged.
 const medalArt={'Tempo':'tempo','Sessões':'sessoes','Dias distintos':'dias','Assuntos':'assuntos','Revisões':'revisoes'};
 function artSeal(x){
- return '<span class="journey-seal medal artwork" aria-hidden="true"><img class="journey-art" alt="" src="assets/medals/'+medalArt[x[2]]+'.png" width="1254" height="1254" decoding="async">'+I(x[5])+'<span class="journey-seal-number">'+x[3]+'</span></span>';
+ return '<span class="journey-seal medal artwork" aria-hidden="true"><img class="journey-art" alt="" src="assets/medals/'+medalArt[x[2]]+'.png" width="1254" height="1254" decoding="sync">'+I(x[5])+'<span class="journey-seal-number">'+x[3]+'</span></span>';
 }
 function criterion(x){return x[3].toLocaleString('pt-BR')+' '+({xp:'min líquidos',count:'sessões',days:'dias distintos',topics:'assuntos',reviews:'revisões'}[x[4]])}
 function content(m){

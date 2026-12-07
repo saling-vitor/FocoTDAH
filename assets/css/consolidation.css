@@ -329,3 +329,27 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
  #content :is(.final-tool-group,.final-setting-nav) button:hover,
  #content :is(.final-tool-group,.final-setting-nav) button:focus-visible{border-color:Highlight}
 }
+
+
+/* Desktop shell — Meu Curso: --nav 238px less 20px external inset = 218px.
+   Mobile navigation and the immersive shell retain their original rules. */
+@media(min-width:761px){
+ body:not(.minimal) #sidebar{inset:10px auto 10px 10px;width:200px;padding:14px 12px;border-radius:18px}
+ body:not(.minimal) .main{margin-left:224px}
+ #sidebar .brand{gap:8px;margin:4px 0 18px}
+ #sidebar .nav{gap:3px}
+ #sidebar .nav button{min-height:44px;padding:0 10px;gap:10px;border-radius:8px}
+ #sidebar .navlabel{padding:10px 9px 5px}
+ #sidebar footer{padding-top:12px;gap:6px}
+ #sidebar footer .app-update{padding:9px 10px;margin-bottom:0}
+}
+@media(min-width:1101px){
+ body:not(.minimal) #sidebar{width:218px;padding:17px 12px}
+ body:not(.minimal) .main{margin-left:242px}
+}
+#content .ed-calendar-tools h2,#content .ed-date-card h2,#content .ed-week-detail h2{ text-transform:none }
+#content .ed-calendar-tools h2::first-letter,#content .ed-date-card h2::first-letter,#content .ed-week-detail h2::first-letter{text-transform:uppercase}
+#content .journey-tabs button{flex:1 1 112px;white-space:normal;overflow-wrap:normal;word-break:normal}
+#content .fo-time-detail{font-size:var(--fs-caption);line-height:1.45;margin:4px 0 0}
+#content .rfc-timer .rfc-disclosure .rfc-thought{margin-top:12px}
+@media(max-width:390px){#content .journey-tabs button{flex-basis:calc(50% - 8px)}}

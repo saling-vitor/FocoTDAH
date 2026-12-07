@@ -52,13 +52,13 @@ function focusLayout(){
  const oldExtra=extras.querySelector('[data-ui-fold=focus-extras]');const items=oldExtra?[...oldExtra.querySelector('.ui-content').children]:[...extras.children];
  const thought=items.find(n=>n.querySelector('#noteForm')),daily=items.find(n=>heading(n)==='Hoje');
  if(thought&&daily){thought.classList.add('rfc-thought');daily.classList.add('rfc-focus-daily');daily.querySelector('h2').textContent='Estudo de hoje';extras.replaceChildren(daily,thought);}
- if(interruption&&!minimal){extras.append(interruption);}
+ if(interruption&&!minimal){extras.append(interruption);}else if(interruption&&minimal&&thought){interruption.append(thought);}
  const info=section.querySelector(':scope > p.muted');if(info){info.classList.add('rfc-timer-note');if(document.body.classList.contains('rfc-preview'))info.textContent='Pausas não entram no tempo líquido. Neste protótipo, os dados são mantidos apenas durante a avaliação.';}
  const primary=section.querySelector('[data-act=toggleTimer]');if(primary)primary.classList.add('rfc-start');
  // The stable Spotify iframe stays OUTSIDE the rerendered content. No reparenting.
  document.getElementById('spotifyPanel')?.classList.add('rfc-audio');
  for(const b of extras.querySelectorAll('.primary'))b.classList.remove('primary');section.querySelector('[data-act=smartBreak]')?.classList.remove('primary');
- const links=el('div','rfc-focus-links',action('audio',I('headphones')+' Ambiente sonoro')+(!minimal?action('thoughts',I('plus')+' Pensamentos'):''));if(!minimal)timerActions.after(links);
+ const links=el('div','rfc-focus-links',action('audio',I('headphones')+' Ambiente sonoro'));if(!minimal)timerActions.after(links);
  // Preserve the original audio panel, form actions and timer nodes; only reorder presentation.
  section.classList.toggle('rfc-session-active',!!db.timer);
  const modePanel=section.querySelector('.rfc-clock-mode');if(modePanel&&setup){setup.after(modePanel);modePanel.classList.add('rfc-mode-adjacent')}

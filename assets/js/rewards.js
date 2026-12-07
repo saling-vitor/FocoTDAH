@@ -21,7 +21,7 @@ function progress(sessions=db.sessions){
  const seen=new Set(),dates=new Set();let seconds=0,count=0;
  for(const s of sessions){
   if(!s||typeof s.id!=='string'||!s.id||seen.has(s.id)||!Number.isFinite(s.seconds)||s.seconds<1||s.seconds>31536000||!validDate(s.date))continue;
-  seen.add(s.id);dates.add(s.date);seconds+=s.seconds;count++;
+  seen.add(s.id);for(const [date] of sessionDayEntries(s))dates.add(date);seconds+=s.seconds;count++;
  }
  const xp=Math.floor(seconds/60),level=1+Math.floor(xp/100),within=xp%100;
  const m={seconds,count,days:dates.size,xp,level,within};
