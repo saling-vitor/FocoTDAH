@@ -76,3 +76,9 @@ Gate: não integrar na main enquanto qualquer requisito essencial estiver aberto
 - 47741358535: FAILURE antes de concluir Smoke, linha 23, TypeError ao consultar db.timer.running enquanto db.timer ainda era null após clique. A introdução de IndexedDB adicionou latência assíncrona. Acrescentadas esperas explícitas por início, pausa, retomada e encerramento em Smoke, sem remover ou enfraquecer qualquer asserção. A causa de sincronização é hipótese a confirmar pela nova execução; a falha não é classificada como resolvida antes do CI.
 - Cotejo dos testes legados: as nove suítes anteriormente sincronizadas aguardam Web Locks (cujo callback agora inclui a conclusão da transação IndexedDB); PWA já aguarda estados finais. Sem alterações nesses arquivos nesta retomada.
 - Nova meta permanece 2.543 verificações. AF03 geral, AF25 leitor de tela/zoom nativo, AF28 serviço real, AF29 reinstalação física e AF30 HTTPS permanecem abertos. Main protegida.
+
+
+## Diagnóstico do workflow 47742799930
+- FAILURE em Smoke linha 23: a espera de 30 segundos pelo cronômetro não foi suficiente; não aumentar timeout nem remover asserções. A hipótese anterior de simples latência não se confirmou.
+- O fixture Smoke usava page.set_content em about:blank, com localStorage simulado. IndexedDB requer origem não opaca. O novo mutex depende de IndexedDB; esse ambiente não reproduz as condições suportadas do aplicativo. Alterado somente o ambiente do fixture para uma origem loopback interceptada por Playwright, mantendo HTML inline, os mesmos dois scripts, bloqueio de todas as outras requisições e todas as 37 asserções. Armazenamento nativo efêmero, sem tráfego real ou dados de usuário. A causa deve ser confirmada pela regressão.
+- Base aprovada permanece 2.532; meta 2.543; não alterar main até comprovação dos requisitos essenciais. Sem alterações no produto ou Supabase nesta correção.

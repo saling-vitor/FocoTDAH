@@ -12,10 +12,14 @@ def check(name,v):
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':1440,'height':900})
- context.route('**/*',lambda route:route.abort())
+ # Serve only the existing inlined smoke fixture at an isolated trustworthy origin.
+ # All other requests remain blocked; only app/interface are loaded as before.
+ fixture_url='http://127.0.0.1:18765/__smoke__'
+ context.route('**/*',lambda route:route.fulfill(status=200,content_type='text/html; charset=utf-8',body=html) if route.request.url==fixture_url else route.abort())
  page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.evaluate("""()=>{const m={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=String(v),removeItem:k=>delete m[k]}})}""")
- page.set_content(html,wait_until='domcontentloaded')
+ page.goto(fixture_url,wait_until='domcontentloaded')
+ # Use actual empty localStorage and IndexedDB in this ephemeral browser profile.
+ # The fixture URL is fulfilled locally by Playwright; no external service is contacted.
  check('default simple',page.locator('body').evaluate("e=>e.classList.contains('ui-simple')"))
  check('five nav buttons',page.locator('#nav button').count()==5)
  check('home disclosures closed',page.locator('details[data-ui-fold][open]').count()==0)
