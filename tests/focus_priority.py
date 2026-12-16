@@ -119,6 +119,9 @@ try:
   check('FO29 saved snapshot valid on both tabs',page.evaluate('validateBackup(db)') and other.evaluate('validateBackup(db)'))
   other.close()
   page.evaluate("go('stats')")
+  if page.locator('[data-progress-category]').count():
+   progress_click(page,'[data-final=stats-tab][data-value=overview]')
+   check('FO18 overview selected',page.locator('[data-final=stats-tab][data-value=overview]').get_attribute('aria-pressed')=='true')
   check('FO18 central saved time summary',page.locator('#foStudyTotals').is_visible() and page.locator('#foStudyTotals .fo-study-totals-grid>div').count()==3)
   check('FO28 desktop primary focus navigation',page.locator('#nav [data-nav]').evaluate_all("a=>a.slice(0,3).map(x=>x.dataset.nav).join(',')==='home,focus,stats'"))
   page.screenshot(path=str(OUT/'progress_time.png'),full_page=True)
