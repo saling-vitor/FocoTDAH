@@ -1,0 +1,24 @@
+/* Refinamento: geometria de controles e navegação contextual de Progresso. */
+body .tag,body .atlas-tag,body .badge,body .chip,body .pill,body .tiny-pill,body .r05-preview-label{border-radius:6px!important}
+body .env-track,body .env-track i{border-radius:4px!important}
+/* Progresso: somente as opções da categoria atual. Não modifica Hoje. */
+#content[data-final-page=stats] .final-stat-tabs.progress-organized{padding:12px;display:grid;gap:12px;border:1px solid var(--line);border-radius:14px;background:var(--nq-surface-card);margin:0 0 16px}
+#content[data-final-page=stats] .progress-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px;border-radius:10px;background:var(--nq-surface-inset);border:1px solid var(--line)}
+#content[data-final-page=stats] .progress-categories button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;background:transparent;border:1px solid transparent;border-radius:8px;white-space:normal;line-height:1.3;padding:8px}
+#content[data-final-page=stats] .progress-categories button[aria-pressed=true]{color:var(--paper);background:rgba(162,148,180,.13);border-color:#756985}
+#content[data-final-page=stats] .progress-categories button .icon{flex-shrink:0}
+#content[data-final-page=stats] .progress-organized .final-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:stretch}
+#content[data-final-page=stats] .progress-organized .final-tabs>button:not([hidden]),#content[data-final-page=stats] .progress-organized #atlasGlobalNav button:not([hidden]){flex:0 1 auto;min-height:44px;min-width:0;max-width:100%;padding:8px 14px;border-radius:10px;font-weight:500;background:transparent;white-space:normal}
+#content[data-final-page=stats] .progress-organized #atlasGlobalNav{display:contents}
+#content[data-final-page=stats] .progress-organized button[hidden],#content[data-final-page=stats] .progress-organized #atlasGlobalNav[hidden],#content[data-final-page=stats] .final-stats-filters[hidden],#content[data-final-page=stats] #foStudyTotals[hidden],#content[data-final-page=stats] .pageheading>[hidden]{display:none!important}
+#content[data-final-page=stats] .progress-organized .final-tabs button[aria-pressed=true]{border-color:#8e809d;background:rgba(162,148,180,.12);color:var(--paper)}
+#content[data-final-page=stats] .progress-context{font-size:var(--fs-caption);color:var(--sub);margin:0;line-height:1.45}
+#content[data-final-page=stats] .final-stats-filters:not([hidden]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(160px,.6fr);align-items:end;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--nq-surface-card);margin-bottom:14px!important}
+#content[data-final-page=stats] .final-stats-filters>.field{min-width:0}
+#content[data-final-page=stats] #foStudyTotals{margin-bottom:14px}
+#content[data-final-page=stats] .progress-organized+.final-stats-filters{margin-top:0}
+#content[data-final-page=stats] [data-final-panel=learning] #integrated-progress{margin:0}
+#content[data-final-page=stats] [data-final-panel=learning] .integrated-fold{padding:0;border:0;background:transparent}
+#content[data-final-page=stats] [data-final-panel=history] .task>.grow{min-width:0}
+#content[data-final-page=stats] [data-final-panel=history] .task .mono{white-space:nowrap}
+@media(max-width:700px){#content[data-final-page=stats] .progress-categories{grid-template-columns:repeat(2,minmax(0,1fr))}#content[data-final-page=stats] .progress-organized .final-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#content[data-final-page=stats] .progress-organized .final-tabs button:not([hidden]){width:100%;padding-inline:8px}#content[data-final-page=stats] .final-stats-filters:not([hidden]){grid-template-columns:minmax(0,1fr);padding:12px}}

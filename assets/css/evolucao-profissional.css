@@ -1,0 +1,15 @@
+/* V4.1 evolução — refinamentos locais, sem redesenhar Hoje nem navegação de Progresso. */
+#content:not([data-final-page=home]):not([data-rfc-page=home]) .foco-integrated :is(.lab-row,.lab-day){min-width:0;align-items:center}
+#content:not([data-final-page=home]):not([data-rfc-page=home]) .foco-integrated :is(.lab-row,.lab-day)>div{min-width:0;overflow-wrap:anywhere}
+#content:not([data-final-page=home]):not([data-rfc-page=home]) .foco-integrated .lab-row button{flex-shrink:0;max-width:100%;min-height:44px;white-space:normal}
+#content[data-final-page=stats] [data-final-panel=learning] .lab-kpis>.card{display:flex;flex-direction:column;min-width:0;gap:5px}
+#content[data-final-page=stats] [data-final-panel=learning] .lab-kpis>.card>small{margin-top:auto;line-height:1.4;overflow-wrap:anywhere}
+#content[data-final-page=stats] [data-final-panel=learning] .lab-chart{min-width:0}
+#content[data-final-page=stats] [data-final-panel=learning] .lab-chart i[style="height:0%"]{min-height:0!important;visibility:hidden}
+#content[data-final-page=stats] .evo-chart-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#content[data-final-page=stats] .evo-chart-table .lab-row{min-width:0}
+#content[data-final-page=stats] .evo-chart-data{margin-top:12px}
+#content[data-final-page=stats] .atlas-mission-tile{min-width:0;overflow-wrap:anywhere}
+#content[data-final-page=stats] .atlas-mission-tile button{white-space:normal}
+#content[data-final-page=stats] .final-stat-section .task>.grow{overflow-wrap:anywhere}
+@media(max-width:700px){#content[data-final-page=stats] .evo-chart-table{grid-template-columns:1fr}#content:not([data-final-page=home]):not([data-rfc-page=home]) .foco-integrated .lab-row{flex-wrap:wrap}#content:not([data-final-page=home]):not([data-rfc-page=home]) .foco-integrated .lab-row>button{margin-left:auto}}
