@@ -654,7 +654,6 @@
     "tests/rfc.py": "c969e3b3ce02a060beaab25ca1a99dffa7bc783ce3e65b5f638f034c257935fe",
     "tests/cloud.py": "b4fcf55761207180c0e098c4fe05fcf810760c1a37eac93671154969fb330e41",
     "tests/daily.py": "a4978e2b52745a71416372f6921a7a5dadbc6bade2ccae8cf4ab6bfd173ee91b",
-    "tests/rewards.py": "7767ebfbd3973c5819e63a417b3def78b868fb8837f1adfc97d4ecef42609003",
     "tests/cloud_live_readonly.py": "ac84fe33ad21fb4c68ee99e80264d2d5156c645ba8bd2c9978ce4acfb6e6527b",
     "tests/ux.py": "11b86f204381fa991ded7696af10b5f5c2b4e16a081965efe76043afbb6ed128",
     "tests/usability.py": "adb7d2f0ac61a802ea80b2e3c553e0b97f81c29cab9af9964e9c13779c627603",
@@ -2464,6 +2463,7 @@
     }
   },
   "release_controls": {
+    "tests/rewards.py": "f110c0470d6abddca92d0a4f28740c3c9b3b7c622abec01c4160a2db1c579155",
     "tests/editorial.py": "a8665a439890388642d7d65358f347332a60ea89260c7a503fa4b20b061a1a83",
     ".github/workflows/pages.yml": "761847f5a103192667ae447fad2e0a10321b8ec3bf5901981ed0c3ca2ac0a49b",
     "tests/visual.py": "4306f2fa359630e6ca623d23cae1be970bffd658b4f5474173d05ea896465555",
@@ -2471,7 +2471,7 @@
     "tests/update.py": "48d83d97c0d0f94326aa97858f0caad5cee70188301c29b6cb5b76dc41c487a5",
     "tests/shell.py": "0b87e974039622a1c8df7f6fb7f8f3a3771bbdc99566d3c589bd0b5f0c6e0422",
     "tests/v31_visual.py": "13afc9ef4bad0c73f2203211069dbaa22354bab01f6bf0053f24eace5c062d07",
-    "tests/focus_priority.py": "8f27ce8d20215b6e9aa78545c7ab85735d2004925299ec4abada20918936c6b5",
+    "tests/focus_priority.py": "6e75ccf1beb00b90bc051c4bb921e3b417680fd137f620be3226e77b4a7a6782",
     "tests/atlas_integration_manifest.py": "86aa5cfba1d665455424a82b084dd4dda321a49f00d02ac6bccf0379977d0c00",
     "tests/live.py": "cc0ff0e710b926769abbd7bab0be324e6676df65cd7405cd0002ec9d46dc9a83",
     "tests/atlas_visual_fidelity.py": "eca5b39b233ca8e31d68451e49aec2df070bc76425757f654a4ca9aa34daf0dd",
