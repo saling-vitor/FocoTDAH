@@ -198,3 +198,7 @@
 .atlas-future .atlas-art{opacity:.84}
 .atlas-mission-icon .atlas-mission-art{display:block;width:100%;height:100%;max-width:40px;max-height:40px;object-fit:contain}
 .atlas-event-art .atlas-mission-art{width:38px;height:38px;object-fit:contain}
+
+/* R04: the 52 original Drive artworks, without a second artificial frame. */
+.atlas-mission-icon:has(.atlas-mission-art){width:76px;height:76px;border:0;background:transparent;border-radius:0;overflow:hidden}.atlas-mission-icon .atlas-mission-art{max-width:none;max-height:none;width:100%;height:100%;object-fit:contain}.atlas-mission-tile .atlas-mission-icon:has(.atlas-mission-art){width:108px;height:108px}.atlas-mission-tile>.row.between{align-items:flex-start}.atlas-home-mission{align-items:center}.atlas-event-art .atlas-mission-art{width:42px;height:42px;object-fit:contain}
+@media(max-width:600px){.atlas-mission-icon:has(.atlas-mission-art){width:64px;height:64px}.atlas-mission-tile .atlas-mission-icon:has(.atlas-mission-art){width:64px;height:64px}}

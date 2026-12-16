@@ -1,3 +1,9 @@
+# V4.0 RC1 R04 — artes das missões
+
+- 52 artes fornecidas pelo autor, com associação individual ao catálogo e verificação SHA-256.
+- Exibição ampliada no catálogo, missão atual, recomendação e tela Hoje.
+- Recursos locais e offline; nenhuma alteração de critérios, conquistas ou dados de estudo.
+
 # V4.0 RC1 — candidata integrada
 
 - Preparação, planejamento, aprendizagem e continuidade nas telas originais.

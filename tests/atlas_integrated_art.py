@@ -45,6 +45,21 @@ try:
     assert page.evaluate("""async paths=>{const loaded=await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}));return loaded.every(Boolean)}""",paths[j:j+24])
    page.locator('#atlasGlobalNav [data-value=missions]').click()
    assert page.locator('#atlasPanel .atlas-mission-tile img.atlas-mission-art').count()>0
+   while page.locator('#atlasPanel [data-atlas=mission-more]').count():page.locator('#atlasPanel [data-atlas=mission-more]').click()
+   tiles=page.locator('#atlasPanel .atlas-mission-tile img.atlas-mission-art')
+   mission_art=json.loads((ROOT/'docs/ATLAS_MISSIONS_DRIVE_MANIFEST.json').read_text(encoding='utf-8'))['missions']
+   expected={x['path'] for x in mission_art}
+   assert tiles.count()==52
+   assert set(tiles.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))"))==expected
+   for start in range(0,52,12):
+    assert page.evaluate("""async paths=>{const loaded=await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===640&&i.naturalHeight===640}));return loaded.every(Boolean)}""",[x['path'] for x in mission_art[start:start+12]])
+   for w in (320,390,820,1440):
+    page.set_viewport_size({'width':w,'height':900})
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    assert tiles.evaluate_all("(imgs)=>imgs.every(i=>{const r=i.getBoundingClientRect(),b=i.parentElement.getBoundingClientRect();return r.width>=60&&r.height>=60&&r.width<=b.width+1&&r.height<=b.height+1})")
+   page.set_viewport_size({'width':1440,'height':900})
+   checks.append(f'52/52 Drive mission artworks decoded {"offline" if offline else "online"}')
+
    page.locator('#atlasGlobalNav [data-value=studio]').click()
    page.locator('#atlasStudioEdition').select_option('archive')
    checks.append(f'352/352 REV07 artwork decodes {"offline" if offline else "online"}')

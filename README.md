@@ -94,3 +94,7 @@ Correções transversais de tipografia, alvos de toque e navegação contextual.
 ## V4.0 RC1 — preparação integrada
 
 Candidata baseada em cc723d2. Novos módulos opcionais de preparação, planejamento, aprendizagem, contexto e diagnóstico nas telas nativas. Estado `focoV4` validado no backup existente; sem troca da chave principal, sem dados fictícios no runtime. Nuvem mantém o contrato de snapshots e os limites descritos em docs/cloud-integration.md (não há exclusividade global offline). Atlas REV07 preservado. Cache 4.0-integrado-rc1. Testes adicionais: `python tests/v4_preparation.py`. A branch de revisão não publica; a branch main exige os oito grupos de testes e verificação HTTPS.
+
+## V4.0 RC1 R04 — arte das missões
+
+As 52 missões utilizam as artes fornecidas pelo autor, em WebP transparente de 640×640, armazenadas no próprio aplicativo e no cache offline. O catálogo, os critérios e os registros permanecem inalterados; os SVGs REV07 anteriores foram preservados.
