@@ -121,6 +121,17 @@ jobs:
         timeout-minutes: 8
         run: |
           python tests/visual.py
+      - name: V3.1 full visual inventory and geometry
+        timeout-minutes: 8
+        run: python tests/v31_visual.py
+      - name: Preserve V3.1 visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        timeout-minutes: 3
+        with:
+          name: v31-visual-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: v31-visual-audit/
+          if-no-files-found: warn
       - name: Test spotify
         timeout-minutes: 8
         run: |

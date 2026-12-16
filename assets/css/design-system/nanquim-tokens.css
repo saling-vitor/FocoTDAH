@@ -24,3 +24,6 @@
  --nq-color-danger:var(--nq-oxido);
  --nq-color-success:var(--nq-musgo);
 }
+
+/* V3.1 — semantic dimensional roles. */
+:root{--mm-touch:44px;--mm-primary:52px;--mm-nav-height:48px;--mm-mobile-nav-height:56px;--mm-control-radius:10px;--mm-card-radius:14px;--mm-icon:20px;--mm-icon-gap:8px;--mm-pad-x:14px;--mm-pad-y:10px;--mm-card-inset:16px;--mm-section-gap:24px;--mm-panel-desktop:14px;--mm-panel-mobile:12px;--mm-form-gap:12px;--mm-modal-inset:24px;--mm-progress-height:6px;--mm-nav-indicator:3px}

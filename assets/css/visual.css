@@ -6,7 +6,7 @@
  --line:var(--nq-linha);--paper:var(--nq-color-text);--sub:var(--nq-color-subtle);--muted:var(--nq-color-muted);
  --brass:var(--nq-color-action);--light:var(--nq-latao-claro);--dark:var(--nq-latao-escuro);
  --moss:var(--nq-color-success);--rust:var(--nq-color-danger);--mono:var(--nq-font-mono);
- --radius:14px;--space-card:16px;--space-grid:14px;
+ --radius:var(--mm-card-radius);--space-card:var(--mm-card-inset);--space-grid:var(--mm-panel-desktop);
 }
 body{font-family:var(--nq-font-sans);font-size:var(--fs-body);line-height:1.55}
 body.ui-large{--fs-body:1.125rem;--fs-body-sm:1rem;--fs-label:1rem;--fs-input:1.125rem;--fs-caption:.875rem;--fs-eyebrow:.8125rem;--fs-tabbar:.875rem;--fs-h1:2rem;--fs-h2:1.5rem;--fs-h3:1.25rem;--fs-title:1.125rem;font-size:var(--fs-body)}
@@ -31,7 +31,7 @@ input[type=range]{accent-color:var(--brass)}
 .hero,.ui-simple .hero,.ui-simple .hero.daily-hero{padding:var(--space-card);background:var(--shell)}
 .stack,.grid{gap:var(--space-grid)}
 :where(.card,.ui-disclosure,dialog) :is(h1,h2,h3,p,label,summary,.row,.task-title){min-width:0;overflow-wrap:anywhere}
-.card h2,.card h3{margin-bottom:8px}
+.card h2,.card h3{margin-bottom:12px}
 .ui-disclosure>.ui-content{gap:12px}
 .daily-extra,.reward-card,.adaptive-card{margin-top:0}
 .daily-action button{min-height:48px}
@@ -45,16 +45,16 @@ input[type=range]{accent-color:var(--brass)}
 .topbar.glass,.mobile-nav.glass{background:var(--nq-glass-lens),var(--nq-glass-bar);-webkit-backdrop-filter:var(--nq-glass-bar-filter);backdrop-filter:var(--nq-glass-bar-filter);border-radius:18px}
 .sidebar.glass,dialog{background:var(--nq-glass-lens),var(--nq-glass-panel);-webkit-backdrop-filter:var(--nq-glass-panel-filter);backdrop-filter:var(--nq-glass-panel-filter)}
 .glass :is(button,input,select),dialog :is(button,input,select){-webkit-backdrop-filter:none;backdrop-filter:none}
-dialog{max-height:min(90dvh,90vh);padding:20px}
+dialog{max-height:min(90dvh,90vh);padding:var(--mm-modal-inset)}
 dialog::backdrop{background:rgba(0,0,0,.68)}
 /* Buttons: one filled primary; secondary controls remain graphite. Lucide 24x24 geometry. */
-button{min-height:44px;border-radius:10px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+button{min-height:var(--mm-touch);border-radius:var(--mm-control-radius);max-width:100%;white-space:normal;overflow-wrap:anywhere}
 button:hover:not(:disabled):not(.primary){background:var(--control);border-color:var(--dark)}
 button.primary,button.primary:hover:not(:disabled){background:var(--brass);background-image:none;border-color:var(--brass);color:var(--bg)}
 button.primary:hover:not(:disabled){background:var(--light)}
 button.danger,.storage-error{color:#e19483}
 button:is(.active,[aria-pressed=true]):not(.primary):not(.day){color:var(--light);border-color:var(--dark);background:color-mix(in srgb,var(--brass) 12%,var(--inset))}
-.icon{width:20px;height:20px;stroke-width:2;flex-shrink:0}
+.icon{width:var(--mm-icon);height:var(--mm-icon);stroke-width:2;flex-shrink:0}
 button .icon{flex-shrink:0}
 .task .actions button,.ui-simple .task .actions button{min-width:44px;min-height:44px;padding:8px}
 .check{width:22px;height:22px}
@@ -80,9 +80,9 @@ summary{min-height:44px;padding:10px 0}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav]{position:relative;border:1px solid transparent;color:var(--sub)}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav]:hover:not(:disabled):not(.active){background:var(--control);border-color:var(--line)}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav].active{color:var(--nav-pigment);background:color-mix(in srgb,var(--nav-pigment) 15%,var(--inset));border-color:color-mix(in srgb,var(--nav-pigment) 50%,transparent);box-shadow:inset 0 1px 0 var(--nq-linha-suave)}
-.nav button.active::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--nav-pigment)}
+.nav button.active::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:var(--mm-nav-indicator);border-radius:2px;background:var(--nav-pigment)}
 .nav button span,.mobile-nav button span{min-width:0;overflow-wrap:anywhere}
-.mobile-nav button,.ui-large .mobile-nav button{font-size:var(--fs-tabbar);line-height:1.15;min-height:54px;border-radius:11px}
+.mobile-nav button,.ui-large .mobile-nav button{font-size:var(--fs-tabbar);line-height:1.15;min-height:var(--mm-mobile-nav-height);border-radius:var(--mm-control-radius)}
 .topbar{gap:8px;padding:8px 12px}
 .topbar>.row:last-child{flex-shrink:0;gap:6px}
 .topbar #miniTimer{font-size:var(--fs-caption)}

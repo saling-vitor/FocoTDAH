@@ -121,7 +121,7 @@ body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm,.minimal)::before{dis
 #content .ed-adaptive details{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;background:none}
 #content .ed-adaptive details>summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 0;list-style:none}
 #content .ed-adaptive summary::marker{content:""}
-#content .ed-adaptive .journey-alternatives>summary{font-size:var(--fs-caption);min-height:44px;color:var(--sub)}
+#content .ed-adaptive .journey-alternatives>summary{font-size:var(--fs-label);min-height:44px;color:var(--sub)}
 @media(max-width:1180px){.home-approved-left,#content .home-approved .ed-hero-metric{padding:18px}#content .ed-home-grid{gap:12px}#content .home-approved .audit-time-value{font-size:clamp(1.35rem,2.8vw,2rem)}}
 @media(max-width:700px){#content .home-approved .ed-hero-grid,#content .ed-home-grid{grid-template-columns:1fr}.home-approved-left,#content .home-approved .ed-hero-metric{padding:16px}#content .home-approved .ed-hero-metric{border-left:0;border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);gap:12px}#content .home-approved .home-approved-actions>.primary{width:100%}.home-approved-actions .journey-daily-alternatives{flex-basis:100%}#content .home-approved .audit-time-value{font-size:var(--fs-kpi)}}
 @media(max-width:355px){.home-approved .audit-time-goal{white-space:normal}.home-energy-grid button{overflow-wrap:anywhere}}
@@ -200,7 +200,7 @@ body{min-height:100vh;min-height:100dvh;background-attachment:fixed;background-r
 .sidebar footer .app-update-icon{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--brass)}
 .sidebar footer .app-update-icon svg{width:15px;height:15px}
 .sidebar footer .app-update-text{display:grid;flex:1;min-width:0;gap:2px;line-height:1.25}
-.sidebar footer .app-update-text strong{font-size:13px;font-weight:700}
+.sidebar footer .app-update-text strong{font-size:var(--fs-label);font-weight:700}
 .sidebar footer .app-update-text small{font:400 12px/1.25 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sidebar footer .app-update[data-ready=true]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,#0a0a09)}
 .sidebar footer .app-update[data-ready=true] .app-update-icon{background:var(--brass);color:#0a0a09}
@@ -337,8 +337,8 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
  body:not(.minimal) #sidebar{inset:10px auto 10px 10px;width:200px;padding:14px 12px;border-radius:18px}
  body:not(.minimal) .main{margin-left:224px}
  #sidebar .brand{gap:8px;margin:4px 0 18px}
- #sidebar .nav{gap:3px}
- #sidebar .nav button{min-height:44px;padding:0 10px;gap:10px;border-radius:8px}
+ #sidebar .nav{gap:4px}
+ #sidebar .nav button{min-height:var(--mm-nav-height);padding:6px 10px;gap:var(--mm-icon-gap);border-radius:var(--mm-control-radius);font-size:.9375rem}
  #sidebar .navlabel{padding:10px 9px 5px}
  #sidebar footer{padding-top:12px;gap:6px}
  #sidebar footer .app-update{padding:9px 10px;margin-bottom:0}
@@ -363,7 +363,7 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 @media(max-width:390px){#content .fo-study-totals-grid{grid-template-columns:1fr;gap:8px}#content .fo-study-totals-grid>div{display:flex;align-items:center;justify-content:space-between}}
 
 /* Compact desktop signature without wrapping. */
-@media(min-width:951px){#sidebar .brand-sub{font-size:10px;letter-spacing:.075em;white-space:nowrap}}
+@media(min-width:951px){#sidebar .brand-sub{font-size:var(--fs-eyebrow);letter-spacing:.075em;white-space:nowrap}}
 
 #content .fo-plan-shortcut{display:grid;gap:8px;padding:12px 0 4px}
 #content .fo-plan-shortcut p{margin:0}
@@ -415,8 +415,8 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 
 /* Global panel rhythm: independent surfaces, not internal controls or joined lists.
    Use one gap per structural layout, preserving existing compact form/list spacing. */
-#content{--mm-panel-gap:14px}
-@media(max-width:760px){#content{--mm-panel-gap:12px}}
+#content{--mm-panel-gap:var(--mm-panel-desktop)}
+@media(max-width:760px){#content{--mm-panel-gap:var(--mm-panel-mobile)}}
 #content > :is(.stack,.grid),
 #content :is(.ed-home-grid,.ed-home-left,.ed-home-right,.ed-agenda,.ed-week-layout,.rfc-column,.rfc-grid,.rfc-courses-grid,.final-split,.final-settings,.final-tools-grid,.final-summary-grid,.final-stat-section),
 #content .final-stat-section > .grid,
@@ -426,3 +426,27 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 #content > :is(.card,.stack,.grid,.ed-week-overview,.ed-week-layout,.ed-agenda,.final-summary-grid,.final-split,.final-tools-grid,.final-settings,.rfc-grid,.rfc-courses-grid):not([hidden]) + :is(.card,.stack,.grid,.ed-week-overview,.ed-week-layout,.ed-agenda,.final-summary-grid,.final-split,.final-tools-grid,.final-settings,.rfc-grid,.rfc-courses-grid):not([hidden]){margin-block-start:var(--mm-panel-gap)}
 /* Preserve the intentional dividers INSIDE a shared card, not between cards. */
 #content .ed-home-right #adaptivePanel{margin-top:0;border:1px solid var(--line);border-radius:var(--radius)}
+
+/* V3.1 — consolidate common control dimensions without shrinking specialized controls. */
+#content button.primary:not(.atlas-art-button),#dialog button.primary{min-height:var(--mm-primary)}
+#content .rfc-timer .timeractions .rfc-start{min-height:var(--mm-primary)}
+#content :is(.rfc-focus-links,.rfc-focus-aux) button{font-size:var(--fs-body-sm)}
+#content .task .actions{gap:var(--mm-icon-gap)}
+#content .field,#dialog .field{row-gap:var(--mm-icon-gap)}
+#content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),#dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:var(--fs-input);min-height:var(--mm-touch)}
+#content .rfc-topic select{font-size:var(--fs-input)}
+#content :is(.pwa-panel,.final-setting-pane) h3{font-size:var(--fs-h3);line-height:1.3}
+#content .pwa-panel .pwa-actions{gap:var(--mm-icon-gap)}
+#content .pwa-panel label[for=pwaCopies]{display:block;margin:12px 0 6px}
+#content #pwaCopies+.pwa-actions{margin-top:12px}
+#content .pwa-panel .divider{margin-block:16px}
+#content .pwa-panel [data-pwa=persist]+p{margin-top:12px}
+#content .pwa-panel [data-pwa=erase]{border-color:#674039}
+#dialog,#dialog:has(#dailyCustomMinutes){padding:var(--mm-modal-inset)}
+#content .final-setting-pane .card>h2{margin-bottom:12px}
+#content .final-setting-nav button small,#content .final-tool-group button small{font-size:var(--fs-caption)}
+#content .rfc-energy .routine-options button:not([data-energy=none]){min-height:var(--mm-primary)}
+#mobileNav button{min-height:var(--mm-mobile-nav-height)}
+@media(min-width:1200px){body:not(.minimal) #sidebar{width:240px}body:not(.minimal) .main{margin-left:264px}}
+@media(max-width:760px){#dialog,#dialog:has(#dailyCustomMinutes){padding:16px}#content .pwa-panel [data-pwa=erase]{flex-basis:100%}}
+@media(max-width:360px){#mobileNav button{font-size:.75rem}}

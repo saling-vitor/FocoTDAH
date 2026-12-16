@@ -8,9 +8,9 @@
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
 :root{
  --fs-display:3.5rem;--fs-h1:2rem;--fs-h2:1.5rem;--fs-h3:1.125rem;
- --fs-title:1rem;--fs-body:.9375rem;--fs-body-sm:.875rem;
- --fs-label:.875rem;--fs-input:.9375rem;--fs-caption:.75rem;
- --fs-eyebrow:.6875rem;--fs-tabbar:.75rem;
+ --fs-title:1rem;--fs-body:1rem;--fs-body-sm:.875rem;
+ --fs-label:.875rem;--fs-input:1rem;--fs-caption:.8125rem;
+ --fs-eyebrow:.75rem;--fs-tabbar:.75rem;
  --fs-kpi:2rem;--fs-kpi-sm:1.25rem;
 }
 @media (min-width:701px) and (max-width:1180px){
@@ -28,5 +28,5 @@ html.is-ipad:not(.is-phone-layout){--fs-display:2.75rem;--fs-h1:1.875rem;--fs-h2
  --fs-caption:.8125rem;--fs-kpi:1.75rem;--fs-kpi-sm:1.125rem}
 }
 /* Adoção por componente deve substituir declarações legadas, não criar !important globais.
-   11px exclusivo de uppercase/mono, leitura normal >=12px,
+   12px para identificação editorial, 13px para legendas e 14px para texto secundário;
    campos de toque 16px, cards ajustados por padding/colunas e não por fonte. */
