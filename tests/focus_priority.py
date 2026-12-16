@@ -57,11 +57,16 @@ try:
   check('FO07 accurate cloud message',page.locator('#pwaPanel').inner_text().find('Conta e nuvem')>=0)
   check('FO05 cloud limits explicit', 'não há fusão automática' in page.locator('#pwaPanel').inner_text())
   page.evaluate("go('home')")
-  for w in [320,390,820,1024,1440]:
+  # V3.1: verify each responsive shell breakpoint and its immediate boundaries.
+  for w in [320,390,820,950,951,1024,1100,1101,1199,1200,1440,1920]:
    page.set_viewport_size({'width':w,'height':900});page.screenshot(path=str(OUT/f'home_{w}.png'),full_page=True)
    check(f'FO shell {w} no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
    if w>950:
-    check(f'FO shell {w} width',page.locator('#sidebar').evaluate("e=>e.getBoundingClientRect().width")== (218 if w>1100 else 200))
+    # Approved V3.1 rail: 200px compact, 218px intermediate, 240px wide.
+    expected_width=240 if w>=1200 else 218 if w>=1101 else 200
+    actual_width=page.locator('#sidebar').evaluate("e=>e.getBoundingClientRect().width")
+    check(f'FO shell {w} width {actual_width} expected {expected_width}',actual_width==expected_width)
+    check(f'FO shell {w} navigation target',page.locator('#nav button:visible').evaluate_all("a=>a.length>0&&a.every(e=>e.getBoundingClientRect().height>=48)"))
     check(f'FO shell {w} content clear',page.evaluate("document.querySelector('.main').getBoundingClientRect().left>=document.getElementById('sidebar').getBoundingClientRect().right"))
    else:check(f'FO shell {w} mobile/tablet unchanged',page.locator('#sidebar').is_hidden() and page.locator('#mobileNav').is_visible() and page.locator('.main').evaluate('e=>getComputedStyle(e).marginLeft')=='0px')
    page.evaluate("go('focus')");page.screenshot(path=str(OUT/f'focus_{w}.png'),full_page=True);page.evaluate("go('home')")

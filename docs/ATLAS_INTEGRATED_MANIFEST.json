@@ -253,7 +253,6 @@
     "tests/ux.py": "11b86f204381fa991ded7696af10b5f5c2b4e16a081965efe76043afbb6ed128",
     "tests/usability.py": "adb7d2f0ac61a802ea80b2e3c553e0b97f81c29cab9af9964e9c13779c627603",
     "tests/spotify.py": "565e9f775e87a1f62a91de1e9d91af031d019b9afdfe6aef3a3b98fee6b02629",
-    "tests/focus_priority.py": "5424c9e71b287b34b351c400263b306bbe812ae903ddd230c1308a8e61653497",
     "tests/editorial.py": "110dd3c914132966027ced4c018b09ee644e9f3bfa614e376af82a9038d84852",
     "assets/css/exchange.css": "ba628c329bc417af852d099cad654c2db2686e74f46058cb9c0eadb751bc6e57",
     "assets/css/usability.css": "587980dd3409ad5dc5fd358691b1c0a5a42cd0e94b666e3dc161aef9c4ec4563",
@@ -2067,6 +2066,7 @@
     "tests/pwa.py": "e97e8dcf8043adf8a4a2e9ca838a5d3e4f4917ba720b4cc246b9899cf53e2326",
     "tests/update.py": "de9344e37d0c8a21dbbd9ad4706d1c46e8efdf3517b6aeaa43f96316c5f8c110",
     "tests/shell.py": "d933dc1a11f4bd3605d11dd9ec2b0f390e84c3f726425b1a9ab0f67dca48b2f9",
-    "tests/v31_visual.py": "800f4da6b3649d8d3f9ac59ea7388655ba8fb83d4ed5abfb7b7a75106f25cbd4"
+    "tests/v31_visual.py": "800f4da6b3649d8d3f9ac59ea7388655ba8fb83d4ed5abfb7b7a75106f25cbd4",
+    "tests/focus_priority.py": "250991e1aa92d4ef82a55344bace34f66bd74a531399249c880625c5e0cca617"
   }
 }
