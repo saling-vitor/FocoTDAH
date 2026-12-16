@@ -19,6 +19,7 @@ assert len(rev['artworks'])==150 and len(rev['missions'])==52 and len(rev['sha25
 assert len({x['id'] for x in rev['artworks']})==150 and len({x['id'] for x in rev['missions']})==52
 assert {p.relative_to(ROOT).as_posix() for p in (ROOT/'assets/atlas-rev07').rglob('*.svg')}==set(rev['sha256'])
 for path,h in rev['sha256'].items(): assert sha(path)==h==m['distribution_sha256'][path],path
-source={('MISSOES/'+path.split('/')[-1] if '/missions/' in path else 'SVG/'+path.removeprefix('assets/atlas-rev07/')):h for path,h in rev['sha256'].items()}
+source_ids={x['id']:x.get('source_id',x['id']) for x in rev['artworks']}
+source={('MISSOES/'+path.split('/')[-1] if '/missions/' in path else 'SVG/'+source_ids[path.split('/')[-2]]+'/'+path.split('/')[-1]):h for path,h in rev['sha256'].items()}
 assert hashlib.sha256(''.join(p+':'+source[p]+'\n' for p in sorted(source)).encode()).hexdigest()==rev['source_digest']=='65ed64da5b48afe1a245084330f9195dcc3652d932d8bee054690ed942b809ec'
 print('Atlas integration: 561/561 exact distribution SHA-256; 352/352 REV07 SVGs; 114/114 previous artwork IDs; '+str(len(m['preserved_files']))+' baseline files unchanged')

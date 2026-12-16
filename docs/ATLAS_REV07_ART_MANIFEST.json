@@ -696,39 +696,45 @@
     },
     {
       "id": "spec-1",
-      "name": "Foco profundo",
-      "key": "foco",
-      "target": 3600
+      "name": "Constância",
+      "key": "dias",
+      "target": 4,
+      "source_id": "spec-2"
     },
     {
       "id": "spec-2",
-      "name": "Constância",
-      "key": "dias",
-      "target": 4
+      "name": "Memória ativa",
+      "key": "revisoes",
+      "target": 10,
+      "source_id": "spec-4"
     },
     {
       "id": "spec-3",
       "name": "Multidisciplinar",
       "key": "assuntos",
-      "target": 3
+      "target": 3,
+      "source_id": "spec-3"
     },
     {
       "id": "spec-4",
-      "name": "Memória ativa",
-      "key": "revisoes",
-      "target": 10
+      "name": "Recomeço",
+      "key": "intervalo",
+      "target": 7,
+      "source_id": "spec-5"
     },
     {
       "id": "spec-5",
-      "name": "Recomeço",
-      "key": "intervalo",
-      "target": 7
+      "name": "Foco profundo",
+      "key": "foco",
+      "target": 3600,
+      "source_id": "spec-1"
     },
     {
       "id": "spec-6",
       "name": "Equilíbrio",
       "key": "equilibrio",
-      "target": 1
+      "target": 1,
+      "source_id": "spec-6"
     },
     {
       "id": "spec-7",
@@ -1506,8 +1512,8 @@
     "assets/atlas-rev07/medal-95/principal.svg": "1915c230a47f086908420cc9e4c8e7f4e60f5f97e2bcaae2bcbbad2f0253e405",
     "assets/atlas-rev07/medal-96/alternativa.svg": "abe11039981532b6c8785441d3c7f6b2e30fbf550bade5016d0ca79d1e533a0b",
     "assets/atlas-rev07/medal-96/principal.svg": "b30a8e21c24bb4c8c6b235e5fe6a50e854982e3e03bf04e475c9fafb0b0d6a55",
-    "assets/atlas-rev07/spec-1/alternativa.svg": "0acf62a1949206ad10b20d5c6f85e5653851739df643fd067d0f74bf88914bfe",
-    "assets/atlas-rev07/spec-1/principal.svg": "5314b9f2f22ed4aefa320303140532d0ad3cbad69dde3f02d4db2af3e83a3c76",
+    "assets/atlas-rev07/spec-1/alternativa.svg": "63628ce8aaf06d94eb95fc15560e2e60411dd06249aec33e0ab3262839882d8d",
+    "assets/atlas-rev07/spec-1/principal.svg": "9794d750b00810207c3b7fb5680770445ed45a29983c7e6d6fec3b4f18be64aa",
     "assets/atlas-rev07/spec-10/alternativa.svg": "877c72fc8e644083f99804eb595fdd0343a4862b3dd1b0f181768af72fb6ccb6",
     "assets/atlas-rev07/spec-10/principal.svg": "3f745a5a30a422b9c055c7ba072d2463d48db1619676e82533b6066cf4a94a2f",
     "assets/atlas-rev07/spec-11/alternativa.svg": "25bee987415a6b6e740adbec81bb7f14f50f0a9ea37b66d26cc09bbfd27f188b",
@@ -1528,8 +1534,8 @@
     "assets/atlas-rev07/spec-18/principal.svg": "c6b7a666148a9d859e0ef235897920fc6091f25f03b9384aaab8b8982b925f42",
     "assets/atlas-rev07/spec-19/alternativa.svg": "140e572fdb2675617bd7f6ae978d9838b56b8016d29cd11959afdfcf5e04ee2a",
     "assets/atlas-rev07/spec-19/principal.svg": "1bd4c20b35f951d7ee32d41218a729847c8fed5982394d54fb6e3afd3efc1ad6",
-    "assets/atlas-rev07/spec-2/alternativa.svg": "63628ce8aaf06d94eb95fc15560e2e60411dd06249aec33e0ab3262839882d8d",
-    "assets/atlas-rev07/spec-2/principal.svg": "9794d750b00810207c3b7fb5680770445ed45a29983c7e6d6fec3b4f18be64aa",
+    "assets/atlas-rev07/spec-2/alternativa.svg": "8c33d3c94963f794521387ba98a8e77f8cb1dcee4e839cf722d652a7c13026ec",
+    "assets/atlas-rev07/spec-2/principal.svg": "4890cd5917a268531e0a5f2da9aef33c6b2eea6957f88fade6e8d3910eb42898",
     "assets/atlas-rev07/spec-20/alternativa.svg": "20213850520baa7e75c3bb1b24e5e843200e183ffd7ef6f9aa6547a17f19d4eb",
     "assets/atlas-rev07/spec-20/principal.svg": "0c5cbdf25c4a0d6dca57b764bc0c0dee0ce9f271546ab0f3602790ebde698c00",
     "assets/atlas-rev07/spec-21/alternativa.svg": "29c1e86ca45be422e801eaab6085105fefff158fb3a12553f2e420dea1495996",
@@ -1542,10 +1548,10 @@
     "assets/atlas-rev07/spec-24/principal.svg": "b8cb6961fe37acecdaab885ab00f5b0f5472a18d63a55bfb5577fce090ac1ef0",
     "assets/atlas-rev07/spec-3/alternativa.svg": "c636bbab6e17d1602183379764d071fa07b2d8ee837476ab9ce4318b9470d3d4",
     "assets/atlas-rev07/spec-3/principal.svg": "acf2d415369387d5a0bde18dae39e8514d5428acd3226eb8f7925ce265edad4d",
-    "assets/atlas-rev07/spec-4/alternativa.svg": "8c33d3c94963f794521387ba98a8e77f8cb1dcee4e839cf722d652a7c13026ec",
-    "assets/atlas-rev07/spec-4/principal.svg": "4890cd5917a268531e0a5f2da9aef33c6b2eea6957f88fade6e8d3910eb42898",
-    "assets/atlas-rev07/spec-5/alternativa.svg": "acbd42a58576417e36cd34237bb307b7fa132587a2cbfcd7f35f8a7b5cba7051",
-    "assets/atlas-rev07/spec-5/principal.svg": "6113622a82faa0c7c2ef9090d6cd2fe3337275189ad7ae95ea7db96ef010c950",
+    "assets/atlas-rev07/spec-4/alternativa.svg": "acbd42a58576417e36cd34237bb307b7fa132587a2cbfcd7f35f8a7b5cba7051",
+    "assets/atlas-rev07/spec-4/principal.svg": "6113622a82faa0c7c2ef9090d6cd2fe3337275189ad7ae95ea7db96ef010c950",
+    "assets/atlas-rev07/spec-5/alternativa.svg": "0acf62a1949206ad10b20d5c6f85e5653851739df643fd067d0f74bf88914bfe",
+    "assets/atlas-rev07/spec-5/principal.svg": "5314b9f2f22ed4aefa320303140532d0ad3cbad69dde3f02d4db2af3e83a3c76",
     "assets/atlas-rev07/spec-6/alternativa.svg": "78de6fea140c0889cca0e90eb0b5191596ea927c89cf91763eb83af26ac35667",
     "assets/atlas-rev07/spec-6/principal.svg": "b3e9f8fa955764edca20bab540295172b028cd58e6dce4ea6bf4bab702e1f7cf",
     "assets/atlas-rev07/spec-7/alternativa.svg": "2476af0e06e82de8f629fc89a0a927d2e87fd19c85082b1ec935a2dd644273ae",
