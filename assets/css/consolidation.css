@@ -419,7 +419,8 @@ body:not(.ui-contrast) #sidebar .foco-cloud-side-meta{color:var(--ag-readable-mu
 @media(max-width:760px){#content{--mm-panel-gap:12px}}
 #content > :is(.stack,.grid),
 #content :is(.ed-home-grid,.ed-home-left,.ed-home-right,.ed-agenda,.ed-week-layout,.rfc-column,.rfc-grid,.rfc-courses-grid,.final-split,.final-settings,.final-tools-grid,.final-summary-grid,.final-stat-section),
-#content .final-stat-section > .grid{gap:var(--mm-panel-gap)}
+#content .final-stat-section > .grid,
+#content[data-rfc-page=focus] .focus-layout{gap:var(--mm-panel-gap)}
 #content .ed-week-overview+.ed-week-layout{margin-top:var(--mm-panel-gap)}
 #content .final-stat-tabs:not(.atlas-unified-nav){margin-bottom:var(--mm-panel-gap)}
 #content > :is(.card,.stack,.grid,.ed-week-overview,.ed-week-layout,.ed-agenda,.final-summary-grid,.final-split,.final-tools-grid,.final-settings,.rfc-grid,.rfc-courses-grid):not([hidden]) + :is(.card,.stack,.grid,.ed-week-overview,.ed-week-layout,.ed-agenda,.final-summary-grid,.final-split,.final-tools-grid,.final-settings,.rfc-grid,.rfc-courses-grid):not([hidden]){margin-block-start:var(--mm-panel-gap)}

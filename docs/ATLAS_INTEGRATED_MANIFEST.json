@@ -32,7 +32,7 @@
     "assets/js/final-editorial.js": "9e0212ed6f90247fd0f6a75a3d28284b0eea98392614e290eccfb290b63186e6",
     "assets/css/final-editorial.css": "f59ffc7e476a274e84e0cf225576a49fe0e2344ac18dd670e9ed8ffa1076a9c8",
     "assets/js/consolidation.js": "ef5a9736786ea9c7ac1c78d73de34cc9dad5c92b62bb125bcf02d9ac8c815630",
-    "assets/css/consolidation.css": "46a5da1072e64405659b5462bb0f1588175386b75f5a17216d40d74dae63ad05",
+    "assets/css/consolidation.css": "6d78f02ec2f9a6e7b5d4e1cad1b412a6afa618bf7e5d42f5af275ec238d9a836",
     "assets/css/adaptive.css": "b0d7f7c11148df4413cec728a3044c142cd9deac3647e3111c9969b97a6c519b",
     "assets/css/rewards.css": "1fa213ab6d8cba0962b0e571f00b31519a6240d242f648e6b0ca4fd01f5471ae",
     "assets/css/update.css": "c07873be966118db1636222a308da8bab05ff53f107516887e67a4a74a467bdc",
@@ -209,7 +209,7 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "b6d3073e78b52905932c4253cce0ca34cca4211f84d55adbafc26c62861a5f2d"
+    "sw.js": "e6ca9e46a24ea4c4d7dd332cc87fca7b74944f4b27bdac9eca765a87029934fa"
   },
   "preserved_files": {
     "CHANGELOG.md": "7ee2475fdaff21e0e541b6cbb65c9bb7dd23a72c3673457907565137eb466ead",
@@ -2071,8 +2071,8 @@
   },
   "release_controls": {
     ".github/workflows/pages.yml": "d9b0cfee41347c0bd412aef7ad08673c0512ff5e628c9b76007bbc5e6dc64084",
-    "tests/visual.py": "5cbf89a2053877133fca4485877e8b534ba95b5fe9040afa20854db48bee5c62",
-    "tests/pwa.py": "652dd1b7e4313ce514a075293900182ed976b2d2edbb3b513c2168b96b5fd1d5",
-    "tests/update.py": "5d1d929d056f608da383043a8ee9c43282b737aee4355339c32a2fc1bdd7ab2c"
+    "tests/visual.py": "c4b571973c8c88c077cdc9a9eabcc2f46e169d6e7764ae22ec73f6acb777cee8",
+    "tests/pwa.py": "86b8569267846997d16420ecb57d6c786db432ccc14358f97f3abaa51bca7b80",
+    "tests/update.py": "e67a9e9297c2f98ecfdcb41ed80249cd3dac0bdd86d6785dbfd3121d0000f864"
   }
 }

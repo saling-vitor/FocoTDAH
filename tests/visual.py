@@ -55,6 +55,7 @@ try:
         check(f'{width} progress navigation spacing and word-safe tabs: {result}',result['count']==12 and result['cols']==result['expected'] and result['margin']>=14 and result['scroll']<=result['width'] and all(b['fits'] and b['height']>=44 and b['wrap']=='normal' and b['wordBreak']=='normal' and b['labelWrap']=='normal' and b['labelFits'] for b in result['buttons']))
     # Audit real panel separation across every destination, with Atlas enabled.
     # Compare only independent surfaces sharing a structural layout, never list rows.
+    spacing_failures=[]
     destinations=['home','focus','stats','calendar','week','reviews','routine','courses','cycle','errors','settings','more']
     for width in (1440,1024,820,390,320):
         page.set_viewport_size({'width':width,'height':900})
@@ -92,7 +93,13 @@ try:
                 }
                 return {findings,measured,groups:groups.length,home,overflow:document.documentElement.scrollWidth>innerWidth};
             }""")
-            check(f'global spacing {width} {destination}: {result}',not result['findings'] and not result['overflow'])
+            name=f'global spacing {width} {destination}: {result}'
+            if result['findings'] or result['overflow']:
+                spacing_failures.append(name)
+            else:
+                checks.append(name)
+    # Report every failing destination at once rather than stopping at the first one.
+    assert not spacing_failures, '\n'.join(spacing_failures)
     # The original non-Atlas interface must also keep independent cards apart.
     page.evaluate("db.atlasV3.enabled=false;go('home')")
     for width in (1440,390,320):
