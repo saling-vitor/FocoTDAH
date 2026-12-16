@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import sys, os, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 html=(ROOT/'index.html').read_text()
-for name in ('atlas-catalog','atlas-engine'):
+for name in ('atlas-catalog','atlas-engine','preparation-state'):
  html=html.replace(f'<script src="assets/js/{name}.js"></script>','<script>'+ (ROOT/f'assets/js/{name}.js').read_text()+'</script>')
 for name in ('app','interface'):
  html=html.replace(f'<link rel="stylesheet" href="assets/css/{name}.css">','<style>'+ (ROOT/f'assets/css/{name}.css').read_text()+'</style>').replace(f'<script src="assets/js/{name}.js"></script>','<script>'+ (ROOT/f'assets/js/{name}.js').read_text()+'</script>')
@@ -15,7 +15,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':1440,'height':900})
  # Serve only the existing inlined smoke fixture at an isolated trustworthy origin.
- # All other requests remain blocked; only app/interface and their required Atlas validation dependencies are loaded.
+ # All other requests remain blocked; only app/interface and their required Atlas and V4 state validation dependencies are loaded.
  fixture_url='http://127.0.0.1:18765/__smoke__'
  context.route('**/*',lambda route:route.fulfill(status=200,content_type='text/html; charset=utf-8',body=html) if route.request.url==fixture_url else route.abort())
  page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -40,6 +40,8 @@ with sync_playwright() as p:
  check('quiet',page.locator('body.ui-quiet').count()==1);check('large',page.locator('body.ui-large').count()==1);check('contrast',page.locator('body.ui-contrast').count()==1)
  check('prefs persisted',page.evaluate("JSON.parse(localStorage.getItem(KEY)).ui.pins.includes('week')"))
  check('backup v14 accepted',page.evaluate('validateBackup(fresh())'))
+ check('V4 optional state accepted in isolated core',page.evaluate('validateBackup({...fresh(),focoV4:FocoV4State.defaults()})'))
+ check('V4 invalid state rejected in isolated core',page.evaluate("!validateBackup({...fresh(),focoV4:{...FocoV4State.defaults(),profile:'invalid'}})"))
  page.locator('#uiForm [name=simple]').uncheck();page.locator('#uiForm button[type=submit]').click();check('full navigation restored',page.locator('#nav button').count()==11)
  page.locator('[data-ui-reset]').click();check('reset UI only',page.evaluate('db.sessions.length===1 && db.ui.simple'))
  page.evaluate("go('home')");page.locator('[data-ui-fold=home-routine] summary').click();check('reveal microtasks',page.locator('#adhdMicroForm').is_visible())

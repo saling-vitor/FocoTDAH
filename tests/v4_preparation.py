@@ -28,6 +28,10 @@ try:
     page.evaluate("db.focoV4={...FocoV4State.defaults(),profile:'low'};save();go('home')")
     page.reload();check('native persistence after reload',page.evaluate("db.focoV4.profile==='low'&&validateBackup(db)"))
     check('modules available',page.evaluate("typeof FocoPreparation.compute==='function'&&typeof FocoPreparation.diagnose==='function'"))
+    for enabled in (False,True):
+        page.evaluate("(enabled)=>{db.rewards23={enabled:true,feedback:false,visual:true,home:true};db.atlasV3={...FocoAtlasEngine.defaults(),enabled};go('home')}",enabled)
+        check(f'queue precedes preparation Atlas={enabled}',page.evaluate("""()=>{const prep=document.getElementById('integrated-home'),left=document.querySelector('.ed-home-left'),q=left&&[...left.children].find(e=>e.querySelector('h2')?.textContent.trim()==='Fila de estudos');return !!(q&&prep&&(q.compareDocumentPosition(prep)&Node.DOCUMENT_POSITION_FOLLOWING))}"""))
+    page.evaluate("db.atlasV3.enabled=false;save();go('home')")
     for width in (320,390,820,1024,1440):
         page.set_viewport_size({'width':width,'height':900})
         for name in ('home','focus','stats','calendar','week','reviews','routine','courses','cycle','errors','settings','more'):

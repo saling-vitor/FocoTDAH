@@ -209,7 +209,7 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "90dbd737abffbda5e633f2b2b4a6e2914c59de153c4ec11bd3e2fea3b0e5ca02",
+    "sw.js": "a3261d51e2b2b28604c9b4c3c6b7dd3c632801558cd65418bd6a8f87415803fb",
     "assets/atlas-rev07/identity-1/principal.svg": "293305802f7e58f7bc08e31adfaa0ac325c760caf1ec1ad5f17af63ee0bd61fa",
     "assets/atlas-rev07/identity-1/alternativa.svg": "f60e1a081950cde71079c2fe9e911338a2b28bde7c1f30f36880ae2878007beb",
     "assets/atlas-rev07/identity-2/principal.svg": "739b5762c8a2a4c06220299891adb2b685ac9bc28cc0a81fe60f62d34e5a573c",
@@ -566,7 +566,7 @@
     "assets/css/lab.css": "bdb411fb8ae5500f815b7a00a55ea180924cc645c8b0d95ab33c78867c10b820",
     "assets/js/preparation-state.js": "08ffc4739d37b5786b427758be54b0ad8f30312309261f0cd536f5755c104d1a",
     "assets/js/preparation-engine.js": "5a99ee36b03c69028a263afcd35a9a62d3088234e80032b851d2f9d389c21b4c",
-    "assets/js/preparation-ui.js": "06c50cc5e7f7768516f2c96a9151ab5192ee31ad5f9addbcf55ceea7550c01e7"
+    "assets/js/preparation-ui.js": "084ad4867ba45770bc1446a2471a228deb6ace6fc59e76962f043b8cb3bc5de0"
   },
   "preserved_files": {
     "manifest.webmanifest": "6cc2b195a313366f9520b6147511bb212bac7ae68b9c7b025828a1c2768796e0",
@@ -587,7 +587,6 @@
     "docs/ATLAS_V3_REVIEW.md": "2735540de1566ab6599a325248cf20ff7daa1ab7e75b59a6f86e321eb4fbc354",
     "docs/FIDELIDADE_HOJE_REV01.md": "c9520f580a42fd81773d0c670a76db9df44db07a24247aa519a383041e18653f",
     "docs/INTEGRACAO_VISUAL_LOTES_03_04_REV02.md": "6f8089763c6ab6aab425cfab6394bcfb6bbe78224e7cebcbcf86afa707f92d04",
-    "tests/smoke.py": "a6fca40232bc976efab6bef881ad6ec9c6d5a5a94ca07765954bbc7aca079fa9",
     "tests/atlas.py": "a6d97963bb8b230c06cc758e1055c3d107e1de6ac98637eb9f64dc1c1f0a9478",
     "tests/af_risk_baseline.py": "6bbdde1b99e5fb298ca23e945839216b8e6af21fb29ebf59c5e409a9f96e7e43",
     "tests/environment.py": "53a53bb2ac37ad51344d97851de2296941fe124df721a3a13a67862d66752242",
@@ -2416,8 +2415,8 @@
   "release_controls": {
     ".github/workflows/pages.yml": "260475a6c6b253b3e392a67c6759ec8363b87561efeb53a6a4bb6202f37c42eb",
     "tests/visual.py": "c4b571973c8c88c077cdc9a9eabcc2f46e169d6e7764ae22ec73f6acb777cee8",
-    "tests/pwa.py": "4715b120c1d482f11b45329908de4a8b57bd1a98094110b5880ab3cdfb7857af",
-    "tests/update.py": "2fbeb4b80d44ed29cb24926578505000a8f35efdfdb1480b58c59f02d1936871",
+    "tests/pwa.py": "0ea9ef7085859ce7c33b9de4731531f7ee32b00236392b942167e7a33bf0e63e",
+    "tests/update.py": "3621835f367d7715500b38e75c85568add8ee19d4552c0b7fe9b59bb464205d0",
     "tests/shell.py": "b3195fe2374e6b041c162aef5c6dbf23223051d67e6df07a61c1f3cb2f04a759",
     "tests/v31_visual.py": "800f4da6b3649d8d3f9ac59ea7388655ba8fb83d4ed5abfb7b7a75106f25cbd4",
     "tests/focus_priority.py": "250991e1aa92d4ef82a55344bace34f66bd74a531399249c880625c5e0cca617",
@@ -2426,6 +2425,7 @@
     "tests/atlas_visual_fidelity.py": "7a6a630419f0734324f9dacc07aab70941f9eaab2635a931ab2f37b5e4247c6e",
     "README.md": "4fbdf5272f4211c99624cafa0c1da1203c2bd3c5482255f91d1a3eb7155dcc5e",
     "CHANGELOG.md": "c4dfbdfafbc1dbc1ed2988b6d7fe3f3a5fefbcca8a04df8ca0ea33710dacc43e",
-    "tests/v4_preparation.py": "4d0aed28f0c78947de2437cf4732085ed7483e67f5ec1d399ede0c481630d0f3"
+    "tests/v4_preparation.py": "f0d88761d61222efa58f67ca5af9b76b02d06c91e72ecdb25b55c3ff5c2a3b0d",
+    "tests/smoke.py": "3b17107860b37dd6006136805e60a98ee4e20bbfec6af1f70948793d9ead2c63"
   }
 }
