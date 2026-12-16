@@ -26,13 +26,13 @@
     "assets/js/usability.js": "b5695c791eea03a03d78acbb92d21b1b82161a224adf7861274820cbdabff663",
     "assets/css/usability.css": "587980dd3409ad5dc5fd358691b1c0a5a42cd0e94b666e3dc161aef9c4ec4563",
     "assets/js/editorial.js": "a3f9cd3bf5c005ced802c9be052dcf6cb1c902437bfbf92de2b3efe8be3754b3",
-    "assets/css/editorial.css": "9c6d0bdc9e3532ca86de8a88fd7a16b9c904f0e6794cad2f09c185c82a2e94c8",
+    "assets/css/editorial.css": "302f74463b058819713dba17acec9747bfafe332f9a57cb7432ee4bdb2e13216",
     "assets/js/rfc.js": "fa18904fe38bd33de983016992a90aad025010a2ed10503ad5cdcfb913590dec",
     "assets/css/rfc.css": "0e0f1313d16e92a6bc35e3a1a85695aa4da8395b6029ec776f47d0eba47575ab",
     "assets/js/final-editorial.js": "9e0212ed6f90247fd0f6a75a3d28284b0eea98392614e290eccfb290b63186e6",
     "assets/css/final-editorial.css": "f59ffc7e476a274e84e0cf225576a49fe0e2344ac18dd670e9ed8ffa1076a9c8",
     "assets/js/consolidation.js": "ef5a9736786ea9c7ac1c78d73de34cc9dad5c92b62bb125bcf02d9ac8c815630",
-    "assets/css/consolidation.css": "18a8c271c15eb848dc2653fa81c19f8bc92455d569b69f4e9d66fb89eeb66b02",
+    "assets/css/consolidation.css": "46a5da1072e64405659b5462bb0f1588175386b75f5a17216d40d74dae63ad05",
     "assets/css/adaptive.css": "b0d7f7c11148df4413cec728a3044c142cd9deac3647e3111c9969b97a6c519b",
     "assets/css/rewards.css": "1fa213ab6d8cba0962b0e571f00b31519a6240d242f648e6b0ca4fd01f5471ae",
     "assets/css/update.css": "c07873be966118db1636222a308da8bab05ff53f107516887e67a4a74a467bdc",
@@ -70,7 +70,7 @@
     "assets/js/atlas-catalog.js": "76abebe6a150dd84734a9bdded34c3112e4f8fbe40cf1b1d9577aa23d73d582f",
     "assets/js/atlas-engine.js": "215c925985a6af9d30efb46579659355052735fddb47ad2153c30b1673d3f735",
     "assets/js/atlas-ui.js": "52b894ba646748266af6f6c258b70c0f870749fe794cce347daf1e17a9d23bed",
-    "assets/css/atlas.css": "ac853a6229c5d0569e6487bf5e7ffbfbf0428d0ad81f238b48a5a38f8fa0efab",
+    "assets/css/atlas.css": "2c8ec08cf8a832513dbe66012cbca1490ce008037a7b89d6127fc7a79d97f0f5",
     "assets/atlas-medals/01.svg": "8148526bb28d7e4b422c0fdcefe4e8b6c67558036125cd46e5e17c46cd406907",
     "assets/atlas-medals/02.svg": "2be368564d9e3f219e4f4c11cbc1e522b7cefb51e2c8b3d908e0433bc5580414",
     "assets/atlas-medals/03.svg": "ed9fae2f575e98ef5aed3d31082062f338c9895d239ae491f4e5e7b06670ab71",
@@ -209,7 +209,7 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "5d2c829bc2a99c2b069f532a0baec46184ef3709c86a07c20a03b7c11b23fb4c"
+    "sw.js": "b6d3073e78b52905932c4253cce0ca34cca4211f84d55adbafc26c62861a5f2d"
   },
   "preserved_files": {
     "CHANGELOG.md": "7ee2475fdaff21e0e541b6cbb65c9bb7dd23a72c3673457907565137eb466ead",
@@ -259,14 +259,12 @@
     "assets/css/exchange.css": "ba628c329bc417af852d099cad654c2db2686e74f46058cb9c0eadb751bc6e57",
     "assets/css/usability.css": "587980dd3409ad5dc5fd358691b1c0a5a42cd0e94b666e3dc161aef9c4ec4563",
     "assets/css/app.css": "4eb41dd01ee732ad2c95e2dfe4f0d9eb7c9b7882429b818850fc7f71b09a67a3",
-    "assets/css/editorial.css": "9c6d0bdc9e3532ca86de8a88fd7a16b9c904f0e6794cad2f09c185c82a2e94c8",
     "assets/css/journey.css": "192e393ea4f66436c026a0b2a185adc4d5a1714e83248e805913061936c840ec",
     "assets/css/environment.css": "59c9b310dc5377440e4b4e61a34a0db7b9023f7ac2b917994d2f1ddaa04f58c4",
     "assets/css/rewards.css": "1fa213ab6d8cba0962b0e571f00b31519a6240d242f648e6b0ca4fd01f5471ae",
     "assets/css/spotify.css": "0461fe284bf78a6e56a9b5d70aa903c69776bdd42efa70db9b751278b73685f5",
     "assets/css/update.css": "c07873be966118db1636222a308da8bab05ff53f107516887e67a4a74a467bdc",
     "assets/css/rfc.css": "0e0f1313d16e92a6bc35e3a1a85695aa4da8395b6029ec776f47d0eba47575ab",
-    "assets/css/consolidation.css": "18a8c271c15eb848dc2653fa81c19f8bc92455d569b69f4e9d66fb89eeb66b02",
     "assets/css/interface.css": "ce92c4c7231e8ba667ca39089acd5470385449f3f610af25ed1b9f527f994629",
     "assets/css/final-editorial.css": "f59ffc7e476a274e84e0cf225576a49fe0e2344ac18dd670e9ed8ffa1076a9c8",
     "assets/css/daily.css": "38a5aa731c86ed31c30683d80efa5a75cad20bc53b033c5c7715604f6df8cb1f",
@@ -2073,8 +2071,8 @@
   },
   "release_controls": {
     ".github/workflows/pages.yml": "d9b0cfee41347c0bd412aef7ad08673c0512ff5e628c9b76007bbc5e6dc64084",
-    "tests/visual.py": "bbabf0a228abb098f46827b3797bec3ea51de6139f4582c8621c57ec4f050428",
-    "tests/pwa.py": "1074a29ba770de633997e36dc3f30f4bf322c399cf76d852b11a209cf6209ae2",
-    "tests/update.py": "9c557307f86cea8b0842e9fbc76276f9a05f494efea0714a8045597b94868572"
+    "tests/visual.py": "5cbf89a2053877133fca4485877e8b534ba95b5fe9040afa20854db48bee5c62",
+    "tests/pwa.py": "652dd1b7e4313ce514a075293900182ed976b2d2edbb3b513c2168b96b5fd1d5",
+    "tests/update.py": "5d1d929d056f608da383043a8ee9c43282b737aee4355339c32a2fc1bdd7ab2c"
   }
 }

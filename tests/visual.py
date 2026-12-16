@@ -53,6 +53,56 @@ try:
             return {count:tabs.length,cols,expected,margin:parseFloat(s.marginBottom),buttons,scroll:document.documentElement.scrollWidth,width:innerWidth};
         }""")
         check(f'{width} progress navigation spacing and word-safe tabs: {result}',result['count']==12 and result['cols']==result['expected'] and result['margin']>=14 and result['scroll']<=result['width'] and all(b['fits'] and b['height']>=44 and b['wrap']=='normal' and b['wordBreak']=='normal' and b['labelWrap']=='normal' and b['labelFits'] for b in result['buttons']))
+    # Audit real panel separation across every destination, with Atlas enabled.
+    # Compare only independent surfaces sharing a structural layout, never list rows.
+    destinations=['home','focus','stats','calendar','week','reviews','routine','courses','cycle','errors','settings','more']
+    for width in (1440,1024,820,390,320):
+        page.set_viewport_size({'width':width,'height':900})
+        for destination in destinations:
+            page.evaluate('(name)=>go(name)',destination)
+            result=page.evaluate("""()=>{
+                const root=document.getElementById('content'),minimum=innerWidth<=760?12:14;
+                const groups=[...root.querySelectorAll('.ed-home-grid,.ed-home-left,.ed-home-right,.ed-agenda,.ed-week-layout,.rfc-column,.rfc-grid,.rfc-courses-grid,.final-split,.final-settings,.final-tools-grid,.final-summary-grid,.final-stat-section'),...root.querySelectorAll(':scope > .stack,:scope > .grid,.final-stat-section > .grid')];
+                const visible=e=>!e.closest('[hidden]')&&getComputedStyle(e).display!=='none';
+                const surface=e=>e.matches('.card,.ui-disclosure,.home-approved-folds,.home-approved-left,.ed-hero-metric');
+                const flat=e=>[...e.children].filter(visible).flatMap(c=>getComputedStyle(c).display==='contents'?flat(c):[c]);
+                const findings=[];let measured=0;
+                for(const g of groups.filter(visible)){
+                    const s=getComputedStyle(g);
+                    if(!['grid','flex','inline-grid','inline-flex'].includes(s.display))continue;
+                    if(parseFloat(s.rowGap)<minimum-.5||parseFloat(s.columnGap)<minimum-.5)findings.push({group:g.className,reason:'structural gap',row:s.rowGap,col:s.columnGap});
+                    const cards=flat(g).filter(surface).map(e=>({name:e.id||e.className,r:e.getBoundingClientRect()})).filter(e=>e.r.width>0&&e.r.height>0);
+                    for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){
+                        const a=cards[i],b=cards[j],x=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),y=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);
+                        if(x>=Math.min(a.r.width,b.r.width)*.5){
+                            const gap=Math.max(a.r.top,b.r.top)-Math.min(a.r.bottom,b.r.bottom);measured++;
+                            if(gap<minimum-.5)findings.push({group:g.className,a:a.name,b:b.name,axis:'vertical',gap});
+                        }else if(y>=Math.min(a.r.height,b.r.height)*.5){
+                            const gap=Math.max(a.r.left,b.r.left)-Math.min(a.r.right,b.r.right);measured++;
+                            if(gap<minimum-.5)findings.push({group:g.className,a:a.name,b:b.name,axis:'horizontal',gap});
+                        }
+                    }
+                }
+                const adaptive=root.querySelector('.atlas-today-adaptive'),mission=root.querySelector('.atlas-today-mission');
+                let home=null;
+                if(adaptive&&mission){
+                    const a=adaptive.getBoundingClientRect(),b=mission.getBoundingClientRect(),s=getComputedStyle(adaptive);
+                    home={gap:a.top-b.bottom,margin:s.marginTop,border:s.borderTopWidth};
+                    if(parseFloat(s.marginTop)!==0||parseFloat(s.borderTopWidth)<1||home.gap<minimum-.5)findings.push({reason:'home independent mission and adaptive',...home});
+                }
+                return {findings,measured,groups:groups.length,home,overflow:document.documentElement.scrollWidth>innerWidth};
+            }""")
+            check(f'global spacing {width} {destination}: {result}',not result['findings'] and not result['overflow'])
+    # The original non-Atlas interface must also keep independent cards apart.
+    page.evaluate("db.atlasV3.enabled=false;go('home')")
+    for width in (1440,390,320):
+        page.set_viewport_size({'width':width,'height':900})
+        page.evaluate("go('home')")
+        check(f'legacy home {width} no fused adaptive card',page.evaluate("""()=>{
+            const e=document.querySelector('#content .ed-home-right #adaptivePanel');if(!e)return false;
+            const s=getComputedStyle(e),p=e.previousElementSibling;
+            return parseFloat(s.marginTop)===0&&parseFloat(s.borderTopWidth)>=1&&(!p||e.getBoundingClientRect().top-p.getBoundingClientRect().bottom>=11.5);
+        }"""))
     page.set_viewport_size({'width':1440,'height':900})
     page.evaluate("(raw)=>{db=JSON.parse(raw);go('home')}",original_db)
     page.evaluate("go('calendar')")

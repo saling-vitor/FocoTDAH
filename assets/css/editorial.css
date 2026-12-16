@@ -10,8 +10,8 @@
 .ed-hero-metric{border-left:1px solid var(--line);padding:14px 0 14px 20px;display:grid;gap:10px;align-content:center;min-width:0}
 .ed-hero-metric .daily-progress{display:grid;gap:8px;margin:0}
 .ed-hero-metric .daily-progress>.mono{font-size:var(--fs-kpi);color:var(--paper);overflow-wrap:anywhere}
-.ed-home-right .daily-extra{border-bottom-left-radius:0;border-bottom-right-radius:0}
-.ed-home-right .ed-adaptive{margin-top:-14px;border-top-left-radius:0;border-top-right-radius:0;border-top:0}
+/* Independent cards: no legacy fused edges or negative margins. */
+.ed-home-right .daily-extra,.ed-home-right .ed-adaptive{margin-top:0;border:1px solid var(--line);border-radius:var(--radius)}
 .ed-home-right .ed-journey-compact .reward-level{gap:10px}
 .ed-home-right .ed-journey-compact .reward-level strong{font-size:var(--fs-kpi-sm)}
 .ed-home-left .ui-disclosure,.ed-home-right .ui-disclosure{min-width:0}
