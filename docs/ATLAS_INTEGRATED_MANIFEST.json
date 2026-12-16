@@ -659,7 +659,6 @@
     "tests/ux.py": "11b86f204381fa991ded7696af10b5f5c2b4e16a081965efe76043afbb6ed128",
     "tests/usability.py": "adb7d2f0ac61a802ea80b2e3c553e0b97f81c29cab9af9964e9c13779c627603",
     "tests/spotify.py": "565e9f775e87a1f62a91de1e9d91af031d019b9afdfe6aef3a3b98fee6b02629",
-    "tests/editorial.py": "110dd3c914132966027ced4c018b09ee644e9f3bfa614e376af82a9038d84852",
     "assets/css/exchange.css": "ba628c329bc417af852d099cad654c2db2686e74f46058cb9c0eadb751bc6e57",
     "assets/css/usability.css": "587980dd3409ad5dc5fd358691b1c0a5a42cd0e94b666e3dc161aef9c4ec4563",
     "assets/css/journey.css": "192e393ea4f66436c026a0b2a185adc4d5a1714e83248e805913061936c840ec",
@@ -2465,6 +2464,7 @@
     }
   },
   "release_controls": {
+    "tests/editorial.py": "a8665a439890388642d7d65358f347332a60ea89260c7a503fa4b20b061a1a83",
     ".github/workflows/pages.yml": "761847f5a103192667ae447fad2e0a10321b8ec3bf5901981ed0c3ca2ac0a49b",
     "tests/visual.py": "4306f2fa359630e6ca623d23cae1be970bffd658b4f5474173d05ea896465555",
     "tests/pwa.py": "2215f0d685d4d9cf9f14f9d9fb7c66683382f52ec2c38719587ea961bfbd3a34",
