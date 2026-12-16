@@ -98,3 +98,7 @@ Candidata baseada em cc723d2. Novos módulos opcionais de preparação, planejam
 ## V4.0 RC1 R04 — arte das missões
 
 As 52 missões utilizam as artes fornecidas pelo autor, em WebP transparente de 640×640, armazenadas no próprio aplicativo e no cache offline. O catálogo, os critérios e os registros permanecem inalterados; os SVGs REV07 anteriores foram preservados.
+
+## V4.1 EVOLUÇÃO
+
+Preparação inteligente, busca universal (Ctrl+K), Progresso contextual, aprendizagem e refinamento de etiquetas. A versão de produção preserva as chaves originais e o contrato de backup. Consulte [a auditoria](docs/V41_EVOLUCAO.md).

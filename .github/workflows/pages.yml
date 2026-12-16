@@ -1,7 +1,7 @@
 name: Pages
 on:
   push:
-    branches: [main, v4-integrado-rc1, v4-missoes-drive]
+    branches: [main, v4-integrado-rc1, v4-missoes-drive, v41-evolucao-rc1]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,8 +43,12 @@ jobs:
           node --check assets/js/preparation-state.js
           node --check assets/js/preparation-engine.js
           node --check assets/js/preparation-ui.js
+          node --check assets/js/intelligence-r05.js
+          node --check assets/js/experience-r05.js
+          node --check assets/js/progress-organized.js
           node --check sw.js
-      - name: Verify 618 files, 352 REV07 SVGs, 114 final arts and 52 mission artworks
+          node tests/v41_engine.js
+      - name: Verify 624 files, 352 REV07 SVGs, 114 final arts and 52 mission artworks
         timeout-minutes: 3
         run: |
           python tests/atlas_integration_manifest.py
@@ -264,6 +268,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/af-baseline"
           git archive d93ebf9d07d5772818575892437ba7343444a149 | tar -x -C "$RUNNER_TEMP/af-baseline"
           AF_BASELINE="$RUNNER_TEMP/af-baseline" python tests/af_risk_baseline.py
+      - name: Test V4.1 evolution and contextual navigation
+        timeout-minutes: 12
+        run: python tests/v41_evolution.py
       - name: Test V4 preparation and native persistence
         timeout-minutes: 8
         run: python tests/v4_preparation.py

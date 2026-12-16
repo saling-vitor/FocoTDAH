@@ -1,3 +1,10 @@
+# V4.1 EVOLUÇÃO — RC1
+
+- Inteligência adaptativa e aprendizagem; capacidade, revisão vencida e evidências por data.
+- Progresso: quatro categorias e 13 painéis. Hoje e artes aprovadas preservados.
+- Busca universal e refinamento visual. Dados, nuvem, PWA e Spotify nativos.
+- Homologação isolada e 624 recursos distribuídos.
+
 # V4.0 RC1 R04 — artes das missões
 
 - 52 artes fornecidas pelo autor, com associação individual ao catálogo e verificação SHA-256.
