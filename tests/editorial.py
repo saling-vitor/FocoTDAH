@@ -43,6 +43,13 @@ try:
   check('seven day summaries',page.locator('.ed-week-tile').count()==7)
   check('canonical planner parity',page.evaluate("FocoEditorial.draft().flatMap(x=>x.blocks).length===buildWeek().flatMap(x=>x.blocks).length"))
   check('initial all selected',page.evaluate("FocoEditorial.selectedBlocks(FocoEditorial.draft()).length>0"))
+  # V4.1 keeps the original planner in an optional disclosure. Navigate as a user.
+  classic=page.locator('#r05ClassicPlan')
+  if classic.count():
+   check('classic planner disclosure visible',classic.locator('summary').is_visible())
+   if not classic.evaluate('e=>e.open'): classic.locator('summary').click()
+   check('classic planner opened',classic.evaluate('e=>e.open'))
+  check('clear selection visible',page.locator('[data-editorial=select-none]').is_visible())
   page.locator('[data-editorial=select-none]').click()
   check('empty selection disables apply',page.locator('[data-act=applyWeek]').is_disabled())
   page.locator('.ed-week-tile').first.click()
