@@ -49,6 +49,9 @@ try:
   check('FO03 legacy backup retained',page.evaluate("validateBackup({...db,sessions:[{...db.sessions[0],daySeconds:undefined}]})"))
   check('FO26 day achievements keep session identity',page.evaluate("FocoRewards.progress().count===1&&FocoRewards.progress().days===2"))
   page.evaluate("go('stats')")
+  if page.locator('[data-progress-category]').count():
+   progress_click(page,'[data-final=stats-tab][data-value=history]')
+   check('FO29 export visible in sessions',page.locator('[data-act=exportCSV]').is_visible())
   with page.expect_download() as dl:
    page.locator('[data-act=exportCSV]').click()
   rows=list(csv.DictReader(dl.value.path().read_text(encoding='utf-8-sig').splitlines(),delimiter=';'))
