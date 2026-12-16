@@ -1,7 +1,7 @@
 name: Pages
 on:
   push:
-    branches: [main, v4-integrado-rc1]
+    branches: [main, v4-integrado-rc1, v4-missoes-drive]
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,7 +44,7 @@ jobs:
           node --check assets/js/preparation-engine.js
           node --check assets/js/preparation-ui.js
           node --check sw.js
-      - name: Verify 566 files, 352 REV07 SVGs and 114 final arts
+      - name: Verify 618 files, 352 REV07 SVGs, 114 final arts and 52 mission artworks
         timeout-minutes: 3
         run: |
           python tests/atlas_integration_manifest.py
