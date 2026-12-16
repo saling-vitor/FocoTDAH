@@ -59,3 +59,7 @@
 #content .foco-integrated .lab-mode button{line-height:1.35;min-height:52px;overflow-wrap:normal;word-break:normal}
 #content .foco-integrated .lab-row strong{overflow-wrap:break-word}
 #content .foco-integrated .lab-notice{color:var(--paper)}
+
+/* The Atlas flattens the two columns at <=1000px. Preserve the native queue's
+   precedence in visual order as well as DOM order. Equal order uses DOM order. */
+@media(max-width:1000px){#content .atlas-today-grid #integrated-home{order:3}}

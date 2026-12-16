@@ -65,7 +65,8 @@ function homeIntegrated(root){const x=M.coverage(topics(),courseSessions()),f=in
  const priority=ctx?.topic&&topic(ctx.topic)?row(ctx.step||topicName(ctx.topic),'Ponto de retomada · '+topicName(ctx.topic),B('contextResume','Preparar retomada')):due.length?row(due[0].title,'Revisão disponível',B('startReview','Preparar revisão',due[0].id)):r?row(r.t.name,r.t.subject+' · prioridade calculada',B('start','Preparar sessão',r.t.id)):row('Organize seu edital','Cadastre os tópicos',B('native','Concursos','courses'));
  const card=C('Minha preparação',`<div class="lab-controls">${selectCourse()}${B('native','Ver edital','courses')}</div><div class="integrated-mini-metrics"><div><small>Cobertura</small><strong>${x.weighted}%</strong>${bar(x.weighted,100)}</div><div><small>Domínio declarado</small><strong>${x.weightedDone}%</strong>${bar(x.weightedDone,100)}</div><div><small>Até a prova</small><strong>${c?.exam?Math.max(0,daysBetween(today(),c.exam))+' dias':'—'}</strong></div></div><p class="muted">Estimativa de estudo restante: <strong>${fmtMin(f.mid*60)}</strong> · ${E(f.method)}</p><div class="lab-kicker">PRIORIDADE DA PREPARAÇÃO</div>${priority}<div class="lab-inline">${B('native','Planejar semana','week')}${B('native','Revisões','reviews')}</div>`);
  // Keep the original study queue ahead of secondary preparation tools, with or without Atlas.
- const queue=[...left.children].find(el=>el.querySelector('h2')?.textContent.trim()==='Fila de estudos');
+ // The Atlas marks the native queue structurally; the legacy editorial layout uses its first direct card.
+ const queue=left.querySelector(':scope > .atlas-today-queue')||left.querySelector(':scope > .card');
  const hero=left.querySelector('.atlas-today-main,.hero');const anchor=queue||hero;
  section('home',noticeBox()+card,anchor||left,anchor?'afterend':'beforeend');
 }
