@@ -48,6 +48,9 @@ try:
     check('learning retains panel',pg.locator('[data-final-panel=learning]').is_visible());check('learning period',pg.locator('#labPeriod').input_value()=='28')
     pg.locator('summary',has_text='Consultar valores por dia').click();check('28 exact day values',pg.locator('.evo-chart-table .lab-row').count()==28)
     pg.evaluate("go('home')");pg.keyboard.press('Control+k');check('search opens',pg.locator('#r05Search').is_visible());pg.locator('#r05Query').fill('fundamentais direitos');check('search token order',pg.locator('#r05Results .r05-result',has_text='Direitos fundamentais').count()>=1);pg.keyboard.press('Escape')
+    check('Escape closes populated search',not pg.locator('#r05Search').is_visible())
+    pg.keyboard.press('Control+k');check('search reopens after Escape',pg.locator('#r05Search').is_visible())
+    pg.locator('[data-r05-close]').click();check('search close button works',not pg.locator('#r05Search').is_visible())
     # Controlled fixtures: exercise the actual confirmation and linked-session protection.
     pg.evaluate("""()=>{const c=db.courses[0],t=db.topics[0];db.tasks.push({id:'v41-overdue',title:'Revisão atrasada de teste',date:plusDays(today(),-1),time:'',course:c.id,topic:t.id,type:'review',minutes:120,priority:2,done:false});save();go('week')}""")
     pg.locator('[data-integrated-fold=recover-plan] summary').click()
