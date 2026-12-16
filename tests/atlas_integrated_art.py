@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 ROOT=Path(__file__).resolve().parents[1]
 registry=json.loads(re.search(r'const FINAL_ART=Object.freeze\((\{.*?\})\);',(ROOT/'assets/js/atlas-ui.js').read_text()).group(1))
 assert len(registry)==114
@@ -22,13 +23,13 @@ try:
   page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{srv.server_port}/');page.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
   page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();go('stats')")
-  page.locator('[data-final=stats-tab][data-value=journey]').click();page.locator('[data-atlas=enable]').click()
+  progress_click(page,'[data-final=stats-tab][data-value=journey]');page.locator('[data-atlas=enable]').click()
   assert page.evaluate('validateBackup(db)&&FocoAtlas.catalog().xp===0')
   original=page.evaluate('JSON.stringify(db)')
   for offline in (False,True):
    if offline:
     ctx.set_offline(True);page.reload(wait_until='domcontentloaded');page.wait_for_function('!!window.FocoAtlas&&db.atlasV3.enabled');page.evaluate("go('stats')")
-   page.locator('#atlasGlobalNav [data-value=studio]').click()
+   progress_click(page,'#atlasGlobalNav [data-value=studio]')
    # Exercise the new studio and both variants, including offline decoding.
    assert page.evaluate("""expected=>['medals','identities','specs','specials'].flatMap(k=>FocoAtlas.catalog()[k]).every(x=>expected.some(y=>y.id===x.id&&y.name===x.name&&y.key===x.key&&y.target===x.target))""",rev['artworks'])
    assert page.evaluate("""expected=>FocoAtlasCatalog.missions.length===expected.length&&FocoAtlasCatalog.missions.every(x=>expected.some(y=>y.id===x.id&&y.name===x.name&&y.key===x.key&&y.target===x.target))""",rev['missions'])
@@ -43,7 +44,7 @@ try:
    paths=list(rev['sha256'])
    for j in range(0,len(paths),24):
     assert page.evaluate("""async paths=>{const loaded=await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}));return loaded.every(Boolean)}""",paths[j:j+24])
-   page.locator('#atlasGlobalNav [data-value=missions]').click()
+   progress_click(page,'#atlasGlobalNav [data-value=missions]')
    assert page.locator('#atlasPanel .atlas-mission-tile img.atlas-mission-art').count()>0
    while page.locator('#atlasPanel [data-atlas=mission-more]').count():page.locator('#atlasPanel [data-atlas=mission-more]').click()
    tiles=page.locator('#atlasPanel .atlas-mission-tile img.atlas-mission-art')
@@ -60,7 +61,7 @@ try:
    page.set_viewport_size({'width':1440,'height':900})
    checks.append(f'52/52 Drive mission artworks decoded {"offline" if offline else "online"}')
 
-   page.locator('#atlasGlobalNav [data-value=studio]').click()
+   progress_click(page,'#atlasGlobalNav [data-value=studio]')
    page.locator('#atlasStudioEdition').select_option('archive')
    checks.append(f'352/352 REV07 artwork decodes {"offline" if offline else "online"}')
    seen=set()

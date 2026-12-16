@@ -43,8 +43,8 @@ try:
             const n=document.querySelector('#content .atlas-unified-nav');
             const r=n.getBoundingClientRect(),s=getComputedStyle(n);
             const tabs=[...n.querySelectorAll('button')].filter(b=>!b.hidden&&b.getClientRects().length);
-            const group=n.querySelector('.final-tabs'),cols=getComputedStyle(group).gridTemplateColumns.split(' ').length;
-            const expected=innerWidth>1199?6:innerWidth>700?4:innerWidth>520?3:2;
+            const group=n.querySelector('.progress-categories'),cols=getComputedStyle(group).gridTemplateColumns.split(' ').length;
+            const expected=innerWidth>700?4:2;
             const buttons=tabs.map(b=>{
                 const c=getComputedStyle(b),q=b.getBoundingClientRect();
                 const label=b.querySelector('span');
@@ -52,7 +52,7 @@ try:
             });
             return {count:tabs.length,cols,expected,margin:parseFloat(s.marginBottom),buttons,scroll:document.documentElement.scrollWidth,width:innerWidth};
         }""")
-        check(f'{width} progress navigation spacing and word-safe tabs: {result}',result['count']==12 and result['cols']==result['expected'] and result['margin']>=14 and result['scroll']<=result['width'] and all(b['fits'] and b['height']>=44 and b['wrap']=='normal' and b['wordBreak']=='normal' and b['labelWrap']=='normal' and b['labelFits'] for b in result['buttons']))
+        check(f'{width} progress navigation spacing and word-safe tabs: {result}',result['count']==7 and result['cols']==result['expected'] and result['margin']>=14 and result['scroll']<=result['width'] and all(b['fits'] and b['height']>=44 and b['wrap']=='normal' and b['wordBreak']=='normal' and b['labelWrap']=='normal' and b['labelFits'] for b in result['buttons']))
     # Audit real panel separation across every destination, with Atlas enabled.
     # Compare only independent surfaces sharing a structural layout, never list rows.
     spacing_failures=[]

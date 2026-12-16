@@ -4,6 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 import os,json,csv
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'fo-captures';OUT.mkdir(exist_ok=True)
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)));Thread(target=srv.serve_forever,daemon=True).start()
@@ -119,7 +120,7 @@ try:
   check('FO28 desktop primary focus navigation',page.locator('#nav [data-nav]').evaluate_all("a=>a.slice(0,3).map(x=>x.dataset.nav).join(',')==='home,focus,stats'"))
   page.screenshot(path=str(OUT/'progress_time.png'),full_page=True)
   page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();go('stats')")
-  page.locator('[data-final=stats-tab][data-value=journey]').click();page.locator('[data-journey-tab=medals]').click()
+  progress_click(page,'[data-final=stats-tab][data-value=journey]');page.locator('[data-journey-tab=medals]').click()
   page.locator('#journeyFilter').select_option('all')
   page.evaluate("Promise.all([...document.querySelectorAll('.journey-art')].map(x=>x.decode()))")
   check('FO25 art decoded',page.locator('.journey-art').evaluate_all("a=>a.length===24&&new Set(a.map(x=>x.getAttribute('src'))).size===5&&a.every(x=>x.complete&&x.naturalWidth===1254)"))

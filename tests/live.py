@@ -4,6 +4,7 @@ import hashlib, os, time, json
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 ROOT=Path(__file__).resolve().parents[1]
 URL=os.environ.get('FOCO_LIVE_URL','https://saling-vitor.github.io/FocoTDAH/').rstrip('/')+'/'
 LOCAL_REHEARSAL=URL.startswith('http://127.0.0.1:')
@@ -22,6 +23,8 @@ paths.extend(["assets/css/lab.css","assets/css/refinamento-r2.css","assets/js/pr
 assert len(paths)==566 and len(set(paths))==566
 paths.extend(x["path"] for x in json.loads((ROOT/"docs/ATLAS_MISSIONS_DRIVE_MANIFEST.json").read_text(encoding="utf-8"))["missions"])
 assert len(paths)==618 and len(set(paths))==618
+paths.extend(["assets/css/experience-r05.css","assets/css/progress-organized.css","assets/css/evolucao-profissional.css","assets/js/intelligence-r05.js","assets/js/experience-r05.js","assets/js/progress-organized.js"])
+assert len(paths)==624 and len(set(paths))==624
 original_art={"assets/medals/tempo.png":"35e0433c0539f90f7e9819f745aa60d136d15b486ad2d21aa9160a3aad9f8b29","assets/medals/sessoes.png":"4641e23e327f7967f8c2a8cc3d663ec86332279d2142bff55c3ee372e95791bc","assets/medals/dias.png":"2e4f32f7104066ea35a2f0ee5e27264d54bf319724a8183459e48595918a8407","assets/medals/assuntos.png":"00ebaf1e2c07da16d500d19f4dd4aab146345ed2fc7f41913b2a8d15809cf235","assets/medals/revisoes.png":"a513fcfcc9330e788889ff7a9e793905c8cc98b38c805761be024730ebd82e14"}
 for path,expected in original_art.items():
     assert sha((ROOT/path).read_bytes())==expected, ('Original art mismatch',path)
@@ -65,7 +68,7 @@ with sync_playwright() as p:
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("typeof go==='function' && db.settings.goal===143")
     page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();go('stats')")
-    page.locator('[data-final=stats-tab][data-value=journey]').click()
+    progress_click(page,'[data-final=stats-tab][data-value=journey]')
     assert page.locator('#rewardProgress').is_visible()
     page.locator('[data-journey-tab=medals]').click()
     page.locator('#journeyFilter').select_option('all')
@@ -130,7 +133,7 @@ with sync_playwright() as p:
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     # The legacy journey checks above remain unchanged; verify the opt-in Atlas offline.
     page.evaluate("go('stats')")
-    page.locator('[data-final=stats-tab][data-value=journey]').click()
+    progress_click(page,'[data-final=stats-tab][data-value=journey]')
     page.locator('[data-atlas=enable]').click()
     assert page.evaluate("db.atlasV3.enabled&&validateBackup(db)&&Object.values(FocoAtlas.checks()).every(Boolean)")
     assert page.locator('#atlasGlobalNav button').count()==10

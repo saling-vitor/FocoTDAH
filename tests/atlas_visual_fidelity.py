@@ -5,6 +5,7 @@ from functools import partial
 from threading import Thread
 import json,os
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 ROOT=Path(__file__).resolve().parents[1]
 BASE=Path(os.environ['ATLAS_VISUAL_BASE'])
 OUT=ROOT/'atlas-visual-captures';OUT.mkdir(exist_ok=True)
@@ -35,7 +36,7 @@ def snap(pg,stage,kind,w,name):
     return data
 def nav(pg,stage,k):
     if stage=='after':
-        pg.locator('#atlasGlobalNav [data-value='+k+']').click()
+        progress_click(pg,'#atlasGlobalNav [data-value='+k+']')
     else:
         pg.locator('#focoAtlas .atlas-tabs [data-value='+k+']').click()
     pg.evaluate('window.scrollTo(0,0)')
@@ -73,7 +74,7 @@ try:
               else:
                 check(f'H02 {kind} {w} real quick start',pg.locator('.daily-action [data-daily=quick]').is_visible())
           pg.evaluate("go('stats')")
-          if stage=='before':pg.locator('[data-final=stats-tab][data-value=journey]').click()
+          if stage=='before':progress_click(pg,'[data-final=stats-tab][data-value=journey]')
           raw=pg.evaluate('JSON.stringify(db)')
           for tab in tabs:
             if stage=='before' and tab=='specials':continue

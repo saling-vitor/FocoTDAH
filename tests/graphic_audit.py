@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 import os,json
 ROOT=Path(__file__).resolve().parents[1]
 BASE=Path(os.environ['AG_BASELINE'])
@@ -99,7 +100,7 @@ try:
       capture(page,stage,fixture,w,'reviews_'+k)
      page.evaluate("go('stats')")
      for k in ['overview','history','journey']:
-      page.locator('[data-final=stats-tab][data-value='+k+']').click()
+      progress_click(page,'[data-final=stats-tab][data-value='+k+']')
       capture(page,stage,fixture,w,'stats_'+k)
      for k in ['map','medals','emblems','missions']:
       page.locator('[data-journey-tab='+k+']').click()

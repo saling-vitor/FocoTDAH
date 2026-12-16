@@ -4,6 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 import os,json,csv
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'af-captures';OUT.mkdir(exist_ok=True)
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)));Thread(target=srv.serve_forever,daemon=True).start()
@@ -33,7 +34,7 @@ try:
   page.evaluate("""db=fresh();db.sessions=[{id:'boundary',date:plusDays(today(),-28),created:Date.now(),seconds:120,course:'',topic:'',label:'Virada',manual:false,daySeconds:[[plusDays(today(),-28),60],[plusDays(today(),-27),60]]}];db.routine.ratings=[{session:'boundary',date:plusDays(today(),-28),energy:'normal',hour:9,quality:4}];save()""")
   check('AF04 includes session overlapping 28 days',page.evaluate("FocoAdaptive.durationAdvice('normal').count===1"))
   page.evaluate("""db=fresh();db.sessions=[{id:'editme',date:plusDays(today(),-7),created:Date.now(),seconds:120,course:'',topic:'',label:'Virada',manual:false,daySeconds:[[plusDays(today(),-7),60],[plusDays(today(),-6),60]]}];save();go('stats')""")
-  page.locator('[data-final=stats-tab][data-value=history]').click()
+  progress_click(page,'[data-final=stats-tab][data-value=history]')
   check('AF07 partial label',page.locator('.af-partial').inner_text()=='Parcela no período')
   page.locator('[data-act=editSession]').click();page.locator('#f-part0').fill('30');page.locator('#f-part1').fill('90');page.locator('#f-label').fill('Corrigida');page.locator('#modalForm button[type=submit]').click()
   check('AF06 stable id and day allocations',page.evaluate("db.sessions.length===1&&db.sessions[0].id==='editme'&&db.sessions[0].label==='Corrigida'&&db.sessions[0].seconds===120&&db.sessions[0].daySeconds[0][1]===30&&db.sessions[0].daySeconds[1][1]===90&&validateBackup(db)"))
@@ -71,7 +72,7 @@ try:
   result=page.evaluate("""()=>{const old=Date.now;let wall=new Date(new Date(old()).setHours(12,0,0,0)).getTime(),mono=0;Date.now=()=>wall;Object.defineProperty(performance,'now',{configurable:true,value:()=>mono});try{db=fresh();save();go('focus');mode='free';startTimer();wall+=30000;mono+=30000;wall+=3600000;toggleTimer();const persisted=JSON.parse(localStorage.getItem(KEY)).timer.clockReview===true;toggleTimer();wall+=30000;mono+=30000;finishTimer();return {persisted,seconds:db.sessions[0]?.seconds,review:db.sessions[0]?.clockReview}}finally{Date.now=old;delete performance.now}}""")
   check('AF02 clock review survives pause and resume',result=={'persisted':True,'seconds':60,'review':True})
   page.evaluate("go('stats')")
-  page.locator('[data-final=stats-tab][data-value=history]').click()
+  progress_click(page,'[data-final=stats-tab][data-value=history]')
   page.locator('[data-act=editSession]').click();page.locator('#f-part0').fill('61');page.locator('#modalForm button[type=submit]').click()
   check('AF02 explicit history correction clears review',page.evaluate("db.sessions[0].clockReview===false&&db.sessions[0].seconds===61&&validateBackup(db)"))
   # Persist the warning through a real reload, not just a synchronous pause/resume.
@@ -267,7 +268,7 @@ try:
   page.wait_for_function('db.settings.goal===212')
   check('AF27 imported active timer never restarts',page.evaluate("db.timer===null&&JSON.parse(localStorage.getItem(KEY)).timer===null&&validateBackup(db)"))
   page.evaluate("db=fresh();db.sessions=[{id:'quota',date:today(),created:Date.now(),seconds:60,course:'',topic:'',label:'Original',manual:false}];save();go('stats')")
-  page.locator('[data-final=stats-tab][data-value=history]').click()
+  progress_click(page,'[data-final=stats-tab][data-value=history]')
   page.evaluate("""()=>{const original=Storage.prototype.setItem;window.afRestoreStorage=()=>Storage.prototype.setItem=original;Storage.prototype.setItem=function(k,v){if(k.startsWith('meus-mapas-foco.history.recovery.'))throw new DOMException('synthetic quota','QuotaExceededError');return original.call(this,k,v)}}""")
   page.locator('[data-act=editSession]').click();page.locator('#f-part0').fill('120');page.locator('#modalForm button[type=submit]').click()
   check('AF29 failed recovery blocks destructive edit',page.evaluate("db.sessions[0].seconds===60&&document.getElementById('dialog').open"))
@@ -373,7 +374,7 @@ try:
   ap=ac.new_page();ap.on('pageerror',lambda e:errors.append(str(e)));ap.goto(f'http://127.0.0.1:{srv.server_port}/')
   ap.wait_for_function('!!navigator.serviceWorker.controller')
   ap.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();go('stats')")
-  ap.locator('[data-final=stats-tab][data-value=journey]').click()
+  progress_click(ap,'[data-final=stats-tab][data-value=journey]')
   ap.locator('[data-journey-tab=medals]').click()
   ap.locator('#journeyFilter').select_option('all')
   ap.evaluate("Promise.all([...document.querySelectorAll('.journey-art')].map(i=>i.decode()))")

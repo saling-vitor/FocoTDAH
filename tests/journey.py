@@ -3,6 +3,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 import os, hashlib
 ROOT=Path(__file__).resolve().parents[1]
 IDENTITY_ART={"assets/identidades/origem.webp":"a6551c7fe32368018be653f9b5b25c530f85a944325fa8c2c5e30335fc42dfb7","assets/identidades/explorador.webp":"4e9dfd975fb740cc71e6fbb95dd3e3074939be7c998f4699e0b76206879fab3c","assets/identidades/cartografo.webp":"89ba6a4fb5e9fa75afc10430a8ee7f56d189befae54c19b9856c9d1ffe112125","assets/identidades/navegador.webp":"85fe7e7782e113012ed4a6e035a981cfca640553878d154cd324113b2a3b8452","assets/identidades/estrategista.webp":"4d3984d9ee2d0273067189418de16334e02d033f0f00191ea89e713fe51613c6","assets/identidades/horizonte.webp":"a7cb40208f50e5f5c3a7e2bb46cf8801fafd32f997c8ac2ea203a3a9c3ec0559"}
@@ -47,7 +48,7 @@ try:
   page.evaluate("db.sessions=[jsession('a',30000)];save();render()")
   check('500 XP threshold',page.evaluate("FocoJourney.progress().level===6&&FocoJourney.emblem()[0]==='cartografo'"))
   check('choose earlier emblem',page.evaluate("FocoJourney.choose('origem')&&FocoJourney.emblem()[0]==='origem'"))
-  page.locator('[data-final=stats-tab][data-value=journey]').click()
+  progress_click(page,'[data-final=stats-tab][data-value=journey]')
   check('map galleries visible without opening other tabs',page.locator('.journey-route .journey-identity-art').count()==6 and page.locator('[data-medal-preview] img.journey-art').count()==6 and page.locator('[data-specialization] img.journey-specialization-art').count()==6)
   page.locator('[data-journey-open=specializations]').click()
   page.evaluate("Promise.all([...document.querySelectorAll('.journey-specialization-art')].map(i=>i.decode()))")
@@ -115,7 +116,7 @@ try:
   check('category navigation',page.locator('.final-setting-nav button').count()==6)
   ctx.set_offline(True);page.reload(wait_until='domcontentloaded');page.evaluate("go('stats')")
   check('offline preserved',page.evaluate('FocoJourney.progress().xp===512 && FocoJourney.missionProgress().done'))
-  page.locator('[data-final=stats-tab][data-value=journey]').click()
+  progress_click(page,'[data-final=stats-tab][data-value=journey]')
   page.locator('[data-journey-tab=emblems]').click()
   page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(i=>i.decode()))")
   check('identity artwork available offline after reload',page.locator('.journey-identity-art').evaluate_all('a=>a.length===6&&a.every(i=>i.complete&&i.naturalWidth===1254&&i.naturalHeight===1254)'))

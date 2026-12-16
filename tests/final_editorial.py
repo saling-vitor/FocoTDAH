@@ -4,6 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 import os
 ROOT=Path(__file__).resolve().parents[1]
 out=ROOT/'final-captures';out.mkdir(exist_ok=True)
@@ -45,9 +46,9 @@ try:
   page.locator('[data-act=toggleError]').click();check('erros: situação alterada',page.evaluate("db.errors.some(e=>e.correction==='Correção de teste'&&e.resolved)"))
   page.evaluate("go('stats')");check('progresso: visão geral',page.locator('[data-final-panel=overview]').is_visible());check('progresso: quatro métricas',page.locator('[data-final-panel=overview] .metric').count()==4)
   page.locator('#period').select_option('30');check('progresso: período nativo',page.evaluate('period===30'))
-  page.locator('[data-final=stats-tab][data-value=journey]').click();check('progresso: jornada original',page.locator('#journey26').is_visible());check('progresso: filtros não confundem XP global',page.locator('.final-stats-filters').is_hidden())
+  progress_click(page,'[data-final=stats-tab][data-value=journey]');check('progresso: jornada original',page.locator('#journey26').is_visible());check('progresso: filtros não confundem XP global',page.locator('.final-stats-filters').is_hidden())
   page.screenshot(path=str(out/'stats_jornada_1440.png'),full_page=True)
-  page.locator('[data-final=stats-tab][data-value=history]').click();check('progresso: histórico',page.locator('[data-final-panel=history]').is_visible());page.locator('[data-act=manualLog]').click();check('progresso: formulário original',page.locator('#dialog').is_visible());page.evaluate("document.getElementById('dialog').close()")
+  progress_click(page,'[data-final=stats-tab][data-value=history]');check('progresso: histórico',page.locator('[data-final-panel=history]').is_visible());page.locator('[data-act=manualLog]').click();check('progresso: formulário original',page.locator('#dialog').is_visible());page.evaluate("document.getElementById('dialog').close()")
   page.evaluate("go('settings')");check('ajustes: seis categorias',page.locator('[data-final=setting-tab]').count()==6)
   page.locator('#goal').fill('145');page.locator('[data-final=setting-tab][data-value=interface]').click();check('ajustes: interface original',page.locator('#uiForm').is_visible());page.locator('[data-final=setting-tab][data-value=study]').click();check('ajustes: rascunho preservado ao alternar',page.locator('#goal').input_value()=='145');page.locator('#settingsForm button[type=submit]').click();check('ajustes: salvar meta',page.evaluate('db.settings.goal===145'))
   for k,sel in [('rhythm','#dailyForm'),('motivation','#rewardForm'),('data','#exchangeTransfer')]:

@@ -4,6 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 import os, json, hashlib
 ROOT=Path(__file__).resolve().parents[1]
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
@@ -30,7 +31,7 @@ try:
         check('malformed extension rejected',page.evaluate('!validateBackup({...fresh(),atlasV3:{v:1,enabled:true}})'))
         check('legacy catalog unchanged',page.evaluate('FocoJourney.medals.length===24&&FocoJourney.identities.length===6&&FocoJourney.specializations.length===6&&FocoJourney.missions.length===5'))
         page.evaluate("""()=>{db.rewards23={enabled:true,feedback:true,visual:true,home:true};save();go('stats')}""")
-        page.locator('[data-final=stats-tab][data-value=journey]').click()
+        progress_click(page,'[data-final=stats-tab][data-value=journey]')
         check('opt-in visible',page.locator('[data-atlas=enable]').is_visible())
         check('original journey retained before activation',page.locator('#journey26').is_visible())
         page.locator('[data-atlas=enable]').click()
@@ -40,11 +41,11 @@ try:
         check('114 provisional art designs exactly match approved source',len(arts)==114 and hashlib.sha256(json.dumps(arts,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()=='719a4ec4d4c6e0bec58a47771de24b8215e279df1e4d722dd4801a8fc2969611')
         check('15 minute mission uses post-accept time on an already studied date',page.evaluate("""()=>{const d={...fresh(),atlasV3:{...FocoAtlasEngine.defaults(),enabled:true},sessions:[{id:'pre',date:today(),created:1,seconds:120,course:'',topic:''}]};d.atlasV3=FocoAtlasEngine.begin(d,'pace15',2,'test-day-min');d.sessions.push({id:'post',date:today(),created:3,seconds:900,course:'',topic:''});return FocoAtlasEngine.missionProgress(d).value===1}"""))
         check('ten atlas tabs including specials',page.locator('#atlasGlobalNav button').count()==10 and page.locator('#atlasGlobalNav [data-value=specials]').count()==1)
-        page.locator('#atlasGlobalNav [data-value=missions]').click()
+        progress_click(page,'#atlasGlobalNav [data-value=missions]')
         page.locator('#atlasObjective').select_option('Avançar no edital')
         check('goal-specific missions',page.locator('#atlasPanel').get_by_text('Ponto no mapa',exact=True).count()>0 and page.locator('#atlasPanel .atlas-item').get_by_text('Começo possível',exact=True).count()==0)
         page.locator('[data-atlas=mission-clear]').click()
-        page.locator('#atlasGlobalNav [data-atlas=tab][data-value=missions]').click()
+        progress_click(page,'#atlasGlobalNav [data-atlas=tab][data-value=missions]')
         page.locator('#atlasMissionQuery').fill('Começo possível')
         check('search result visible',page.locator('#atlasPanel').get_by_text('Começo possível',exact=True).count()>=1)
         page.locator('[data-atlas=accept][data-value=start]').first.click()
@@ -56,7 +57,7 @@ try:
         page.locator('[data-atlas=archive]').click()
         check('archived once',page.evaluate("db.atlasV3.completed.length===1&&db.atlasV3.completed[0].id==='start'&&!db.atlasV3.mission"))
         page.evaluate("""()=>{db.courses=[{id:'c1',name:'Concurso 1',board:'FUNDATEC',role:'Arquiteto',exam:today()},{id:'c2',name:'Concurso 2',board:'FUNDATEC',role:'Arquiteto',exam:''}];db.topics=[{id:'t1',course:'c1',name:'Legislação',subject:'Direito',material:'',weight:3,difficulty:3,status:'studied',reviewCreated:false},{id:'t2',course:'c2',name:'Legislação',subject:'Direito',material:'',weight:3,difficulty:3,status:'studied',reviewCreated:false}];db.sessions.push(fixtureSession('s2',1200,'c1','t1'),fixtureSession('s3',1200,'c1','t1'),fixtureSession('s4',1200,'c1','t1','review'),fixtureSession('s5',3600,'c2','t2'));save();render()}""")
-        page.locator('#atlasGlobalNav [data-atlas=tab][data-value=campaigns]').click()
+        progress_click(page,'#atlasGlobalNav [data-atlas=tab][data-value=campaigns]')
         page.locator('#atlasCourse').select_option('c1')
         page.locator('[data-atlas=activate]').click()
         page.locator('#atlasGoals [name=minutes]').fill('60')
@@ -66,23 +67,23 @@ try:
         check('campaign criteria separate same-name topics',page.evaluate("FocoAtlasEngine.campaign(db,'c1').done===5&&FocoAtlasEngine.campaign(db,'c2').done<5"))
         check('expedition matches course and topic IDs',page.evaluate("FocoAtlasEngine.expedition(db,'c1','t1').done&&!FocoAtlasEngine.expedition(db,'c2','t2').done&&FocoAtlasEngine.expedition(db,'c2','t1')===null"))
         check('specials derived and XP unchanged',page.evaluate("FocoAtlas.catalog().metrics.campaigns===1&&FocoAtlas.catalog().metrics.exp===1&&FocoAtlas.catalog().xp===125"))
-        page.locator('#atlasGlobalNav [data-atlas=tab][data-value=missions]').click()
+        progress_click(page,'#atlasGlobalNav [data-atlas=tab][data-value=missions]')
         page.locator('#atlasMissionQuery').fill('Três obstáculos superados')
         page.locator('[data-atlas=accept][data-value=errdone3]').click()
         page.evaluate("""()=>{db.errors.push({id:'e1',title:'Teste',course:'c1',topic:'t1',reason:'other',correction:'A',date:today(),resolved:true});save();db.errors[0].resolved=false;save();db.errors[0].resolved=true;db.errors[0].correction='B';save();render()}""")
         check('same error toggled or edited counts once',page.evaluate('FocoAtlasEngine.missionProgress(db).value===1'))
         page.locator('[data-atlas=dismiss]').click()
-        page.locator('#atlasGlobalNav [data-atlas=tab][data-value=gallery]').click()
+        progress_click(page,'#atlasGlobalNav [data-atlas=tab][data-value=gallery]')
         page.locator('[data-atlas=family][data-value=identities]').click()
         page.locator('#atlasQuery').fill('Origem')
         page.locator('[data-atlas=detail][data-value=identity-1]').click()
         page.locator('[data-atlas=favorite][data-value=identity-1]').click()
         check('original identity selectable in new collection',page.evaluate("db.atlasV3.identity==='identity-1'&&validateBackup(db)"))
-        page.locator('#atlasGlobalNav [data-atlas=tab][data-value=studio]').click()
+        progress_click(page,'#atlasGlobalNav [data-atlas=tab][data-value=studio]')
         with page.expect_download() as dl:
             page.locator('[data-atlas=export-art]').first.click()
         check('SVG exported',dl.value.suggested_filename.endswith('.svg'))
-        page.locator('#atlasGlobalNav [data-atlas=tab][data-value=audit]').click()
+        progress_click(page,'#atlasGlobalNav [data-atlas=tab][data-value=audit]')
         check('validation pane visible',page.locator('#atlasPanel').get_by_text('Validação interna',exact=True).is_visible())
         with page.expect_download() as dl:
             page.locator('[data-atlas=audit-export]').click()
@@ -98,7 +99,7 @@ try:
         for width in [320,390,768,1024,1440]:
             page.set_viewport_size({'width':width,'height':900})
             for tab in ['map','missions','gallery','campaigns','expeditions','compass','history','specials','studio','audit']:
-                page.locator(f'#atlasGlobalNav [data-atlas=tab][data-value={tab}]').click()
+                progress_click(page,f'#atlasGlobalNav [data-atlas=tab][data-value={tab}]')
                 check(f'{width}px {tab} visible and no page overflow',page.locator('#atlasPanel').is_visible() and page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
         ctx.set_offline(True)
         page.reload()

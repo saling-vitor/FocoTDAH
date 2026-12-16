@@ -4,6 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progress_navigation import progress_click
 import json, os
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'v31-visual-audit';OUT.mkdir(exist_ok=True)
@@ -58,7 +59,7 @@ try:
           page.evaluate('(n)=>go(n)',name);capture(page,fixture,w,name)
         page.evaluate("go('stats')")
         for tab in areas:
-          page.locator('#atlasGlobalNav [data-value='+tab+']').click()
+          progress_click(page,'#atlasGlobalNav [data-value='+tab+']')
           capture(page,fixture,w,'atlas_'+tab)
         page.evaluate("go('settings')")
         for tab in settings:
