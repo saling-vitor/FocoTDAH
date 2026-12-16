@@ -1,0 +1,39 @@
+name: Import mission artwork (isolated candidate)
+on:
+  push:
+    branches: [v4-missoes-drive]
+permissions:
+  contents: read
+concurrency:
+  group: mission-art-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: contains(github.event.head_commit.message, '[import-missoes]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v4-missoes-drive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image conversion dependencies
+        run: python -m pip install Pillow==11.3.0 requests==2.32.5
+      - name: Import only the 52 inspected source files
+        run: python tools/import-mission-drive.py
+      - name: Verify candidate before committing
+        run: |
+          python tests/atlas_integration_manifest.py
+          node --check assets/js/atlas-ui.js
+          node --check sw.js
+      - name: Commit verified assets only to the review branch
+        run: |
+          git config user.name 'FOCO release automation'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets docs tests sw.js index.html README.md CHANGELOG.md .github/workflows/pages.yml
+          git commit -m 'feat(atlas): integrate 52 verified mission artworks and offline assets'
+          git push origin HEAD:refs/heads/v4-missoes-drive

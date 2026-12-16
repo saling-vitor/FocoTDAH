@@ -1,0 +1,418 @@
+[
+  {
+    "id": "start",
+    "source": "Gemini_Generated_Image_efb097c179b5d1bc.png",
+    "drive_id": "1qv29somsKYaWCdxJzUJh_SODCWr0fMQw",
+    "source_sha256": "9d5ace739446714b1e32b34d49da0df8b04cc470a8556a196324dd236239d1be",
+    "source_bytes": 10300894,
+    "name": "Começo possível"
+  },
+  {
+    "id": "one",
+    "source": "Gemini_Generated_Image_efb097c179b5d1bc (1).png",
+    "drive_id": "1Lr-l1OzmoZaAuRnHn1_tsLBXzMSU4_S4",
+    "source_sha256": "18e2283a66d50a9ee9bd7d0faa464e0e1378c17f32acc90002b8950c38be0842",
+    "source_bytes": 11490106,
+    "name": "Um passo de cada vez"
+  },
+  {
+    "id": "three",
+    "source": "Gemini_Generated_Image_a82796131c1b325b (1).png",
+    "drive_id": "1cVJ5N5VjA0TviGEVHYJ9Sxb31OfmKUUW",
+    "source_sha256": "6f4b9bbbd0990020daa4e486b4ecedbc0cba7d4e97f30aca6e68d1533021fc9b",
+    "source_bytes": 11417890,
+    "name": "Três pequenos passos"
+  },
+  {
+    "id": "review",
+    "source": "Gemini_Generated_Image_8e2059188c8e0063.png",
+    "drive_id": "13GGyAR4dTaZ7W-ddUXhwTC0BKZnzj9c3",
+    "source_sha256": "750bd84e563bda38089ed673943178862afd2fa703f136b56847385693e9ecde",
+    "source_bytes": 11390502,
+    "name": "Revisitar o conteúdo"
+  },
+  {
+    "id": "topic",
+    "source": "Gemini_Generated_Image_a82796131c1b325b.png",
+    "drive_id": "1VjShLCzxLsz4YtMJ9yelMYIC2u_eCGgk",
+    "source_sha256": "6f3beea6065c6f2227f3db22ab28ba5fa5b2d6bb7f4ecc77cfeadcea0ac4aac3",
+    "source_bytes": 11245004,
+    "name": "Explorar outro assunto"
+  },
+  {
+    "id": "deep",
+    "source": "Gemini_Generated_Image_efb097c179b5d1bc (2).png",
+    "drive_id": "1eDb5QsiI5WbEkUwfK370yATR_bK4_FPY",
+    "source_sha256": "62128d64b2f72a9b0e1c04e6b318b552af6d26cbfd4bbc8d9fe7f0a5dcbd2f12",
+    "source_bytes": 11434521,
+    "name": "Mergulho tranquilo"
+  },
+  {
+    "id": "return",
+    "source": "Gemini_Generated_Image_efb097c179b5d1bc (3).png",
+    "drive_id": "19WdD7_xoSpe-W2i5aEpEiCuEaKVMY0Gc",
+    "source_sha256": "d2b77861b924ed96858a440be9e9f49bd9ce0b7982d52630f54387f417cfaade",
+    "source_bytes": 11774771,
+    "name": "Retomar a trilha"
+  },
+  {
+    "id": "balance",
+    "source": "Gemini_Generated_Image_a82796131c1b325b (2).png",
+    "drive_id": "1z2XtcJ4c9tmUPNMHwCVz5rlIFXBprcLs",
+    "source_sha256": "4f743fdbb8c7a600eb48c5d4bdc866461bad89ed4097c914637e3497e8a2d854",
+    "source_bytes": 12249738,
+    "name": "Pausa consciente"
+  },
+  {
+    "id": "fifteen",
+    "source": "Gemini_Generated_Image_a82796131c1b325b (3).png",
+    "drive_id": "1FemdAEUt2NwZCwtuVlLt809jK7DAZ_U1",
+    "source_sha256": "dbfb0b0cfc55310869d18c9203a2aba75a5de023c8e560d32582a195c572ad2c",
+    "source_bytes": 11993367,
+    "name": "Primeiro horizonte"
+  },
+  {
+    "id": "hourtrail",
+    "source": "Gemini_Generated_Image_efb097c179b5d1bc (4).png",
+    "drive_id": "1wNQFx6Y_U-N3ERzaKn_HmymCvGLMwqiq",
+    "source_sha256": "b730d84b7beee355a8236dba0de024455a74056c2576b74b1fb1606ed9290f4f",
+    "source_bytes": 11120120,
+    "name": "Travessia de uma hora"
+  },
+  {
+    "id": "reviewthree",
+    "source": "Gemini_Generated_Image_776ee2049f7d6a1a.png",
+    "drive_id": "1EfHZcmoofKosTklQKmG4iTHnbrRCO_c_",
+    "source_sha256": "2836156c77f0c50b844c87c17975eb7a0d76e4a67374dc41d401ef9ef412e728",
+    "source_bytes": 11116091,
+    "name": "Memória em movimento"
+  },
+  {
+    "id": "twotopics",
+    "source": "Gemini_Generated_Image_776ee2049f7d6a1a (1).png",
+    "drive_id": "1VuE-hDU7eruAhaBkMnrZCQbVe38ngkcL",
+    "source_sha256": "87bbf968fb32572cf4385d65fa171fb015c2417b56a3c3e3f677f6841d18ccfd",
+    "source_bytes": 10030128,
+    "name": "Além da fronteira"
+  },
+  {
+    "id": "threedays",
+    "source": "Gemini_Generated_Image_8e2059188c8e0063 (1).png",
+    "drive_id": "171f31rVyIhwLcGpO83_zMP-0i570vfwN",
+    "source_sha256": "3ce0b09ce25f370ab8217b11452b6901fbdefecbf69e5ad5be6712bdecedbe46",
+    "source_bytes": 10781412,
+    "name": "Ritmo que permanece"
+  },
+  {
+    "id": "fivesteps",
+    "source": "Gemini_Generated_Image_8e2059188c8e0063 (2).png",
+    "drive_id": "1R5SfB6EOA-Tj5yZVunUZAmct7kc5ccpV",
+    "source_sha256": "b43749eafa305f243d00a3b8c36414bfe997ee3d991303dcb1bcfac690572300",
+    "source_bytes": 11056942,
+    "name": "Trilha de cinco passos"
+  },
+  {
+    "id": "micro3",
+    "source": "Gemini_Generated_Image_8e2059188c8e0063 (3).png",
+    "drive_id": "173pPIBik0WTy5wuzLP3sq3qTf0BtJ12K",
+    "source_sha256": "ab5b0e504d0e44e23617ee627b4a3388eecb7ccd99451371bda1d218cd712dba",
+    "source_bytes": 12160019,
+    "name": "Três começos possíveis"
+  },
+  {
+    "id": "focus15",
+    "source": "Gemini_Generated_Image_8e2059188c8e0063 (4).png",
+    "drive_id": "1GBdEvYONqRboiENSwVBu3E4Ro8qj4up8",
+    "source_sha256": "2374204573e6cad7692ea543f850c1191fecf87384e44d795b871d0180de095f",
+    "source_bytes": 12234099,
+    "name": "Concentração possível"
+  },
+  {
+    "id": "focus3",
+    "source": "Gemini_Generated_Image_8e2059188c8e0063 (5).png",
+    "drive_id": "1_DgpeiHehK_gTFsTHVK56VpGQyGqRxAn",
+    "source_sha256": "64b157e5ac230d48534b87608aabeaf96e5ba6b2323f7fdc9f02aa9710034bc3",
+    "source_bytes": 11016802,
+    "name": "Três blocos atentos"
+  },
+  {
+    "id": "focus50",
+    "source": "Gemini_Generated_Image_8e2059188c8e0063 (6).png",
+    "drive_id": "1U5iubkJyp3bq_FPweKQPeTGIlrfHWVKM",
+    "source_sha256": "93f3063aaabaa4f4c8ce9cbffea6d25b7aa544591a6b36bb8fa205d8fc5b2e28",
+    "source_bytes": 11030663,
+    "name": "Travessia concentrada"
+  },
+  {
+    "id": "named3",
+    "source": "Gemini_Generated_Image_0d11f3cd345c03e6.png",
+    "drive_id": "1q4PT9XgqSaAgRzgznuAcWTsqFMVbiCbL",
+    "source_sha256": "7429907d24c43ca65b95b183a1a476d1ace7fefb9e96fb1919074e85364864b8",
+    "source_bytes": 9552224,
+    "name": "Estudo com direção"
+  },
+  {
+    "id": "pace2",
+    "source": "Gemini_Generated_Image_0d11f3cd345c03e6 (1).png",
+    "drive_id": "15y9LQW5TGOe_ro7PfBVf6qmaHvwR-ICZ",
+    "source_sha256": "0d992996edc2a78332ad45b2980bf04234be905396043d00968cfab0c324fd46",
+    "source_bytes": 10295138,
+    "name": "Ritmo em dois dias"
+  },
+  {
+    "id": "pace5",
+    "source": "Gemini_Generated_Image_0d11f3cd345c03e6 (2).png",
+    "drive_id": "1mPhqYfpDFIYnEUbHmQlqs-kQKVUAiRJI",
+    "source_sha256": "79543da92d21e147ac9f0f7674d66cacf5ad6d205b5e2491912ef3b7abe6cae3",
+    "source_bytes": 10823621,
+    "name": "Presença que soma"
+  },
+  {
+    "id": "pace15",
+    "source": "Gemini_Generated_Image_0d11f3cd345c03e6 (3).png",
+    "drive_id": "10_2JowMDUUkUXoaeejSA2dgnMjEmB02h",
+    "source_sha256": "41a5c30cd95bdd510f79b20d61237bb3c63b34e5516d1e6926e5dbd3a449e918",
+    "source_bytes": 10859237,
+    "name": "Quinze minutos em três dias"
+  },
+  {
+    "id": "pace120",
+    "source": "Gemini_Generated_Image_0d11f3cd345c03e6 (4).png",
+    "drive_id": "1zrkakPL6Yj0ODbFXfar_e4os6bXtnc1h",
+    "source_sha256": "b215c9fe3fa213eeafe4ea7c5fc6a5ffe5ed38bf349d9bed6117be0214cad16e",
+    "source_bytes": 12228717,
+    "name": "Duas horas de percurso"
+  },
+  {
+    "id": "exam1",
+    "source": "Gemini_Generated_Image_0d11f3cd345c03e6 (5).png",
+    "drive_id": "1myncBQHLfku-dAn5fhgJ-VSHCVyD_xD6",
+    "source_sha256": "24b0e321c1c0133ffb8f340d77fdf19786186f378e9e7ad4f7364195190a4393",
+    "source_bytes": 9009366,
+    "name": "Ponto no mapa"
+  },
+  {
+    "id": "exam2",
+    "source": "Gemini_Generated_Image_776ee2049f7d6a1a (2).png",
+    "drive_id": "1b0Z4DzWaxOyIzprx38RgEEp8AIE0oXON",
+    "source_sha256": "5419acfdd6722c20acc3dee117b02cef7ad314b91321e3f2427306bad4dfde0e",
+    "source_bytes": 10958955,
+    "name": "Radar do edital"
+  },
+  {
+    "id": "topics3",
+    "source": "Gemini_Generated_Image_0d11f3cd345c03e6 (6).png",
+    "drive_id": "1zLFnaiHzJ3G17gLQQSw_EBCo_n_uzXHU",
+    "source_sha256": "319e595488876546f45279346909dca06dada4d4eb0464924a53e4ee0fb746ed",
+    "source_bytes": 9934908,
+    "name": "Desenhar o edital"
+  },
+  {
+    "id": "topics10",
+    "source": "Gemini_Generated_Image_cc5461a3ca618bfe (1).png",
+    "drive_id": "10iwJyX_-9vRl44MxYmTlSG21JD8GZ02j",
+    "source_sha256": "8fbbad2ef22645de29d1757ad2f983e547e1cc7dbf6e5dea2fc5645dc9957106",
+    "source_bytes": 11243812,
+    "name": "Mapa do conteúdo"
+  },
+  {
+    "id": "topicdone3",
+    "source": "Gemini_Generated_Image_cc5461a3ca618bfe.png",
+    "drive_id": "1VTFxxf6rSItAd0SMb3BnNA2x1qsmmaoz",
+    "source_sha256": "d00dab7dcb65ebceb85ea0e25097bcf18b7277bc740599ff032329941a4b0963",
+    "source_bytes": 10188647,
+    "name": "Territórios percorridos"
+  },
+  {
+    "id": "coursefocus",
+    "source": "Gemini_Generated_Image_cc5461a3ca618bfe (2).png",
+    "drive_id": "19Opb9nMn6p_FlmYRr_f8zjzzuNqmAVHW",
+    "source_sha256": "aad32fa33f6d72ae4fe0b64c9ea756136dadc563e29ebf5735960c0591912606",
+    "source_bytes": 12124904,
+    "name": "Estudar com propósito"
+  },
+  {
+    "id": "coursetime",
+    "source": "Gemini_Generated_Image_cc5461a3ca618bfe (3).png",
+    "drive_id": "1wFpfCR8IUOvV-22df-xxR4NuS9mKAYIZ",
+    "source_sha256": "72971d790764cd966d59c56b009d3cbb2d2fe14f4ffe3387ce52427ef0fd0121",
+    "source_bytes": 9351827,
+    "name": "Avanço no concurso"
+  },
+  {
+    "id": "mix3",
+    "source": "Gemini_Generated_Image_cc5461a3ca618bfe (4).png",
+    "drive_id": "1ihFNXnThlXedIdgMwuWZ8ynbMjSY6q6f",
+    "source_sha256": "09a518b712dd0801869ce1eb418921397be38617d37df903e589a60ea8454072",
+    "source_bytes": 9883747,
+    "name": "Preparação multidisciplinar"
+  },
+  {
+    "id": "reviewplan",
+    "source": "Gemini_Generated_Image_cc5461a3ca618bfe (5).png",
+    "drive_id": "1y9zShlDrR_vicy3OSxhvb6e92i_3Jvmw",
+    "source_sha256": "fbdb6432166299aab8776f39f296052d2ca3e36349e0c62147cc44651e5211b9",
+    "source_bytes": 10160822,
+    "name": "Preparar a memória"
+  },
+  {
+    "id": "review15",
+    "source": "Gemini_Generated_Image_cc5461a3ca618bfe (6).png",
+    "drive_id": "1_HTh-DQyUiBLfbAH9xmG3_Ms0z58um-N",
+    "source_sha256": "f0c76ecf9c842473fd4b3d201d70ad6ad66b12627079015f9f34478aa305d30f",
+    "source_bytes": 9899665,
+    "name": "Recuperação ativa"
+  },
+  {
+    "id": "reviewmix",
+    "source": "Gemini_Generated_Image_f7820cbcd795e75b.png",
+    "drive_id": "19N8FKqouN8o1fG5fwEbzsxxstE8UAE1D",
+    "source_sha256": "c074e0aef21d0ee99c60fad901b2c579cc72e870a6f12bcccdd381793ccc41aa",
+    "source_bytes": 11706002,
+    "name": "Memória em diferentes territórios"
+  },
+  {
+    "id": "reviewdone",
+    "source": "Gemini_Generated_Image_f7820cbcd795e75b (1).png",
+    "drive_id": "1bYPNw2EooObvpAA5GQwXUZPBTppZamjA",
+    "source_sha256": "8d4bfaea2c730313c025d5edd0097bf7fbdfdf1350b7e69ab1177f82279e1fef",
+    "source_bytes": 10819887,
+    "name": "Revisão na agenda"
+  },
+  {
+    "id": "err1",
+    "source": "Gemini_Generated_Image_efb097c179b5d1bc (5).png",
+    "drive_id": "1jMKJ2aLpc8G4oF3ElxhZTmad9GlbNZlB",
+    "source_sha256": "293f6d77e5f9aaadef9a0c1dfc94f8b414313b978e810616196cbb9e1c25e5b5",
+    "source_bytes": 10061167,
+    "name": "Erro que ensina"
+  },
+  {
+    "id": "err3",
+    "source": "Gemini_Generated_Image_f7820cbcd795e75b (2).png",
+    "drive_id": "1f515qEUnD5J-5Nc4YmxdhGOwjteP0bZc",
+    "source_sha256": "eeed42975d428fa0460585ab39bca6a84e994e119247efff9460738dd08c0c8a",
+    "source_bytes": 11627130,
+    "name": "Mapa das dificuldades"
+  },
+  {
+    "id": "errplan",
+    "source": "Gemini_Generated_Image_f7820cbcd795e75b (3).png",
+    "drive_id": "11kGcWOB8xwmjvaDFUXPxr6DlHCB_TnkY",
+    "source_sha256": "7e3b12674877957e9f8f7bdc924534f1951a17b49a25529399b8935a33fc2b9b",
+    "source_bytes": 10653985,
+    "name": "Transformar erro em revisão"
+  },
+  {
+    "id": "errdone",
+    "source": "Gemini_Generated_Image_776ee2049f7d6a1a (3).png",
+    "drive_id": "1LgJtY8frjzeUX3RSo0ddDIJR9P0JAiK9",
+    "source_sha256": "cd9365db12ddf7d97d6498e4157b7e06296fbaadb459e33ba19ea323c1e28f22",
+    "source_bytes": 11977363,
+    "name": "Conhecimento recuperado"
+  },
+  {
+    "id": "errdone3",
+    "source": "Gemini_Generated_Image_f7820cbcd795e75b (4).png",
+    "drive_id": "1a5jNHALhFgMLYNEfLa15BYVP25KMw6b5",
+    "source_sha256": "8ef3262987c6ad7984b9dbf379f81b81e7ab8a8303bb4fbc57667ff3bdf95839",
+    "source_bytes": 8157037,
+    "name": "Três obstáculos superados"
+  },
+  {
+    "id": "plan1",
+    "source": "Gemini_Generated_Image_f7820cbcd795e75b (5).png",
+    "drive_id": "1wLR6eyrv08u_7_TkbOA6M5bjDTOx5BMb",
+    "source_sha256": "2eea5f9eb1532789dcdd97c55df20576c2e13cbe090e9e4ddfbf41317a5313f2",
+    "source_bytes": 10717617,
+    "name": "Próximo compromisso"
+  },
+  {
+    "id": "plan3",
+    "source": "Gemini_Generated_Image_f7820cbcd795e75b (6).png",
+    "drive_id": "1vcEPHZ-Y8UJhxjfYeNbMS6X5JVC4g5hk",
+    "source_sha256": "709c700218bd21c17d3294a313b9ae5d6d2c7716a3c2304d0faf88e1be399d20",
+    "source_bytes": 11187943,
+    "name": "Semana com direção"
+  },
+  {
+    "id": "taskdone",
+    "source": "Gemini_Generated_Image_f50ad603d23384af.png",
+    "drive_id": "1YUDuD0EaosegM8lL-R2exwQ20gepuXmZ",
+    "source_sha256": "5ee823e98fb495f464b1f3ae32ec873486717e0c869c1177e64bc5e476bca8d4",
+    "source_bytes": 12204602,
+    "name": "Da intenção à ação"
+  },
+  {
+    "id": "cycle3",
+    "source": "Gemini_Generated_Image_f50ad603d23384af (1).png",
+    "drive_id": "1OCqL6SZk_HYMrj6Ibb6-7HAP-4LMSfV5",
+    "source_sha256": "dfd16e7b78d857bbc8062457b875a228ecf9fca4559991bc7207539feb312a10",
+    "source_bytes": 10858099,
+    "name": "Construir seu ciclo"
+  },
+  {
+    "id": "next1",
+    "source": "Gemini_Generated_Image_45cf69f247bc9325 (4).png",
+    "drive_id": "1zArUZm_Fc_zzX8pVAWOir5wAx6QJ0nez",
+    "source_sha256": "8ea62c360df583570356ba6569e8ee7a1e39b1c3623a1dc496272cba4330de38",
+    "source_bytes": 11253190,
+    "name": "Deixar a trilha marcada"
+  },
+  {
+    "id": "ritual1",
+    "source": "Gemini_Generated_Image_f50ad603d23384af (2).png",
+    "drive_id": "1-JOiYDxToYpgy9sIfUa5lfUFfxzIZBvT",
+    "source_sha256": "18849f05f49ed6bf5b32d82ec3f5aeef367a7a3b79f2d78a9e546cec22ecc219",
+    "source_bytes": 10898190,
+    "name": "Preparar o terreno"
+  },
+  {
+    "id": "ritual2",
+    "source": "Gemini_Generated_Image_4b18fb52186f35e2.png",
+    "drive_id": "1x2Wl7DHNt5aqB9sE7-wenRV9REFld_3-",
+    "source_sha256": "c469bac7d959038e9c7bf2c3ed5989e0cb4d6414566804c057d743f7dd288909",
+    "source_bytes": 12232822,
+    "name": "Encerrar com direção"
+  },
+  {
+    "id": "low5",
+    "source": "Gemini_Generated_Image_45cf69f247bc9325.png",
+    "drive_id": "1e8Slj2W3bISI2d__NLv5eWVTcSa3pQWn",
+    "source_sha256": "1c49a6c36f51e209c3c2bdbb64706d2ebae605b75105aec97e3e1ce7cab90f56",
+    "source_bytes": 12012986,
+    "name": "Mesmo com pouca energia"
+  },
+  {
+    "id": "energy3",
+    "source": "Gemini_Generated_Image_45cf69f247bc9325 (1).png",
+    "drive_id": "14qoYxPAtCps886qrat7zL8aXN5JHog_u",
+    "source_sha256": "ea10cc6ab4b69a1921e353b6646842c4f7f2629f597de5696214339c86c7a20a",
+    "source_bytes": 10849513,
+    "name": "Conhecer seu ritmo"
+  },
+  {
+    "id": "quality3",
+    "source": "Gemini_Generated_Image_45cf69f247bc9325 (2).png",
+    "drive_id": "1iF7DQNQwWWTNbvFBvVcadas-KwVsOUTz",
+    "source_sha256": "1fb8fc6eb8e3aadfd0fb9e20aff447f24a5eccb15aa07a8e8df3366980ed4d26",
+    "source_bytes": 10415710,
+    "name": "Perceber a concentração"
+  },
+  {
+    "id": "pause2",
+    "source": "Gemini_Generated_Image_45cf69f247bc9325 (3).png",
+    "drive_id": "17Ydw0L3snf49cOISgaSeZgwZrNtpHbZn",
+    "source_sha256": "78a19dc91aa430d0a7876b84d684a206a4f76e0dd0eb95f1151fcb012766e1f0",
+    "source_bytes": 11143298,
+    "name": "Recuperar para continuar"
+  },
+  {
+    "id": "rest1",
+    "source": "Gemini_Generated_Image_4b18fb52186f35e2 (1).png",
+    "drive_id": "1eFJsIBoDXKWEOmlWc_c7nVZ_kk553iai",
+    "source_sha256": "35aca57002508a5e297c82539ae88a7663f45ddab662b3b43bdda17213a9e2af",
+    "source_bytes": 11219690,
+    "name": "Descanso também faz parte"
+  }
+]
