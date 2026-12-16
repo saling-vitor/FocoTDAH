@@ -193,3 +193,8 @@
 #focoAtlas .atlas-detail-action{min-height:var(--mm-touch)}
 #focoAtlas .atlas-detail{padding:var(--mm-modal-inset)}
 @media(max-width:760px){#focoAtlas .atlas-detail{padding:16px}}
+
+/* REV07: preserve dimensions; pending status remains explicit without excessive dimming. */
+.atlas-future .atlas-art{opacity:.84}
+.atlas-mission-icon .atlas-mission-art{display:block;width:100%;height:100%;max-width:40px;max-height:40px;object-fit:contain}
+.atlas-event-art .atlas-mission-art{width:38px;height:38px;object-fit:contain}

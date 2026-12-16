@@ -8,6 +8,8 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 registry=json.loads(re.search(r'const FINAL_ART=Object.freeze\((\{.*?\})\);',(ROOT/'assets/js/atlas-ui.js').read_text()).group(1))
 assert len(registry)==114
+rev=json.loads((ROOT/'docs/ATLAS_REV07_ART_MANIFEST.json').read_text(encoding='utf-8'))
+assert len(rev['sha256'])==352
 for v in registry.values():assert hashlib.sha256((ROOT/v['path']).read_bytes()).hexdigest()==v['sha256']
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=srv.serve_forever,daemon=True).start()
@@ -27,6 +29,25 @@ try:
    if offline:
     ctx.set_offline(True);page.reload(wait_until='domcontentloaded');page.wait_for_function('!!window.FocoAtlas&&db.atlasV3.enabled');page.evaluate("go('stats')")
    page.locator('#atlasGlobalNav [data-value=studio]').click()
+   # Exercise the new studio and both variants, including offline decoding.
+   assert page.evaluate("""expected=>['medals','identities','specs','specials'].flatMap(k=>FocoAtlas.catalog()[k]).every(x=>expected.some(y=>y.id===x.id&&y.name===x.name&&y.key===x.key&&y.target===x.target))""",rev['artworks'])
+   assert page.evaluate("""expected=>FocoAtlasCatalog.missions.length===expected.length&&FocoAtlasCatalog.missions.every(x=>expected.some(y=>y.id===x.id&&y.name===x.name&&y.key===x.key&&y.target===x.target))""",rev['missions'])
+   for edition,suffix in [('rev07','principal'),('alternate','alternativa')]:
+    page.locator('#atlasStudioEdition').select_option(edition)
+    for k,count in [('medals',96),('identities',18),('specs',24),('specials',12)]:
+     page.locator('#atlasStudioFamily').select_option(k)
+     while page.locator('#atlasPanel [data-atlas=studio-more]').count():page.locator('#atlasPanel [data-atlas=studio-more]').click()
+     imgs=page.locator('#atlasPanel .atlas-art-grid img')
+     assert imgs.count()==count,(edition,k,imgs.count())
+     assert imgs.evaluate_all("(images,suffix)=>images.every(i=>i.getAttribute('src').endsWith('/'+suffix+'.svg'))",suffix)
+   paths=list(rev['sha256'])
+   for j in range(0,len(paths),24):
+    assert page.evaluate("""async paths=>{const loaded=await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}));return loaded.every(Boolean)}""",paths[j:j+24])
+   page.locator('#atlasGlobalNav [data-value=missions]').click()
+   assert page.locator('#atlasPanel .atlas-mission-tile img.atlas-mission-art').count()>0
+   page.locator('#atlasGlobalNav [data-value=studio]').click()
+   page.locator('#atlasStudioEdition').select_option('archive')
+   checks.append(f'352/352 REV07 artwork decodes {"offline" if offline else "online"}')
    seen=set()
    for k,count in [('medals',72),('identities',12),('specs',18),('specials',12)]:
     page.locator('#atlasStudioFamily').select_option(k)

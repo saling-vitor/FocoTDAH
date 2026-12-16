@@ -1,0 +1,23 @@
+{
+  "revision": "REV07",
+  "base": "48e60e43e44052bd6e5b050777a928eb9d151b70",
+  "assets": 352,
+  "distribution": 561,
+  "notes": [
+    "Preserved original artwork and legacy journey; REV07 is the active Atlas collection, both variants available in Studio; prior 114 WebP retained in archive.",
+    "No changes to data model, XP, rules, criteria, core or user records.",
+    "Cache version changed; atomic existing service-worker install/activation preserved.",
+    "New SHA manifest and online/offline browser checks extend original acceptance."
+  ],
+  "changed": [
+    "assets/js/atlas-ui.js",
+    "assets/css/atlas.css",
+    "sw.js",
+    "tests/atlas_integrated_art.py",
+    "tests/atlas_integration_manifest.py",
+    "tests/live.py",
+    "tests/pwa.py",
+    "tests/update.py",
+    "docs/ATLAS_INTEGRATED_MANIFEST.json"
+  ]
+}

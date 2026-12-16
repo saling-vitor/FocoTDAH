@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert r.ok and r.body().startswith(b'\x89PNG')
             size=int(icon['sizes'].split('x')[0])
             assert int.from_bytes(r.body()[16:20],'big')==size
-        assert page.evaluate("caches.keys().then(k=>k.includes('foco-tdah-shell-3.1-atlas-visual'))")
+        assert page.evaluate("caches.keys().then(k=>k.includes('foco-tdah-shell-3.1-atlas-rev07'))")
         page.evaluate("db.settings.goal=137;save();go('settings')")
         page.locator('[data-final=setting-tab][data-value=app]').click()
         page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")

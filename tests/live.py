@@ -1,6 +1,7 @@
 """Post-deploy verification of the actual GitHub Pages origin; ephemeral browser profile."""
 from pathlib import Path
-import hashlib, os, time
+import hashlib, os, time, json
+from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,6 +16,8 @@ paths.extend(["assets/especializacoes/constancia.webp","assets/especializacoes/m
 assert len(paths)==95 and len(set(paths))==95
 paths.extend(['assets/atlas-final/medal-25.webp', 'assets/atlas-final/medal-26.webp', 'assets/atlas-final/medal-27.webp', 'assets/atlas-final/medal-28.webp', 'assets/atlas-final/medal-29.webp', 'assets/atlas-final/medal-30.webp', 'assets/atlas-final/medal-31.webp', 'assets/atlas-final/medal-32.webp', 'assets/atlas-final/medal-33.webp', 'assets/atlas-final/medal-34.webp', 'assets/atlas-final/medal-35.webp', 'assets/atlas-final/medal-36.webp', 'assets/atlas-final/medal-37.webp', 'assets/atlas-final/medal-38.webp', 'assets/atlas-final/medal-39.webp', 'assets/atlas-final/medal-40.webp', 'assets/atlas-final/medal-41.webp', 'assets/atlas-final/medal-42.webp', 'assets/atlas-final/medal-43.webp', 'assets/atlas-final/medal-44.webp', 'assets/atlas-final/medal-45.webp', 'assets/atlas-final/medal-46.webp', 'assets/atlas-final/medal-47.webp', 'assets/atlas-final/medal-48.webp', 'assets/atlas-final/medal-49.webp', 'assets/atlas-final/medal-50.webp', 'assets/atlas-final/medal-51.webp', 'assets/atlas-final/medal-52.webp', 'assets/atlas-final/medal-53.webp', 'assets/atlas-final/medal-54.webp', 'assets/atlas-final/medal-55.webp', 'assets/atlas-final/medal-56.webp', 'assets/atlas-final/medal-57.webp', 'assets/atlas-final/medal-58.webp', 'assets/atlas-final/medal-59.webp', 'assets/atlas-final/medal-60.webp', 'assets/atlas-final/medal-61.webp', 'assets/atlas-final/medal-62.webp', 'assets/atlas-final/medal-63.webp', 'assets/atlas-final/medal-64.webp', 'assets/atlas-final/medal-65.webp', 'assets/atlas-final/medal-66.webp', 'assets/atlas-final/medal-67.webp', 'assets/atlas-final/medal-68.webp', 'assets/atlas-final/medal-69.webp', 'assets/atlas-final/medal-70.webp', 'assets/atlas-final/medal-71.webp', 'assets/atlas-final/medal-72.webp', 'assets/atlas-final/medal-73.webp', 'assets/atlas-final/medal-74.webp', 'assets/atlas-final/medal-75.webp', 'assets/atlas-final/medal-76.webp', 'assets/atlas-final/medal-77.webp', 'assets/atlas-final/medal-78.webp', 'assets/atlas-final/medal-79.webp', 'assets/atlas-final/medal-80.webp', 'assets/atlas-final/medal-81.webp', 'assets/atlas-final/medal-82.webp', 'assets/atlas-final/medal-83.webp', 'assets/atlas-final/medal-84.webp', 'assets/atlas-final/medal-85.webp', 'assets/atlas-final/medal-86.webp', 'assets/atlas-final/medal-87.webp', 'assets/atlas-final/medal-88.webp', 'assets/atlas-final/medal-89.webp', 'assets/atlas-final/medal-90.webp', 'assets/atlas-final/medal-91.webp', 'assets/atlas-final/medal-92.webp', 'assets/atlas-final/medal-93.webp', 'assets/atlas-final/medal-94.webp', 'assets/atlas-final/medal-95.webp', 'assets/atlas-final/medal-96.webp', 'assets/atlas-final/identity-7.webp', 'assets/atlas-final/identity-8.webp', 'assets/atlas-final/identity-9.webp', 'assets/atlas-final/identity-10.webp', 'assets/atlas-final/identity-11.webp', 'assets/atlas-final/identity-12.webp', 'assets/atlas-final/identity-13.webp', 'assets/atlas-final/identity-14.webp', 'assets/atlas-final/identity-15.webp', 'assets/atlas-final/identity-16.webp', 'assets/atlas-final/identity-17.webp', 'assets/atlas-final/identity-18.webp', 'assets/atlas-final/spec-7.webp', 'assets/atlas-final/spec-8.webp', 'assets/atlas-final/spec-9.webp', 'assets/atlas-final/spec-10.webp', 'assets/atlas-final/spec-11.webp', 'assets/atlas-final/spec-12.webp', 'assets/atlas-final/spec-13.webp', 'assets/atlas-final/spec-14.webp', 'assets/atlas-final/spec-15.webp', 'assets/atlas-final/spec-16.webp', 'assets/atlas-final/spec-17.webp', 'assets/atlas-final/spec-18.webp', 'assets/atlas-final/spec-19.webp', 'assets/atlas-final/spec-20.webp', 'assets/atlas-final/spec-21.webp', 'assets/atlas-final/spec-22.webp', 'assets/atlas-final/spec-23.webp', 'assets/atlas-final/spec-24.webp', 'assets/atlas-final/special-1.webp', 'assets/atlas-final/special-2.webp', 'assets/atlas-final/special-3.webp', 'assets/atlas-final/special-4.webp', 'assets/atlas-final/special-5.webp', 'assets/atlas-final/special-6.webp', 'assets/atlas-final/special-7.webp', 'assets/atlas-final/special-8.webp', 'assets/atlas-final/special-9.webp', 'assets/atlas-final/special-10.webp', 'assets/atlas-final/special-11.webp', 'assets/atlas-final/special-12.webp'])
 assert len(paths)==209 and len(set(paths))==209
+paths.extend(json.loads((ROOT/'docs/ATLAS_REV07_ART_MANIFEST.json').read_text(encoding='utf-8'))['sha256'])
+assert len(paths)==561 and len(set(paths))==561
 original_art={"assets/medals/tempo.png":"35e0433c0539f90f7e9819f745aa60d136d15b486ad2d21aa9160a3aad9f8b29","assets/medals/sessoes.png":"4641e23e327f7967f8c2a8cc3d663ec86332279d2142bff55c3ee372e95791bc","assets/medals/dias.png":"2e4f32f7104066ea35a2f0ee5e27264d54bf319724a8183459e48595918a8407","assets/medals/assuntos.png":"00ebaf1e2c07da16d500d19f4dd4aab146345ed2fc7f41913b2a8d15809cf235","assets/medals/revisoes.png":"a513fcfcc9330e788889ff7a9e793905c8cc98b38c805761be024730ebd82e14"}
 for path,expected in original_art.items():
     assert sha((ROOT/path).read_bytes())==expected, ('Original art mismatch',path)
@@ -27,11 +30,13 @@ for path,expected in specialization_art.items():
 last=None
 for attempt in range(12):
     try:
-        for path in paths:
+        def verify_path(path):
             req=Request(URL+path+'?verify='+os.environ.get('GITHUB_SHA','local'),headers={'Cache-Control':'no-cache','User-Agent':'FocoTDAH-Release-Check'})
             with urlopen(req,timeout=15) as r:
                 assert r.status==200, (path,r.status)
                 assert sha(r.read())==sha((ROOT/path).read_bytes()), ('Hash divergence',path)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(verify_path,paths))
         break
     except Exception as e:
         last=e

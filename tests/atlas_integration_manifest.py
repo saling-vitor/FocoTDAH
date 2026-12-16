@@ -4,7 +4,7 @@ import hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
 m=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
-assert len(m['distribution_sha256'])==209
+assert len(m['distribution_sha256'])==561
 for p,h in m['distribution_sha256'].items(): assert sha(p)==h, p
 for p,h in m['preserved_files'].items(): assert sha(p)==h, p
 for p,h in m['release_controls'].items(): assert sha(p)==h, p
@@ -14,4 +14,11 @@ assert len({x['sha256'] for x in r.values()})==114
 assert len({x['master_sha256'] for x in r.values()})==114
 assert {p.relative_to(ROOT).as_posix() for p in (ROOT/'assets/atlas-final').glob('*.webp')}=={x['path'] for x in r.values()}
 for x in r.values(): assert sha(x['path'])==x['sha256'], x['path']
-print('Atlas integration: 209/209 exact distribution SHA-256; 114/114 artwork IDs; '+str(len(m['preserved_files']))+' baseline files unchanged')
+rev=json.loads((ROOT/'docs/ATLAS_REV07_ART_MANIFEST.json').read_text(encoding='utf-8'))
+assert len(rev['artworks'])==150 and len(rev['missions'])==52 and len(rev['sha256'])==352
+assert len({x['id'] for x in rev['artworks']})==150 and len({x['id'] for x in rev['missions']})==52
+assert {p.relative_to(ROOT).as_posix() for p in (ROOT/'assets/atlas-rev07').rglob('*.svg')}==set(rev['sha256'])
+for path,h in rev['sha256'].items(): assert sha(path)==h==m['distribution_sha256'][path],path
+source={('MISSOES/'+path.split('/')[-1] if '/missions/' in path else 'SVG/'+path.removeprefix('assets/atlas-rev07/')):h for path,h in rev['sha256'].items()}
+assert hashlib.sha256(''.join(p+':'+source[p]+'\n' for p in sorted(source)).encode()).hexdigest()==rev['source_digest']=='65ed64da5b48afe1a245084330f9195dcc3652d932d8bee054690ed942b809ec'
+print('Atlas integration: 561/561 exact distribution SHA-256; 352/352 REV07 SVGs; 114/114 previous artwork IDs; '+str(len(m['preserved_files']))+' baseline files unchanged')
