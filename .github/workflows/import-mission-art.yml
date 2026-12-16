@@ -34,6 +34,9 @@ jobs:
         run: |
           git config user.name 'FOCO release automation'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets docs tests sw.js index.html README.md CHANGELOG.md .github/workflows/pages.yml
+          git add assets docs tests sw.js index.html README.md CHANGELOG.md
+          # The import bot may only modify application assets and tests, never workflows.
+          test -z "$(git diff --cached --name-only -- .github/workflows)"
+          test -z "$(git diff --name-only -- .github/workflows)"
           git commit -m 'feat(atlas): integrate 52 verified mission artworks and offline assets'
           git push origin HEAD:refs/heads/v4-missoes-drive

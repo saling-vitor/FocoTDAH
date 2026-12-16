@@ -96,8 +96,6 @@ replace('tests/atlas_integrated_art.py',anchor,anchor+'''
    page.set_viewport_size({'width':1440,'height':900})
    checks.append(f'52/52 Drive mission artworks decoded {"offline" if offline else "online"}')
 ''')
-replace('.github/workflows/pages.yml','branches: [main, v4-integrado-rc1]','branches: [main, v4-integrado-rc1, v4-missoes-drive]')
-replace('.github/workflows/pages.yml','Verify 566 files, 352 REV07 SVGs and 114 final arts','Verify 618 files, 352 REV07 SVGs, 114 final arts and 52 mission artworks')
 append('README.md','\n## V4.0 RC1 R04 — arte das missões\n\nAs 52 missões utilizam as artes fornecidas pelo autor, em WebP transparente de 640×640, armazenadas no próprio aplicativo e no cache offline. O catálogo, os critérios e os registros permanecem inalterados; os SVGs REV07 anteriores foram preservados.\n')
 write('CHANGELOG.md','# V4.0 RC1 R04 — artes das missões\n\n- 52 artes fornecidas pelo autor, com associação individual ao catálogo e verificação SHA-256.\n- Exibição ampliada no catálogo, missão atual, recomendação e tela Hoje.\n- Recursos locais e offline; nenhuma alteração de critérios, conquistas ou dados de estudo.\n\n'+read('CHANGELOG.md'));changed.add('CHANGELOG.md')
 for r in records:manifest['distribution_sha256'][r['path']]=r['sha256']
