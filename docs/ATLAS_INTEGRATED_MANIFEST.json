@@ -2073,7 +2073,7 @@
   },
   "release_controls": {
     ".github/workflows/pages.yml": "d9b0cfee41347c0bd412aef7ad08673c0512ff5e628c9b76007bbc5e6dc64084",
-    "tests/visual.py": "f3aebad78fbfc2841f776e4b95acef93bf2abfa7cc9003662a6cf6033ad9bb1f",
+    "tests/visual.py": "bbabf0a228abb098f46827b3797bec3ea51de6139f4582c8621c57ec4f050428",
     "tests/pwa.py": "1074a29ba770de633997e36dc3f30f4bf322c399cf76d852b11a209cf6209ae2",
     "tests/update.py": "9c557307f86cea8b0842e9fbc76276f9a05f494efea0714a8045597b94868572"
   }

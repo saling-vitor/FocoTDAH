@@ -30,23 +30,31 @@ try:
     check('primary solid brass',page.evaluate("let s=getComputedStyle(document.querySelector('.daily-action .primary'));s.backgroundColor==='rgb(195, 170, 132)' && s.backgroundImage==='none' && s.color==='rgb(0, 0, 0)'"))
     check('Lucide geometry',page.evaluate("let s=getComputedStyle(document.querySelector('#nav .icon'));s.width==='20px' && s.height==='20px' && s.strokeWidth==='2px'"))
     check('sidebar subtitle removed',page.locator('#sidebar .brand-sub').count()==0)
+    # Atlas is explicitly opt-in. Exercise the real enabled navigation using the
+    # same synthetic settings as atlas_visual_fidelity.py, then restore the fixture.
+    original_db=page.evaluate('JSON.stringify(db)')
+    page.evaluate("db.rewards23={enabled:true,feedback:false,visual:true,home:true};db.atlasV3={...FocoAtlasEngine.defaults(),enabled:true};go('stats')")
+    check('progress test Atlas fixture enabled',page.evaluate("db.rewards23.enabled&&db.atlasV3.enabled&&validateBackup(db)"))
     for width in (1440,1024,820,390,320):
         page.set_viewport_size({'width':width,'height':900})
         page.evaluate("go('stats')")
-        check(f'{width} progress navigation spacing and word-safe tabs',page.evaluate("""()=>{
+        page.locator('#content .atlas-unified-nav').wait_for(state='visible')
+        result=page.evaluate("""()=>{
             const n=document.querySelector('#content .atlas-unified-nav');
-            if(!n)return false;
             const r=n.getBoundingClientRect(),s=getComputedStyle(n);
             const tabs=[...n.querySelectorAll('button')].filter(b=>!b.hidden&&b.getClientRects().length);
             const group=n.querySelector('.final-tabs'),cols=getComputedStyle(group).gridTemplateColumns.split(' ').length;
             const expected=innerWidth>1199?6:innerWidth>700?4:innerWidth>520?3:2;
-            return tabs.length===12&&cols===expected&&parseFloat(s.marginBottom)>=14&&tabs.every(b=>{
+            const buttons=tabs.map(b=>{
                 const c=getComputedStyle(b),q=b.getBoundingClientRect();
-                return q.left>=r.left-1&&q.right<=r.right+1&&q.height>=44&&c.overflowWrap==='normal'&&c.wordBreak==='normal';
-            })&&document.documentElement.scrollWidth<=innerWidth;
-        }"""))
+                const label=b.querySelector('span');
+                return {label:b.textContent.trim(),fits:q.left>=r.left-1&&q.right<=r.right+1,height:q.height,wrap:c.overflowWrap,wordBreak:c.wordBreak,labelWrap:label?getComputedStyle(label).overflowWrap:'normal',labelFits:!label||label.scrollWidth<=label.clientWidth+1};
+            });
+            return {count:tabs.length,cols,expected,margin:parseFloat(s.marginBottom),buttons,scroll:document.documentElement.scrollWidth,width:innerWidth};
+        }""")
+        check(f'{width} progress navigation spacing and word-safe tabs: {result}',result['count']==12 and result['cols']==result['expected'] and result['margin']>=14 and result['scroll']<=result['width'] and all(b['fits'] and b['height']>=44 and b['wrap']=='normal' and b['wordBreak']=='normal' and b['labelWrap']=='normal' and b['labelFits'] for b in result['buttons']))
     page.set_viewport_size({'width':1440,'height':900})
-    page.evaluate("go('home')")
+    page.evaluate("(raw)=>{db=JSON.parse(raw);go('home')}",original_db)
     page.evaluate("go('calendar')")
     check('selected agenda pigment',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=calendar]')).color==='rgb(143, 161, 179)'"))
     check('inactive navigation neutral',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=home]')).color==='rgb(185, 178, 165)'"))
