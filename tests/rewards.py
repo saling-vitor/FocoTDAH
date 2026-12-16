@@ -4,6 +4,7 @@ from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import os
+from progress_navigation import progress_click
 ROOT=Path(__file__).resolve().parents[1]
 srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=srv.serve_forever,daemon=True).start()
@@ -65,7 +66,7 @@ try:
     page.evaluate("go('home')")
     check('home summary optional',page.locator('#rewardHome').count()==0)
     page.evaluate("go('stats')")
-    page.locator('[data-final=stats-tab][data-value=journey]').click()
+    progress_click(page,'[data-final=stats-tab][data-value=journey]')
     check('static visual optional',page.locator('.reward-evolution').count()==0 and page.locator('#rewardProgress').is_visible())
     page.evaluate("go('focus');duration=5;mode='countdown';startTimer();db.timer.started=Date.now()-60000")
     page.locator('[data-act=finishTimer]').click();page.evaluate("navigator.locks.request('meus-mapas-foco-timer-v1',()=>{})")
@@ -93,7 +94,7 @@ try:
     check('offline XP',page.evaluate('FocoRewards.progress().xp===111 && db.rewards23.enabled'))
     check('offline UI',page.locator('#rewardHome').is_visible())
     page.evaluate("go('stats')")
-    page.locator('[data-final=stats-tab][data-value=journey]').click()
+    progress_click(page,'[data-final=stats-tab][data-value=journey]')
     check('accessible progressbar',page.locator('#rewardProgress .reward-meter[role=progressbar][aria-label="XP dentro do nível atual"]').get_attribute('aria-valuenow')=='11')
     page.evaluate("db.sessions=db.sessions.filter(s=>s.id!=='old1');save();render()")
     check('deletion recomputes',page.evaluate('FocoRewards.progress().xp===51'))
