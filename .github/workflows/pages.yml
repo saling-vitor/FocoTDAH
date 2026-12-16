@@ -1,12 +1,12 @@
 name: Pages
 on:
   push:
-    branches: [main]
+    branches: [main, v4-integrado-rc1]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   integrity:
@@ -40,8 +40,11 @@ jobs:
           node --check assets/js/final-editorial.js
           node --check assets/js/consolidation.js
           node --check assets/js/cloud.js
+          node --check assets/js/preparation-state.js
+          node --check assets/js/preparation-engine.js
+          node --check assets/js/preparation-ui.js
           node --check sw.js
-      - name: Verify 209 files and 114 final arts
+      - name: Verify 566 files, 352 REV07 SVGs and 114 final arts
         timeout-minutes: 3
         run: |
           python tests/atlas_integration_manifest.py
@@ -261,6 +264,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/af-baseline"
           git archive d93ebf9d07d5772818575892437ba7343444a149 | tar -x -C "$RUNNER_TEMP/af-baseline"
           AF_BASELINE="$RUNNER_TEMP/af-baseline" python tests/af_risk_baseline.py
+      - name: Test V4 preparation and native persistence
+        timeout-minutes: 8
+        run: python tests/v4_preparation.py
       - name: Test af_priority
         timeout-minutes: 12
         run: |
@@ -325,6 +331,7 @@ jobs:
           FOCO_LIVE_URL=http://127.0.0.1:18766/ python tests/live.py
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     name: Deploy only after all eight gates pass
     needs: [integrity, atlas_core, daily_features, editorial, graphic_audit, focus_and_risk, visual_fidelity, offline]
     runs-on: ubuntu-24.04

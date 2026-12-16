@@ -1,14 +1,14 @@
 {
   "base_commit": "cd1f217b3eeeab7af0bc6df047c9705112222e20",
   "distribution_sha256": {
-    "index.html": "1691ca30d58ff3cfb2a26ca4cdee5a7b04be41daddd3a24e4511a42740c85f5e",
+    "index.html": "cf34242b4774834b11d0d22ebe9680a67200ebe0af330957f35e77a3e68c0237",
     "manifest.webmanifest": "6cc2b195a313366f9520b6147511bb212bac7ae68b9c7b025828a1c2768796e0",
     "assets/css/app.css": "4460843a911561c2aaa13f3d6dff7d7d84c9a704a9dde41b2373b55d305e48fd",
     "assets/css/interface.css": "1050307c5b02749eb1eb26c64e459765134f0c6cff989a04e2534cff673b8c45",
     "assets/css/pwa.css": "5bcc83c0c5e65036904da290c06548d1b7a071ed1e455294e36df385687f725f",
-    "assets/js/app.js": "993fc523aa3115f7ab1d21ec38e174478f7528cb17f7c1da1c23b379f3ae77ff",
+    "assets/js/app.js": "4d83160460d41b985edabf2173d1c2b37bbf6d8d5d5d29a9b7d4802e6042cf57",
     "assets/js/interface.js": "15bf4c145c316601d4373084de87699563cd94dc754b0e7c8f18439ab92a3af0",
-    "assets/js/pwa.js": "745449297d63fca8f20d4e780d4ed569936710884883c6bf0de5b787246a9440",
+    "assets/js/pwa.js": "effaa4ab761f33b70eaff78d56113dcc1090025ba032b7dfc9dff6df63b36717",
     "assets/js/daily.js": "a0e46c7eaae4455c1310c8493c704b0ed0c07dc66fa1b568164bfb77a8c550c5",
     "assets/js/environment.js": "def7bbf795e2b300b7642ae77a1a5cb1741b42fe82cb88d809ae5d1e3f83026f",
     "assets/js/rewards.js": "c223bd4f7c4ecd553b43ecaf222ad2338b5a84d5c47058d01c8285a73d150c8e",
@@ -209,7 +209,7 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "5806a45ecdfa1a944f5ecd6d422ce5e5545cefb0356e44c71c9dcdfb01e7417b",
+    "sw.js": "90dbd737abffbda5e633f2b2b4a6e2914c59de153c4ec11bd3e2fea3b0e5ca02",
     "assets/atlas-rev07/identity-1/principal.svg": "293305802f7e58f7bc08e31adfaa0ac325c760caf1ec1ad5f17af63ee0bd61fa",
     "assets/atlas-rev07/identity-1/alternativa.svg": "f60e1a081950cde71079c2fe9e911338a2b28bde7c1f30f36880ae2878007beb",
     "assets/atlas-rev07/identity-2/principal.svg": "739b5762c8a2a4c06220299891adb2b685ac9bc28cc0a81fe60f62d34e5a573c",
@@ -561,11 +561,14 @@
     "assets/atlas-rev07/missions/energy3.svg": "13626d11af24d16f0491512b8125db121c7551fb097374fbe8b9d0003b92cd47",
     "assets/atlas-rev07/missions/quality3.svg": "d5d39104730afc01cfb81007365f97c2a2e514805af908c7da5627cc2a6a3613",
     "assets/atlas-rev07/missions/pause2.svg": "30cb73f0f75f3264b2fd6f8e1806fac21b8030bf8a8fddde20b2a363f4e4ad8a",
-    "assets/atlas-rev07/missions/rest1.svg": "97e0d551cc7afecebb64aab4749530bf353be4884ef133852da87d350989d3c3"
+    "assets/atlas-rev07/missions/rest1.svg": "97e0d551cc7afecebb64aab4749530bf353be4884ef133852da87d350989d3c3",
+    "assets/css/refinamento-r2.css": "257d63aa5dbabde279601cb7cd2a3ead4f5eb6fe0f242c8b141bbb1bec0c28af",
+    "assets/css/lab.css": "bdb411fb8ae5500f815b7a00a55ea180924cc645c8b0d95ab33c78867c10b820",
+    "assets/js/preparation-state.js": "08ffc4739d37b5786b427758be54b0ad8f30312309261f0cd536f5755c104d1a",
+    "assets/js/preparation-engine.js": "5a99ee36b03c69028a263afcd35a9a62d3088234e80032b851d2f9d389c21b4c",
+    "assets/js/preparation-ui.js": "06c50cc5e7f7768516f2c96a9151ab5192ee31ad5f9addbcf55ceea7550c01e7"
   },
   "preserved_files": {
-    "CHANGELOG.md": "7ee2475fdaff21e0e541b6cbb65c9bb7dd23a72c3673457907565137eb466ead",
-    "README.md": "68b95fddec1e5fe1a88732103e9baddf4f0f08a4d885290c5148e5f30dd070b9",
     "manifest.webmanifest": "6cc2b195a313366f9520b6147511bb212bac7ae68b9c7b025828a1c2768796e0",
     "docs/ATLAS_VISUAL_REVIEW.md": "7792f71f15720d21ed60fcf72818392012d4514fd7014d1bd6b238e2f8a2c6e7",
     "docs/AUDITORIA_PROFUNDA_V2_6_1.md": "d4ec16dcf96439f79ce4e0d7bd3e6a4e9e921e26f9bd5c1edf5c2861dca14f2b",
@@ -589,7 +592,6 @@
     "tests/af_risk_baseline.py": "6bbdde1b99e5fb298ca23e945839216b8e6af21fb29ebf59c5e409a9f96e7e43",
     "tests/environment.py": "53a53bb2ac37ad51344d97851de2296941fe124df721a3a13a67862d66752242",
     "tests/final_editorial.py": "c33c096207f7405998b58e88ff391faedbab210c90a737a9822600552d5770ae",
-    "tests/atlas_visual_fidelity.py": "200e5148bb971d0ab68762f3af5300e11c6f4c2343403ed978e12a1d66faf2fc",
     "tests/graphic_audit.py": "d4c85dc6a54ecb07f522e5d6fdd2641b561d8f83798db4f0e3ec51529d4b4676",
     "tests/af_priority.py": "f358bd9944673e4377a10a29d73b6afeb82acfa09a6b5bb5eeb0e2ef73ca3595",
     "tests/journey.py": "3d19ed640ce1c002a1aaad161b0bbfd7a79feb96f723fda890bbbec8bd39957c",
@@ -633,7 +635,6 @@
     "assets/js/editorial.js": "a3f9cd3bf5c005ced802c9be052dcf6cb1c902437bfbf92de2b3efe8be3754b3",
     "assets/js/environment.js": "def7bbf795e2b300b7642ae77a1a5cb1741b42fe82cb88d809ae5d1e3f83026f",
     "assets/js/atlas-catalog.js": "76abebe6a150dd84734a9bdded34c3112e4f8fbe40cf1b1d9577aa23d73d582f",
-    "assets/js/app.js": "993fc523aa3115f7ab1d21ec38e174478f7528cb17f7c1da1c23b379f3ae77ff",
     "assets/especializacoes/foco-profundo.webp": "6a65abbdd021753d230bf08d3eea129d283346dac137bf8c56986180b752deb9",
     "assets/especializacoes/recomeco.webp": "8472fa0a74004a079291aa15890707ae1100619a653fec1e5169977e30a616eb",
     "assets/especializacoes/memoria-ativa.webp": "0dfbdf10e5e9d86b2b57a690b18134dd87fa86870be108eb6391a8287d235ffa",
@@ -2413,12 +2414,18 @@
     }
   },
   "release_controls": {
-    ".github/workflows/pages.yml": "89e2a758ebe1918d9b2c74a7d459e42e4e2b36e454cc6fb16074d80058d7398c",
+    ".github/workflows/pages.yml": "260475a6c6b253b3e392a67c6759ec8363b87561efeb53a6a4bb6202f37c42eb",
     "tests/visual.py": "c4b571973c8c88c077cdc9a9eabcc2f46e169d6e7764ae22ec73f6acb777cee8",
-    "tests/pwa.py": "cb91ce2e479b416d4cbe12c7656701c80f3f8a30e64b91c51e9520fb1e067787",
-    "tests/update.py": "aa54bd0c5bf4bbab5774e920cc69e35659af19c6abf960ab1371345161df4b57",
-    "tests/shell.py": "d933dc1a11f4bd3605d11dd9ec2b0f390e84c3f726425b1a9ab0f67dca48b2f9",
+    "tests/pwa.py": "4715b120c1d482f11b45329908de4a8b57bd1a98094110b5880ab3cdfb7857af",
+    "tests/update.py": "2fbeb4b80d44ed29cb24926578505000a8f35efdfdb1480b58c59f02d1936871",
+    "tests/shell.py": "b3195fe2374e6b041c162aef5c6dbf23223051d67e6df07a61c1f3cb2f04a759",
     "tests/v31_visual.py": "800f4da6b3649d8d3f9ac59ea7388655ba8fb83d4ed5abfb7b7a75106f25cbd4",
-    "tests/focus_priority.py": "250991e1aa92d4ef82a55344bace34f66bd74a531399249c880625c5e0cca617"
+    "tests/focus_priority.py": "250991e1aa92d4ef82a55344bace34f66bd74a531399249c880625c5e0cca617",
+    "tests/atlas_integration_manifest.py": "e059b8d18e3f3c5055565d4c22a280bb87d55ef1d833803725a2c1dd7ef96f7b",
+    "tests/live.py": "89c8ece9acf48010598bb019e28a0779130062f9fa4f02eef149a3c26e703f89",
+    "tests/atlas_visual_fidelity.py": "7a6a630419f0734324f9dacc07aab70941f9eaab2635a931ab2f37b5e4247c6e",
+    "README.md": "4fbdf5272f4211c99624cafa0c1da1203c2bd3c5482255f91d1a3eb7155dcc5e",
+    "CHANGELOG.md": "c4dfbdfafbc1dbc1ed2988b6d7fe3f3a5fefbcca8a04df8ca0ea33710dacc43e",
+    "tests/v4_preparation.py": "4d0aed28f0c78947de2437cf4732085ed7483e67f5ec1d399ede0c481630d0f3"
   }
 }

@@ -1,0 +1,61 @@
+/* V4.0 integrated R2 — visual parity and consistent component geometry.
+   Preserve every original action, keyboard focus, data engine and responsive route. */
+:root{--mm-callout-bg:color-mix(in srgb,var(--card) 50%,var(--control));--mm-callout-line:color-mix(in srgb,var(--brass) 15%,var(--line));--mm-callout-radius:12px;--mm-action-row-gap:8px}
+/* Rounded inset highlight instead of rectangular left-edge strips. */
+#content :is(.home-approved-suggestion,.routine-reminder,.focus-banner,.final-next,.error-copy,.lab-notice,.integrated-accent){background:var(--mm-callout-bg);border:1px solid var(--mm-callout-line);border-radius:var(--mm-callout-radius);padding:14px 16px;min-width:0}
+#content .home-approved-suggestion{margin-bottom:12px}
+#content :is(.home-approved-suggestion,.final-next,.routine-reminder,.lab-notice)>:first-child{margin-top:0}
+#content :is(.home-approved-suggestion,.final-next,.routine-reminder,.lab-notice)>:last-child{margin-bottom:0}
+/* Standalone disclosures, including the two relocated Today options. */
+#content .atlas-today-main .daily-action>details{border:1px solid var(--mm-callout-line);border-radius:var(--mm-callout-radius);padding:0 12px;margin:10px 0 0;background:var(--mm-callout-bg);min-width:0}
+#content .atlas-today-main .daily-action>details>summary{padding:10px 0;min-height:48px}
+#content .atlas-today-main .daily-action>details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+#content .atlas-today-main .daily-action>details[open]{padding-bottom:12px}
+#content .atlas-today-main .daily-action>details .adaptive-actions{margin:0;gap:var(--mm-action-row-gap);align-items:stretch}
+#content :is(.home-approved-folds,.ui-disclosure,.rfc-disclosure,.integrated-fold) summary{border-radius:10px}
+/* Pointer focus is not a keyboard indicator. Real keyboard focus stays visible and rounded. */
+#content summary,#dialog summary,#atlasDetail summary{border-radius:10px;outline-offset:2px}
+#content summary:focus:not(:focus-visible),#dialog summary:focus:not(:focus-visible),#atlasDetail summary:focus:not(:focus-visible){outline:none}
+#content summary:focus-visible,#dialog summary:focus-visible,#atlasDetail summary:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+#content .home-approved-folds>.ui-disclosure>summary:focus-visible{outline-offset:-2px}
+/* Button-only groups: same height in each line, widths according to role. */
+#content :is(.row,.adaptive-actions,.lab-inline,.lab-controls,.pwa-actions,.timeractions,.rfc-focus-links,.rfc-focus-aux,.atlas-tabs,.atlas-choices,.journey-tabs,.task .actions):has(>button):not(:has(>:not(button):not([hidden]))),#dialog .row:has(>button):not(:has(>:not(button):not([hidden]))){align-items:stretch;gap:var(--mm-action-row-gap)}
+#content :is(.row,.adaptive-actions,.lab-inline,.lab-controls,.pwa-actions,.timeractions,.rfc-focus-links,.rfc-focus-aux,.atlas-tabs,.atlas-choices,.journey-tabs,.task .actions):has(>button):not(:has(>:not(button):not([hidden])))>button,#dialog .row:has(>button):not(:has(>:not(button):not([hidden])))>button{align-self:stretch;margin-block:0}
+#content .atlas-today-main .home-approved-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:12px}
+#content .atlas-today-main .home-approved-actions>button{min-height:var(--mm-primary);height:auto;align-self:stretch;margin:0}
+#content .atlas-today-main .home-approved-actions>.primary{width:100%;min-width:0}
+#content .atlas-today-main .home-approved-actions>[data-daily=custom]{align-self:stretch;min-height:var(--mm-primary)}
+#content .atlas-today-main .home-approved-actions>details{grid-column:1/-1}
+#content .atlas-today-main .daily-action .adaptive-actions>button{min-height:var(--mm-touch);align-self:stretch;margin:0}
+/* Stretch paired panels only; independent long columns keep natural heights. */
+#content .final-split:has(> .card + .card){align-items:stretch}
+#content .final-split:has(> .card + .card)> .card{align-self:stretch;min-width:0}
+#content :is(.final-summary-grid,.lab-grid,.atlas-metrics,.atlas-category-grid,.fo-study-totals-grid){align-items:stretch}
+#content .final-split + .foco-integrated{margin-top:var(--mm-panel-gap)}
+/* Mixed controls and date fields are not artificially enlarged. */
+@media(max-width:700px){#content .atlas-today-main .home-approved-actions{grid-template-columns:minmax(0,1fr)}#content .atlas-today-main .home-approved-actions>[data-daily=custom]{width:100%}#content :is(.home-approved-suggestion,.routine-reminder,.focus-banner,.final-next,.error-copy,.lab-notice,.integrated-accent){padding:12px}#content .atlas-today-main .daily-action>details{padding-inline:10px}}
+@media(forced-colors:active){#content summary:focus-visible,#dialog summary:focus-visible,#atlasDetail summary:focus-visible{outline-color:Highlight}}
+/* Native journey fold uses display:block; restore flex layout after relocation.
+   Height alone does not align inline baseline buttons. */
+#content .atlas-today-main .daily-action>details[open] .adaptive-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--mm-action-row-gap)}
+
+/* Identity hero: the artwork and its caption occupy separate, bounded rows.
+   REV07 vector assets have different intrinsic aspect ratios; never size the
+   artwork using an unconstrained percentage inside an intrinsic grid track. */
+#focoAtlas .atlas-map-hero{align-items:center}
+#focoAtlas .atlas-hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;align-self:center;text-align:center}
+#focoAtlas .atlas-hero-art .atlas-art-button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:min(100%,176px);height:208px;min-width:0;min-height:44px;padding:8px;margin:0;flex:0 0 auto;border-radius:12px}
+#focoAtlas .atlas-hero-art .atlas-art-button .atlas-art{display:block;width:100%;height:100%;max-width:160px;max-height:190px;min-width:0;min-height:0;flex:0 1 auto;object-fit:contain;object-position:center;margin:0}
+#focoAtlas .atlas-hero-art>.atlas-caption{position:static;display:block;max-width:100%;margin:0;padding:0;line-height:1.45;overflow-wrap:break-word;color:var(--sub)}
+@media(max-width:760px){#focoAtlas .atlas-map-hero{grid-template-columns:minmax(0,1fr) 120px;gap:14px}#focoAtlas .atlas-hero-art .atlas-art-button{width:min(100%,116px);height:154px;padding:6px}#focoAtlas .atlas-hero-art .atlas-art-button .atlas-art{max-width:104px;max-height:140px}}
+@media(max-width:520px){#focoAtlas .atlas-map-hero{grid-template-columns:minmax(0,1fr)}#focoAtlas .atlas-hero-art{width:100%;padding-top:12px;border-top:1px solid var(--line)}#focoAtlas .atlas-hero-art .atlas-art-button{width:116px;height:154px}}
+
+/* Consolidate paired action rows without disrupting icon-only targets. */
+#content .foco-integrated .lab-inline:has(>button),#content .foco-integrated .lab-row:has(>button){align-items:stretch;gap:8px}
+#content .foco-integrated .lab-inline>button,#content .foco-integrated .lab-row>button{align-self:stretch;min-height:var(--mm-touch);margin:0}
+#content .foco-integrated .lab-row>div{align-self:center}
+#content .foco-integrated .integrated-accent{border:1px solid var(--mm-callout-line);border-radius:12px;background:var(--mm-callout-bg)}
+#content .foco-integrated .lab-grid>.card{height:auto;align-self:stretch}
+#content .foco-integrated .lab-mode button{line-height:1.35;min-height:52px;overflow-wrap:normal;word-break:normal}
+#content .foco-integrated .lab-row strong{overflow-wrap:break-word}
+#content .foco-integrated .lab-notice{color:var(--paper)}

@@ -1,4 +1,4 @@
-# MEUS MAPAS FOCO — V2.7.2
+# MEUS MAPAS FOCO — V4.0 RC1
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
@@ -90,3 +90,7 @@ Lotes 03 e 04 REV02: Ciclos, Revisões, Meus Erros, Progresso, Ajustes e Mais. M
 ## V2.7.3 — Consolidação visual
 
 Correções transversais de tipografia, alvos de toque e navegação contextual. Sem alterações nos motores ou nas artes. Testes `python tests/consolidation.py` e cache 2.7.3.
+
+## V4.0 RC1 — preparação integrada
+
+Candidata baseada em cc723d2. Novos módulos opcionais de preparação, planejamento, aprendizagem, contexto e diagnóstico nas telas nativas. Estado `focoV4` validado no backup existente; sem troca da chave principal, sem dados fictícios no runtime. Nuvem mantém o contrato de snapshots e os limites descritos em docs/cloud-integration.md (não há exclusividade global offline). Atlas REV07 preservado. Cache 4.0-integrado-rc1. Testes adicionais: `python tests/v4_preparation.py`. A branch de revisão não publica; a branch main exige os oito grupos de testes e verificação HTTPS.

@@ -98,8 +98,9 @@ try:
               check(f'J13 {kind} {w} showcase',pg.locator('#atlasPanel').get_by_text('Vitrine pessoal',exact=True).is_visible())
               check(f'J14 {kind} {w} next specialization',pg.locator('[data-atlas=open-specs]').is_visible())
               check(f'J16 {kind} {w} unified navigation',pg.locator('#atlasGlobalNav').count()==1 and pg.locator('#focoAtlas .atlas-tabs').count()==0)
+              check(f'J03 {kind} {w} art and caption contained without overlap',pg.locator('.atlas-hero-art').evaluate("""e=>{const b=e.querySelector('.atlas-art-button'),a=b.querySelector('.atlas-art'),c=e.querySelector('.atlas-caption'),r=e.closest('.atlas-map-hero').getBoundingClientRect(),q=b.getBoundingClientRect(),i=a.getBoundingClientRect(),t=c.getBoundingClientRect();return i.width>0&&i.height>0&&i.top>=q.top-1&&i.bottom<=q.bottom+1&&i.left>=q.left-1&&i.right<=q.right+1&&t.top>=q.bottom+8&&t.bottom<=r.bottom+1&&q.top>=r.top-1&&q.right<=r.right+1&&q.left>=r.left-1}"""))
               if w>=1440:
-                check(f'J03 {kind} {w} hero dimensions',abs(data['geometry']['.atlas-hero-art .atlas-art-button']['w']-185)<1 and abs(data['geometry']['.atlas-hero-art .atlas-art-button']['h']-210)<1)
+                check(f'J03 {kind} {w} hero dimensions',abs(data['geometry']['.atlas-hero-art .atlas-art-button']['w']-176)<1 and abs(data['geometry']['.atlas-hero-art .atlas-art-button']['h']-208)<1)
                 check(f'J05 {kind} {w} six columns',len(data['geometry']['.atlas-route']['cols'].split())==6)
             if stage=='after' and tab=='gallery' and w>=1440:
               check(f'AV collection {kind} {w} four columns',len(data['geometry']['.atlas-collection-grid']['cols'].split())==4)

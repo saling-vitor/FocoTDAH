@@ -1,3 +1,10 @@
+# V4.0 RC1 — candidata integrada
+
+- Preparação, planejamento, aprendizagem e continuidade nas telas originais.
+- Refinamento de botões, painéis e identidade Atlas REV07; sem alteração das artes.
+- Estado opcional validado no backup nativo; armazenamento, cronômetro e nuvem originais preservados.
+- Revisão isolada, cinco novos recursos offline, testes nativos adicionais e manifesto atualizado.
+
 # V2.7.3-r4 — fidelidade ao modelo Hoje REV01
 
 - Colunas integrais de cabeçalho e tempo, ação em linha inferior, atalhos nativos, fila vazia editorial, energia em três cartões, sugestão integrada e ferramentas recolhidas.
