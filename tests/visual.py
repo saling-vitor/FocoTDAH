@@ -32,6 +32,41 @@ try:
     page.evaluate("go('calendar')")
     check('selected agenda pigment',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=calendar]')).color==='rgb(143, 161, 179)'"))
     check('inactive navigation neutral',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=home]')).color==='rgb(185, 178, 165)'"))
+    # Verify all twelve approved pigments in the actual navigation CSS, with and without quiet mode.
+    check('12 unique module pigments in desktop, mobile and tools, including quiet mode',page.evaluate("""expected=>{
+        const hadQuiet=document.body.classList.contains('ui-quiet');
+        const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none';document.body.append(host);
+        try{
+            for(const quiet of [false,true]){
+                document.body.classList.toggle('ui-quiet',quiet);
+                for(const scope of ['nav','mobile-nav','ui-tools','final-tool-group']){
+                    const nav=document.createElement('nav');nav.className=scope;host.append(nav);
+                    const colors=[];
+                    for(const [key,want] of Object.entries(expected)){
+                        const b=document.createElement('button');b.dataset.nav=key;b.textContent=key;b.className='active';nav.append(b);
+                        const c=getComputedStyle(b);
+                        if(scope==='final-tool-group'){
+                            const swatch=document.createElement('span');swatch.style.color='var(--nav-pigment)';b.append(swatch);colors.push(getComputedStyle(swatch).color);
+                        }else{
+                            colors.push(c.color);
+                            if(c.color!==want||c.borderTopColor==='rgba(0, 0, 0, 0)'||c.backgroundColor==='rgba(0, 0, 0, 0)')return false;
+                            b.classList.remove('active');if(getComputedStyle(b).color!=='rgb(185, 178, 165)')return false;
+                        }
+                        if(colors[colors.length-1]!==want)return false;
+                    }
+                    if(new Set(colors).size!==12)return false;
+                    nav.remove();
+                }
+            }
+            return true;
+        }finally{host.remove();document.body.classList.toggle('ui-quiet',hadQuiet)}
+    }""",{"home":"rgb(195, 170, 132)","focus":"rgb(120, 183, 178)","stats":"rgb(162, 148, 180)","calendar":"rgb(143, 161, 179)","reviews":"rgb(163, 173, 138)","routine":"rgb(192, 138, 110)","more":"rgb(168, 162, 154)","week":"rgb(129, 150, 207)","courses":"rgb(200, 182, 108)","cycle":"rgb(130, 157, 118)","errors":"rgb(201, 137, 154)","settings":"rgb(181, 190, 194)"}))
+    for quiet in (False,True):
+        page.evaluate("(quiet)=>{db.ui={...db.ui,quiet};go('home')}",quiet)
+        for name,color in [('home','rgb(195, 170, 132)'),('focus','rgb(120, 183, 178)')]:
+            page.evaluate('(name)=>go(name)',name)
+            check(f'actual {name} pigment quiet={quiet}',page.evaluate("([name,color])=>{const b=document.querySelector('#nav [data-nav='+name+']');return b&&b.classList.contains('active')&&b.getAttribute('aria-current')==='page'&&getComputedStyle(b).color===color}",[name,color]))
+    page.evaluate("db.ui={...db.ui,quiet:false};go('calendar')")
     page.locator('[data-act=newTask]').first.click()
     check('dialog optical panel',page.evaluate("getComputedStyle(document.querySelector('dialog')).backdropFilter.includes('blur(28px)')"))
     page.evaluate("document.querySelector('dialog').close();go('home')")

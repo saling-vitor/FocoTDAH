@@ -63,15 +63,22 @@ summary{min-height:44px;padding:10px 0}
 .app-update-text strong{font-size:var(--fs-label)}
 .app-update-icon svg{width:20px;height:20px}
 .app-update-mobile{display:none}
-/* Original section pigments, only the selected destination. No extra badges. */
-:is(.nav,.mobile-nav,.ui-tools) [data-nav]{--nav-pigment:var(--nq-latao)}
-:is(.nav,.mobile-nav,.ui-tools) [data-nav=calendar],:is(.nav,.mobile-nav,.ui-tools) [data-nav=week]{--nav-pigment:var(--nq-ardosia)}
-:is(.nav,.mobile-nav,.ui-tools) [data-nav=courses]{--nav-pigment:var(--nq-terracota)}
-:is(.nav,.mobile-nav,.ui-tools) [data-nav=routine],:is(.nav,.mobile-nav,.ui-tools) [data-nav=cycle],:is(.nav,.mobile-nav,.ui-tools) [data-nav=reviews]{--nav-pigment:var(--nq-salvia)}
-:is(.nav,.mobile-nav,.ui-tools) [data-nav=stats]{--nav-pigment:var(--nq-ametista)}
-:is(.nav,.mobile-nav,.ui-tools) [data-nav=errors]{--nav-pigment:var(--nq-argila)}
-:is(.nav,.mobile-nav,.ui-tools) [data-nav=settings],:is(.nav,.mobile-nav,.ui-tools) [data-nav=more]{--nav-pigment:var(--nq-pedra)}
+/* Individual module pigments. Only selected destinations receive the full highlight. */
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav]{--nav-pigment:var(--nq-latao)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=home]{--nav-pigment:var(--nq-latao)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=focus]{--nav-pigment:#78B7B2}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=stats]{--nav-pigment:var(--nq-ametista)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=calendar]{--nav-pigment:var(--nq-ardosia)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=reviews]{--nav-pigment:var(--nq-salvia)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=routine]{--nav-pigment:var(--nq-terracota)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=more]{--nav-pigment:var(--nq-pedra)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=week]{--nav-pigment:#8196CF}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=courses]{--nav-pigment:#C8B66C}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=cycle]{--nav-pigment:#829D76}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=errors]{--nav-pigment:#C9899A}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=settings]{--nav-pigment:#B5BEC2}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav]{position:relative;border:1px solid transparent;color:var(--sub)}
+:is(.nav,.mobile-nav,.ui-tools) button[data-nav]:hover:not(:disabled):not(.active){background:var(--control);border-color:var(--line)}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav].active{color:var(--nav-pigment);background:color-mix(in srgb,var(--nav-pigment) 15%,var(--inset));border-color:color-mix(in srgb,var(--nav-pigment) 50%,transparent);box-shadow:inset 0 1px 0 var(--nq-linha-suave)}
 .nav button.active::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--nav-pigment)}
 .nav button span,.mobile-nav button span{min-width:0;overflow-wrap:anywhere}
@@ -119,7 +126,7 @@ body:is(.calm,.ui-quiet,.ui-contrast,.daily-soft,.env-calm) :is(.glass,.sidebar.
 }
 body:is(.calm,.ui-quiet,.daily-soft,.env-calm,.minimal) .hero::after{display:none!important}
 body:is(.ui-quiet,.daily-soft,.env-calm) *,body:is(.ui-quiet,.daily-soft,.env-calm) *::before,body:is(.ui-quiet,.daily-soft,.env-calm) *::after{animation:none!important;transition:none!important}
-body.ui-quiet :is(.nav,.mobile-nav,.ui-tools) [data-nav]{--nav-pigment:var(--brass)}
+/* Quiet mode preserves each module pigment; motion and glass remain disabled. */
 .minimal .app-update-mobile{display:none}
 body:is(.env-bar,.env-ring,.env-none) .ring::before{display:none}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){

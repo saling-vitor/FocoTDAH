@@ -18,7 +18,7 @@
     "assets/css/design-system/nanquim-tokens.css": "44c31148a28bc1efaec973d133f29039f49855fc2eb0d90180e4d517843656ae",
     "assets/css/design-system/nanquim-typography.css": "80606a32f468ce3080f0dd492c7ace2f47bfb0e1926c639ce21f5a3fe0087826",
     "assets/css/design-system/nanquim-materials.css": "dee3d95dd8642498680130f25f3d0a4b199cc99c1d04f4368993076a92cc190c",
-    "assets/css/visual.css": "a08e75ee4b351db4936e5ae00bd8ecd74d262afad894b5ad2708451708463852",
+    "assets/css/visual.css": "37f43847257c55c8ae6b62e388c59e31e2e38e27a98817b3d29b86a9eab8a6b4",
     "assets/js/spotify.js": "c07ad51bb95554256054ec81d4b3ad3334a9af77a86d3fffcdaaca392b333c18",
     "assets/css/spotify.css": "0461fe284bf78a6e56a9b5d70aa903c69776bdd42efa70db9b751278b73685f5",
     "assets/js/journey.js": "7e7754d1d70ff5da27673f88f767f40dbe2feed2f1616f51915dd78b3b74303a",
@@ -209,7 +209,7 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "ff5aeae79d0f3ff601331a5345129ff7ca052471259e8f0808323858d0f53cf7"
+    "sw.js": "1a3b64bb7e9600c1cef051210ac034e495012afdf210540b1cd7b1ac608057f0"
   },
   "preserved_files": {
     "CHANGELOG.md": "7ee2475fdaff21e0e541b6cbb65c9bb7dd23a72c3673457907565137eb466ead",
@@ -252,7 +252,6 @@
     "tests/rewards.py": "7767ebfbd3973c5819e63a417b3def78b868fb8837f1adfc97d4ecef42609003",
     "tests/cloud_live_readonly.py": "ac84fe33ad21fb4c68ee99e80264d2d5156c645ba8bd2c9978ce4acfb6e6527b",
     "tests/ux.py": "11b86f204381fa991ded7696af10b5f5c2b4e16a081965efe76043afbb6ed128",
-    "tests/visual.py": "b13614d7cf88ae0ef8276b5587024181c9d5ec5a050286c3c2e1f13630728373",
     "tests/usability.py": "adb7d2f0ac61a802ea80b2e3c553e0b97f81c29cab9af9964e9c13779c627603",
     "tests/spotify.py": "565e9f775e87a1f62a91de1e9d91af031d019b9afdfe6aef3a3b98fee6b02629",
     "tests/focus_priority.py": "5424c9e71b287b34b351c400263b306bbe812ae903ddd230c1308a8e61653497",
@@ -265,7 +264,6 @@
     "assets/css/journey.css": "192e393ea4f66436c026a0b2a185adc4d5a1714e83248e805913061936c840ec",
     "assets/css/environment.css": "59c9b310dc5377440e4b4e61a34a0db7b9023f7ac2b917994d2f1ddaa04f58c4",
     "assets/css/rewards.css": "1fa213ab6d8cba0962b0e571f00b31519a6240d242f648e6b0ca4fd01f5471ae",
-    "assets/css/visual.css": "a08e75ee4b351db4936e5ae00bd8ecd74d262afad894b5ad2708451708463852",
     "assets/css/spotify.css": "0461fe284bf78a6e56a9b5d70aa903c69776bdd42efa70db9b751278b73685f5",
     "assets/css/update.css": "c07873be966118db1636222a308da8bab05ff53f107516887e67a4a74a467bdc",
     "assets/css/rfc.css": "0e0f1313d16e92a6bc35e3a1a85695aa4da8395b6029ec776f47d0eba47575ab",
@@ -2076,6 +2074,9 @@
     }
   },
   "release_controls": {
-    ".github/workflows/pages.yml": "e2dae16a5f788a4043d312f86bc18b45e3e3bdfa0427cc4b3d1abd60624e0fda"
+    ".github/workflows/pages.yml": "e2dae16a5f788a4043d312f86bc18b45e3e3bdfa0427cc4b3d1abd60624e0fda",
+    "tests/visual.py": "2fcb94fdf385f4c1ae505fcd9df38916aae9c0ebf5646184db34854f095ce0ad",
+    "tests/pwa.py": "66dd219bf5acddaaf9457a3608bb67fd213e1ce62467b56f47e84f4269a2d233",
+    "tests/update.py": "7a4ff6fc31ca6249fb2298373bfb5b2aa8df2f6d81a9da24a8fc38b866b7b18f"
   }
 }
