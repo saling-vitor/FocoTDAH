@@ -4,7 +4,7 @@ body .env-track,body .env-track i{border-radius:4px!important}
 /* Progresso: somente as opções da categoria atual. Não modifica Hoje. */
 #content[data-final-page=stats] .final-stat-tabs.progress-organized{padding:12px;display:grid;gap:12px;border:1px solid var(--line);border-radius:14px;background:var(--nq-surface-card);margin:0 0 16px}
 #content[data-final-page=stats] .progress-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px;border-radius:10px;background:var(--nq-surface-inset);border:1px solid var(--line)}
-#content[data-final-page=stats] .progress-categories button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;background:transparent;border:1px solid transparent;border-radius:8px;white-space:normal;line-height:1.3;padding:8px}
+#content[data-final-page=stats] .progress-categories button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;background:transparent;border:1px solid transparent;border-radius:8px;white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.3;padding:8px}
 #content[data-final-page=stats] .progress-categories button[aria-pressed=true]{color:var(--paper);background:rgba(162,148,180,.13);border-color:#756985}
 #content[data-final-page=stats] .progress-categories button .icon{flex-shrink:0}
 #content[data-final-page=stats] .progress-organized .final-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:stretch}
