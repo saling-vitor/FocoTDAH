@@ -29,6 +29,24 @@ try:
     check('no nested blur',page.evaluate("[...document.querySelectorAll('.glass button')].every(e=>getComputedStyle(e).backdropFilter==='none')"))
     check('primary solid brass',page.evaluate("let s=getComputedStyle(document.querySelector('.daily-action .primary'));s.backgroundColor==='rgb(195, 170, 132)' && s.backgroundImage==='none' && s.color==='rgb(0, 0, 0)'"))
     check('Lucide geometry',page.evaluate("let s=getComputedStyle(document.querySelector('#nav .icon'));s.width==='20px' && s.height==='20px' && s.strokeWidth==='2px'"))
+    check('sidebar subtitle removed',page.locator('#sidebar .brand-sub').count()==0)
+    for width in (1440,1024,820,390,320):
+        page.set_viewport_size({'width':width,'height':900})
+        page.evaluate("go('stats')")
+        check(f'{width} progress navigation spacing and word-safe tabs',page.evaluate("""()=>{
+            const n=document.querySelector('#content .atlas-unified-nav');
+            if(!n)return false;
+            const r=n.getBoundingClientRect(),s=getComputedStyle(n);
+            const tabs=[...n.querySelectorAll('button')].filter(b=>!b.hidden&&b.getClientRects().length);
+            const group=n.querySelector('.final-tabs'),cols=getComputedStyle(group).gridTemplateColumns.split(' ').length;
+            const expected=innerWidth>1199?6:innerWidth>700?4:innerWidth>520?3:2;
+            return tabs.length===12&&cols===expected&&parseFloat(s.marginBottom)>=14&&tabs.every(b=>{
+                const c=getComputedStyle(b),q=b.getBoundingClientRect();
+                return q.left>=r.left-1&&q.right<=r.right+1&&q.height>=44&&c.overflowWrap==='normal'&&c.wordBreak==='normal';
+            })&&document.documentElement.scrollWidth<=innerWidth;
+        }"""))
+    page.set_viewport_size({'width':1440,'height':900})
+    page.evaluate("go('home')")
     page.evaluate("go('calendar')")
     check('selected agenda pigment',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=calendar]')).color==='rgb(143, 161, 179)'"))
     check('inactive navigation neutral',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=home]')).color==='rgb(185, 178, 165)'"))

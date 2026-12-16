@@ -1,7 +1,7 @@
 {
   "base_commit": "cd1f217b3eeeab7af0bc6df047c9705112222e20",
   "distribution_sha256": {
-    "index.html": "a9ac2f749f254df3df6d70b411c2b227b3108f318025369957e2fa8547be8293",
+    "index.html": "1498d4992b72097636fdc5a95e595d6bf516fc066940b773f39bcbde3f6f251f",
     "manifest.webmanifest": "6cc2b195a313366f9520b6147511bb212bac7ae68b9c7b025828a1c2768796e0",
     "assets/css/app.css": "4eb41dd01ee732ad2c95e2dfe4f0d9eb7c9b7882429b818850fc7f71b09a67a3",
     "assets/css/interface.css": "ce92c4c7231e8ba667ca39089acd5470385449f3f610af25ed1b9f527f994629",
@@ -70,7 +70,7 @@
     "assets/js/atlas-catalog.js": "76abebe6a150dd84734a9bdded34c3112e4f8fbe40cf1b1d9577aa23d73d582f",
     "assets/js/atlas-engine.js": "215c925985a6af9d30efb46579659355052735fddb47ad2153c30b1673d3f735",
     "assets/js/atlas-ui.js": "52b894ba646748266af6f6c258b70c0f870749fe794cce347daf1e17a9d23bed",
-    "assets/css/atlas.css": "899527e3afbddb006325b70de2418c19f9536312db8ecca8c8d9bc4c48764102",
+    "assets/css/atlas.css": "ac853a6229c5d0569e6487bf5e7ffbfbf0428d0ad81f238b48a5a38f8fa0efab",
     "assets/atlas-medals/01.svg": "8148526bb28d7e4b422c0fdcefe4e8b6c67558036125cd46e5e17c46cd406907",
     "assets/atlas-medals/02.svg": "2be368564d9e3f219e4f4c11cbc1e522b7cefb51e2c8b3d908e0433bc5580414",
     "assets/atlas-medals/03.svg": "ed9fae2f575e98ef5aed3d31082062f338c9895d239ae491f4e5e7b06670ab71",
@@ -209,13 +209,12 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "1a3b64bb7e9600c1cef051210ac034e495012afdf210540b1cd7b1ac608057f0"
+    "sw.js": "5d2c829bc2a99c2b069f532a0baec46184ef3709c86a07c20a03b7c11b23fb4c"
   },
   "preserved_files": {
     "CHANGELOG.md": "7ee2475fdaff21e0e541b6cbb65c9bb7dd23a72c3673457907565137eb466ead",
     "README.md": "68b95fddec1e5fe1a88732103e9baddf4f0f08a4d885290c5148e5f30dd070b9",
     "manifest.webmanifest": "6cc2b195a313366f9520b6147511bb212bac7ae68b9c7b025828a1c2768796e0",
-    "index.html": "a9ac2f749f254df3df6d70b411c2b227b3108f318025369957e2fa8547be8293",
     "docs/ATLAS_VISUAL_REVIEW.md": "7792f71f15720d21ed60fcf72818392012d4514fd7014d1bd6b238e2f8a2c6e7",
     "docs/AUDITORIA_PROFUNDA_V2_6_1.md": "d4ec16dcf96439f79ce4e0d7bd3e6a4e9e921e26f9bd5c1edf5c2861dca14f2b",
     "docs/af-audit.md": "e623953c3af3c2369a31932cc80acacf708db0c2cb686c86a661ba448d075ab5",
@@ -267,7 +266,6 @@
     "assets/css/spotify.css": "0461fe284bf78a6e56a9b5d70aa903c69776bdd42efa70db9b751278b73685f5",
     "assets/css/update.css": "c07873be966118db1636222a308da8bab05ff53f107516887e67a4a74a467bdc",
     "assets/css/rfc.css": "0e0f1313d16e92a6bc35e3a1a85695aa4da8395b6029ec776f47d0eba47575ab",
-    "assets/css/atlas.css": "899527e3afbddb006325b70de2418c19f9536312db8ecca8c8d9bc4c48764102",
     "assets/css/consolidation.css": "18a8c271c15eb848dc2653fa81c19f8bc92455d569b69f4e9d66fb89eeb66b02",
     "assets/css/interface.css": "ce92c4c7231e8ba667ca39089acd5470385449f3f610af25ed1b9f527f994629",
     "assets/css/final-editorial.css": "f59ffc7e476a274e84e0cf225576a49fe0e2344ac18dd670e9ed8ffa1076a9c8",
@@ -2074,9 +2072,9 @@
     }
   },
   "release_controls": {
-    ".github/workflows/pages.yml": "e2dae16a5f788a4043d312f86bc18b45e3e3bdfa0427cc4b3d1abd60624e0fda",
-    "tests/visual.py": "2fcb94fdf385f4c1ae505fcd9df38916aae9c0ebf5646184db34854f095ce0ad",
-    "tests/pwa.py": "66dd219bf5acddaaf9457a3608bb67fd213e1ce62467b56f47e84f4269a2d233",
-    "tests/update.py": "7a4ff6fc31ca6249fb2298373bfb5b2aa8df2f6d81a9da24a8fc38b866b7b18f"
+    ".github/workflows/pages.yml": "d9b0cfee41347c0bd412aef7ad08673c0512ff5e628c9b76007bbc5e6dc64084",
+    "tests/visual.py": "f3aebad78fbfc2841f776e4b95acef93bf2abfa7cc9003662a6cf6033ad9bb1f",
+    "tests/pwa.py": "1074a29ba770de633997e36dc3f30f4bf322c399cf76d852b11a209cf6209ae2",
+    "tests/update.py": "9c557307f86cea8b0842e9fbc76276f9a05f494efea0714a8045597b94868572"
   }
 }

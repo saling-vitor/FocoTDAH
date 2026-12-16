@@ -175,3 +175,14 @@
 
 /* H11: existing native routineNext form remains available even with an empty queue. */
 #content .atlas-today-resume form{min-width:0;gap:8px}#content .atlas-today-resume input{width:100%;min-width:0;max-width:100%}#content .atlas-today-resume p{overflow-wrap:anywhere}#content .atlas-today-resume button{min-height:44px}
+
+/* Progress: stable spacing and balanced, word-safe responsive navigation. */
+#content .final-stat-tabs.atlas-unified-nav{padding:12px;margin-bottom:14px}
+#content .atlas-unified-nav .final-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
+#content .atlas-unified-nav .final-tabs>button:not([hidden]),#content .atlas-unified-nav #atlasGlobalNav button{min-width:0;min-height:52px;padding:8px 6px;gap:6px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.25;text-align:center}
+#content .atlas-unified-nav button span{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+#content .atlas-unified-nav button .icon{width:18px;height:18px;flex-shrink:0}
+@media(max-width:1199px){#content .atlas-unified-nav .final-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){#content .atlas-unified-nav .final-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){#content .atlas-unified-nav .final-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:951px){#sidebar .brand{margin:4px 0 12px}#sidebar .navlabel:first-child{margin-top:8px}}

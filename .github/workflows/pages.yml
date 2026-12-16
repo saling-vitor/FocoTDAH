@@ -320,6 +320,7 @@ jobs:
     timeout-minutes: 12
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -338,6 +339,21 @@ jobs:
         with:
           path: _site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for Pages artifact metadata to become visible
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 24); do
+            if gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fx "$ARTIFACT_NAME"; then
+              echo "Pages artifact is visible; proceeding with deploy."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact metadata not visible after bounded retries"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
         timeout-minutes: 8
