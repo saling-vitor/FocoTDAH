@@ -36,6 +36,8 @@ assert len(paths)==687 and len(set(paths))==687
 v5=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['v5_art']
 paths.extend(['assets/css/foco-v5.css','assets/js/foco-v5.js',*(p for x in v5.values() for p in (x['path'],x['mini']))])
 assert len(v5)==202 and len(paths)==1093 and len(set(paths))==1093
+paths.extend(['assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/animum-ponte.js','assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum').glob('*.webp'))])
+assert len(paths)==1139 and len(set(paths))==1139
 # Independently enumerated paths must exactly match the sealed release manifest.
 sealed=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['distribution_sha256']
 assert set(paths)==set(sealed), ('Missing',sorted(set(sealed)-set(paths)),'Unexpected',sorted(set(paths)-set(sealed)))
@@ -79,7 +81,12 @@ with sync_playwright() as p:
     fresh=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
     if LOCAL_REHEARSAL: fresh.route('https://**/*',lambda route:route.abort())
     v5page=fresh.new_page();v5page.on('pageerror',lambda e:errors.append(str(e)));v5page.goto(URL,wait_until='domcontentloaded')
-    v5page.evaluate("localStorage.setItem('foco.interface','atual')");v5page.reload(wait_until='domcontentloaded')
+    v5page.evaluate("localStorage.removeItem('foco.interface')");v5page.reload(wait_until='domcontentloaded');v5page.wait_for_function("window.Animum")
+    assert v5page.title()=='Animum intendere' and v5page.locator('#bot button:visible').count()==5
+    for tela in ['hoje','foco','agenda','semana','ciclo','revisoes','rotina','concursos','erros','medalhas','missoes','mapa','numeros','perfil','ajustes']:
+        v5page.evaluate('n=>Animum.ir(n)',tela)
+        assert v5page.evaluate('document.documentElement.scrollWidth<=innerWidth') and len(v5page.locator('#view').inner_text())>20,('animum',tela)
+    v5page.evaluate("localStorage.setItem('foco.interface','v5')");v5page.reload(wait_until='domcontentloaded')
     v5page.wait_for_function("window.FocoV5?.on&&document.body.classList.contains('v5')")
     assert v5page.locator('#mobileNav button:visible').count()==4
     for route_name in ['home','focus','week','courses','stats','settings']:
