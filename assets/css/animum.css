@@ -143,36 +143,41 @@ dialog#dlg,dialog#dlg::backdrop{transition:opacity .3s var(--veu),translate var(
 ::view-transition{pointer-events:none}
 ::view-transition-group(*){animation-duration:var(--t2);animation-timing-function:var(--onda)}
 ::view-transition-old(*),::view-transition-new(*){animation-duration:var(--t1);animation-timing-function:var(--veu)}
-@keyframes some{to{opacity:0}}@keyframes surge{from{opacity:0}}
+/* o que some chega a zero antes e fica em zero até a cena toda terminar: assim nada volta a piscar no fim */
+@keyframes some{72%,to{opacity:0}}@keyframes logo{46%,to{opacity:0}}@keyframes cedo{31%,to{opacity:0}}@keyframes surge{from{opacity:0}}@keyframes firma{from{opacity:0}72%,to{opacity:1}}@keyframes ja{from{opacity:0}31%,to{opacity:1}}
+::view-transition-old(root){animation:some var(--t2) var(--veu) both;mix-blend-mode:plus-lighter}::view-transition-new(root){animation:firma var(--t2) var(--veu) both;mix-blend-mode:plus-lighter}
+[data-vt=comecar]::view-transition-old(root),[data-vt=capa]::view-transition-old(root){animation:cedo 1.6s var(--veu) both}[data-vt=comecar]::view-transition-new(root),[data-vt=capa]::view-transition-new(root){animation:ja 1.6s var(--veu) both}
+[data-vt=medalha]::view-transition-old(root),[data-vt=medalha]::view-transition-new(root){animation-duration:.66s}
 /* o que está por cima continua por cima: barra de baixo, sessão aberta, avisos e janela */
 [data-vt] #mini{view-transition-name:mini}[data-vt] #av{view-transition-name:avisos}[data-vt] #dlg{view-transition-name:janela;transition:none}[data-vt] #dlg::backdrop{transition:none}
 ::view-transition-group(mini){z-index:20}::view-transition-group(janela){z-index:40}::view-transition-group(arte){z-index:50}::view-transition-group(avisos){z-index:60}
-::view-transition-old(janela):only-child{animation:some .26s var(--veu) both,j-sai .5s var(--onda) both}::view-transition-new(janela):only-child{animation:surge .3s var(--veu) both,j-vem var(--t2) var(--onda) both}
+::view-transition-old(janela):only-child{animation:logo var(--t2) var(--veu) both,j-sai var(--t2) var(--onda) both}::view-transition-new(janela):only-child{animation:surge .3s var(--veu) both,j-vem var(--t2) var(--onda) both}
 @keyframes j-vem{from{transform:translateY(var(--sobe,16px))}}@keyframes j-sai{to{transform:translateY(var(--sobe,12px))}}
 /* uma janela dá lugar a outra: o quadro muda de tamanho e o conteúdo se dissolve */
 ::view-transition-image-pair(janela){overflow:clip;border-radius:16px}[data-vt=dentro]::view-transition-old(janela),[data-vt=dentro]::view-transition-new(janela){height:100%;width:100%;object-fit:cover;object-position:50% 0}
 /* marcação de selecionado: desliza onde houve escolha; nos outros momentos fica na própria cena */
 [data-vt=pagina] #view .mk,[data-vt=opcao] :is(#side,#bot,#tabs) .mk,[data-vt]:not([data-vt=pagina],[data-vt=opcao],[data-vt=comecar],[data-vt=mes]) .mk,[data-vt] #dlg .mk{view-transition-name:none!important}
 ::view-transition-group(.marca){z-index:12}::view-transition-old(.marca),::view-transition-new(.marca){height:100%;width:100%}
-/* trocar de tela e de aba: as duas se cruzam enquanto deslizam juntas, a mesma distância */
+/* trocar de tela e de aba: uma se dissolve na outra sem escurecer, e as duas se cruzam enquanto deslizam juntas, a mesma distância */
 [data-vt=pagina] #view,[data-vt=comecar] #view{view-transition-name:tela}
 [data-vt=pagina] #bot,[data-vt=comecar] #bot{view-transition-name:base}::view-transition-group(base){z-index:10}
 [data-vt=pagina]::view-transition-group(tela),[data-vt=comecar]::view-transition-group(tela){animation:none}
-[data-vt=pagina]::view-transition-old(tela){animation:some .24s var(--veu) both,t-vai var(--t2) var(--onda) both}[data-vt=pagina]::view-transition-new(tela){animation:surge .36s .08s var(--veu) both,t-vem var(--t2) var(--onda) both}
+[data-vt=pagina]::view-transition-old(tela),[data-vt=pagina]::view-transition-new(tela),[data-vt=opcao]::view-transition-old(placa),[data-vt=opcao]::view-transition-new(placa),[data-vt=mes]::view-transition-old(grade),[data-vt=mes]::view-transition-new(grade){mix-blend-mode:plus-lighter}
+[data-vt=pagina]::view-transition-old(tela){animation:some var(--t2) var(--veu) both,t-vai var(--t2) var(--onda) both}[data-vt=pagina]::view-transition-new(tela){animation:firma var(--t2) var(--veu) both,t-vem var(--t2) var(--onda) both}
 @keyframes t-vai{from{transform:translateY(var(--oy,0px))}to{transform:translate(calc(var(--vx,0)*-16px),calc(var(--oy,0px) + var(--vy,0)*-16px))}}@keyframes t-vem{from{transform:translate(calc(var(--vx,0)*16px),calc(var(--vy,0)*16px))}}
 /* escolher opção: a gravura cede o lugar e a outra entra no mesmo gesto */
 [data-vt=opcao] .plq{view-transition-name:placa}
-[data-vt=opcao]::view-transition-old(placa){animation:some .3s var(--veu) both,p-vai var(--t2) var(--onda) both}[data-vt=opcao]::view-transition-new(placa){animation:surge .4s .06s var(--veu) both,p-vem var(--t2) var(--onda) both}
+[data-vt=opcao]::view-transition-old(placa){animation:some var(--t2) var(--veu) both,p-vai var(--t2) var(--onda) both}[data-vt=opcao]::view-transition-new(placa){animation:firma var(--t2) var(--veu) both,p-vem var(--t2) var(--onda) both}
 @keyframes p-vai{to{transform:translateX(calc(var(--vx,1)*-34px)) scale(.965)}}@keyframes p-vem{from{transform:translateX(calc(var(--vx,1)*34px)) scale(.965)}}
 /* calendário: o mês desliza para o lado em que se anda */
 [data-vt=mes] .cal{view-transition-name:grade}[data-vt=mes]::view-transition-image-pair(grade){overflow:clip}
-[data-vt=mes]::view-transition-old(grade){animation:some .3s var(--veu) both,m-vai var(--t2) var(--onda) both}[data-vt=mes]::view-transition-new(grade){animation:surge .38s .06s var(--veu) both,m-vem var(--t2) var(--onda) both}
+[data-vt=mes]::view-transition-old(grade){animation:some var(--t2) var(--veu) both,m-vai var(--t2) var(--onda) both}[data-vt=mes]::view-transition-new(grade){animation:firma var(--t2) var(--veu) both,m-vem var(--t2) var(--onda) both}
 @keyframes m-vai{to{transform:translateX(calc(var(--vx,1)*-9%))}}@keyframes m-vem{from{transform:translateX(calc(var(--vx,1)*9%))}}
 /* começar o foco: as luzes baixam e a chama acende de baixo para cima, com a borda da luz esfumada */
 [data-vt=comecar] .plq{view-transition-name:placa}
-[data-vt=comecar]::view-transition-old(tela){animation:c-apaga .5s var(--veu) both}[data-vt=comecar]::view-transition-new(tela){animation:surge .8s .62s var(--veu) both}
-[data-vt=comecar]::view-transition-old(placa){animation:some .5s var(--veu) both}[data-vt=comecar]::view-transition-new(placa){animation:acende 1.35s .24s var(--veu) both}
-@keyframes c-apaga{from{transform:translateY(var(--oy,0px))}to{opacity:0;transform:translateY(var(--oy,0px))}}
+[data-vt=comecar]::view-transition-old(tela){animation:c-apaga 1.6s var(--veu) both}[data-vt=comecar]::view-transition-new(tela){animation:surge .8s .62s var(--veu) both}
+[data-vt=comecar]::view-transition-old(placa){animation:cedo 1.6s var(--veu) both}[data-vt=comecar]::view-transition-new(placa){animation:acende 1.35s .24s var(--veu) both}
+@keyframes c-apaga{from{transform:translateY(var(--oy,0px))}31%,to{opacity:0;transform:translateY(var(--oy,0px))}}
 .estreia .acende{mask-image:none!important;animation:estreia 3.2s var(--veu) both}@keyframes estreia{0%,52%{opacity:1}to{opacity:0}}
 /* luz que sobe: máscara com degradê, para não haver corte reto */
 @property --luz{syntax:"<percentage>";inherits:true;initial-value:120%}
@@ -183,10 +188,11 @@ dialog#dlg,dialog#dlg::backdrop{transition:opacity .3s var(--veu),translate var(
 ::view-transition-group(.linha){z-index:2}
 ::view-transition-image-pair(.cartao){overflow:clip;border-radius:var(--r)}::view-transition-old(.cartao),::view-transition-new(.cartao){height:100%;width:100%;object-fit:cover;object-position:0 0}
 /* o cartão novo se forma por cima do antigo, sem escurecer no meio do caminho */
-::view-transition-old(.cartao){animation:none}::view-transition-new(.cartao){animation:surge .42s var(--veu) both}::view-transition-old(.cartao):only-child{animation:some .32s var(--veu) both}
-::view-transition-old(.linha):only-child{animation:some .32s var(--veu) both,l-vai var(--t2) var(--onda) both}::view-transition-new(.linha):only-child{animation:surge .4s .16s var(--veu) both}
+::view-transition-old(.cartao){animation:none}::view-transition-new(.cartao){animation:surge .42s var(--veu) both}::view-transition-old(.cartao):only-child{animation:logo var(--t2) var(--veu) both}
+::view-transition-old(.linha):only-child{animation:logo var(--t2) var(--veu) both,l-vai var(--t2) var(--onda) both}::view-transition-new(.linha):only-child{animation:surge .4s .16s var(--veu) both}
 @keyframes l-vai{to{transform:translateX(36px)}}
 .li.indo .ck i{animation:pulo .5s var(--onda)}@keyframes pulo{from{transform:rotate(45deg) scale(.7)}}.li.indo b{color:var(--mu)}
+[data-vt=medalha]::view-transition-old(janela):only-child{animation-duration:.66s}[data-vt=capa]::view-transition-old(janela):only-child{animation:cedo 1.4s var(--veu) both,j-sai .6s var(--onda) both}
 /* medalha: cresce do lugar até a janela e volta */
 ::view-transition-group(arte){animation-duration:.66s}
 /* e uma luz da cor dela se espalha por trás */
