@@ -129,7 +129,7 @@ try:
   progress_click(page,'[data-final=stats-tab][data-value=journey]');page.locator('[data-journey-tab=medals]').click()
   page.locator('#journeyFilter').select_option('all')
   page.evaluate("Promise.all([...document.querySelectorAll('.journey-art')].map(x=>x.decode()))")
-  check('FO25 art decoded',page.locator('.journey-art').evaluate_all("a=>a.length===24&&new Set(a.map(x=>x.getAttribute('src'))).size===5&&a.every(x=>x.complete&&x.naturalWidth===1254)"))
+  check('FO25 art decoded',page.locator('.journey-art').evaluate_all("a=>a.length===24&&new Set(a.map(x=>x.getAttribute('src'))).size===24&&a.every(x=>x.complete&&x.naturalWidth===256)"))
   page.screenshot(path=str(OUT/'medals_decoded.png'),full_page=True)
   page.evaluate("db=fresh();save();go('courses')")
   check('FO09 one course creation action',page.locator('[data-act=newCourse]:visible').count()==1 and page.locator('[data-rfc=new-course]:visible').count()==1)

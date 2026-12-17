@@ -3,7 +3,7 @@
 'use strict';
 const defaults=()=>({quick:5,immersive:true,autoPlan:false,finish:'stop',soft:false,reward:false,cycle:false,days:[]});
 const prefs=()=>db.daily21&&validDaily21(db.daily21)?db.daily21:defaults();
-const task=()=>pending().find(t=>t.date===today())||pending()[0]||null;
+const task=()=>window.FocoV5?.on&&window.FocoV5.next()||pending().find(t=>t.date===today())||pending()[0]||null;
 function block(){
  if(!prefs().cycle||!db.cycle.length)return null;
  return db.cycle.find(x=>cycleSeconds(x)<x.minutes*60)||db.cycle[0];

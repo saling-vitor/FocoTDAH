@@ -1,0 +1,4 @@
+*-captures/
+*-visual-audit/
+__pycache__/
+*.pyc

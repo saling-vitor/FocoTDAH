@@ -33,9 +33,12 @@ try:
    identity=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['identity_art']
    route=page.locator('.atlas-route-node img.atlas-art')
    assert route.count()==18
-   assert route.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))")==[identity[f'identity-{i}']['path'] for i in range(1,19)]
+   assert route.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))")==[f'assets/atlas-v5/mini/identity-{i}.webp' for i in range(1,19)]
    assert page.evaluate("""async paths=>{const loaded=await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}));return loaded.every(Boolean)}""",[x['path'] for x in identity.values()])
-   assert page.locator('.atlas-map-hero img.atlas-art').get_attribute('src')==identity['identity-1']['path']
+   assert page.locator('.atlas-map-hero img.atlas-art').get_attribute('src')=='assets/atlas-v5/mini/identity-1.webp'
+   v5=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['v5_art'];flat=[[x['path'],*x['size']] for x in v5.values()]+[[x['mini'],*x['mini_size']] for x in v5.values()]
+   for start in range(0,len(flat),24):assert page.evaluate("""async a=>(await Promise.all(a.map(async([p,w,h])=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===w&&i.naturalHeight===h}))).every(Boolean)""",flat[start:start+24])
+   checks.append(f'202/202 V5 artworks and thumbnails decoded {"offline" if offline else "online"}')
    checks.append(f'18/18 current identities decoded {"offline" if offline else "online"}')
    new_medals=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['medal_art']
    progress_click(page,'#atlasGlobalNav [data-value=gallery]')
@@ -48,14 +51,14 @@ try:
    assert cards.count()==24
    for i in range(1,25):
        card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
-       assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
+       assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==f'assets/atlas-v5/mini/medal-{i}.webp'
    page.locator('#atlasSeries').select_option('extra')
    while page.locator('.atlas-collection [data-atlas=more]').count(): page.locator('.atlas-collection [data-atlas=more]').click()
    cards=page.locator('.atlas-collection-grid .atlas-item')
    assert cards.count()==72
-   for i in range(25,45):
+   for i in range(25,97):
        card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
-       assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
+       assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==f'assets/atlas-v5/mini/medal-{i}.webp'
    assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}))).every(Boolean)""",[x['path'] for x in new_medals.values()])
    checks.append(f'44/44 current medals decoded {"offline" if offline else "online"}')
    progress_click(page,'#atlasGlobalNav [data-value=map]')
@@ -75,6 +78,11 @@ try:
     page.locator('#atlasStudioFamily').select_option(k)
     while page.locator('#atlasPanel [data-atlas=studio-more]').count():page.locator('#atlasPanel [data-atlas=studio-more]').click()
     assert page.locator('#atlasPanel .atlas-art-grid img').count()==count
+    assert page.locator('#atlasPanel .atlas-art-grid a[download]').count()==count
+   page.locator('#atlasStudioEdition').select_option('v5')
+   for k,count in [('identities',18),('medals',96),('specs',24),('specials',12)]:
+    page.locator('#atlasStudioFamily').select_option(k)
+    while page.locator('#atlasPanel [data-atlas=studio-more]').count():page.locator('#atlasPanel [data-atlas=studio-more]').click()
     assert page.locator('#atlasPanel .atlas-art-grid a[download]').count()==count
    page.locator('#atlasStudioEdition').select_option('rev07')
    # Exercise the new studio and both variants, including offline decoding.
@@ -96,7 +104,7 @@ try:
    while page.locator('#atlasPanel [data-atlas=mission-more]').count():page.locator('#atlasPanel [data-atlas=mission-more]').click()
    tiles=page.locator('#atlasPanel .atlas-mission-tile img.atlas-mission-art')
    mission_art=json.loads((ROOT/'docs/ATLAS_MISSIONS_DRIVE_MANIFEST.json').read_text(encoding='utf-8'))['missions']
-   expected={x['path'] for x in mission_art}
+   expected={'assets/atlas-v5/mini/mission-'+x['id']+'.webp' for x in mission_art}
    assert tiles.count()==52
    assert set(tiles.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))"))==expected
    for start in range(0,52,12):

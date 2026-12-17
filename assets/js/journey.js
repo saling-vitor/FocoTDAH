@@ -91,15 +91,15 @@ const tabs=[['map','Mapa'],['medals','Medalhas'],['emblems','Identidades'],['spe
 function seal(glyph,color,kind='medal',number=''){return '<span class="journey-seal '+kind+'" style="--pigment:'+color+'" aria-hidden="true">'+I(glyph)+(number!==''?'<span class="journey-seal-number">'+number+'</span>':'')+'</span>'}
 // Artes originais fornecidas pelo usuário; regras e XP permanecem intactos.
 function identitySeal(x,kind='emblem'){
- return '<span class="journey-seal '+kind+' identity-artwork" aria-hidden="true"><img class="journey-identity-art" alt="" src="assets/identidades/'+x[0]+'.webp" width="1254" height="1254" decoding="sync"></span>';
+ return '<span class="journey-seal '+kind+' identity-artwork" aria-hidden="true"><img class="journey-identity-art" alt="" src="assets/atlas-v5/mini/identity-'+(identities.findIndex(y=>y[0]===x[0])+1)+'.webp" width="256" height="423" decoding="sync"></span>';
 }
 // V2.7.3-r4: original artwork by family; thresholds, glyphs and labels unchanged.
 const medalArt={'Tempo':'tempo','Sessões':'sessoes','Dias distintos':'dias','Assuntos':'assuntos','Revisões':'revisoes'};
 function artSeal(x){
- return '<span class="journey-seal medal artwork" aria-hidden="true"><img class="journey-art" alt="" src="assets/medals/'+medalArt[x[2]]+'.png" width="1254" height="1254" decoding="sync">'+I(x[5])+'<span class="journey-seal-number">'+x[3]+'</span></span>';
+ return '<span class="journey-seal medal artwork" aria-hidden="true"><img class="journey-art" alt="" src="assets/atlas-v5/mini/medal-'+(medals.findIndex(y=>y[0]===x[0])+1)+'.webp" width="256" height="423" decoding="sync"></span>';
 }
 function specializationSeal(x){
- return '<span class="journey-seal specialization-artwork" aria-hidden="true"><img class="journey-specialization-art" src="assets/especializacoes/'+x[0]+'.webp" alt="" width="1254" height="1254" decoding="sync"></span>';
+ return '<span class="journey-seal specialization-artwork" aria-hidden="true"><img class="journey-specialization-art" src="assets/atlas-v5/mini/spec-'+(['constancia','memoria-ativa','multidisciplinar','recomeco','foco-profundo','equilibrio'].indexOf(x[0])+1)+'.webp" alt="" width="256" height="423" decoding="sync"></span>';
 }
 function specializationCard(x,sp,visual){
  const achieved=sp.earned.includes(x[0]),value=Math.min(x[3],sp.values[x[4]]),unit=x[4]==='foco'?'min':x[4]==='dias'||x[4]==='intervalo'?'dias':x[4]==='assuntos'?'assuntos':x[4]==='revisoes'?'revisões':'dia';

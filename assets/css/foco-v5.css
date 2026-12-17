@@ -1,0 +1,109 @@
+/* FOCO V5 — hierarquia visual. Escopo em body.v5; a interface anterior não muda.
+   Correções válidas nas duas: ícone do botão principal e barra inferior opaca. */
+#content button.primary .icon,#content .pageheading button.primary .icon,#dialog button.primary .icon{color:inherit;stroke:currentColor}
+.mobile-nav.glass{background:#0d0c0b;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* artes V5: todas na mesma proporção de hexágono */
+.journey-seal .journey-identity-art,.journey-seal .journey-art,.journey-seal .journey-specialization-art{object-fit:contain}
+.atlas-art,.atlas-mission-art{object-fit:contain}
+
+body.v5{--v5-action:#c9ad80;--v5-ink:#15110a;--v5-card:#121110;--v5-soft:#1c1a18;--v5-line:#242320;--v5-text:#ece6da;--v5-sub:#b9b2a5}
+/* 1. cor com função: ação em latão, título em papel, contexto só em sinais pequenos */
+body.v5 #content h1{color:var(--v5-text);font-size:clamp(26px,3vw,32px);line-height:1.12}
+body.v5 #content h2{font-size:18px;line-height:1.3;color:var(--v5-text)}
+body.v5 #content button.primary,body.v5 dialog button.primary{background:var(--v5-action);border-color:var(--v5-action);color:var(--v5-ink)}
+body.v5 #content button.primary:hover,body.v5 dialog button.primary:hover{background:#d8bf95;border-color:#d8bf95}
+/* 2. menos caixas: tom em vez de contorno */
+body.v5 #content .card,body.v5 #content .rfc-disclosure,body.v5 #content .ui-disclosure{background:var(--v5-card);border-color:transparent;box-shadow:none}
+body.v5 #content .card .card,body.v5 #content .v5-fold .card,body.v5 #content .v5-fold .ui-disclosure{background:var(--v5-soft)}
+body.v5 #content .card{padding:16px;border-radius:14px}
+body.v5 #content .card.hero{padding:0}
+body.v5 #content .stack,body.v5 .ed-home-left,body.v5 .ed-home-right,body.v5 .focus-extras{gap:12px}
+body.v5.ui-contrast #content .card{border-color:#6d675c}
+/* 3. tipografia: Plex Mono só em número; sem Anton */
+body.v5 #content .tiny,body.v5 #crumb,body.v5 .navlabel,body.v5 #content .lab-kicker,body.v5 #content .r05-eyebrow{font-family:Archivo,system-ui,sans-serif;letter-spacing:.02em;font-size:13px}
+body.v5 #content .tiny.gold,body.v5 #content .home-approved-intro .tiny{text-transform:none}
+body.v5 #content .final-cycle-overview h2{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:32px;letter-spacing:-.02em}
+/* 4. tarefas */
+body.v5 .v5-task{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--v5-line)}
+body.v5 .v5-task:last-child{border-bottom:0}
+body.v5 .v5-task .grow{min-width:0;flex:1}
+body.v5 .v5-task .task-title{font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+body.v5 .v5-task .muted{font-size:14px}
+body.v5 .v5-task .actions{display:flex;gap:4px;flex:none;flex-wrap:nowrap;width:auto;margin:0}
+body.v5 .v5-task .actions>button.ghost{background:var(--v5-soft);border-color:transparent;min-width:44px;min-height:44px}
+.v5-tag{display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;background:#26231e;color:var(--v5-text);font-size:13px}
+.v5-stop{margin:2px 0 0;font-size:14px;color:#d8c59e}
+.v5-menu{position:relative}
+.v5-menu>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer;color:var(--v5-sub)}
+.v5-menu>summary::-webkit-details-marker{display:none}.v5-menu>summary .ed-chevron{display:none}
+.v5-menu>summary:hover,.v5-menu[open]>summary{background:var(--v5-soft);color:var(--v5-text)}
+.v5-menu>summary:focus-visible{outline:2px solid var(--v5-action);outline-offset:2px}
+.v5-menu>div{position:absolute;right:0;top:48px;z-index:20;display:grid;min-width:220px;padding:6px;border-radius:12px;background:#211f1c;box-shadow:0 14px 34px #000a}
+body.v5 .v5-menu>div button{justify-content:flex-start;width:100%;min-height:44px;background:none;border-color:transparent;text-align:left}
+body.v5 .v5-menu>div button:hover{background:#2c2925}
+/* dobras */
+.v5-fold>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:600;font-size:16px}
+.v5-fold>summary::-webkit-details-marker{display:none}.v5-fold>summary>.ed-chevron{display:none}
+.v5-fold>summary>.icon{width:20px;height:20px;flex:none;color:var(--v5-sub);transition:transform .15s}.v5-fold[open]>summary>.icon{transform:rotate(180deg)}
+body.v5 #content .v5-fold{padding:6px 16px}body.v5 #content .v5-fold[open]{padding-bottom:16px}
+body.v5 #content .v5-queue .v5-inner{background:none;padding:4px 0 0;border-radius:0;border-top:1px solid var(--v5-line)}
+.v5-tools>.v5-fold-body{display:grid;gap:12px;padding-top:8px}.v5-fold-body{min-width:0}.v5-tools>.v5-fold-body>*{min-width:0}
+.v5-back-actions{margin-top:12px;gap:8px}.v5-empty{margin:8px 0 14px}
+body.v5 #content .v5-queue,body.v5 #content .v5-back{overflow:visible}
+/* Hoje */
+body.v5 .ed-hero-metric{background:transparent}
+body.v5 .home-approved-actions button:not(.primary){background:transparent;border-color:transparent;color:var(--v5-sub)}
+body.v5 .home-approved-actions button:not(.primary):hover{background:var(--v5-soft);color:var(--v5-text)}
+body.v5 .bar.v5-ok i{background:#8c9a6c}
+/* abas da área */
+.v5-tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 16px;padding:4px;border-radius:12px;background:var(--v5-card);scrollbar-width:none}
+.v5-tabs::-webkit-scrollbar{display:none}
+body.v5 .v5-tabs button{flex:1 0 auto;min-height:44px;padding:0 14px;border-color:transparent;background:none;color:var(--v5-sub);justify-content:center}
+body.v5 .v5-tabs button[aria-current=page]{background:#2b2722;color:var(--v5-text);font-weight:600}
+body.v5 .mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Foco: o relógio é o protagonista */
+body.v5 #content .rfc-timer #ring{width:min(272px,72vw);height:min(272px,72vw);margin:16px auto 24px}
+body.v5 #content .rfc-timer #ring .ringinner{width:calc(100% - 26px);height:calc(100% - 26px)}
+body.v5 #content .rfc-timer #clock{font-size:clamp(48px,15vw,64px);letter-spacing:-.03em;color:var(--v5-text)}
+body.v5 .v5-no-bar .daily-visual,body.v5 .rfc-focus-links,body.v5 .rfc-timer-note{display:none}
+body.v5 .rfc-timer #timerLabel{visibility:hidden}
+body.v5 .rfc-timer .rfc-disclosure,body.v5 .rfc-timer .ui-disclosure{background:none}
+body.v5 .rfc-timer :is(.timeractions,.rfc-focus-aux) button:not(.primary){background:var(--v5-soft);border-color:transparent}
+body.v5 .rfc-timer .timeractions .v5-stuck{background:none;color:var(--v5-sub)}
+@media(hover:none),(max-width:760px){body.v5 .adhd-shortcut{display:none}}
+/* topo */
+.v5-capture[hidden]{display:none}body.v5 .topbar .v5-capture{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:760px){body.v5 .topbar .v5-capture span{display:none}body.v5 .topbar .app-update-mobile{display:none}body.v5 .topbar .app-update-mobile.update-ready{display:inline-flex}}
+/* janela de fim, pausa, travei e captura */
+#focoV5Dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:0;border-radius:18px;background:#171513;color:#ece6da;box-shadow:0 24px 70px #000c}
+#focoV5Dialog::backdrop{background:#000c}
+#focoV5Dialog h2{margin:0;font-size:24px;line-height:1.2;overflow-wrap:anywhere}.v5-dialog-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+#focoV5Dialog .tiny{font-family:Archivo,system-ui,sans-serif;font-size:14px;letter-spacing:0;text-transform:none}
+.v5-big{font-size:40px;line-height:1.1;margin:14px 0 4px}
+#focoV5Dialog .field{margin:16px 0}#focoV5Dialog :is(input:not([type=radio]),textarea){width:100%;font-size:16px;min-height:48px}#focoV5Dialog textarea{min-height:110px}
+.v5-choices{display:grid;gap:8px;margin-top:16px}.v5-choices button{min-height:48px;justify-content:center;width:100%}
+.v5-stack button{display:grid;justify-content:start;text-align:left;padding:12px 16px;gap:2px}.v5-stack small{color:#b9b2a5;font-size:14px;font-weight:400}
+.v5-grade{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.v5-grade legend{margin-bottom:8px;padding:0}.v5-grade label{flex:1 1 110px;cursor:pointer}.v5-grade input{position:absolute;opacity:0;width:1px;height:1px}
+.v5-grade span{display:grid;place-items:center;min-height:44px;border-radius:10px;background:#24211d;color:#ece6da}.v5-grade input:checked+span{background:#4a4030;box-shadow:inset 0 0 0 2px #c9ad80}.v5-grade input:focus-visible+span{outline:2px solid #ece6da;outline-offset:2px}
+/* previsto × real e ajustes */
+.v5-est{display:grid;gap:4px;margin-top:14px}.v5-est i{display:block;height:8px;border-radius:4px;background:#4d4a44}.v5-est i.real{background:#c9ad80}
+.v5-switch{display:flex;gap:12px;align-items:flex-start;min-height:44px}.v5-switch small{display:block;font-size:14px}
+.v5-undo{margin-left:10px;min-height:36px;padding:0 12px}
+@media(max-width:760px){body.v5 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.v5-fold>summary>.icon{transition:none}}
+body.v5 .rfc-timer:not(.rfc-session-active) #adhdPerception{display:none}
+body.v5 #integrated-week .lab-day>strong:first-child{white-space:nowrap}
+body.v5.minimal .timeractions .v5-stuck{display:inline-flex}
+body.v5.minimal .rfc-timer>.row.between:first-child{justify-content:flex-end}body.v5.minimal #timerLabel{display:none}
+body.v5 .rfc-timer .timeractions button:not(.primary){white-space:nowrap}
+/* medalhas maiores: a arte é a protagonista do cartão */
+body.v5 .atlas-collection-grid .atlas-art-button{height:184px;width:100%;max-width:none;border:0}
+body.v5 .atlas-collection-grid .atlas-item .atlas-art{height:178px;max-width:130px;width:100%}
+body.v5 .atlas-route-node .atlas-art-button{height:132px;width:100%;max-width:none;border:0}
+body.v5 .atlas-route-node .atlas-art{height:128px;max-width:100%}
+@media(max-width:640px){
+ body.v5 #integrated-week .lab-day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ body.v5 #integrated-week .lab-day>strong:first-child{grid-column:1;grid-row:1}
+ body.v5 #integrated-week .lab-day>:nth-child(3){grid-column:2;grid-row:1}
+ body.v5 #integrated-week .lab-day>:nth-child(2){grid-column:1/-1;grid-row:2}
+}

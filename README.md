@@ -1,10 +1,10 @@
-# MEUS MAPAS FOCO — V4.0 RC1
+# MEUS MAPAS FOCO — V5.0
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 
 ## Instalação e uso
 
-https://saling-vitor.github.io/FocoTDAH/ — abra com rede uma vez. Em Chrome/Edge (Windows) ou Chrome (Android), use o menu de instalação. No Safari do iPhone/iPad, Compartilhar → Adicionar à Tela de Início. As opções dependem do navegador. Configurações → Aplicativo e proteção dos dados mostra o estado do cache e permite solicitar persistência. A PWA funciona offline após concluir o cache inicial. O cronômetro usa marcas de tempo, não promete notificações com o sistema suspenso.
+https://saling-vitor.github.io/FocoTDAH/ — abra com rede uma vez. Em Chrome/Edge (Windows) ou Chrome (Android), use o menu de instalação. No Safari do iPhone/iPad, Compartilhar → Adicionar à Tela de Início. As opções dependem do navegador. Configurações → Aplicativo e proteção dos dados mostra o estado do cache e permite solicitar persistência. A PWA funciona offline após concluir o cache inicial; as artes ficam disponíveis offline depois de vistas ou baixadas em segundo plano. Novidades da V5 em docs/V5_FOCO_TDAH.md. O cronômetro usa marcas de tempo, não promete notificações com o sistema suspenso.
 
 ## Dados e atualização
 

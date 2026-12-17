@@ -33,6 +33,9 @@ paths.extend(x['path'] for x in new_medals.values())
 assert len(new_medals)==44 and len(paths)==686 and len(set(paths))==686
 paths.append('assets/css/design-system/foco-contextual.css')
 assert len(paths)==687 and len(set(paths))==687
+v5=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['v5_art']
+paths.extend(['assets/css/foco-v5.css','assets/js/foco-v5.js',*(p for x in v5.values() for p in (x['path'],x['mini']))])
+assert len(v5)==202 and len(paths)==1093 and len(set(paths))==1093
 # Independently enumerated paths must exactly match the sealed release manifest.
 sealed=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['distribution_sha256']
 assert set(paths)==set(sealed), ('Missing',sorted(set(sealed)-set(paths)),'Unexpected',sorted(set(paths)-set(sealed)))
@@ -73,9 +76,20 @@ with sync_playwright() as p:
     r=page.goto(URL,wait_until='domcontentloaded')
     assert r and r.ok
     page.wait_for_function("!!navigator.serviceWorker.controller",timeout=45000)
+    fresh=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+    if LOCAL_REHEARSAL: fresh.route('https://**/*',lambda route:route.abort())
+    v5page=fresh.new_page();v5page.on('pageerror',lambda e:errors.append(str(e)));v5page.goto(URL,wait_until='domcontentloaded')
+    v5page.evaluate("localStorage.setItem('foco.interface','atual')");v5page.reload(wait_until='domcontentloaded')
+    v5page.wait_for_function("window.FocoV5?.on&&document.body.classList.contains('v5')")
+    assert v5page.locator('#mobileNav button:visible').count()==4
+    for route_name in ['home','focus','week','courses','stats','settings']:
+        v5page.evaluate('n=>go(n)',route_name)
+        assert v5page.evaluate('document.documentElement.scrollWidth<=innerWidth'),('v5',route_name)
+    fresh.close()
     page.evaluate("db.settings.goal=143;save();go('settings')")
     page.wait_for_function("document.querySelector('#pwaCopies')?.options.length>=3")
     assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).settings.goal===143")
+    page.evaluate('FocoV5.warmArt(0)')
     ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("typeof go==='function' && db.settings.goal===143")
@@ -85,17 +99,17 @@ with sync_playwright() as p:
     page.locator('[data-journey-tab=medals]').click()
     page.locator('#journeyFilter').select_option('all')
     assert page.locator('[data-medal] img.journey-art').count()==24
-    page.wait_for_function("Array.from(document.querySelectorAll('img.journey-art')).every(i=>i.complete&&i.naturalWidth===1254&&i.naturalHeight===1254)")
-    assert page.evaluate("new Set(Array.from(document.querySelectorAll('img.journey-art'),i=>i.getAttribute('src'))).size===5")
+    page.wait_for_function("Array.from(document.querySelectorAll('img.journey-art')).every(i=>i.complete&&i.naturalWidth===256&&i.naturalHeight===423)")
+    assert page.evaluate("new Set(Array.from(document.querySelectorAll('img.journey-art'),i=>i.getAttribute('src'))).size===24")
     assert page.evaluate("FocoRewards.progress().xp===0")
     page.locator('[data-journey-tab=emblems]').click()
     assert page.locator('[data-emblem] img.journey-identity-art').count()==6
     page.evaluate("Promise.all([...document.querySelectorAll('.journey-identity-art')].map(i=>i.decode()))")
-    assert page.evaluate("""()=>FocoJourney.identities.every(x=>{const img=document.querySelector('[data-emblem="'+x[0]+'"] img.journey-identity-art');return img?.getAttribute('src')==='assets/identidades/'+x[0]+'.webp'&&img.naturalWidth===1254&&img.naturalHeight===1254})""")
+    assert page.evaluate("""()=>FocoJourney.identities.every(x=>{const img=document.querySelector('[data-emblem="'+x[0]+'"] img.journey-identity-art');return img?.getAttribute('src')==='assets/atlas-v5/mini/identity-'+(FocoJourney.identities.indexOf(x)+1)+'.webp'&&img.naturalWidth===256&&img.naturalHeight===423})""")
     page.locator('[data-journey-tab=specializations]').click()
     assert page.locator('[data-specialization] img.journey-specialization-art').count()==6
     page.evaluate("Promise.all([...document.querySelectorAll('.journey-specialization-art')].map(i=>i.decode()))")
-    assert page.evaluate("""()=>FocoJourney.specializations.every(x=>{const img=document.querySelector('[data-specialization="'+x[0]+'"] img.journey-specialization-art');return img?.getAttribute('src')==='assets/especializacoes/'+x[0]+'.webp'&&img.naturalWidth===1254&&img.naturalHeight===1254})""")
+    assert page.evaluate("""()=>FocoJourney.specializations.every(x=>{const img=document.querySelector('[data-specialization="'+x[0]+'"] img.journey-specialization-art');return img?.getAttribute('src')==='assets/atlas-v5/mini/spec-'+(['constancia','memoria-ativa','multidisciplinar','recomeco','foco-profundo','equilibrio'].indexOf(x[0])+1)+'.webp'&&img.naturalWidth===256&&img.naturalHeight===423})""")
     page.evaluate("go('home')")
     assert page.locator("#adaptivePanel").is_visible()
     assert page.locator(".audit-time-value").is_visible()
@@ -151,8 +165,8 @@ with sync_playwright() as p:
     assert page.locator('#atlasGlobalNav button').count()==10
     progress_click(page,'#atlasGlobalNav [data-value=map]')
     route=page.locator('.atlas-route-node img.atlas-art')
-    assert route.count()==18 and route.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))")==[new_identity[f'identity-{i}']['path'] for i in range(1,19)]
-    assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}))).every(Boolean)""",[x['path'] for x in new_identity.values()])
+    assert route.count()==18 and route.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))")==[f'assets/atlas-v5/mini/identity-{i}.webp' for i in range(1,19)]
+    assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===256&&i.naturalHeight===423}))).every(Boolean)""",[x['mini'] for k,x in v5.items() if k.startswith('identity-')])
     progress_click(page,'#atlasGlobalNav [data-value=gallery]')
     page.locator('[data-atlas=family][data-value=medals]').click()
     page.locator('[data-atlas=gallery-clear]').click()
@@ -163,16 +177,16 @@ with sync_playwright() as p:
     assert cards.count()==24
     for i in range(1,25):
         card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
-        assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
+        assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==f'assets/atlas-v5/mini/medal-{i}.webp'
     page.locator('#atlasSeries').select_option('extra')
     while page.locator('.atlas-collection [data-atlas=more]').count(): page.locator('.atlas-collection [data-atlas=more]').click()
     cards=page.locator('.atlas-collection-grid .atlas-item')
     assert cards.count()==72
-    for i in range(25,45):
+    for i in range(25,97):
         card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
-        assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
-    assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}))).every(Boolean)""",[x['path'] for x in new_medals.values()])
-    print('44/44 current medals verified in public gallery')
+        assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==f'assets/atlas-v5/mini/medal-{i}.webp'
+    assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===256&&i.naturalHeight===423}))).every(Boolean)""",[x['mini'] for k,x in v5.items() if k.startswith('medal-')])
+    print('96/96 current medals verified in public gallery')
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("!!window.FocoAtlas&&db.atlasV3.enabled")
     assert page.evaluate("db.settings.goal===143&&FocoAtlas.catalog().xp===0")

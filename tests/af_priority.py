@@ -380,7 +380,7 @@ try:
   ap.evaluate("Promise.all([...document.querySelectorAll('.journey-art')].map(i=>i.decode()))")
   medals=ap.locator('[data-medal]')
   check('AF25 all 24 medal articles expose name criterion and status',medals.count()==24 and all(medals.nth(i).locator('strong').inner_text().strip() and medals.nth(i).locator('small').count()==2 and all(x.strip() for x in medals.nth(i).locator('small').all_inner_texts()) for i in range(24)))
-  check('AF25 decorative art excluded from accessibility tree',medals.locator('img').count()==24 and medals.locator('img').evaluate_all("a=>a.every(i=>i.alt===''&&i.closest('[aria-hidden=true]')&&i.naturalWidth===1254)"))
+  check('AF25 decorative art excluded from accessibility tree',medals.locator('img').count()==24 and medals.locator('img').evaluate_all("a=>a.every(i=>i.alt===''&&i.closest('[aria-hidden=true]')&&i.naturalWidth===256)"))
   snap=ap.locator('.journey-collection').aria_snapshot()
   check('AF25 accessible medal text present',all(medals.nth(i).locator('strong').inner_text().strip() in snap for i in range(24)) and 'Marco disponível' in snap)
   ap.locator('#journeyCategory').focus()

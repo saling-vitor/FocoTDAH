@@ -1,3 +1,10 @@
+# V5.0 FOCO
+
+- Interface nova por padrão, em quatro áreas; a V4.2 continua disponível em Configurações › Interface.
+- Aviso de fim de sessão, "Onde parou?", botão Travei, retorno sem lista de atrasos e revisões uma por vez.
+- 150 conquistas e 52 missões com arte nova; coleções anteriores preservadas.
+- Instalação essencial de cerca de 1,1 MB. Detalhes em docs/V5_FOCO_TDAH.md.
+
 # V4.1 EVOLUÇÃO — RC1
 
 - Inteligência adaptativa e aprendizagem; capacidade, revisão vencida e evidências por data.

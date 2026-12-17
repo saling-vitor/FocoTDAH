@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Os testes herdados abrem na interface anterior; tests/foco_v5.py cobre a interface padrão.
+env:
+  PYTHONPATH: tests/classica
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -46,9 +49,10 @@ jobs:
           node --check assets/js/intelligence-r05.js
           node --check assets/js/experience-r05.js
           node --check assets/js/progress-organized.js
+          node --check assets/js/foco-v5.js
           node --check sw.js
           node tests/v41_engine.js
-      - name: Verify 687 files, 352 REV07 SVGs, 114 final arts, 52 mission artworks and 62 current artworks
+      - name: Verify 1093 files, 202 V5 artworks, 352 REV07 SVGs and every preserved archive
         timeout-minutes: 3
         run: |
           python tests/atlas_integration_manifest.py
@@ -76,6 +80,12 @@ jobs:
         timeout-minutes: 8
         run: |
           python tests/atlas_integrated_art.py
+      - name: Test V5 default interface for ADHD flow
+        timeout-minutes: 8
+        env:
+          PYTHONPATH: ''
+        run: |
+          python tests/foco_v5.py
       - name: Test smoke
         timeout-minutes: 8
         run: |

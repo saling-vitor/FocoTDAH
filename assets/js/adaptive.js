@@ -48,6 +48,7 @@ function cycleChoice(){
  return all.slice().sort((a,b)=>Number(cycleSeconds(b)>0)-Number(cycleSeconds(a)>0)||(spent.get(a.id)||0)-(spent.get(b.id)||0)||db.cycle.indexOf(a)-db.cycle.indexOf(b))[0];
 }
 function candidates(){
+ if(window.FocoV5?.on)return window.FocoV5.queue().filter(t=>eligible(t.course));
  return pending().filter(t=>eligible(t.course)).slice().sort((a,b)=>Number(b.type==='review')-Number(a.type==='review')||Number(b.date===today())-Number(a.date===today())||b.priority-a.priority||a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
 }
 function capacity(p=prefs()){
