@@ -81,7 +81,7 @@ with sync_playwright() as p:
     fresh=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
     if LOCAL_REHEARSAL: fresh.route('https://**/*',lambda route:route.abort())
     v5page=fresh.new_page();v5page.on('pageerror',lambda e:errors.append(str(e)));v5page.goto(URL,wait_until='domcontentloaded')
-    v5page.evaluate("localStorage.removeItem('foco.interface')");v5page.reload(wait_until='domcontentloaded');v5page.wait_for_function("window.Animum")
+    v5page.evaluate("localStorage.setItem('foco.interface','nova')");v5page.reload(wait_until='domcontentloaded');v5page.wait_for_function("window.Animum")
     assert v5page.title()=='Animum intendere' and v5page.locator('#bot button:visible').count()==5
     for tela in ['hoje','foco','agenda','semana','ciclo','revisoes','rotina','concursos','erros','medalhas','missoes','mapa','numeros','perfil','ajustes']:
         v5page.evaluate('n=>Animum.ir(n)',tela)
