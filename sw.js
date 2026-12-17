@@ -1,7 +1,7 @@
 /* V5: instala primeiro o essencial, de forma atômica. As artes ficam em cache próprio, preenchido sob demanda.
    Nunca guarda registros pessoais nem requisições externas. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'5.0-foco';
+const CACHE=PREFIX+'5.0-foco-r2';
 const ART_CACHE='foco-tdah-artes-v5';
 const ART=/^assets\/(atlas-[a-z0-9-]+|medals|especializacoes|identidades)\/[\w./-]+\.(webp|svg|png)$/;
 const SCOPE=self.registration.scope;

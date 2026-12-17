@@ -82,6 +82,16 @@ with sync_playwright() as p:
   for x in ['home','focus','calendar','week','cycle','reviews','routine','courses','errors','stats','settings','more']:
    q.evaluate('x=>go(x)',x);r=q.evaluate("""()=>({o:document.documentElement.scrollWidth-innerWidth,s:[...document.querySelectorAll('#content button,#content summary,#nav button,#mobileNav button,.topbar button')].filter(e=>e.checkVisibility()&&e.getClientRects().length&&!e.closest('.heat-scroll')&&!e.matches('.day')).map(e=>[e.textContent.trim().slice(0,24)||e.getAttribute('aria-label'),Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().height)]).filter(a=>a[2]<40||a[1]<36),n:[...document.querySelectorAll('button')].filter(e=>e.checkVisibility()&&!e.textContent.trim()&&!e.getAttribute('aria-label')).length})""")
    ck(f'sem rolagem lateral {x} {w}',r['o']<=0,r);ck(f'alvos de toque {x} {w}',not r['s'],r['s'][:6]);ck(f'botões com nome {x} {w}',r['n']==0)
+ # Atlas ligado e app sem registros: a ação principal precisa continuar na tela Hoje
+ keep=q.evaluate("localStorage.getItem(KEY)");q.set_viewport_size({'width':1366,'height':768})
+ for seed,nome in (("db.tasks=[];db.courses=[];db.sessions=[];db.notes=[]",'vazio'),("",'com dados')):
+  q.evaluate("()=>{"+seed+";db.rewards23={enabled:true,feedback:false,visual:true,home:true};save();render()}")
+  q.evaluate("go('settings')");q.evaluate("document.querySelector('[data-final=setting-tab][data-value=motivation]')?.click()");q.evaluate("document.querySelector('[data-atlas=enable]')?.click()");q.evaluate("go('home')")
+  ck('Atlas ligado '+nome,q.evaluate("document.querySelectorAll('.atlas-today-identity').length===1"))
+  ck('Hoje mostra a ação principal '+nome,q.locator('.home-approved [data-daily=quick]').is_visible() and q.locator('.v5-queue').is_visible() and q.locator('.ed-hero-metric').is_visible())
+  q.screenshot(path=str(OUT/('atlas_'+nome.replace(' ','_')+'.png')));
+  q.evaluate("k=>{localStorage.setItem(KEY,k)}",keep);q.reload();q.wait_for_function('window.FocoV5?.on')
+ q.set_viewport_size({'width':390,'height':844})
  # voltar à interface anterior preserva os registros
  q.set_viewport_size({'width':390,'height':844});before=q.evaluate("localStorage.getItem(KEY)");q.evaluate("go('settings')");q.locator('[data-final=setting-tab][data-value=interface]').click();q.locator('[data-v5=switch-ui]').click();q.wait_for_function("window.FocoV5&&!FocoV5.on")
  ck('interface anterior com os mesmos dados',q.evaluate("JSON.parse(localStorage.getItem(KEY)).tasks.length")==len(__import__('json').loads(before)['tasks']) and q.locator('.v5-tabs').count()==0)
