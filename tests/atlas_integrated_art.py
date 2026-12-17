@@ -46,11 +46,18 @@ try:
    while page.locator('.atlas-collection [data-atlas=more]').count(): page.locator('.atlas-collection [data-atlas=more]').click()
    cards=page.locator('.atlas-collection-grid .atlas-item')
    assert cards.count()==24
-   for i in range(1,23):
+   for i in range(1,25):
+       card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
+       assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
+   page.locator('#atlasSeries').select_option('extra')
+   while page.locator('.atlas-collection [data-atlas=more]').count(): page.locator('.atlas-collection [data-atlas=more]').click()
+   cards=page.locator('.atlas-collection-grid .atlas-item')
+   assert cards.count()==72
+   for i in range(25,45):
        card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
        assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
    assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}))).every(Boolean)""",[x['path'] for x in new_medals.values()])
-   checks.append(f'22/22 current medals decoded {"offline" if offline else "online"}')
+   checks.append(f'44/44 current medals decoded {"offline" if offline else "online"}')
    progress_click(page,'#atlasGlobalNav [data-value=map]')
    for width in (320,390,820,1440):
        page.set_viewport_size({'width':width,'height':900})
@@ -64,7 +71,7 @@ try:
    page.set_viewport_size({'width':1440,'height':900})
    progress_click(page,'#atlasGlobalNav [data-value=studio]')
    page.locator('#atlasStudioEdition').select_option('current')
-   for k,count in [('identities',18),('medals',22)]:
+   for k,count in [('identities',18),('medals',44)]:
     page.locator('#atlasStudioFamily').select_option(k)
     while page.locator('#atlasPanel [data-atlas=studio-more]').count():page.locator('#atlasPanel [data-atlas=studio-more]').click()
     assert page.locator('#atlasPanel .atlas-art-grid img').count()==count
