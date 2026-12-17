@@ -137,7 +137,11 @@ with sync_playwright() as p:
   raiz=Path(tmp)
   for n in ('index.html','sw.js','manifest.webmanifest'):shutil.copy(ROOT/n,raiz/n)
   shutil.copytree(ROOT/'assets',raiz/'assets')
-  s2=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=tmp));threading.Thread(target=s2.serve_forever,daemon=True).start()
+  class Lento(Q):
+   def do_GET(self):
+    import time
+    time.sleep(.06);super().do_GET()
+  s2=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Lento,directory=tmp));threading.Thread(target=s2.serve_forever,daemon=True).start()
   m=b.new_context(viewport={'width':1440,'height':900},locale='pt-BR');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(f'http://127.0.0.1:{s2.server_port}/');q.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
   sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'6.1-animum'","'6.1-animum-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
   q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=app]').click();q.locator('#view [data-a=atualizar]').click();q.wait_for_function("focoPwa.estado().fase==='pronta'",timeout=60000);z=q.evaluate('pc');ck('progresso do download',len(set(z))>2 and z==sorted(z) and max(z)<=100,z)
