@@ -178,7 +178,13 @@ etapas(d,v){undo();const c=cur(v);c.prova=d.prova;save();grava(r=>{const z=cam(r
 rx(d,v){const l=[];for(let i=0;i<12;i++){const q=Math.round(+d['q'+i]||0);if(q>0)l.push([(d['m'+i]||'').trim()||'Prova inteira',q,clamp(Math.round(+d['a'+i]||0),0,q),clamp(+d['p'+i]||1,.1,20)])}if(!l.length)return'Informe ao menos uma linha com questões.';undo();const id=v||uid();grava(r=>{const a=r.provas.find(x=>x.id===v),o={id,nome:d.nome.trim()||'Prova',data:d.data,min:clamp(+d.min||0,0,100),curso:a?.curso??(cur(ui.cid)?.id||''),l};a?Object.assign(a,o,{env:0}):r.provas.push(o)});ui.prv=id;return'Prova guardada. Nota '+v1(nota({l}))+'.'}});
 /* ---------- luz na medalha ---------- */
 const alvoLuz=()=>K.dlg.open&&K.dlg.querySelector('.vit .g1');
-K.dlg.addEventListener('pointermove',e=>{const g=alvoLuz();if(!g||K.S.cfg.parado)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',clamp((e.clientX-r.left)/r.width,-.3,1.3).toFixed(3));g.style.setProperty('--y',clamp((e.clientY-r.top)/r.height,-.3,1.3).toFixed(3))},{passive:true});
-addEventListener('deviceorientation',e=>{const g=alvoLuz();if(!g||K.S.cfg.parado||e.gamma==null)return;g.style.setProperty('--x',clamp(.5+e.gamma/50,0,1).toFixed(3));g.style.setProperty('--y',clamp(.5+(e.beta-45)/60,0,1).toFixed(3))});
+/* sem toque por 1,6 s, a medalha volta a respirar sozinha; um toque ou o mouse assumem a luz */
+let quieta=0,giro=0;const solta=g=>{clearTimeout(quieta);g.classList.remove('sozinha');quieta=setTimeout(()=>{if(g.isConnected&&!K.S.cfg.parado)g.classList.add('sozinha')},1600)};
+const poeLuz=(g,x,y)=>{solta(g);g.style.setProperty('--x',clamp(x,-.2,1.2).toFixed(3));g.style.setProperty('--y',clamp(y,-.2,1.2).toFixed(3))};
+K.dlg.addEventListener('pointermove',e=>{const g=alvoLuz();if(!g||K.S.cfg.parado)return;const r=g.getBoundingClientRect();poeLuz(g,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:true});
+/* no iPhone e no iPad, a inclinação do aparelho precisa de permissão, pedida no primeiro toque na medalha */
+K.dlg.addEventListener('pointerdown',e=>{if(giro||!e.target.closest?.('.vit .g1'))return;giro=1;const D=window.DeviceOrientationEvent;if(D?.requestPermission)D.requestPermission().catch(()=>{})},{passive:true});
+addEventListener('deviceorientation',e=>{const g=alvoLuz();if(!g||K.S.cfg.parado||e.gamma==null)return;poeLuz(g,.5+e.gamma/40,.5+(e.beta-50)/50)});
+new MutationObserver(()=>{const g=alvoLuz();if(g&&!g.dataset.luz&&!K.S.cfg.parado){g.dataset.luz=1;g.classList.add('sozinha')}}).observe(K.dlg,{childList:true,subtree:true});
 const brilho=id=>{const m=`url(assets/atlas-v5/${id}.webp)`;return`<i class="lz_ so" style="-webkit-mask-image:${m};mask-image:${m}"></i><i class="lz_ br" style="-webkit-mask-image:${m};mask-image:${m}"></i>`};
 return{depois:relevo,edital,fraseEd,previaEd,melhores,brilho,espelha,tipos:{opcao:'hmin outra pl plz cfora fase prv relm mesa pag',leve:'clim vck doc rec ret',lista:'etok docx rxx rxrev retap zerar3'}}};

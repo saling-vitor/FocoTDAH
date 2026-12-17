@@ -1,3 +1,8 @@
+# V6.5 Intentio
+
+- Painéis de Hoje voltam a ter fundo; capa de Hoje mais baixa no computador.
+- Medalha que responde à luz: inclina, o brilho corre pelo metal, respira sozinha quando parada e, no iPhone e no iPad, segue a inclinação do aparelho depois do primeiro toque.
+
 # V6.4 Intentio
 
 - Aviso do fim da sessão: som novo, muito mais alto, com três volumes, repetição até tocar na tela e pausa do Spotify enquanto toca.

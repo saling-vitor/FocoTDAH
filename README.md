@@ -1,4 +1,4 @@
-# Intentio — V6.4
+# Intentio — V6.5
 
 Do latim *intentio animi*, a mente apontada para uma coisa só. Até a V6.1 o app se chamava Animum intendere; os nomes internos de arquivos e chaves continuam os mesmos.
 

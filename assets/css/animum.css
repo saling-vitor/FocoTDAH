@@ -140,10 +140,10 @@ dialog#dlg{width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 32px);pa
 /* ---------- telas largas ---------- */
 @media(min-width:1600px){#top,#view{max-width:1440px}#app{grid-template-columns:248px minmax(0,1fr)}.hero{min-height:312px}.hero.low{min-height:240px}}
 /* ---------- Hoje: menos caixas, uma pergunta só ---------- */
-.agora{min-height:min(560px,66vh);justify-content:flex-end;gap:22px}.agora h1{font-size:calc(clamp(28px,3.6vw,46px)*var(--z));line-height:1.06;max-width:17ch}.agora .tx{gap:9px;max-width:660px}.agora .tx>p:not(.mu,.stop){font-size:calc(16.5px*var(--z))}
+.agora{min-height:min(470px,58vh);justify-content:flex-end;gap:22px}.agora h1{font-size:calc(clamp(28px,3.6vw,46px)*var(--z));line-height:1.06;max-width:17ch}.agora .tx{gap:9px;max-width:660px}.agora .tx>p:not(.mu,.stop){font-size:calc(16.5px*var(--z))}
 .agora::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#070605d9,#0706058c 40%,#07060500 66%)}
 .perg{display:flex;flex-wrap:wrap;gap:14px 26px}.perg h2{font-size:calc(14.5px*var(--z));min-height:0;margin-bottom:7px;font-family:var(--f);font-weight:500}.perg .seg{background:#0b0a08d9}.perg .seg .b,.en .perg .seg .b:not(.p,.g){min-height:38px;padding-inline:14px}
-[data-tela=hoje] #view>.pn,[data-tela=hoje] .two .pn{background:none;border:0;border-top:1px solid var(--ln);border-radius:0;padding:16px 12px 10px}[data-tela=hoje] #view{--g:18px}[data-tela=hoje] .two{column-gap:38px}[data-tela=hoje] .two .li:first-child{border-top:0}[data-tela=hoje] #view>.ves.pn{border-top-color:color-mix(in srgb,var(--t) 60%,#0000)}
+[data-tela=hoje] #view>.ves.pn{border-color:color-mix(in srgb,var(--t) 45%,var(--ln))}
 .ves>div:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px}
 /* a luz da capa acompanha a hora: uma camada tinge, a outra escurece */
 .lh{pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#0000 12%,#000 56%);mask-image:linear-gradient(90deg,#0000 12%,#000 56%)}.lh.c1{background:rgb(var(--lc));mix-blend-mode:color;opacity:var(--lo)}.lh.c2{background:linear-gradient(#05060f,rgb(var(--lc)));mix-blend-mode:multiply;opacity:var(--lo)}.calm .lh{display:none}
@@ -162,7 +162,13 @@ dialog#dlg{width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 32px);pa
 /* ---------- modo mesa ---------- */
 .mesa{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:20px;align-items:center;background:radial-gradient(70% 90% at 24% 50%,color-mix(in srgb,var(--t) 20%,#080807),#080807);max-width:640px;width:100%;justify-self:center}.mesa .pc{display:grid;place-items:center}.mesa .plq{width:min(100%,230px)}.mesa .col{gap:10px}.mesa h1{font-size:calc(20px*var(--z));line-height:1.2}.mesa .col>.b{width:100%;min-height:46px}.mesa+.pn{max-width:640px;width:100%;justify-self:center}.pgn{min-width:48px;text-align:center;font-size:19px}@media(max-width:420px){.mesa{padding:16px 12px;gap:12px}}
 /* ---------- medalha que responde à luz ---------- */
-.vit .g1{--x:.3;--y:.2;display:grid}.vit .g1>*{grid-area:1/1}.lz_{position:relative;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}.lz_.so{background:radial-gradient(circle at calc(var(--x)*100%) calc(var(--y)*100%),#0000 36%,#0007 104%)}.lz_.br{background:radial-gradient(circle at calc(var(--x)*100%) calc(var(--y)*100%),#fff3d6d9,#ffdf9e4d 22%,#0000 44%);mix-blend-mode:overlay}.vit{touch-action:pan-y}
+/* medalha que responde à luz: a gravura inclina, o brilho corre pelo metal e, parada, ela respira devagar */
+@property --x{syntax:"<number>";inherits:true;initial-value:.3}@property --y{syntax:"<number>";inherits:true;initial-value:.22}
+.vit{touch-action:pan-y;perspective:900px}.vit .g1{display:grid;touch-action:none;transform:rotateX(calc((.5 - var(--y))*20deg)) rotateY(calc((var(--x) - .5)*26deg));transition:--x .35s var(--onda),--y .35s var(--onda);will-change:transform}.vit .g1>*{grid-area:1/1}
+.vit .g1.sozinha{animation:respira 7s ease-in-out infinite}@keyframes respira{0%,100%{--x:.28;--y:.24}25%{--x:.72;--y:.3}50%{--x:.66;--y:.72}75%{--x:.3;--y:.62}}
+.lz_{position:relative;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}.lz_.so{background:radial-gradient(circle at calc(var(--x)*100%) calc(var(--y)*100%),#0000 30%,#000a 105%)}
+.lz_.br{background:radial-gradient(circle at calc(var(--x)*100%) calc(var(--y)*100%),#fff6e0 0,#ffe3a8b0 10%,#ffd48a40 26%,#0000 46%),linear-gradient(115deg,#0000 calc(var(--x)*100% - 26%),#fff5d855 calc(var(--x)*100% - 4%),#fffbea99 calc(var(--x)*100%),#fff5d855 calc(var(--x)*100% + 4%),#0000 calc(var(--x)*100% + 26%));mix-blend-mode:screen;opacity:.82}
+.still .vit .g1{transform:none;animation:none}
 /* ---------- ajustes finos de ritmo ---------- */
 .nw{flex-wrap:nowrap}.hd .nw,.li .nw{gap:2px}.meio{justify-content:center}.lim{max-width:440px;width:100%}.lim2{max-width:560px}.gd{font-size:calc(20px*var(--z))}.prs{gap:16px;align-items:flex-end}.sel{min-width:210px}.anel{width:clamp(190px,24vw,270px);display:block}.sobre{gap:20px;flex-wrap:nowrap}.sobre .mu{max-width:56ch}.hd select{max-width:260px}
 .cp_ small{display:block;font-weight:400}.hj-sol{background-image:url("../animum/hoje-sol.webp")}.quatro{display:grid!important;grid-template-columns:repeat(4,1fr);overflow:hidden;background:none!important}.quatro i{height:100%!important;border-radius:0!important;background-position:78% 40%!important}
