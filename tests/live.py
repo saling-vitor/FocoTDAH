@@ -36,7 +36,7 @@ assert len(paths)==687 and len(set(paths))==687
 v5=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['v5_art']
 paths.extend(['assets/css/foco-v5.css','assets/js/foco-v5.js',*(p for x in v5.values() for p in (x['path'],x['mini']))])
 assert len(v5)==202 and len(paths)==1093 and len(set(paths))==1093
-paths.extend(['assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/animum-ponte.js','assets/js/animum-frases.js','assets/js/animum-som.js','assets/brand/animum.ico',*('assets/brand/animum-%s.png'%k for k in ('32','180','192','512','maskable')),'assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum').glob('*.webp'))])
+paths.extend(['assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/animum-ponte.js','assets/js/animum-frases.js','assets/js/animum-som.js','assets/js/animum-orgaos.js','assets/brand/animum.ico',*('assets/brand/animum-%s.png'%k for k in ('32','180','192','512','maskable')),'assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum').glob('*.webp'))])
 assert len(paths)==1188 and len(set(paths))==1188
 # Independently enumerated paths must exactly match the sealed release manifest.
 sealed=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['distribution_sha256']
