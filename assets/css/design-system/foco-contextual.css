@@ -1,0 +1,153 @@
+/* MEUS MAPAS FOCO V4.2 — Contextual color, presentation only.
+   R02 artwork, storage, layout and domain logic remain intact.
+   All destinations share these tokens; nested navigation owns its own accent.
+   Paper/Nanquim and semantic success/error are intentionally unchanged. */
+:root{
+ --fc-home:#C9AD80;
+ --fc-focus:#80B8AD;
+ --fc-stats:#B3A0CD;
+ --fc-calendar:#8FAFCF;
+ --fc-reviews:#D2A17C;
+ --fc-routine:#A6B78A;
+ --fc-more:#AFB3B0;
+ --fc-week:#8196CF;
+ --fc-courses:#91B7C8;
+ --fc-cycle:#93AA81;
+ --fc-errors:#D39483;
+ --fc-settings:#ADB9C5;
+ --fc-atlas-map:#C9AD80;
+ --fc-atlas-missions:#80B8AD;
+ --fc-atlas-gallery:#B3A0CD;
+ --fc-atlas-history:#ADB9C5;
+ --fc-atlas-campaigns:#8FAFCF;
+ --fc-atlas-expeditions:#A6B78A;
+ --fc-atlas-compass:#8196CF;
+ --fc-atlas-specials:#D2A17C;
+ --fc-atlas-studio:#D394A8;
+ --fc-atlas-audit:#AFB3B0;
+ --fc-context:var(--fc-home);
+ --fc-settings-context:var(--fc-settings);
+ --fc-atlas-context:var(--fc-stats);
+ --fc-ink:#000;
+ --fc-edge-strength:34%;
+ --fc-selected-strength:14%;
+}
+body:has(#content[data-final-page="home"]){--fc-context:var(--fc-home)}
+body:has(#content[data-final-page="focus"]){--fc-context:var(--fc-focus)}
+body:has(#content[data-final-page="stats"]){--fc-context:var(--fc-stats)}
+body:has(#content[data-final-page="calendar"]){--fc-context:var(--fc-calendar)}
+body:has(#content[data-final-page="reviews"]){--fc-context:var(--fc-reviews)}
+body:has(#content[data-final-page="routine"]){--fc-context:var(--fc-routine)}
+body:has(#content[data-final-page="more"]){--fc-context:var(--fc-more)}
+body:has(#content[data-final-page="week"]){--fc-context:var(--fc-week)}
+body:has(#content[data-final-page="courses"]){--fc-context:var(--fc-courses)}
+body:has(#content[data-final-page="cycle"]){--fc-context:var(--fc-cycle)}
+body:has(#content[data-final-page="errors"]){--fc-context:var(--fc-errors)}
+body:has(#content[data-final-page="settings"]){--fc-context:var(--fc-settings)}
+body:has(#content[data-final-page="settings"] [data-final="setting-tab"][data-value="study"][aria-pressed="true"]){--fc-settings-context:var(--fc-reviews)}
+body:has(#content[data-final-page="settings"] [data-final="setting-tab"][data-value="interface"][aria-pressed="true"]){--fc-settings-context:var(--fc-calendar)}
+body:has(#content[data-final-page="settings"] [data-final="setting-tab"][data-value="rhythm"][aria-pressed="true"]){--fc-settings-context:var(--fc-focus)}
+body:has(#content[data-final-page="settings"] [data-final="setting-tab"][data-value="motivation"][aria-pressed="true"]){--fc-settings-context:var(--fc-stats)}
+body:has(#content[data-final-page="settings"] [data-final="setting-tab"][data-value="data"][aria-pressed="true"]){--fc-settings-context:var(--fc-routine)}
+body:has(#content[data-final-page="settings"] [data-final="setting-tab"][data-value="app"][aria-pressed="true"]){--fc-settings-context:var(--fc-home)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="map"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-map)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="missions"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-missions)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="gallery"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-gallery)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="history"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-history)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="campaigns"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-campaigns)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="expeditions"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-expeditions)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="compass"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-compass)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="specials"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-specials)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="studio"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-studio)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [data-value="audit"][aria-pressed="true"]){--fc-atlas-context:var(--fc-atlas-audit)}
+body:has(#content[data-final-page="settings"]) #dialog{--fc-context:var(--fc-settings-context)}
+body:has(#content[data-final-page="stats"] #atlasGlobalNav [aria-pressed="true"]) #dialog{--fc-context:var(--fc-atlas-context)}
+#content .final-setting-pane{--fc-context:var(--fc-settings-context)}
+#content #focoAtlas{--fc-context:var(--fc-atlas-context)}
+/* Adapt the legacy accent aliases only within presentation scopes. */
+#content,#content .final-setting-pane,#content #focoAtlas,#dialog,#r05Search,.topbar{
+ --brass:var(--fc-context);
+ --light:color-mix(in srgb,var(--fc-context) 86%,white);
+ --dark:color-mix(in srgb,var(--fc-context) 68%,var(--inset));
+ --fc-edge:color-mix(in srgb,var(--fc-context) var(--fc-edge-strength),var(--line));
+ --fc-selected:color-mix(in srgb,var(--fc-context) var(--fc-selected-strength),var(--inset));
+ accent-color:var(--fc-context);
+}
+#content .pageheading h1,#content .final-section-title h2,#content .atlas-page-head h2{color:var(--fc-context)}
+#content :is(.card,.atlas-section,.atlas-hero,.r05-detail,.final-stat-tabs):not(.hero){border-color:var(--fc-edge)}
+#content :is(.rfc-timer,.rfc-energy){border-color:var(--dark)}
+#content .gold,#content .atlas-kicker,#dialog .gold,.topbar .crumb{color:var(--fc-context)}
+#content :is(.pageheading,.final-section-title,.atlas-page-head) .icon{color:var(--fc-context)}
+#content .rfc-timer .ringinner,#content .rfc-focus-daily .clock{color:var(--fc-context)}
+#content :is(.final-setting-pane,#focoAtlas) :is(h2,h3)>svg.icon{color:var(--fc-context)}
+#content button.primary:not(.danger),#dialog button.primary:not(.danger){background:var(--fc-context);border-color:var(--fc-context);color:var(--fc-ink)}
+#content button.primary:not(.danger):hover:not(:disabled),#dialog button.primary:not(.danger):hover:not(:disabled){background:var(--light);border-color:var(--light)}
+#content :is(button.active,button[aria-pressed="true"]):not(.primary):not(.danger):not(.day):not([data-nav]):not([data-energy]):not(.atlas-art-button){background:var(--fc-selected);border-color:var(--dark);color:var(--fc-context)}
+#content :is(.rfc-course-button,.rfc-timer button):hover:not(:disabled):not(.primary):not(.danger){border-color:var(--dark)}
+#content .day.sel{border-color:var(--fc-context)}
+#content :is(input,select,textarea):focus-visible,#dialog :is(input,select,textarea):focus-visible{border-color:var(--fc-context)}
+#content :is(button,a,input,select,textarea,summary):focus-visible,#dialog :is(button,a,input,select,textarea,summary):focus-visible,#r05Search :is(button,input):focus-visible{outline-color:var(--light)}
+/* Tool and preference lists: colored icon/title; secondary description remains Paper 2.
+   Idle borders remain invisible; hover does not change geometry. */
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="home"]{--nav-pigment:var(--fc-home)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="focus"]{--nav-pigment:var(--fc-focus)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="stats"]{--nav-pigment:var(--fc-stats)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="calendar"]{--nav-pigment:var(--fc-calendar)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="reviews"]{--nav-pigment:var(--fc-reviews)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="routine"]{--nav-pigment:var(--fc-routine)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="more"]{--nav-pigment:var(--fc-more)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="week"]{--nav-pigment:var(--fc-week)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="courses"]{--nav-pigment:var(--fc-courses)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="cycle"]{--nav-pigment:var(--fc-cycle)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="errors"]{--nav-pigment:var(--fc-errors)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav="settings"]{--nav-pigment:var(--fc-settings)}
+#content [data-final="setting-tab"][data-value="study"]{--fc-item:var(--fc-reviews)}
+#content [data-final="setting-tab"][data-value="interface"]{--fc-item:var(--fc-calendar)}
+#content [data-final="setting-tab"][data-value="rhythm"]{--fc-item:var(--fc-focus)}
+#content [data-final="setting-tab"][data-value="motivation"]{--fc-item:var(--fc-stats)}
+#content [data-final="setting-tab"][data-value="data"]{--fc-item:var(--fc-routine)}
+#content [data-final="setting-tab"][data-value="app"]{--fc-item:var(--fc-home)}
+#content #atlasGlobalNav [data-value="map"]{--fc-item:var(--fc-atlas-map)}
+#content #atlasGlobalNav [data-value="missions"]{--fc-item:var(--fc-atlas-missions)}
+#content #atlasGlobalNav [data-value="gallery"]{--fc-item:var(--fc-atlas-gallery)}
+#content #atlasGlobalNav [data-value="history"]{--fc-item:var(--fc-atlas-history)}
+#content #atlasGlobalNav [data-value="campaigns"]{--fc-item:var(--fc-atlas-campaigns)}
+#content #atlasGlobalNav [data-value="expeditions"]{--fc-item:var(--fc-atlas-expeditions)}
+#content #atlasGlobalNav [data-value="compass"]{--fc-item:var(--fc-atlas-compass)}
+#content #atlasGlobalNav [data-value="specials"]{--fc-item:var(--fc-atlas-specials)}
+#content #atlasGlobalNav [data-value="studio"]{--fc-item:var(--fc-atlas-studio)}
+#content #atlasGlobalNav [data-value="audit"]{--fc-item:var(--fc-atlas-audit)}
+#content .final-tool-group [data-nav]{--fc-item:var(--nav-pigment)}
+#content :is(.final-tool-group,.final-setting-nav) button:is([data-nav],[data-final="setting-tab"])>svg,
+#content :is(.final-tool-group,.final-setting-nav) button:is([data-nav],[data-final="setting-tab"]) strong{color:var(--fc-item)}
+#content :is(.final-tool-group,.final-setting-nav) button:hover:not(:disabled),
+#content :is(.final-tool-group,.final-setting-nav) button:focus-visible{border-color:var(--fc-item);background:color-mix(in srgb,var(--fc-item) 9%,var(--inset))}
+#content .final-setting-nav button[data-final="setting-tab"][aria-pressed="true"]{border-color:var(--fc-item);background:color-mix(in srgb,var(--fc-item) 14%,var(--inset));color:var(--fc-item)}
+#content #atlasGlobalNav button .icon{color:var(--fc-item)}
+#content #atlasGlobalNav button[aria-pressed="true"]{color:var(--fc-item);border-color:var(--fc-item);background:color-mix(in srgb,var(--fc-item) 14%,var(--inset))}
+#content #atlasGlobalNav button:hover:not(:disabled){border-color:var(--fc-item)}
+/* Keep the parent More breadcrumb consistent with the actual open destination. */
+:is(#nav,#mobileNav) [data-nav="more"][aria-current="location"]{--nav-pigment:var(--fc-context)}
+#settingsButton[aria-current="page"]{color:var(--fc-settings)}
+/* Atlas: no artwork filtering/recoloring. R02 compact detail remains 44px. */
+#content #focoAtlas :is(.atlas-section,.atlas-hero,.atlas-map-hero,.atlas-detail){border-color:var(--fc-edge)}
+#content #focoAtlas .atlas-route-node.atlas-current{background:var(--fc-selected);border-color:var(--dark)}
+#content #focoAtlas .atlas-dot{background:var(--inset);border-color:var(--dark)}
+#content #focoAtlas .atlas-mission-icon:not(:has(img)){background:var(--fc-selected);border-color:var(--fc-edge);color:var(--fc-context)}
+#content #focoAtlas .atlas-detail-close:hover{border-color:var(--fc-context)}
+#content #focoAtlas .atlas-detail-actions{gap:8px;flex-wrap:wrap}
+#content #focoAtlas .atlas-detail-copy h2{color:var(--fc-context)}
+/* Compact utility controls, no reduction of accessible hit targets. */
+#dialog [data-act="closeDialog"]:not(.primary),#r05Search [data-r05-close]{min-width:44px;min-height:44px;max-width:100%}
+#dialog{border-color:var(--fc-edge)}
+#r05Search{border-color:var(--fc-edge)}
+#content .final-setting-nav button,#content .final-tool-group button{column-gap:10px}
+#content .final-setting-nav button small,#content .final-tool-group button small{line-height:1.35}
+#content .pageheading{scroll-margin-top:90px}
+@media(max-width:760px){#content .final-setting-nav button,#content .final-tool-group button{column-gap:8px}#content #focoAtlas .atlas-detail-actions button{min-height:44px}}
+/* Quiet and contrast modes retain the original low-stimulation backgrounds.
+   Forced colors use the operating system palette instead of decorative pigment. */
+body:is(.ui-quiet,.calm,.env-calm,.daily-soft,.minimal){--fc-edge-strength:20%;--fc-selected-strength:9%}
+body.ui-contrast{--fc-edge-strength:66%}
+@media(prefers-contrast:more){:root{--fc-edge-strength:66%}}
+@media(forced-colors:active){#content,#content .final-setting-pane,#content #focoAtlas,#dialog,#r05Search,.topbar{--fc-context:Highlight;--fc-ink:HighlightText;--fc-edge:CanvasText;--fc-selected:Canvas;--light:Highlight;--dark:CanvasText}#content :is(.final-tool-group,.final-setting-nav,#atlasGlobalNav) button{--fc-item:ButtonText}}

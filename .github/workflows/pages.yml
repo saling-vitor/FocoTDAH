@@ -1,7 +1,7 @@
 name: Pages
 on:
   push:
-    branches: [main, v4-integrado-rc1, v4-missoes-drive, v41-evolucao-rc1, v41-identidades-rc1, v41-medalhas-rc2]
+    branches: [main, v4-integrado-rc1, v4-missoes-drive, v41-evolucao-rc1, v41-identidades-rc1, v41-medalhas-rc2, v42-cromatica-rc1]
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
           node --check assets/js/progress-organized.js
           node --check sw.js
           node tests/v41_engine.js
-      - name: Verify 664 files, 352 REV07 SVGs, 114 final arts, 52 mission artworks and 40 current artworks
+      - name: Verify 665 files, 352 REV07 SVGs, 114 final arts, 52 mission artworks and 40 current artworks
         timeout-minutes: 3
         run: |
           python tests/atlas_integration_manifest.py
@@ -271,6 +271,9 @@ jobs:
       - name: Test V4.1 evolution and contextual navigation
         timeout-minutes: 12
         run: python tests/v41_evolution.py
+      - name: Test V4.2 contextual colors and responsive controls
+        timeout-minutes: 10
+        run: python tests/v42_context.py
       - name: Test V4 preparation and native persistence
         timeout-minutes: 8
         run: python tests/v4_preparation.py

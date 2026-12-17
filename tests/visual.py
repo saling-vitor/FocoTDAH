@@ -27,7 +27,7 @@ try:
     check('bar optical material',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='blur(22px) saturate(1.4)'"))
     check('panel optical material',page.evaluate("getComputedStyle(document.querySelector('.sidebar')).backdropFilter==='blur(28px) saturate(1.3)'"))
     check('no nested blur',page.evaluate("[...document.querySelectorAll('.glass button')].every(e=>getComputedStyle(e).backdropFilter==='none')"))
-    check('primary solid brass',page.evaluate("let s=getComputedStyle(document.querySelector('.daily-action .primary'));s.backgroundColor==='rgb(195, 170, 132)' && s.backgroundImage==='none' && s.color==='rgb(0, 0, 0)'"))
+    check('primary solid contextual brass',page.evaluate("let s=getComputedStyle(document.querySelector('.daily-action .primary'));s.backgroundColor==='rgb(201, 173, 128)' && s.backgroundImage==='none' && s.color==='rgb(0, 0, 0)'"))
     check('Lucide geometry',page.evaluate("let s=getComputedStyle(document.querySelector('#nav .icon'));s.width==='20px' && s.height==='20px' && s.strokeWidth==='2px'"))
     check('sidebar subtitle removed',page.locator('#sidebar .brand-sub').count()==0)
     # Atlas is explicitly opt-in. Exercise the real enabled navigation using the
@@ -113,7 +113,7 @@ try:
     page.set_viewport_size({'width':1440,'height':900})
     page.evaluate("(raw)=>{db=JSON.parse(raw);go('home')}",original_db)
     page.evaluate("go('calendar')")
-    check('selected agenda pigment',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=calendar]')).color==='rgb(143, 161, 179)'"))
+    check('selected agenda pigment',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=calendar]')).color==='rgb(143, 175, 207)'"))
     check('inactive navigation neutral',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=home]')).color==='rgb(185, 178, 165)'"))
     # Verify all twelve approved pigments in the actual navigation CSS, with and without quiet mode.
     check('12 unique module pigments in desktop, mobile and tools, including quiet mode',page.evaluate("""expected=>{
@@ -143,10 +143,10 @@ try:
             }
             return true;
         }finally{host.remove();document.body.classList.toggle('ui-quiet',hadQuiet)}
-    }""",{"home":"rgb(195, 170, 132)","focus":"rgb(120, 183, 178)","stats":"rgb(162, 148, 180)","calendar":"rgb(143, 161, 179)","reviews":"rgb(163, 173, 138)","routine":"rgb(192, 138, 110)","more":"rgb(168, 162, 154)","week":"rgb(129, 150, 207)","courses":"rgb(200, 182, 108)","cycle":"rgb(130, 157, 118)","errors":"rgb(201, 137, 154)","settings":"rgb(181, 190, 194)"}))
+    }""",{"home":"rgb(201, 173, 128)","focus":"rgb(128, 184, 173)","stats":"rgb(179, 160, 205)","calendar":"rgb(143, 175, 207)","reviews":"rgb(210, 161, 124)","routine":"rgb(166, 183, 138)","more":"rgb(175, 179, 176)","week":"rgb(129, 150, 207)","courses":"rgb(145, 183, 200)","cycle":"rgb(147, 170, 129)","errors":"rgb(211, 148, 131)","settings":"rgb(173, 185, 197)"}))
     for quiet in (False,True):
         page.evaluate("(quiet)=>{db.ui={...db.ui,quiet};go('home')}",quiet)
-        for name,color in [('home','rgb(195, 170, 132)'),('focus','rgb(120, 183, 178)')]:
+        for name,color in [('home','rgb(201, 173, 128)'),('focus','rgb(128, 184, 173)')]:
             page.evaluate('(name)=>go(name)',name)
             check(f'actual {name} pigment quiet={quiet}',page.evaluate("([name,color])=>{const b=document.querySelector('#nav [data-nav='+name+']');return b&&b.classList.contains('active')&&b.getAttribute('aria-current')==='page'&&getComputedStyle(b).color===color}",[name,color]))
     page.evaluate("db.ui={...db.ui,quiet:false};go('calendar')")

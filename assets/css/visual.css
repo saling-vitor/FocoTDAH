@@ -65,18 +65,18 @@ summary{min-height:44px;padding:10px 0}
 .app-update-mobile{display:none}
 /* Individual module pigments. Only selected destinations receive the full highlight. */
 :is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav]{--nav-pigment:var(--nq-latao)}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=home]{--nav-pigment:var(--nq-latao)}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=focus]{--nav-pigment:#78B7B2}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=stats]{--nav-pigment:var(--nq-ametista)}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=calendar]{--nav-pigment:var(--nq-ardosia)}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=reviews]{--nav-pigment:var(--nq-salvia)}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=routine]{--nav-pigment:var(--nq-terracota)}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=more]{--nav-pigment:var(--nq-pedra)}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=week]{--nav-pigment:#8196CF}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=courses]{--nav-pigment:#C8B66C}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=cycle]{--nav-pigment:#829D76}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=errors]{--nav-pigment:#C9899A}
-:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=settings]{--nav-pigment:#B5BEC2}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=home]{--nav-pigment:var(--fc-home)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=focus]{--nav-pigment:var(--fc-focus)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=stats]{--nav-pigment:var(--fc-stats)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=calendar]{--nav-pigment:var(--fc-calendar)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=reviews]{--nav-pigment:var(--fc-reviews)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=routine]{--nav-pigment:var(--fc-routine)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=more]{--nav-pigment:var(--fc-more)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=week]{--nav-pigment:var(--fc-week)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=courses]{--nav-pigment:var(--fc-courses)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=cycle]{--nav-pigment:var(--fc-cycle)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=errors]{--nav-pigment:var(--fc-errors)}
+:is(.nav,.mobile-nav,.ui-tools,.final-tool-group) [data-nav=settings]{--nav-pigment:var(--fc-settings)}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav]{position:relative;border:1px solid transparent;color:var(--sub)}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav]:hover:not(:disabled):not(.active){background:var(--control);border-color:var(--line)}
 :is(.nav,.mobile-nav,.ui-tools) button[data-nav].active{color:var(--nav-pigment);background:color-mix(in srgb,var(--nav-pigment) 15%,var(--inset));border-color:color-mix(in srgb,var(--nav-pigment) 50%,transparent);box-shadow:inset 0 1px 0 var(--nq-linha-suave)}
