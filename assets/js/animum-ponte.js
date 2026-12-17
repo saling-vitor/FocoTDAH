@@ -16,7 +16,7 @@ const ext=()=>db.animum&&typeof db.animum==='object'&&!Array.isArray(db.animum)?
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
 /* campo da interface: [campo do banco, para a interface, para o banco, opcional] */
 const id_=v=>v,T={
- cursos:['courses',{nome:['name'],banca:['board'],cargo:['role'],prova:['exam']},()=>({name:'',board:'',role:'',exam:''})],
+ cursos:['courses',{nome:['name'],banca:['board'],cargo:['role'],prova:['exam'],capa:['capa',v=>v||'',id_,1]},()=>({name:'',board:'',role:'',exam:''})],
  topicos:['topics',{nome:['name'],mat:['subject'],peso:['weight'],dif:['difficulty',dif3,de3],st:['status',v=>ST[v]??0,v=>deSt[v]],curso:['course'],inc:['incidence',v=>v??'',v=>v?+v:null],marcada:['reviewCreated',v=>v===true],parou:['parou',v=>v||'',id_,1]},()=>({name:'',subject:'',weight:3,difficulty:3,material:'',status:'new',course:'',reviewCreated:false})],
  tarefas:['tasks',{titulo:['title'],data:['date'],hora:['time'],min:['minutes'],tipo:['type',v=>TIPO[v]||'estudo',v=>deTipo[v]],topico:['topic'],curso:['course'],feita:['done'],prio:['priority'],parou:['parou',v=>v||'',id_,1],guardada:['guardada',v=>v===true,id_,1],passo:['passo',null,id_],quando:['quando',v=>v||'',id_,1],erro:['error',v=>v||'',id_,1],esqueci:['esqueci',v=>v===true,id_,1],anterior:['anterior',v=>v||'',id_,1],uid:['icsUid',v=>v||'',id_,1]},()=>({title:'',date:today(),time:'',course:'',topic:'',type:'study',minutes:25,priority:2,done:false})],
  sessoes:['sessions',{data:['date'],seg:['seconds'],topico:['topic'],curso:['course'],tipo:['studyKind',v=>v==='review'?'revisao':'estudo',v=>deTipo[v]],nota:['label'],prev:['previsto',v=>v||0,id_,1]},()=>({date:today(),created:Date.now(),seconds:60,course:'',topic:'',label:'',manual:true,studyKind:'study'})],
@@ -28,7 +28,7 @@ const linhas=(S)=>Object.fromEntries(Object.keys(T).map(k=>[k,new Map(S[k].map(x
 function cfg(){
  const x=obj(ext().cfg),a=le(APARELHO,{letra:1,parado:false,acesa:false}),v=le(AVISOS,{som:true,vibrar:true,notificar:false}),s=db.settings,n=db.foco5?.revisoesDia;
  const cap=Array.isArray(x.cap)&&x.cap.length===7&&x.cap.every(q=>Number.isInteger(q)&&q>=0&&q<=720)?x.cap.slice():Array(7).fill(s.goal);
- return {meta:s.goal,minimo:s.minimum,pausa:s.breakMin,calmo:s.calm,rev1:s.autoReview,teto:Number.isInteger(n)&&n>=1&&n<=30?n:5,som:v.som,vibrar:v.vibrar,notificar:v.notificar,letra:[1,1.12,1.25].includes(a.letra)?a.letra:1,parado:!!a.parado,acesa:!!a.acesa,capa:['sol','farol','fogueira','barco','lua','lanterna','compasso','planeta','dia','identidade'].includes(x.capa)?x.capa:'sol',
+ return {meta:s.goal,minimo:s.minimum,pausa:s.breakMin,calmo:s.calm,rev1:s.autoReview,teto:Number.isInteger(n)&&n>=1&&n<=30?n:5,som:v.som,vibrar:v.vibrar,notificar:v.notificar,letra:[1,1.12,1.25].includes(a.letra)?a.letra:1,parado:!!a.parado,acesa:!!a.acesa,capa:['sol','farol','fogueira','barco','lua','lanterna','compasso','planeta','dia','identidade','concurso'].includes(x.capa)?x.capa:'sol',
  numeros:x.numeros!==false&&E.config(db).numbers!==false,jornada:x.jornada!==false,dur:Number.isInteger(x.dur)&&x.dur>=1&&x.dur<=720?x.dur:25,cap,estrategia:['equilibrado','reta','recuperar','manter','hiper'].includes(x.estrategia)?x.estrategia:'equilibrado',oculto:db.adhd.clockView==='hidden'};
 }
 let memo={db:null,raw:null,v:null};

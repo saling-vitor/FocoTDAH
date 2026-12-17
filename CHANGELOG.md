@@ -1,3 +1,12 @@
+# V6.3 Intentio
+
+- Capas de concurso: 33 temas gravados, escolhidos sozinhos pelo nome digitado, com prévia no cadastro e troca manual.
+- Foco: a cor do tempo escolhido vale para a tela inteira, do botão principal à música.
+- Lateral do computador: música, perfil, Ajustes e nuvem num conjunto só.
+- Fluidez: gravuras já decodificadas antes da troca, listas medidas de uma vez, galeria e assuntos desenhados só perto da tela, folhas antigas carregadas apenas quando usadas, áudio ligado depois da animação do primeiro toque.
+- Estados vazios com próximo passo; telas largas aproveitadas; seletor quando há muitos concursos.
+- Spotify: reaproveita a conexão que caiu e tenta de novo quando o aparelho dormiu.
+
 # V6.2 Intentio
 
 - Novo nome: Intentio (de *intentio animi*). Dados, endereço e chaves locais não mudam.

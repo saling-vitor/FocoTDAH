@@ -54,16 +54,17 @@ function erro(e){
 }
 const vai=async f=>{E.ocupado=true;muda();try{await f();E.aviso=''}catch(e){erro(e)}finally{E.ocupado=false;muda()}};
 /* ---------- a página como aparelho ---------- */
-let player=null,local=null,abrindo=null;
+let player=null,local=null,abrindo=null,pronto_=null;
 function liga(){
  if(movel||!E.ligado)return Promise.resolve(null);if(local)return Promise.resolve(local);if(abrindo)return abrindo;
  abrindo=new Promise(ok=>{
   const fim=v=>{clearTimeout(lim);abrindo=null;ok(v)},lim=setTimeout(()=>fim(null),9000);
   const monta=()=>{
+   pronto_=fim;if(player){player.connect();return}
    player=new window.Spotify.Player({name:'Intentio',getOAuthToken:cb=>acesso().then(cb).catch(()=>{}),volume:Math.min(1,Math.max(0,(pref().vol??60)/100))});
-   player.addListener('ready',({device_id})=>{local=device_id;fim(device_id);muda()});player.addListener('not_ready',()=>{local=null;muda()});
+   player.addListener('ready',({device_id})=>{local=device_id;pronto_(device_id);muda()});player.addListener('not_ready',()=>{local=null;if(E.aparelho==='Este navegador'){E.aparelho=null;E.tocando=false}muda()});
    player.addListener('player_state_changed',s=>{if(!s)return;const t=s.track_window?.current_track;E.tocando=!s.paused;E.aparelho='Este navegador';E.volume=pref().vol??60;if(t)E.faixa=molda(t);muda()});
-   player.addListener('account_error',()=>{diz('O Spotify só toca aqui em contas Premium. Dá para controlar outro aparelho.');fim(null)});player.addListener('initialization_error',()=>fim(null));player.addListener('authentication_error',()=>fim(null));
+   player.addListener('account_error',()=>{diz('O Spotify só toca aqui em contas Premium. Dá para controlar outro aparelho.');pronto_(null)});player.addListener('initialization_error',()=>pronto_(null));player.addListener('authentication_error',()=>pronto_(null));
    player.connect();
   };
   if(window.Spotify?.Player)monta();else{window.onSpotifyWebPlaybackSDKReady=monta;const s=document.createElement('script');s.src=SDK;s.async=true;s.onerror=()=>fim(null);document.head.append(s)}
@@ -87,7 +88,9 @@ async function aparelhos(){try{const r=await api('/me/player/devices');E.aparelh
 async function onde(){if(E.aparelho&&E.aparelho!=='Este navegador')return'';const l=await liga();if(l)return l;const a=await aparelhos();return(a.find(d=>d.ativo)||a[0])?.id||''}
 const q=d=>d?'?device_id='+encodeURIComponent(d):'';
 const depois=()=>setTimeout(le_estado,700);
-const tocar=uri=>{player?.activateElement?.();return vai(async()=>{const d=await onde();if(uri)setPref({lista:uri});const alvo=uri||(!E.faixa&&pref().lista)||null;await api('/me/player/play'+q(d),{m:'PUT',b:alvo?{context_uri:alvo}:undefined});E.tocando=true;depois()})};
+const tocar=uri=>{player?.activateElement?.();return vai(async()=>{const d=await onde();if(uri)setPref({lista:uri});const alvo=uri||(!E.faixa&&pref().lista)||null;const b=alvo?{context_uri:alvo}:undefined;
+  /* o aparelho pode ter dormido desde a última vez: procura de novo e tenta mais uma vez */
+  try{await api('/me/player/play'+q(d),{m:'PUT',b})}catch(e){if(e.st!==404&&e.mot!=='NO_ACTIVE_DEVICE')throw e;E.aparelho=null;const n=await onde();if(!n)throw e;await new Promise(r=>setTimeout(r,600));await api('/me/player/play'+q(n),{m:'PUT',b})}E.tocando=true;depois()})};
 const pausar=()=>vai(async()=>{if(local&&E.aparelho==='Este navegador'&&player)await player.pause();else await api('/me/player/pause',{m:'PUT'});E.tocando=false});
 const alterna=()=>E.tocando?pausar():tocar();
 const pula=s=>vai(async()=>{if(local&&E.aparelho==='Este navegador'&&player)await(s>0?player.nextTrack():player.previousTrack());else await api('/me/player/'+(s>0?'next':'previous'),{m:'POST'});depois()});
