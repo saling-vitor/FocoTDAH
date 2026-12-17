@@ -295,8 +295,8 @@ document.addEventListener('click',e=>{
 /* artes offline: baixa miniaturas aos poucos, sem travar a instalação */
 async function warmArt(wait=60){
  try{if(!navigator.onLine||navigator.connection?.saveData||!navigator.serviceWorker?.controller||db.timer)return;
- const c=await caches.open('foco-tdah-artes-v5'),ids=[...Array.from({length:96},(_,i)=>'medal-'+(i+1)),...Array.from({length:18},(_,i)=>'identity-'+(i+1)),...Array.from({length:24},(_,i)=>'spec-'+(i+1)),...Array.from({length:12},(_,i)=>'special-'+(i+1)),...FocoAtlasCatalog.missions.map(x=>'mission-'+x.id)].map(i=>'assets/atlas-v5/mini/'+i+'.webp');
- if(V.animum)ids.unshift(...['hoje_f','hoje_d','sol','tela-edital','tela-rev','tela-conq','tela-mis',...['5','15','25','50','90','pausa'].flatMap(k=>['luz-'+k,'moldura-'+k]),...[0,1,2].map(k=>'expedicao-'+k),...Array.from({length:18},(_,k)=>'capa-'+(k+1))].map(k=>'assets/animum/'+k+'.webp'));
+ const c=await caches.open('foco-tdah-artes-v6'),ids=[...Array.from({length:96},(_,i)=>'medal-'+(i+1)),...Array.from({length:18},(_,i)=>'identity-'+(i+1)),...Array.from({length:24},(_,i)=>'spec-'+(i+1)),...Array.from({length:12},(_,i)=>'special-'+(i+1)),...FocoAtlasCatalog.missions.map(x=>'mission-'+x.id)].map(i=>'assets/atlas-v5/mini/'+i+'.webp');
+ if(V.animum)ids.unshift(...['hoje_f','hoje_d','sol',...['farol','fogueira','barco','lua','lanterna','compasso','planeta'].map(k=>'hoje-'+k),'tela-edital','tela-rev','tela-conq','tela-mis',...['5','15','25','50','90','pausa'].flatMap(k=>['luz-'+k,'moldura-'+k]),...[0,1,2].map(k=>'expedicao-'+k),...Array.from({length:18},(_,k)=>'capa-'+(k+1))].map(k=>'assets/animum/'+k+'.webp'));
  for(const i of ids){const u=new URL(i,document.baseURI).href;if(db.timer||!navigator.onLine)return;if(!await c.match(u))await fetch(u).catch(()=>{});await new Promise(r=>setTimeout(r,wait))}}catch{}
 }
 V.warmArt=warmArt;setTimeout(()=>warmArt(),12000);

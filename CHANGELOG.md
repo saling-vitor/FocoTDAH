@@ -1,3 +1,12 @@
+# V6.1 Animum intendere
+
+- Cantos arredondados, uma só marcação de selecionado e um só ritmo de espaços em todas as telas; nada anda de lado ao trocar de tela.
+- Transições entre telas, abas, opções e medalhas (View Transitions), com "Sem movimento" em Ajustes e respeito à preferência do sistema.
+- Spotify com a conta da pessoa (PKCE, sem segredo): player na lateral do computador, cartão no iPad e no celular, playlists e "Tocar junto com o foco". Sons antigos retirados da interface.
+- Dez opções de capa em Hoje, vitrine com seis lugares e uma frase para cada conquista e missão.
+- 202 artes recentralizadas; progresso do foco desenhado sobre a própria moldura.
+- Atualização com porcentagem, tamanho e tempo restante; botão de instalar; ícones novos; cópias automáticas em Dados; telas antigas fora de Ajustes.
+
 # V5.0 FOCO
 
 - Interface nova por padrão, em quatro áreas; a V4.2 continua disponível em Configurações › Interface.

@@ -9,7 +9,10 @@ art={}
 for f in sorted((R/'assets/atlas-v5').glob('*.webp')):
  p=f.relative_to(R).as_posix();q=f'assets/atlas-v5/mini/{f.name}';art[f.stem]={'path':p,'sha256':sha(p),'size':list(Image.open(f).size),'mini':q,'mini_sha256':sha(q),'mini_size':list(Image.open(R/q).size)}
 m['v5_art']=art
-novos=['assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/animum-ponte.js','assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(R).as_posix() for f in sorted((R/'assets/animum').glob('*.webp')))]
+# total do primeiro download, mostrado na barra de atualização
+sw=(R/'sw.js').read_text(encoding='utf-8');casca=json.loads(re.search(r'const SHELL=(\[.*?\])',sw,re.S).group(1));peso=sum((R/x).stat().st_size for x in casca)
+(R/'sw.js').write_text(re.sub(r'const PESO=\d+','const PESO=%d'%peso,sw),encoding='utf-8')
+novos=['assets/js/animum-frases.js','assets/js/animum-som.js','assets/brand/animum.ico',*('assets/brand/animum-%s.png'%k for k in('32','180','192','512','maskable')),'assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/animum-ponte.js','assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(R).as_posix() for f in sorted((R/'assets/animum').glob('*.webp')))]
 for p in ['assets/css/foco-v5.css','assets/js/foco-v5.js',*novos,*(x for a in art.values() for x in (a['path'],a['mini']))]:m['distribution_sha256'].setdefault(p,'')
 for k in ('distribution_sha256','release_controls'):m[k]={p:sha(p) for p in m[k]}
 for p in ('tests/foco_v5.py','tests/animum.py','tests/animum_dados.js','tests/classica/sitecustomize.py'):m['release_controls'][p]=sha(p)

@@ -1,4 +1,4 @@
-"""Animum intendere: interface padrão sobre os registros reais. Seletores do Playwright atravessam a raiz própria."""
+"""Animum intendere: interface padrão sobre os registros reais."""
 from pathlib import Path
 import functools,json,os,threading
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -14,16 +14,16 @@ def ck(n,v,d=''):
  checks.append(n)
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--autoplay-policy=no-user-gesture-required'])
- c=b.new_context(viewport={'width':390,'height':844},service_workers='block',locale='pt-BR',timezone_id='America/Sao_Paulo',permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
+ c=b.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce',locale='pt-BR',timezone_id='America/Sao_Paulo',permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
  g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.on('console',lambda m:E.append(m.text) if m.type=='error' else None);g.on('dialog',lambda d:d.accept())
  J=lambda s:g.evaluate(s);W=lambda s:g.wait_for_function(s)
  dl=lambda:g.locator('#dlg').inner_text();tx=lambda:g.locator('#view').inner_text();aberto=lambda:g.locator('#dlg[open]').count()==1
- def a(k,v=None):g.locator(('#dlg ' if aberto() else '#corpo ')+f'[data-a="{k}"]'+(f'[data-v="{v}"]' if v is not None else '')+':visible').first.click();g.wait_for_timeout(40)
+ def a(k,v=None):g.locator(('#dlg ' if aberto() else '#animum ')+f'[data-a="{k}"]'+(f'[data-v="{v}"]' if v is not None else '')+':visible').first.click();g.wait_for_timeout(40)
  def go(v):g.evaluate('v=>Animum.ir(v)',v);g.wait_for_timeout(40)
  def envia():g.locator('#dlg [type=submit]').click();g.wait_for_timeout(40)
  def fechaD():
   if aberto():a('fechar')
- g.clock.install();g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Animum intendere'&&!document.querySelector('body>.main')"))
+ g.clock.install();g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Animum intendere'&&getComputedStyle(document.querySelector('body>.main')).display==='none'&&[...document.styleSheets].filter(x=>!x.disabled&&x.href).every(x=>/animum/.test(x.href))"))
  ck('primeiro uso','Comece por cinco minutos' in tx());g.screenshot(path=str(ROOT/'v5-captures/animum-inicio.png'))
  ck('dados válidos',J(DADOS));antes=J('JSON.stringify(db)')
  for v in TELAS:go(v)
@@ -48,7 +48,7 @@ with sync_playwright() as p:
  go('foco');a('comecar');W('db.timer');g.clock.run_for(20000);a('cancelar');W('!db.timer');g.wait_for_timeout(60);a('undo');W('db.timer&&!db.timer.running');ck('sessão recuperada em pausa',J('db.timer.accum>=20'));a('cancelar');W('!db.timer')
  a('livre');W("db.timer?.mode==='free'");g.clock.run_for(3000);ck('sem limite conta para cima',g.locator('#ptime').text_content() in ('00:02','00:03','00:04'),g.locator('#ptime').text_content());a('cancelar');W('!db.timer')
  a('travei');a('trav2');W('db.timer?.target===120');g.clock.run_for(121000);W('!db.timer');g.wait_for_timeout(60);ck('pausa depois',aberto());a('fimpausar');W("db.timer?.kind==='break'");g.clock.run_for(400000);W('!db.timer');g.wait_for_timeout(60);ck('pausa acaba','A pausa acabou' in dl() and J('db.routine.breaks.length===1'));a('fechar')
- a('ruido','rain');W('FocoEnvironment.active()');ck('som real',J("FocoEnvironment.info().type==='rain'"));go('hoje');ck('som para ao sair',not J('FocoEnvironment.active()'))
+ ck('som antigo saiu',g.locator('[data-a=ruido],#view iframe').count()==0)
  # plano
  go('semana');k=J('db.tasks.length');m=g.locator('[data-a=pbloco]').count();ck('há sugestão',m>0);g.locator('[data-a=pbloco]').first.click();a('confirmar');ck('plano entra na agenda',J("validateBackup(db)") and J('db.tasks.length')>k);a('undo');ck('plano desfeito',J('db.tasks.length')==k)
  go('agenda');a('ag','lista');a('ag','mes');a('mes','1');a('mes','0');g.locator('summary:visible').last.click()
@@ -65,8 +65,11 @@ with sync_playwright() as p:
  go('erros');a('erro');g.fill('#dlg [name=texto]','Errei');envia();ck('erro',J("db.errors.at(-1).title==='Errei'&&db.errors.at(-1).reason==='content'"));a('errrev','e0');ck('erro vira revisão',J("db.tasks.some(t=>t.error==='e0'&&t.type==='review')"))
  # jornada
  go('medalhas');g.locator('.gal button').first.click();ck('medalha',g.locator('#dlg .art').count()==1);a('fechar');a('fam','specs');a('fam','medals');a('maism');ck('mais medalhas',g.locator('.gal button').count()==48)
- go('missoes');a('mis','mission-one');a('pegar','mission-one');ck('missão real',J("db.atlasV3.mission.id==='one'"));go('foco');a('comecar');W('db.timer');g.clock.run_for(65000);a('concluir');W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();go('missoes');a('guardamis');fechaD();ck('missão guardada',J("db.atlasV3.completed.some(x=>x.id==='one')&&!db.atlasV3.mission"))
- go('perfil');a('trocaid');a('usaid','identity-2');ck('identidade',J("db.atlasV3.identity==='identity-2'"));a('vitrine','0');g.locator('#dlg [data-a=vitp]').nth(3).click();ck('vitrine',J('db.animum.perfil.vitrine.length===3&&validateBackup(db)'));a('perfed');g.fill('#dlg [name=nome]','Vitor');envia();ck('nome',J("db.animum.perfil.nome==='Vitor'"));a('resumo');ck('resumo','conquistas' in J('navigator.clipboard.readText()'))
+ go('missoes');a('mis','mission-one');a('pegar','mission-one');ck('missão real',J("db.atlasV3.mission.id==='one'"));go('foco');a('comecar');W('db.timer');g.clock.run_for(65000);a('concluir');W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();go('missoes');a('guardamis');ck('frase da missão','Começar' in dl() or 'frase' in dl(),dl());fechaD();ck('missão guardada',J("db.atlasV3.completed.some(x=>x.id==='one')&&!db.atlasV3.mission"))
+ go('perfil');a('trocaid');a('usaid','identity-2');ck('identidade',J("db.atlasV3.identity==='identity-2'"));a('vitrine','0');g.locator('#dlg [data-a=vitp]').nth(3).click();ck('vitrine',J('db.animum.perfil.vitrine.length===6&&validateBackup(db)') and g.locator('.shelf button').count()==6);a('frases');n=g.locator('#dlg .fra').count();ck('frases conquistadas',n>=60,n);g.locator('#dlg .fra').first.click();ck('frase no perfil',J("Object.values(AnimumFrases).includes(db.animum.perfil.lema)&&validateBackup(db)") and g.locator('#view .lema').count()==1);go('hoje')
+ for k in ('farol','fogueira','barco','lua','lanterna','compasso','planeta','dia','identidade','sol'):
+  a('capas');a('capa',k);fechaD();ck('capa '+k,J('db.animum.cfg.capa')==k and J('validateBackup(db)'))
+ go('perfil');a('perfed');g.fill('#dlg [name=nome]','Vitor');envia();ck('nome',J("db.animum.perfil.nome==='Vitor'"));a('resumo');ck('resumo','conquistas' in J('navigator.clipboard.readText()'))
  go('numeros');a('manual');envia();ck('registro à mão',J("db.sessions.at(-1).manual&&db.sessions.at(-1).seconds===1500"));g.locator('summary:visible').last.click();n=J('db.sessions.length');g.locator('[data-a=sessx]').first.click();ck('apagar sessão guarda cópia',J("db.sessions.length===%d&&Object.keys(localStorage).some(k=>k.startsWith('meus-mapas-foco.history.recovery.'))"%(n-1)))
  # ajustes
  go('ajustes');a('aj','estudo');g.locator('[data-c=num][data-v=meta]').evaluate("e=>{e.value=90;e.dispatchEvent(new Event('change',{bubbles:true}))}");ck('meta',J('db.settings.goal===90'));a('cfg','rev1');ck('revisão automática',J('!db.settings.autoReview'));a('cfg','rev1')
@@ -79,19 +82,20 @@ with sync_playwright() as p:
  with g.expect_download() as d:a('backup')
  raw=Path(d.value.path()).read_text(encoding='utf-8');ck('cópia válida',g.evaluate('x=>validateBackup(JSON.parse(x))',raw));J("()=>{db.notes=[];save();render()}");g.set_input_files('#importFile',{'name':'c.json','mimeType':'application/json','buffer':raw.encode()});W('db.notes.length>0');ck('cópia volta',J('JSON.stringify(db.tasks)')==json.dumps(json.loads(raw)['tasks'],ensure_ascii=False,separators=(',',':')))
  a('busca');g.fill('#bq','estatuto');ck('busca geral',g.locator('#br button').count()>0);fechaD()
- # ferramentas: telas completas dentro do desenho novo
- for k in ('week','calendar','focus','routine','reviews','courses','errors','stats','settings'):
-  go('ajustes');g.evaluate("()=>0");
-  if g.locator('[data-a=ajv]:visible').count():a('ajv')
-  a('aj','ferramentas');a('ferr',k);ck('ferramenta '+k,J('page')==k and g.locator('#content').is_visible() and len(g.locator('#content').inner_text())>40)
- go('hoje');ck('volta limpa',not g.locator('#content').is_visible())
- # quatro formatos
+ go('ajustes');ck('telas antigas fora',g.locator('[data-a=ferr],[data-v=ferramentas]').count()==0 and not g.locator('#content').is_visible())
+ a('ajir','dados') if g.locator('[data-a=ajir]:visible').count() else None;W("document.querySelectorAll('[data-a=copiar1]').length>0");ck('cópias automáticas',True)
+ # formatos: sem sobra, sem deslocamento lateral, cantos arredondados e nada vazando do painel
+ lados={};RUIM='''()=>{const o=[],vis=e=>e.getClientRects().length;
+ for(const e of document.querySelectorAll('#view .pn,#view .en,#view .b,#side,#tabs,#view select,#view input:not([type=range])')){if(!vis(e))continue;const c=getComputedStyle(e);if(parseFloat(c.borderTopLeftRadius)<6||c.clipPath!=='none')o.push('canto '+e.className)}
+ for(const p of document.querySelectorAll('#view .pn')){const r=p.getBoundingClientRect();for(const e of p.querySelectorAll('button,p,small,b,h2,.bar')){if(!vis(e)||e.closest('.pano,.trail'))continue;const q=e.getBoundingClientRect();if(q.right>r.right+1||q.left<r.left-1)o.push('vaza '+e.className+' '+e.textContent.slice(0,20))}}
+ return o}'''
  for w,h in ((320,700),(390,844),(820,1180),(1180,820),(1440,900)):
   g.set_viewport_size({'width':w,'height':h})
   for v in TELAS:
-   go(v);g.wait_for_timeout(30);ck(f'{v} sem sobra em {w}',J('document.documentElement.scrollWidth<=innerWidth'))
+   go(v);g.wait_for_timeout(30);ck(f'{v} sem sobra em {w}',J('document.documentElement.scrollWidth<=innerWidth'));x=J("['#view','#top'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left,r.right]}).join()");ck(f'{v} não anda de lado em {w}',x==lados.setdefault(w,x),(x,lados[w]))
+   z=g.evaluate(RUIM);ck(f'{v} alinhado em {w}',not z,z[:4])
    if w<=820:
-    r=g.evaluate("()=>[...document.querySelector('#animum').shadowRoot.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).map(e=>[e.className+' '+(e.dataset.a||e.name||e.id),e.getBoundingClientRect()]).filter(([n,q])=>q.height<33||q.width<30).map(x=>x[0])");ck(f'{v} toque em {w}',not r,r[:5])
+    r=g.evaluate("()=>[...document.querySelector('#animum').querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).map(e=>[e.className+' '+(e.dataset.a||e.name||e.id),e.getBoundingClientRect()]).filter(([n,q])=>q.height<33||q.width<30).map(x=>x[0])");ck(f'{v} toque em {w}',not r,r[:5])
   go('hoje');g.screenshot(path=str(ROOT/f'v5-captures/animum-{w}.png'))
  # telas V5 e interface anterior continuam disponíveis, com os mesmos dados
  t=J('db.tasks.length')
@@ -99,5 +103,44 @@ with sync_playwright() as p:
   J(f"localStorage.setItem('foco.interface','{m}')");g.goto(URL);W('window.FocoV5');ck('modo '+m,J(q) and J('db.tasks.length')==t and g.locator('#content').is_visible())
  J("localStorage.removeItem('foco.interface')");g.goto(URL);W('window.Animum')
  ck('sem erros no console',not E,E[:4])
+ # transições: a tela, a marcação e a arte deslizam; "Sem movimento" desliga
+ m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(URL);q.wait_for_function('window.Animum');q.evaluate(DADOS)
+ q.evaluate("()=>{window.vts=[];const o=document.startViewTransition.bind(document);document.startViewTransition=f=>{const t=o(f);t.ready.then(()=>vts.push(document.getAnimations().map(a=>a.effect?.pseudoElement).filter(Boolean).join())).catch(()=>{});return t}}")
+ def vt(sel):q.locator(sel+':visible').first.click();q.wait_for_function('vts.length>0');q.wait_for_timeout(500);return q.evaluate('vts.pop()')
+ x=vt('#side [data-v=foco]');ck('tela desliza','new(tela)' in x and 'group(mk-lado)' in x,x);x=vt('[data-a=dur][data-v="50"]');ck('marcação desliza','group(mk-duracao)' in x,x);vt('#side [data-v=medalhas]');x=vt('.gal [data-a=med]');ck('medalha cresce até a janela','group(arte)' in x and q.locator('#dlg[open]').count()==1,x);q.locator('#dlg [data-a=fechar]').click()
+ for v in ('hoje','medalhas','agenda','ajustes','foco'):q.locator(f'#side [data-v={v}]').click()
+ q.wait_for_function("Animum.tela==='foco'");B=[q.locator(f'#side [data-v={v}]').bounding_box() for v in ('agenda','medalhas','hoje')]
+ for r in B:q.mouse.click(r['x']+40,r['y']+12);q.wait_for_timeout(70)
+ q.wait_for_function("Animum.tela==='hoje'",timeout=3000);ck('toque durante a transição não se perde',True);q.evaluate("AnimumPonte.gravar(Object.assign(AnimumPonte.ler(),{cfg:{...AnimumPonte.ler().cfg,parado:true}}))");q.evaluate("vts.length=0;Animum.ir('hoje')");q.locator('#side [data-v=foco]').click();q.wait_for_timeout(200);ck('sem movimento',q.evaluate("vts.length===0&&Animum.tela==='foco'"));ck('transições sem erros',not X,X[:3]);m.close()
+ # Spotify: entrada com PKCE e controle, com o serviço simulado
+ m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];ped=[];q.on('pageerror',lambda e:X.append(str(e)))
+ def sp(r):
+  u=r.request.url;ped.append((r.request.method,u,r.request.post_data or ''));j=None
+  if '/api/token' in u:j={'access_token':'A','refresh_token':'R','expires_in':3600}
+  elif u.endswith('/me'):j={'display_name':'Pessoa','product':'premium'}
+  elif '/me/playlists' in u:j={'items':[{'uri':f'spotify:playlist:{i}','name':f'Lista {i}','tracks':{'total':i},'images':[]} for i in range(20)]}
+  elif '/devices' in u:j={'devices':[{'id':'d1','name':'Celular','type':'Smartphone','is_active':True}]}
+  elif u.endswith('/me/player') and r.request.method=='GET':j={'is_playing':False,'device':{'name':'Celular','volume_percent':40},'item':{'name':'Faixa <b>','artists':[{'name':'Artista'}],'album':{'images':[]},'external_urls':{'spotify':'https://open.spotify.com/track/1'}}}
+  h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'}
+  r.fulfill(status=200 if j else 204,content_type='application/json',headers=h,body=json.dumps(j) if j else '')
+ m.route('https://api.spotify.com/**',sp);m.route('https://accounts.spotify.com/api/token',sp);m.route('https://sdk.scdn.co/**',lambda r:r.abort())
+ def autoriza(r):
+  from urllib.parse import urlparse,parse_qs
+  z=parse_qs(urlparse(r.request.url).query);ped.append(('AUT',z['code_challenge_method'][0],z['redirect_uri'][0]));r.fulfill(status=302,headers={'location':z['redirect_uri'][0]+'?code=C&state='+z['state'][0]})
+ m.route('https://accounts.spotify.com/authorize**',autoriza);q.goto(URL+'#foco');q.wait_for_function('window.Animum');q.locator('#view [data-a=somcon]').click();q.wait_for_function("window.AnimumSom?.E.faixa&&AnimumSom.E.listas",timeout=9000)
+ ck('Spotify entra com PKCE',any(x[0]=='AUT' and x[1]=='S256' and x[2]==URL for x in ped) and any('code_verifier' in x[2] for x in ped) and not any('secret' in x[2] for x in ped) and q.evaluate("location.search===''"))
+ ck('faixa na lateral e no foco',q.locator('#side .faixa').inner_text().startswith('Faixa <b>') and q.locator('#view .faixa').count()==1);q.locator('#side [data-a=somd]').click();ck('playlists',q.locator('#dlg .pl').count()==12);q.locator('#dlg .pl').nth(2).click();q.wait_for_timeout(200);ck('toca a playlist',any(x[0]=='PUT' and '/me/player/play' in x[1] and 'playlist:2' in x[2] for x in ped),ped[-3:])
+ ck('acesso fora dos registros',q.evaluate("!JSON.stringify(db).toLowerCase().includes('spotify:playlist')"));q.locator('#dlg [data-a=fechar]').click();q.evaluate('AnimumSom.sair()');ck('desconectar',q.evaluate("localStorage.getItem('animum.spotify')===null") and q.locator('#view [data-a=somcon]').count()==1);ck('música sem erros',not X,X[:3]);m.close()
+ # atualização com progresso, a partir de uma versão seguinte fictícia
+ import shutil,tempfile
+ with tempfile.TemporaryDirectory() as tmp:
+  raiz=Path(tmp)
+  for n in ('index.html','sw.js','manifest.webmanifest'):shutil.copy(ROOT/n,raiz/n)
+  shutil.copytree(ROOT/'assets',raiz/'assets')
+  s2=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=tmp));threading.Thread(target=s2.serve_forever,daemon=True).start()
+  m=b.new_context(viewport={'width':1440,'height':900},locale='pt-BR');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(f'http://127.0.0.1:{s2.server_port}/');q.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
+  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'6.1-animum'","'6.1-animum-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
+  q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=app]').click();q.locator('#view [data-a=atualizar]').click();q.wait_for_function("focoPwa.estado().fase==='pronta'",timeout=60000);z=q.evaluate('pc');ck('progresso do download',len(set(z))>2 and z==sorted(z) and max(z)<=100,z)
+  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-6.1-animum-seguinte')&&!k.includes('foco-tdah-shell-6.1-animum'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
  q=c.new_page();q.route('**/animum.js',lambda r:r.fulfill(body="throw Error('teste')",content_type='text/javascript'));q.goto(URL);q.wait_for_function('window.FocoV5');ck('falha abre a interface anterior',q.locator('#content').is_visible());b.close()
 srv.shutdown();print(f'ANIMUM: {len(checks)}/{len(checks)} checks passed')

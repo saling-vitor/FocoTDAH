@@ -52,9 +52,11 @@ jobs:
           node --check assets/js/foco-v5.js
           node --check assets/js/animum-ponte.js
           node --check assets/js/animum.js
+          node --check assets/js/animum-frases.js
+          node --check assets/js/animum-som.js
           node --check sw.js
           node tests/v41_engine.js
-      - name: Verify 1139 files, 202 V5 artworks, 352 REV07 SVGs and every preserved archive
+      - name: Verify 1155 files, 202 V5 artworks, 352 REV07 SVGs and every preserved archive
         timeout-minutes: 3
         run: |
           python tests/atlas_integration_manifest.py

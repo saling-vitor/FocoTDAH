@@ -26,10 +26,10 @@ const id_=v=>v,T={
 let base=null;
 const linhas=(S)=>Object.fromEntries(Object.keys(T).map(k=>[k,new Map(S[k].map(x=>[x.id,JSON.stringify(x)]))]));
 function cfg(){
- const x=obj(ext().cfg),a=le(APARELHO,{letra:1,parado:false}),v=le(AVISOS,{som:true,vibrar:true,notificar:false}),s=db.settings,n=db.foco5?.revisoesDia;
+ const x=obj(ext().cfg),a=le(APARELHO,{letra:1,parado:false,acesa:false}),v=le(AVISOS,{som:true,vibrar:true,notificar:false}),s=db.settings,n=db.foco5?.revisoesDia;
  const cap=Array.isArray(x.cap)&&x.cap.length===7&&x.cap.every(q=>Number.isInteger(q)&&q>=0&&q<=720)?x.cap.slice():Array(7).fill(s.goal);
- return {meta:s.goal,minimo:s.minimum,pausa:s.breakMin,calmo:s.calm,rev1:s.autoReview,teto:Number.isInteger(n)&&n>=1&&n<=30?n:5,som:v.som,vibrar:v.vibrar,notificar:v.notificar,letra:[1,1.12,1.25].includes(a.letra)?a.letra:1,parado:!!a.parado,
- numeros:x.numeros!==false&&E.config(db).numbers!==false,jornada:x.jornada!==false,dur:Number.isInteger(x.dur)&&x.dur>=1&&x.dur<=720?x.dur:25,cap,estrategia:['equilibrado','reta','recuperar','manter','hiper'].includes(x.estrategia)?x.estrategia:'equilibrado',oculto:db.adhd.clockView==='hidden',volume:db.env22?.volume??15};
+ return {meta:s.goal,minimo:s.minimum,pausa:s.breakMin,calmo:s.calm,rev1:s.autoReview,teto:Number.isInteger(n)&&n>=1&&n<=30?n:5,som:v.som,vibrar:v.vibrar,notificar:v.notificar,letra:[1,1.12,1.25].includes(a.letra)?a.letra:1,parado:!!a.parado,acesa:!!a.acesa,capa:['sol','farol','fogueira','barco','lua','lanterna','compasso','planeta','dia','identidade'].includes(x.capa)?x.capa:'sol',
+ numeros:x.numeros!==false&&E.config(db).numbers!==false,jornada:x.jornada!==false,dur:Number.isInteger(x.dur)&&x.dur>=1&&x.dur<=720?x.dur:25,cap,estrategia:['equilibrado','reta','recuperar','manter','hiper'].includes(x.estrategia)?x.estrategia:'equilibrado',oculto:db.adhd.clockView==='hidden'};
 }
 let memo={db:null,raw:null,v:null};
 function metricas(d=db){const c=FocoAtlas.catalog(d),$={};for(const f of ['medals','identities','specs','specials'])for(const x of c[f])$[x.id]=x.value;return {...c.metrics,xp:c.xp,missionBreadth:new Set(E.config(d).completed.map(x=>x.id)).size,$}}
@@ -52,7 +52,7 @@ function ler(){
  const ult=ultimaHoje();if(ult)(S.dias[today()]??={}).atencao=ult.q==null?0:ult.q<=2?1:ult.q===3?2:3;
  const a=E.config(db),m=metricas(),p=obj(ext().perfil),c=conta(),lib=i=>(m.$['identity-'+i]??0)>=(ALVO[i]??Infinity);
  let ident=IDS.includes(a.identity)?'identity-'+(IDS.indexOf(a.identity)+1):a.identity;if(!ident||!lib(+ident.split('-')[1])){let i=18;while(i>1&&!lib(i))i--;ident='identity-'+i}
- S.perfil={conectado:!!c.email,email:c.email,nome:typeof p.nome==='string'?p.nome.slice(0,40):'',lema:typeof p.lema==='string'?p.lema.slice(0,80):'',id:ident,vitrine:Array.isArray(p.vitrine)?p.vitrine.slice(0,3).map(x=>/^(medal|spec|special)-\d+$/.test(x)?x:null):[a.medal,a.specialization].filter(Boolean),desde:db.sessions.reduce((k,s)=>s.date<k?s.date:k,today())};
+ S.perfil={conectado:!!c.email,email:c.email,nome:typeof p.nome==='string'?p.nome.slice(0,40):'',lema:typeof p.lema==='string'?p.lema.slice(0,80):'',id:ident,vitrine:Array.isArray(p.vitrine)?p.vitrine.slice(0,6).map(x=>/^(medal|spec|special)-\d+$/.test(x)?x:null):[a.medal,a.specialization].filter(Boolean),desde:db.sessions.reduce((k,s)=>s.date<k?s.date:k,today())};
  S.missoes=Object.fromEntries(a.completed.map(x=>['mission-'+x.id,1]));const pr=E.missionProgress(db);S.missao=pr?{id:'mission-'+pr.def.id,v:pr.value,done:pr.done}:null;
  S.cfg=cfg();base.cfg=JSON.stringify(S.cfg);S.metricas=m;S.nuvem=c;return S;
 }
@@ -72,8 +72,8 @@ function escrever(S){
  const c=S.cfg,o=JSON.parse(base.cfg),mud=k=>JSON.stringify(c[k])!==JSON.stringify(o[k]);
  if(mud('meta')){db.settings.goal=c.meta;if(db.settings.minimum>c.meta)db.settings.minimum=c.meta}if(mud('minimo')){db.settings.minimum=c.minimo;if(db.settings.goal<c.minimo)db.settings.goal=c.minimo}
  if(mud('pausa'))db.settings.breakMin=c.pausa;if(mud('calmo'))db.settings.calm=c.calmo;if(mud('rev1'))db.settings.autoReview=c.rev1;if(mud('teto'))db.foco5={...obj(db.foco5),revisoesDia:c.teto};if(mud('oculto'))db.adhd.clockView=c.oculto?'hidden':'remaining';
- if(['som','vibrar','notificar'].some(mud))gr(AVISOS,{...le(AVISOS,{}),som:c.som,vibrar:c.vibrar,notificar:c.notificar});if(['letra','parado'].some(mud))gr(APARELHO,{...le(APARELHO,{}),letra:c.letra,parado:c.parado});
- const x={};for(const k of ['numeros','jornada','dur','cap','estrategia'])if(mud(k))x[k]=c[k];if(Object.keys(x).length)db.animum={...ext(),v:1,cfg:{...obj(ext().cfg),...x}};
+ if(['som','vibrar','notificar'].some(mud))gr(AVISOS,{...le(AVISOS,{}),som:c.som,vibrar:c.vibrar,notificar:c.notificar});if(['letra','parado','acesa'].some(mud))gr(APARELHO,{...le(APARELHO,{}),letra:c.letra,parado:c.parado,acesa:c.acesa});
+ const x={};for(const k of ['numeros','jornada','dur','cap','estrategia','capa'])if(mud(k))x[k]=c[k];if(Object.keys(x).length)db.animum={...ext(),v:1,cfg:{...obj(ext().cfg),...x}};
 }
 const gravar=S=>{if(S)escrever(S);save()};
 /* ---------- conta ---------- */
@@ -116,11 +116,9 @@ function voltar(raw){const x=JSON.parse(raw),tem=new Set(x.sessions.map(s=>s.id)
 const backup=()=>download('ANIMUM_INTENDERE_COPIA_'+today()+'.json',JSON.stringify(db,null,2),'application/json'),restaurar=()=>document.getElementById('importFile').click(),csv=()=>exportCSV();
 const ics=dias=>download('ANIMUM_INTENDERE_AGENDA_'+today()+'.ics',FocoExchange.exportICS(today(),plusDays(today(),dias),false,true),'text/calendar;charset=utf-8');
 function icsEntra(txt){const p=FocoExchange.parseICS(txt,60),n=FocoExchange.newEvents(p.rows).add;if(n.length)db.tasks.push(...n.map(r=>({id:id(),title:r.title,date:r.date,time:r.time||'',course:'',topic:'',type:'event',minutes:r.minutes||60,priority:2,done:false,icsUid:r.icsUid})));if(n.length)save();return {novos:n.length,fora:p.skipped.length,repetidos:p.rows.length-n.length}}
-const som=async k=>{FocoEnvironment.stop();if(!k)return;db.env22={sound:'brown',volume:15,visual:'legacy',guard:false,calm:false,...obj(db.env22),sound:k};save();await FocoEnvironment.play()};
-const volume=(v,fim)=>{const e=document.getElementById('dailyVolume');if(e){e.value=v;e.dispatchEvent(new Event(fim?'change':'input',{bubbles:true}))}else if(fim){db.env22={sound:'brown',volume:15,visual:'legacy',guard:false,calm:false,...obj(db.env22),volume:+v};save()}};
 const cmd=sel=>document.querySelector(sel)?.click();
-return {ler,gravar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,som,volume,
- sessoesDe:k=>db.sessions.filter(s=>s.tarefa===k),somAtivo:()=>FocoEnvironment.active()?FocoEnvironment.info().type:'',giro(){if(db.timer||!db.cycle.length)return false;db.cycleRound++;save();return true},
+return {ler,gravar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,
+ sessoesDe:k=>db.sessions.filter(s=>s.tarefa===k),giro(){if(db.timer||!db.cycle.length)return false;db.cycleRound++;save();return true},
  minutos:k=>(totalDay(k)+activeDay(k))/60,meta:()=>effectiveGoal(),previsto(k,n){const s=db.sessions.find(x=>x.id===k);if(s&&n){s.previsto=n;save()}},
  ocupado:()=>!!db.timer,MOTIVOS:Object.values(MOTIVO),id:()=>id(),atualizar:()=>cmd('.app-update'),versao:()=>document.querySelector('.app-update [data-update-status]')?.textContent||'',
  instalar:()=>window.focoPwa?.instalar?.(),instalavel:()=>!!window.focoPwa?.instalavel,

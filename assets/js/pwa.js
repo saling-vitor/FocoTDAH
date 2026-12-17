@@ -4,7 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
-const RELEASE='6.0';let checking=false,applying=false,updateText='',applyTimeout=null;
+const RELEASE='6.1';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -66,7 +66,7 @@ async function eraseBackups(){
  try{await queue(()=>transaction('readwrite',s=>s.clear()));backupState='Cópias automáticas apagadas.';status();refreshList()}
  catch{backupState='Não foi possível apagar as cópias. Limpe os dados do site no navegador.';toast(backupState);status()}
 }
-window.focoPwa={eraseBackups,get instalavel(){return !standalone()&&!!promptEvent},async instalar(){if(!promptEvent)return;const e=promptEvent;promptEvent=null;await e.prompt();installState=(await e.userChoice).outcome==='accepted'?'Instalação solicitada.':'Instalação dispensada.';status()},async beforeTransfer(raw){
+window.focoPwa={eraseBackups,estado:()=>estadoAtualizacao(),ouvir(f){ouvinte=f},procurar:()=>requestUpdate(true,false),aplicar:()=>requestUpdate(true,true),copias:()=>copiasValidas(),usarCopia:(id,a)=>usarCopia(id,a),get instalado(){return standalone()},get instalavel(){return !standalone()&&!!promptEvent},async instalar(){if(!promptEvent)return false;const e=promptEvent;promptEvent=null;await e.prompt();installState=(await e.userChoice).outcome==='accepted'?'Instalação solicitada.':'Instalação dispensada.';status();return true},async beforeTransfer(raw){
  if(!valid(raw))throw Error('Dados atuais inválidos; exporte um JSON antes de continuar.');
  const day=today();await queue(()=>transaction('readwrite',s=>{s.put({id:day+':transfer',day,created:Date.now(),raw})}));
  backupState='Cópia anterior à transferência criada.';status();
@@ -76,13 +76,30 @@ async function checkPersist(request=false){
  else {const granted=request&&navigator.storage.persist?await navigator.storage.persist():await navigator.storage.persisted();persistState=granted?'Persistência concedida pelo navegador.':'Persistência não concedida; mantenha backups JSON externos.'}}catch{persistState='Não foi possível verificar a persistência.'}status()
 }
 function updateControls(){
- const ready=!!registration?.waiting, label=applying?'Aplicando atualização…':checking?'Verificando…':ready?'Nova versão pronta':updateText||'Você está na V'+RELEASE;
+ avisa();const ready=!!registration?.waiting, label=applying?'Aplicando atualização…':checking?'Verificando…':ready?'Nova versão pronta':updateText||'Você está na V'+RELEASE;
  for(const b of document.querySelectorAll('[data-pwa=update]')){b.disabled=checking||applying;b.dataset.ready=String(ready);b.setAttribute('aria-label','Atualizar app — '+label);const sub=b.querySelector('[data-update-status]');if(sub){sub.textContent=label;b.title=label;}else if(b.closest('#pwaPanel'))b.textContent=ready?'Aplicar atualização':'Verificar atualização';}
+}
+/* estado da atualização para a interface: fase, bytes baixados e tempo restante */
+let baixa=null,ouvinte=null,recado='';
+const avisa=()=>{try{ouvinte?.()}catch{}};
+const estadoAtualizacao=()=>({versao:RELEASE,fase:applying?'aplicando':baixa?'baixando':checking?'verificando':registration?.waiting?'pronta':'parada',recado,...(baixa||{})});
+navigator.serviceWorker?.addEventListener('message',e=>{const d=e.data;if(d?.type!=='FOCO_DOWNLOAD'||!registration?.active)return;if(d.fim){baixa=null;avisa();return}baixa={feito:d.feito,total:d.total,inicio:baixa?.inicio||Date.now()};const s=(Date.now()-baixa.inicio)/1000,p=d.feito/d.total;baixa.parte=Math.min(1,p);baixa.resta=p>.04&&s>.4?Math.max(1,Math.ceil(s*(1-p)/p)):null;avisa()});
+const procuraQuieta=()=>{if(navigator.onLine&&registration&&!registration.waiting&&!registration.installing&&document.visibilityState==='visible')registration.update().catch(()=>{})};
+setInterval(procuraQuieta,36e5);document.addEventListener('visibilitychange',procuraQuieta);
+async function copiasValidas(){await pending;return (await list()).filter(r=>valid(r.raw)).map(r=>({id:r.id,quando:r.created,tipo:r.id.endsWith(':restore')?'antes de restaurar':r.id.endsWith(':transfer')?'antes de transferir':r.id.endsWith(':inicio')?'início do dia':'mais recente'}))}
+async function usarCopia(id,acao){const row=await read(id);if(!row||!valid(row.raw))throw Error('Cópia inválida ou indisponível.');if(acao==='baixar'){download('ANIMUM_INTENDERE_COPIA_'+row.day+'.json',row.raw,'application/json');return}await trocaPelaCopia(row)}
+async function trocaPelaCopia(row){
+ if(db.timer)throw Error('Encerre a sessão antes de restaurar uma cópia.');
+ const current=JSON.stringify(db),stored=localStorage.getItem(KEY);if(!storageOK||!valid(current))throw Error('Exporte os dados atuais antes de restaurar.');
+ const day=today();await queue(()=>transaction('readwrite',s=>{s.put({id:day+':restore',day,created:Date.now(),raw:current})}));
+ if(db.timer||JSON.stringify(db)!==current||localStorage.getItem(KEY)!==stored)throw Error('Os dados mudaram durante a restauração. Confira novamente.');
+ const next={...fresh(),...JSON.parse(row.raw),timer:null};if(!validateBackup(next))throw Error('Cópia incompatível.');
+ afReplaceLocal(next,stored);focusCourse=focusTopic=focusTask=focusCycle='';courseFilter=weekCourse='all';save();go('home');
 }
 function watch(r){
  registration=r;
  function inspect(){cacheState=r.waiting?'Atualização pronta. Encerre o cronômetro antes de aplicar pelo botão Atualizar app.':r.active?'Cache offline instalado.':'Preparando cache offline…';status()}
- r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!r.active){cacheState='Falha na instalação offline. Verifique a rede e tente novamente.';status()}else inspect()});inspect()});
+ r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{baixa=null;if(w.state==='redundant'&&!r.active){cacheState='Falha na instalação offline. Verifique a rede e tente novamente.';status()}else inspect()});inspect()});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{inspect();if(applying){clearTimeout(applyTimeout);if(!db.timer){location.reload();return}applying=false;document.body.inert=false;status()}});inspect();
 }
 async function setup(){
@@ -94,9 +111,10 @@ function timerExists(){
 }
 async function waitForInstall(worker){
  if(!worker||['installed','activated','redundant'].includes(worker.state))return;
- await new Promise(resolve=>{const done=()=>{if(['installed','activated','redundant'].includes(worker.state)){clearTimeout(timer);worker.removeEventListener('statechange',done);resolve()}};const timer=setTimeout(()=>{worker.removeEventListener('statechange',done);resolve()},25000);worker.addEventListener('statechange',done);done()})
+ await new Promise(resolve=>{const done=()=>{if(['installed','activated','redundant'].includes(worker.state)){clearTimeout(timer);worker.removeEventListener('statechange',done);resolve()}};const timer=setTimeout(()=>{worker.removeEventListener('statechange',done);resolve()},180000);worker.addEventListener('statechange',done);done()})
 }
-async function requestUpdate(){
+async function requestUpdate(direto=false,aplicar=true){
+ const toast=t=>{recado=t;if(!direto)globalThis.toast(t);avisa()};recado='';
  if(checking||applying)return;
  if(!navigator.onLine){updateText='Sem conexão · V'+RELEASE;status();toast('Sem conexão. Você pode continuar estudando offline.');return}
  if(!navigator.serviceWorker||!window.isSecureContext){toast('Atualização PWA exige HTTPS ou localhost.');return}
@@ -105,8 +123,9 @@ async function requestUpdate(){
   if(!registration){registration=await navigator.serviceWorker.getRegistration('./');if(!registration)throw Error('Cache ainda não instalado. Tente novamente após o carregamento.')}
   if(!registration.waiting){await registration.update();await waitForInstall(registration.installing)}
   if(!registration.waiting){updateText=registration.installing?'Baixando nova versão…':'Você está na V'+RELEASE;toast(registration.installing?'Download em andamento. Confira novamente.':'Nenhuma atualização disponível nesta verificação.');return}
+  if(!aplicar){toast('Nova versão pronta para aplicar.');return}
   if(timerExists()){toast('Atualização pronta. Encerre ou descarte a sessão antes de aplicar.');return}
-  if(!confirm('Aplicar a nova versão agora? Uma cópia local será criada antes da atualização.'))return;
+  if(!direto&&!confirm('Aplicar a nova versão agora? Uma cópia local será criada antes da atualização.'))return;
   const raw=JSON.stringify(db);
   if(!storageOK||!valid(raw))throw Error('Não foi possível validar os dados. Exporte um backup antes de atualizar.');
   // Freeze this document during the handoff. Refuse any active timer or other FOCO window.
