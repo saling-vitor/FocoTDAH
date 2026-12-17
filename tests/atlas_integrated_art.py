@@ -37,7 +37,39 @@ try:
    assert page.evaluate("""async paths=>{const loaded=await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}));return loaded.every(Boolean)}""",[x['path'] for x in identity.values()])
    assert page.locator('.atlas-map-hero img.atlas-art').get_attribute('src')==identity['identity-1']['path']
    checks.append(f'18/18 current identities decoded {"offline" if offline else "online"}')
+   new_medals=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['medal_art']
+   progress_click(page,'#atlasGlobalNav [data-value=gallery]')
+   page.locator('[data-atlas=family][data-value=medals]').click()
+   page.locator('[data-atlas=gallery-clear]').click()
+   page.locator('#atlasSeries').select_option('original')
+   page.locator('#atlasOrder').select_option('catalog')
+   while page.locator('.atlas-collection [data-atlas=more]').count(): page.locator('.atlas-collection [data-atlas=more]').click()
+   cards=page.locator('.atlas-collection-grid .atlas-item')
+   assert cards.count()==24
+   for i in range(1,23):
+       card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
+       assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
+   assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}))).every(Boolean)""",[x['path'] for x in new_medals.values()])
+   checks.append(f'22/22 current medals decoded {"offline" if offline else "online"}')
+   progress_click(page,'#atlasGlobalNav [data-value=map]')
+   for width in (320,390,820,1440):
+       page.set_viewport_size({'width':width,'height':900})
+       page.locator('.atlas-route [data-value=identity-2]').click()
+       dialog=page.locator('#atlasDetail')
+       assert dialog.is_visible() and dialog.locator('a[download]').count()==0
+       assert dialog.locator('[data-atlas=close-detail]').evaluate('e=>{const r=e.getBoundingClientRect();return Math.abs(r.width-44)<=1&&Math.abs(r.height-44)<=1}')
+       assert dialog.evaluate('e=>{const r=e.getBoundingClientRect();return r.width<=innerWidth-23&&e.scrollWidth<=e.clientWidth+1}')
+       dialog.locator('[data-atlas=close-detail]').click()
+       assert dialog.count()==0
+   page.set_viewport_size({'width':1440,'height':900})
    progress_click(page,'#atlasGlobalNav [data-value=studio]')
+   page.locator('#atlasStudioEdition').select_option('current')
+   for k,count in [('identities',18),('medals',22)]:
+    page.locator('#atlasStudioFamily').select_option(k)
+    while page.locator('#atlasPanel [data-atlas=studio-more]').count():page.locator('#atlasPanel [data-atlas=studio-more]').click()
+    assert page.locator('#atlasPanel .atlas-art-grid img').count()==count
+    assert page.locator('#atlasPanel .atlas-art-grid a[download]').count()==count
+   page.locator('#atlasStudioEdition').select_option('rev07')
    # Exercise the new studio and both variants, including offline decoding.
    assert page.evaluate("""expected=>['medals','identities','specs','specials'].flatMap(k=>FocoAtlas.catalog()[k]).every(x=>expected.some(y=>y.id===x.id&&y.name===x.name&&y.key===x.key&&y.target===x.target))""",rev['artworks'])
    assert page.evaluate("""expected=>FocoAtlasCatalog.missions.length===expected.length&&FocoAtlasCatalog.missions.every(x=>expected.some(y=>y.id===x.id&&y.name===x.name&&y.key===x.key&&y.target===x.target))""",rev['missions'])

@@ -202,3 +202,16 @@
 /* R04: the 52 original Drive artworks, without a second artificial frame. */
 .atlas-mission-icon:has(.atlas-mission-art){width:76px;height:76px;border:0;background:transparent;border-radius:0;overflow:hidden}.atlas-mission-icon .atlas-mission-art{max-width:none;max-height:none;width:100%;height:100%;object-fit:contain}.atlas-mission-tile .atlas-mission-icon:has(.atlas-mission-art){width:108px;height:108px}.atlas-mission-tile>.row.between{align-items:flex-start}.atlas-home-mission{align-items:center}.atlas-event-art .atlas-mission-art{width:42px;height:42px;object-fit:contain}
 @media(max-width:600px){.atlas-mission-icon:has(.atlas-mission-art){width:64px;height:64px}.atlas-mission-tile .atlas-mission-icon:has(.atlas-mission-art){width:64px;height:64px}}
+
+/* R02: compact detail controls; downloads remain in Art Studio. */
+#focoAtlas #atlasDetail{width:min(400px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:18px}
+#atlasDetail .atlas-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#atlasDetail .atlas-detail-head .tiny{min-width:0;overflow-wrap:anywhere}
+#focoAtlas #atlasDetail .atlas-detail-close{flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px;padding:0;display:grid;place-items:center;font-size:24px;line-height:1;border-radius:10px}
+#atlasDetail .atlas-detail-art{padding:8px;background:transparent;border:0}
+#atlasDetail .atlas-detail-art .atlas-art{width:auto;max-width:100%;height:clamp(130px,27vh,210px);margin:auto;object-fit:contain}
+#atlasDetail .atlas-detail-copy{text-align:center;display:grid;gap:6px;margin-top:10px}
+#atlasDetail .atlas-detail-copy h2,#atlasDetail .atlas-detail-copy p{margin:0}
+#atlasDetail .atlas-detail-actions{display:flex;justify-content:center;margin-top:14px}
+#focoAtlas #atlasDetail .atlas-detail-actions button{width:auto;min-width:44px;max-width:100%;min-height:44px;padding:9px 18px}
+@media(max-width:480px){#focoAtlas #atlasDetail{padding:14px}}

@@ -28,6 +28,9 @@ assert len(paths)==624 and len(set(paths))==624
 new_identity=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['identity_art']
 paths.extend(x['path'] for x in new_identity.values())
 assert len(paths)==642 and len(set(paths))==642
+new_medals=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['medal_art']
+paths.extend(x['path'] for x in new_medals.values())
+assert len(paths)==664 and len(set(paths))==664
 original_art={"assets/medals/tempo.png":"35e0433c0539f90f7e9819f745aa60d136d15b486ad2d21aa9160a3aad9f8b29","assets/medals/sessoes.png":"4641e23e327f7967f8c2a8cc3d663ec86332279d2142bff55c3ee372e95791bc","assets/medals/dias.png":"2e4f32f7104066ea35a2f0ee5e27264d54bf319724a8183459e48595918a8407","assets/medals/assuntos.png":"00ebaf1e2c07da16d500d19f4dd4aab146345ed2fc7f41913b2a8d15809cf235","assets/medals/revisoes.png":"a513fcfcc9330e788889ff7a9e793905c8cc98b38c805761be024730ebd82e14"}
 for path,expected in original_art.items():
     assert sha((ROOT/path).read_bytes())==expected, ('Original art mismatch',path)
@@ -144,6 +147,19 @@ with sync_playwright() as p:
     route=page.locator('.atlas-route-node img.atlas-art')
     assert route.count()==18 and route.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))")==[new_identity[f'identity-{i}']['path'] for i in range(1,19)]
     assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}))).every(Boolean)""",[x['path'] for x in new_identity.values()])
+    progress_click(page,'#atlasGlobalNav [data-value=gallery]')
+    page.locator('[data-atlas=family][data-value=medals]').click()
+    page.locator('[data-atlas=gallery-clear]').click()
+    page.locator('#atlasSeries').select_option('original')
+    page.locator('#atlasOrder').select_option('catalog')
+    while page.locator('.atlas-collection [data-atlas=more]').count(): page.locator('.atlas-collection [data-atlas=more]').click()
+    cards=page.locator('.atlas-collection-grid .atlas-item')
+    assert cards.count()==24
+    for i in range(1,23):
+        card=cards.filter(has=page.locator(f'[data-atlas=detail][data-value=medal-{i}]'))
+        assert card.count()==1 and card.locator('img.atlas-art').get_attribute('src')==new_medals[f'medal-{i}']['path']
+    assert page.evaluate("""async paths=>(await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}))).every(Boolean)""",[x['path'] for x in new_medals.values()])
+    print('22/22 current medals verified in public gallery')
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("!!window.FocoAtlas&&db.atlasV3.enabled")
     assert page.evaluate("db.settings.goal===143&&FocoAtlas.catalog().xp===0")

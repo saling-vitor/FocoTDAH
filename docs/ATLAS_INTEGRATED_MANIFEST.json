@@ -69,8 +69,8 @@
     "assets/especializacoes/equilibrio.webp": "e1a7fcde32cec7e51ecda11bafd0fecd3b8db28ca37fdbb0dcd89ad6e5eb292e",
     "assets/js/atlas-catalog.js": "76abebe6a150dd84734a9bdded34c3112e4f8fbe40cf1b1d9577aa23d73d582f",
     "assets/js/atlas-engine.js": "215c925985a6af9d30efb46579659355052735fddb47ad2153c30b1673d3f735",
-    "assets/js/atlas-ui.js": "16c9c7be05ef87f6586402d6f472afb33ba1d011bb6c638aaf1a8955c6267a62",
-    "assets/css/atlas.css": "ef6a6025911776b7a3ab7b6938535f004bdeddda9ac6e10d1e91b64d2695facb",
+    "assets/js/atlas-ui.js": "719607f914e0d16e67e596b583c67a54b5b5d1040e7cc199b4e3521abf5910ab",
+    "assets/css/atlas.css": "ecdf7d9b9ad177bfa3e4fc96f8f376a3dc4a2401f70e2063daec9657a2035c83",
     "assets/atlas-medals/01.svg": "8148526bb28d7e4b422c0fdcefe4e8b6c67558036125cd46e5e17c46cd406907",
     "assets/atlas-medals/02.svg": "2be368564d9e3f219e4f4c11cbc1e522b7cefb51e2c8b3d908e0433bc5580414",
     "assets/atlas-medals/03.svg": "ed9fae2f575e98ef5aed3d31082062f338c9895d239ae491f4e5e7b06670ab71",
@@ -209,7 +209,7 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "2d006721f016e259fa110b445279b6614651cc3128964216deee9fa4a8c043a6",
+    "sw.js": "f033479c449a2a16ea853dcabe773492a2b50a5a8388cf4661be61978ddf2e8b",
     "assets/atlas-rev07/identity-1/principal.svg": "293305802f7e58f7bc08e31adfaa0ac325c760caf1ec1ad5f17af63ee0bd61fa",
     "assets/atlas-rev07/identity-1/alternativa.svg": "f60e1a081950cde71079c2fe9e911338a2b28bde7c1f30f36880ae2878007beb",
     "assets/atlas-rev07/identity-2/principal.svg": "739b5762c8a2a4c06220299891adb2b685ac9bc28cc0a81fe60f62d34e5a573c",
@@ -642,7 +642,29 @@
     "assets/atlas-identities-new/identity-15.webp": "7c4e7aed1c3457fa59e78edf2e77910f42e7902f6166e14acc396ee3334d65d6",
     "assets/atlas-identities-new/identity-16.webp": "3ffb596a4f185bd465a3c93a2afc38dbda8480a42831598f278696d80010e8a8",
     "assets/atlas-identities-new/identity-17.webp": "2284651d91bd101882b9bd1eb600133d057c13e94f271655ce8d33eb33b9c93f",
-    "assets/atlas-identities-new/identity-18.webp": "de2a277194a09bf5a2f64c1f84320624f65aa02032584c2b853909532ccbc69a"
+    "assets/atlas-identities-new/identity-18.webp": "de2a277194a09bf5a2f64c1f84320624f65aa02032584c2b853909532ccbc69a",
+    "assets/atlas-medals-new/medal-1.webp": "f03a8cb9505e5efc8d188236604c40e340db725e8c9f84ea30acf26e87fbe939",
+    "assets/atlas-medals-new/medal-2.webp": "5add90c8d1234033353beb849fc5369cc6e942c8d3ebe0378094dc4697edf498",
+    "assets/atlas-medals-new/medal-3.webp": "798b98fb0da909cfc265e7c3e6ae229e483fc820b7fb02a239c94276bad1b2d5",
+    "assets/atlas-medals-new/medal-4.webp": "490d7c521078284e0b2bf0b8913b64ee6f4814f7a6c964ca4a1be799518421a8",
+    "assets/atlas-medals-new/medal-5.webp": "b0f8a8f79f4c6b38f63411bc5436c1d92da30eb83a4d79055d68daa358ea5f2c",
+    "assets/atlas-medals-new/medal-6.webp": "1781973ca381d7a44e4f8c2f7ae65063cb697eab05214f5035092b71c3fdafbd",
+    "assets/atlas-medals-new/medal-7.webp": "e410d8b10c957c83bcdc99bbbd1dbefa381a3f92a20e5fa836c97888208a4bdb",
+    "assets/atlas-medals-new/medal-8.webp": "1af071ff8ebf1d4660285aef7e2f7a8c9b6ac68fdbd3d66b7c53c3dd916dd133",
+    "assets/atlas-medals-new/medal-9.webp": "97964d0eda90bb5b8c117eb8f1b2a1c1f844a33265b0b20884e13b57a6d5e1a2",
+    "assets/atlas-medals-new/medal-10.webp": "4f6320bf0a397d69c134b20377d81d7cf6e6e5ef94a17423950542b81afafcde",
+    "assets/atlas-medals-new/medal-11.webp": "9834fa08c456af2f3639814a2e4db74e32a14d40065200d870688e28b2de14ce",
+    "assets/atlas-medals-new/medal-12.webp": "362be229ee4fe2ed009d8f94095e2f0b862267b06f7e1fe7a5e5b42b8125b6df",
+    "assets/atlas-medals-new/medal-13.webp": "b341c91b0649253f0fa42846930270d7ee470393b27f9f6bd54904467de14a60",
+    "assets/atlas-medals-new/medal-14.webp": "b1f6bea28ee217622061e71f97ab7e0760202da486bcf4c57d928f511bcfde1b",
+    "assets/atlas-medals-new/medal-15.webp": "09033c1d758ee2ae8da79ea93ec8d32774df93646c84d76d5a130bc2bee84ceb",
+    "assets/atlas-medals-new/medal-16.webp": "7b48e9f0b2cd25fff88904e3116e389d8df749d16dc828fc88502275e87ad213",
+    "assets/atlas-medals-new/medal-17.webp": "2936a1ba711703223e9682e831ab4bf4fcd63adb008fa1c6785ea984fa75b708",
+    "assets/atlas-medals-new/medal-18.webp": "93ec23ccdf9c1b74df42244d0e9867ec558a70ed6028cb10b77a653ca9a5b4fb",
+    "assets/atlas-medals-new/medal-19.webp": "02aafe414cdb2c36370177662dd547178e67ebbd29a86847261e7a5b283c08e9",
+    "assets/atlas-medals-new/medal-20.webp": "8cfe3945473a019c45656e849b76761a3d2e81a4892d8fed042caba16eaea9dc",
+    "assets/atlas-medals-new/medal-21.webp": "1d8f4e9049bc6bf85ab4c704d76028cc21c36bb5818e84ed4bfba0fc2ee561f2",
+    "assets/atlas-medals-new/medal-22.webp": "40b1237ac8bb6d563a25d338e880c136849d83a23b8288cb799d0915f8f3394b"
   },
   "preserved_files": {
     "manifest.webmanifest": "6cc2b195a313366f9520b6147511bb212bac7ae68b9c7b025828a1c2768796e0",
@@ -2483,22 +2505,22 @@
   "release_controls": {
     "tests/rewards.py": "f110c0470d6abddca92d0a4f28740c3c9b3b7c622abec01c4160a2db1c579155",
     "tests/editorial.py": "a8665a439890388642d7d65358f347332a60ea89260c7a503fa4b20b061a1a83",
-    ".github/workflows/pages.yml": "0ddf09d997f4a566e0e2cbf4d0f26e6d1044ddc81f8220643a265ca387fe4d81",
+    ".github/workflows/pages.yml": "0f6b0b6503b0399784cbf5333d6b780050a54a9c8512c4ed7f75df26c94e0683",
     "tests/visual.py": "4306f2fa359630e6ca623d23cae1be970bffd658b4f5474173d05ea896465555",
-    "tests/pwa.py": "33268bd36c035453ed4f8adaab0de03eb674d81e640ad6e9e958e25f8aa0d201",
-    "tests/update.py": "ec4f0c2cbb8c3d2d22f7a005fc3be5bd6acd98927e5cb1e104e47161272d4f82",
+    "tests/pwa.py": "ae5fe29d4bacd18a35476b686c937e91ee689bd0203699e8ff4b7de0f4b91fee",
+    "tests/update.py": "7e71780b43393366bda8763ed295f30e23a959c130545ce7c3a55b9a0be62882",
     "tests/shell.py": "0b87e974039622a1c8df7f6fb7f8f3a3771bbdc99566d3c589bd0b5f0c6e0422",
     "tests/v31_visual.py": "13afc9ef4bad0c73f2203211069dbaa22354bab01f6bf0053f24eace5c062d07",
     "tests/focus_priority.py": "0ee7b906ffceccf20a354d30819e5d1b3580acbab79f490cc745139b7f45021b",
-    "tests/atlas_integration_manifest.py": "ec8f207d8cec7ce98533bc5f630d868d463ecf69c2dba52b2ea6048a9e5d14c9",
-    "tests/live.py": "dcf2576bb608d143273540489749a7d099c5c8e43da2df89e663fd066ad968e4",
+    "tests/atlas_integration_manifest.py": "563ccbed5105ec3024f4de789fc14eaeb5ac29ea5c4140fb283e56855cae0b13",
+    "tests/live.py": "0edab297a444ef7e517dcb47850acf290b9e557e13b4eb551622d12e2bceece3",
     "tests/atlas_visual_fidelity.py": "eca5b39b233ca8e31d68451e49aec2df070bc76425757f654a4ca9aa34daf0dd",
     "README.md": "7ec6d10e95ae37a1b4bcf3eff129596a599bf2c24c0b9e7c4e844d90108fb148",
     "CHANGELOG.md": "768741c335abffeb0cbfe6d0f02f5651597e63586649d1ad1a9026d4e51a3d23",
     "tests/v4_preparation.py": "438aab8f73c5bb02390b5ff15e2bb9e6ac125a1e8cd05c91f4cfde95fbfe96c8",
     "tests/smoke.py": "3b17107860b37dd6006136805e60a98ee4e20bbfec6af1f70948793d9ead2c63",
     "docs/ATLAS_MISSIONS_DRIVE_MANIFEST.json": "3f003f36f27a1bf985a916aea2639453d3dc3d3f57ee48f21ad5fdc649526633",
-    "tests/atlas_integrated_art.py": "7ea3209d3505c8dae33bac25805f35b7fabce85f5bfc8209324f55ceec1a99b3",
+    "tests/atlas_integrated_art.py": "e25fe5a91fbba4a798bd35468fe3dd93bffddd969fa1818e804f09f2f34ae3f6",
     "tests/atlas.py": "23a82f301c1844a90241041fe9515661ee2ec0138a1ab8d0d94ae0849694583f",
     "tests/graphic_audit.py": "4ced609deb91c18814df5db1cbec36026216d56e0943b687af9f21634db4a7d6",
     "tests/final_editorial.py": "09086bb95280b6cd5c3e64a94436b11530111136c47c6210e084aee643ccd6dd",
@@ -2815,6 +2837,404 @@
       ],
       "bytes": 130738,
       "path": "assets/atlas-identities-new/identity-18.webp"
+    }
+  },
+  "medal_art": {
+    "medal-1": {
+      "id": "medal-1",
+      "name": "Primeiro passo",
+      "source": "Gemini_Generated_Image_12c1fc65d99e18b5 (3).png",
+      "source_mtime": "2026-12-16 23:40:02.837413200+00:00",
+      "sha256": "f03a8cb9505e5efc8d188236604c40e340db725e8c9f84ea30acf26e87fbe939",
+      "master_sha256": "1c6b2693b65d85fd907248cdea2c2dd433990b6f79d68f677041a230ec7fce9d",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 168768,
+      "path": "assets/atlas-medals-new/medal-1.webp"
+    },
+    "medal-2": {
+      "id": "medal-2",
+      "name": "Cinco minutos",
+      "source": "Gemini_Generated_Image_805554ede949d9f3.png",
+      "source_mtime": "2026-12-16 23:40:09.613856200+00:00",
+      "sha256": "5add90c8d1234033353beb849fc5369cc6e942c8d3ebe0378094dc4697edf498",
+      "master_sha256": "e5deedf46d8a25bb0d598e7b1af1f1565489a4ffc3ad601cae717354ac48e85d",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 194256,
+      "path": "assets/atlas-medals-new/medal-2.webp"
+    },
+    "medal-3": {
+      "id": "medal-3",
+      "name": "Uma hora de estudo",
+      "source": "Gemini_Generated_Image_805554ede949d9f3 (1).png",
+      "source_mtime": "2026-12-16 23:40:15.963226800+00:00",
+      "sha256": "798b98fb0da909cfc265e7c3e6ae229e483fc820b7fb02a239c94276bad1b2d5",
+      "master_sha256": "4dcef99cfadce87132c84f50a95a1ae62ae4df421518d037e8547788509bc829",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 203116,
+      "path": "assets/atlas-medals-new/medal-3.webp"
+    },
+    "medal-4": {
+      "id": "medal-4",
+      "name": "Cinco horas de estudo",
+      "source": "Gemini_Generated_Image_805554ede949d9f3 (2).png",
+      "source_mtime": "2026-12-16 23:40:22.363058300+00:00",
+      "sha256": "490d7c521078284e0b2bf0b8913b64ee6f4814f7a6c964ca4a1be799518421a8",
+      "master_sha256": "02bf43469d694f94490d0774437b23ea2e66c0e5a038f535de77abf6af616aca",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 158462,
+      "path": "assets/atlas-medals-new/medal-4.webp"
+    },
+    "medal-5": {
+      "id": "medal-5",
+      "name": "Dez horas de estudo",
+      "source": "Gemini_Generated_Image_805554ede949d9f3 (3).png",
+      "source_mtime": "2026-12-16 23:40:30.525810700+00:00",
+      "sha256": "b0f8a8f79f4c6b38f63411bc5436c1d92da30eb83a4d79055d68daa358ea5f2c",
+      "master_sha256": "d36556572c96e28d7c0469be870fc7dd23f4f02bd98a9087274767f0485237e1",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 175448,
+      "path": "assets/atlas-medals-new/medal-5.webp"
+    },
+    "medal-6": {
+      "id": "medal-6",
+      "name": "Dez sessões",
+      "source": "Gemini_Generated_Image_701d123d14fa6373.png",
+      "source_mtime": "2026-12-16 23:40:37.827229300+00:00",
+      "sha256": "1781973ca381d7a44e4f8c2f7ae65063cb697eab05214f5035092b71c3fdafbd",
+      "master_sha256": "d58a16f6fa76305d341f5b3e824934af6c335748dd0f07c156a6c848a0bca158",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 198800,
+      "path": "assets/atlas-medals-new/medal-6.webp"
+    },
+    "medal-7": {
+      "id": "medal-7",
+      "name": "Ritmos diferentes",
+      "source": "Gemini_Generated_Image_701d123d14fa6373 (1).png",
+      "source_mtime": "2026-12-16 23:40:45.135656500+00:00",
+      "sha256": "e410d8b10c957c83bcdc99bbbd1dbefa381a3f92a20e5fa836c97888208a4bdb",
+      "master_sha256": "f352357bc56a9e74a02bc203e991143e30f400bd420578eb4210692804923673",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 166512,
+      "path": "assets/atlas-medals-new/medal-7.webp"
+    },
+    "medal-8": {
+      "id": "medal-8",
+      "name": "Vinte e cinco sessões",
+      "source": "Gemini_Generated_Image_701d123d14fa6373 (2).png",
+      "source_mtime": "2026-12-16 23:40:51.402813800+00:00",
+      "sha256": "1af071ff8ebf1d4660285aef7e2f7a8c9b6ac68fdbd3d66b7c53c3dd916dd133",
+      "master_sha256": "62ce601395f075382dcf099707256b4457d1f0d3aa7f0e0cf0b2872b54da6bae",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 195242,
+      "path": "assets/atlas-medals-new/medal-8.webp"
+    },
+    "medal-9": {
+      "id": "medal-9",
+      "name": "Cinquenta horas de estudo",
+      "source": "Gemini_Generated_Image_701d123d14fa6373 (3).png",
+      "source_mtime": "2026-12-16 23:40:56.879099400+00:00",
+      "sha256": "97964d0eda90bb5b8c117eb8f1b2a1c1f844a33265b0b20884e13b57a6d5e1a2",
+      "master_sha256": "9e2af3fcf26fa8450014d2e61fc57bb785f96044c598f6c58581809e44e2de30",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 194912,
+      "path": "assets/atlas-medals-new/medal-9.webp"
+    },
+    "medal-10": {
+      "id": "medal-10",
+      "name": "Cem sessões",
+      "source": "Gemini_Generated_Image_c6c69476e7034c8e.png",
+      "source_mtime": "2026-12-16 23:41:04.095085200+00:00",
+      "sha256": "4f6320bf0a397d69c134b20377d81d7cf6e6e5ef94a17423950542b81afafcde",
+      "master_sha256": "28ec8093829001c48ea6ad1ad4c494c81bdac29a308d4656f9695d0ca7bda8f2",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 189496,
+      "path": "assets/atlas-medals-new/medal-10.webp"
+    },
+    "medal-11": {
+      "id": "medal-11",
+      "name": "Meia hora",
+      "source": "Gemini_Generated_Image_c6c69476e7034c8e (1).png",
+      "source_mtime": "2026-12-16 23:41:09.770719400+00:00",
+      "sha256": "9834fa08c456af2f3639814a2e4db74e32a14d40065200d870688e28b2de14ce",
+      "master_sha256": "62c1e20eb07917c4d0f943c888e949f5a90c0daeeef26e62241400db1bb52982",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 184552,
+      "path": "assets/atlas-medals-new/medal-11.webp"
+    },
+    "medal-12": {
+      "id": "medal-12",
+      "name": "Duas horas",
+      "source": "Gemini_Generated_Image_c6c69476e7034c8e (2).png",
+      "source_mtime": "2026-12-16 23:41:15.382398700+00:00",
+      "sha256": "362be229ee4fe2ed009d8f94095e2f0b862267b06f7e1fe7a5e5b42b8125b6df",
+      "master_sha256": "dd036a48e8b16dde648d4d4476910adde370b39515dd451956165a39e5f8a5eb",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 186720,
+      "path": "assets/atlas-medals-new/medal-12.webp"
+    },
+    "medal-13": {
+      "id": "medal-13",
+      "name": "Vinte horas",
+      "source": "Gemini_Generated_Image_c6c69476e7034c8e (3).png",
+      "source_mtime": "2026-12-16 23:41:21.228742900+00:00",
+      "sha256": "b341c91b0649253f0fa42846930270d7ee470393b27f9f6bd54904467de14a60",
+      "master_sha256": "ea7633a72ba3485870dd3875504d1d2cf239542723af2be08580b30def93d489",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 183124,
+      "path": "assets/atlas-medals-new/medal-13.webp"
+    },
+    "medal-14": {
+      "id": "medal-14",
+      "name": "Cem horas",
+      "source": "Gemini_Generated_Image_c7ef7172544b81b4 (1).png",
+      "source_mtime": "2026-12-16 23:41:34.314968500+00:00",
+      "sha256": "b1f6bea28ee217622061e71f97ab7e0760202da486bcf4c57d928f511bcfde1b",
+      "master_sha256": "80338d05326cf4baa49a719a29d1d879172ad0bbf57a644d03f6b0c7762db9f4",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 207020,
+      "path": "assets/atlas-medals-new/medal-14.webp"
+    },
+    "medal-15": {
+      "id": "medal-15",
+      "name": "Três passos",
+      "source": "Gemini_Generated_Image_c7ef7172544b81b4 (2).png",
+      "source_mtime": "2026-12-16 23:41:40.410774800+00:00",
+      "sha256": "09033c1d758ee2ae8da79ea93ec8d32774df93646c84d76d5a130bc2bee84ceb",
+      "master_sha256": "196ba602dd769d7dc0c925e8ff45b5a46f1e38194d3843f1205c2a8e8fa1414e",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 200296,
+      "path": "assets/atlas-medals-new/medal-15.webp"
+    },
+    "medal-16": {
+      "id": "medal-16",
+      "name": "Cinquenta sessões",
+      "source": "Gemini_Generated_Image_c7ef7172544b81b4 (3).png",
+      "source_mtime": "2026-12-16 23:41:47.076303500+00:00",
+      "sha256": "7b48e9f0b2cd25fff88904e3116e389d8df749d16dc828fc88502275e87ad213",
+      "master_sha256": "9c4d45dbb614f8e6c736dead4ab55738ec8314c9f37614363b31ea47d7799134",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 190702,
+      "path": "assets/atlas-medals-new/medal-16.webp"
+    },
+    "medal-17": {
+      "id": "medal-17",
+      "name": "Dois dias distintos",
+      "source": "Gemini_Generated_Image_f7c863508b7c6fc8.png",
+      "source_mtime": "2026-12-16 23:41:53.629609200+00:00",
+      "sha256": "2936a1ba711703223e9682e831ab4bf4fcd63adb008fa1c6785ea984fa75b708",
+      "master_sha256": "a0b5c9dd982d929bd2f27672d5e17a0fca73a21e457e0799bb1d1ee8ab97f9fc",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 200076,
+      "path": "assets/atlas-medals-new/medal-17.webp"
+    },
+    "medal-18": {
+      "id": "medal-18",
+      "name": "Quinze dias distintos",
+      "source": "Gemini_Generated_Image_f7c863508b7c6fc8 (2).png",
+      "source_mtime": "2026-12-16 23:42:05.389017300+00:00",
+      "sha256": "93ec23ccdf9c1b74df42244d0e9867ec558a70ed6028cb10b77a653ca9a5b4fb",
+      "master_sha256": "60a433051790919f478925da20a33cf4984e039234631bc7fd4f849b221e7fd2",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 194592,
+      "path": "assets/atlas-medals-new/medal-18.webp"
+    },
+    "medal-19": {
+      "id": "medal-19",
+      "name": "Trinta dias distintos",
+      "source": "Gemini_Generated_Image_f7c863508b7c6fc8 (3).png",
+      "source_mtime": "2026-12-16 23:42:11.062540800+00:00",
+      "sha256": "02aafe414cdb2c36370177662dd547178e67ebbd29a86847261e7a5b283c08e9",
+      "master_sha256": "f8ef17722b050eb9a5dbba849442c910f3a7de6dd4055c8061df76bab6536c5e",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 175348,
+      "path": "assets/atlas-medals-new/medal-19.webp"
+    },
+    "medal-20": {
+      "id": "medal-20",
+      "name": "Sessenta dias distintos",
+      "source": "Gemini_Generated_Image_313a00f53083c75a.png",
+      "source_mtime": "2026-12-16 23:42:16.965576800+00:00",
+      "sha256": "8cfe3945473a019c45656e849b76761a3d2e81a4892d8fed042caba16eaea9dc",
+      "master_sha256": "bf189fe51b185c4a9f5699b9916ddffc46365a50eec6e3a38cfb5c270f154ce6",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 169534,
+      "path": "assets/atlas-medals-new/medal-20.webp"
+    },
+    "medal-21": {
+      "id": "medal-21",
+      "name": "Novos territórios",
+      "source": "Gemini_Generated_Image_313a00f53083c75a (1).png",
+      "source_mtime": "2026-12-16 23:42:25.559897200+00:00",
+      "sha256": "1d8f4e9049bc6bf85ab4c704d76028cc21c36bb5818e84ed4bfba0fc2ee561f2",
+      "master_sha256": "cc2ec4954585e16b846e55e991c94a5f08b696e106023651d536a1503d7ba697",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 193054,
+      "path": "assets/atlas-medals-new/medal-21.webp"
+    },
+    "medal-22": {
+      "id": "medal-22",
+      "name": "Mapa de assuntos",
+      "source": "Gemini_Generated_Image_313a00f53083c75a (3).png",
+      "source_mtime": "2026-12-16 23:42:38.011905900+00:00",
+      "sha256": "40b1237ac8bb6d563a25d338e880c136849d83a23b8288cb799d0915f8f3394b",
+      "master_sha256": "6cf02c303785b804195d00ba0dc159000af1f052e994b3dfc1debd9c92c80dc6",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 166306,
+      "path": "assets/atlas-medals-new/medal-22.webp"
     }
   }
 }
