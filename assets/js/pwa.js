@@ -4,7 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
-const RELEASE='5.0 FOCO';let checking=false,applying=false,updateText='',applyTimeout=null;
+const RELEASE='6.0';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -66,7 +66,7 @@ async function eraseBackups(){
  try{await queue(()=>transaction('readwrite',s=>s.clear()));backupState='Cópias automáticas apagadas.';status();refreshList()}
  catch{backupState='Não foi possível apagar as cópias. Limpe os dados do site no navegador.';toast(backupState);status()}
 }
-window.focoPwa={eraseBackups,async beforeTransfer(raw){
+window.focoPwa={eraseBackups,get instalavel(){return !standalone()&&!!promptEvent},async instalar(){if(!promptEvent)return;const e=promptEvent;promptEvent=null;await e.prompt();installState=(await e.userChoice).outcome==='accepted'?'Instalação solicitada.':'Instalação dispensada.';status()},async beforeTransfer(raw){
  if(!valid(raw))throw Error('Dados atuais inválidos; exporte um JSON antes de continuar.');
  const day=today();await queue(()=>transaction('readwrite',s=>{s.put({id:day+':transfer',day,created:Date.now(),raw})}));
  backupState='Cópia anterior à transferência criada.';status();

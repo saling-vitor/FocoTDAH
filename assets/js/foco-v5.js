@@ -6,7 +6,7 @@
 'use strict';
 const FLAG='foco.interface',DEVICE='foco.avisos';
 const read=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
-const V=window.FocoV5={on:read(FLAG,'nova')!=='classica'};
+const MODO=read(FLAG,'nova'),V=window.FocoV5={on:MODO!=='classica',animum:MODO!=='classica'&&MODO!=='v5'}; // "v5" mantém as telas V5; o padrão abre o desenho Animum
 const $r=()=>document.getElementById('content'),make=(tag,cls,html='')=>Object.assign(document.createElement(tag),{className:cls,innerHTML:html});
 const clip=(s,n=160)=>String(s??'').trim().slice(0,n);
 icons.mais='<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>';
@@ -92,6 +92,7 @@ finishTimer=function(auto=false){
  sessionEnd(t,s,reached&&mode==='stop');
 };
 function sessionEnd(t,s,reached){
+ if(V.fim)return V.fim(t,s,reached);
  const task=db.tasks.find(x=>x.id===t.task),top=topic(t.topic),name=task?.title||top?.name||'Estudo livre',total=task?spent(task.id):0,rest=suggestedBreak(s.seconds,routineDay().energy||'normal');
  open(title(reached?'Tempo concluído':'Sessão registrada',esc(name))+
  '<p class="v5-big mono">'+minutesText(s.seconds)+'</p>'+
@@ -106,6 +107,7 @@ function keepStop(){
  if(target){if(text)target.parou=text;else delete target.parou}else if(text)db.notes.push({id:id(),text:'Parei em: '+text,date:today()});
 }
 function breakEnd(){
+ if(V.fimPausa)return V.fimPausa();
  const t=V.next();open(title('Pausa concluída','PRONTO PARA VOLTAR')+(t?'<p>Próximo passo: <strong>'+esc(t.title)+'</strong></p>'+(t.parou?'<p class="muted">Você parou em: '+esc(t.parou)+'</p>':''):'<p>Comece com um trecho pequeno no Goodnotes.</p>')+'<div class="v5-choices">'+act('resume',I('play')+' Voltar por 5 min','primary')+act('rest',I('clock')+' Mais 3 min')+act('close','Encerrar por agora','ghost')+'</div>',{kind:'break',rest:3});
 }
 function study(minutes,task,course_='',topic_=''){
@@ -293,8 +295,9 @@ document.addEventListener('click',e=>{
 /* artes offline: baixa miniaturas aos poucos, sem travar a instalação */
 async function warmArt(wait=60){
  try{if(!navigator.onLine||navigator.connection?.saveData||!navigator.serviceWorker?.controller||db.timer)return;
- const c=await caches.open('foco-tdah-artes-v5'),ids=[...Array.from({length:96},(_,i)=>'medal-'+(i+1)),...Array.from({length:18},(_,i)=>'identity-'+(i+1)),...Array.from({length:24},(_,i)=>'spec-'+(i+1)),...Array.from({length:12},(_,i)=>'special-'+(i+1)),...FocoAtlasCatalog.missions.map(x=>'mission-'+x.id)];
- for(const i of ids){const u=new URL('assets/atlas-v5/mini/'+i+'.webp',document.baseURI).href;if(db.timer||!navigator.onLine)return;if(!await c.match(u))await fetch(u).catch(()=>{});await new Promise(r=>setTimeout(r,wait))}}catch{}
+ const c=await caches.open('foco-tdah-artes-v5'),ids=[...Array.from({length:96},(_,i)=>'medal-'+(i+1)),...Array.from({length:18},(_,i)=>'identity-'+(i+1)),...Array.from({length:24},(_,i)=>'spec-'+(i+1)),...Array.from({length:12},(_,i)=>'special-'+(i+1)),...FocoAtlasCatalog.missions.map(x=>'mission-'+x.id)].map(i=>'assets/atlas-v5/mini/'+i+'.webp');
+ if(V.animum)ids.unshift(...['hoje_f','hoje_d','sol','tela-edital','tela-rev','tela-conq','tela-mis',...['5','15','25','50','90','pausa'].flatMap(k=>['luz-'+k,'moldura-'+k]),...[0,1,2].map(k=>'expedicao-'+k),...Array.from({length:18},(_,k)=>'capa-'+(k+1))].map(k=>'assets/animum/'+k+'.webp'));
+ for(const i of ids){const u=new URL(i,document.baseURI).href;if(db.timer||!navigator.onLine)return;if(!await c.match(u))await fetch(u).catch(()=>{});await new Promise(r=>setTimeout(r,wait))}}catch{}
 }
 V.warmArt=warmArt;setTimeout(()=>warmArt(),12000);
 if(sessionStorage.getItem('foco.v5.retorno')){sessionStorage.removeItem('foco.v5.retorno');page='settings'}

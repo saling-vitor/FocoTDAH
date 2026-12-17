@@ -1,4 +1,4 @@
-"""V5: fluxo padrão para TDAH em navegador real. A interface anterior é coberta pelos testes herdados."""
+"""V5: telas de quatro áreas, hoje abertas como Ferramentas do Animum ou com foco.interface=v5. A interface anterior é coberta pelos testes herdados."""
 from pathlib import Path
 import functools,os,threading
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -18,8 +18,9 @@ db.tasks=[T('h1',0,{priority:3}),T('h2',0,{topic:'tb',course:'c2'}),T('h3',0),T(
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--autoplay-policy=no-user-gesture-required'])
  c=b.new_context(viewport={'width':390,'height':844},service_workers='block',locale='pt-BR',timezone_id='America/Sao_Paulo')
+ c.add_init_script("try{const m=localStorage.getItem('foco.interface');if(!m||m==='nova')localStorage.setItem('foco.interface','v5')}catch{}")
  q=c.new_page();errs=[];q.on('pageerror',lambda e:errs.append(str(e)));q.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
- q.clock.install();q.goto(URL);q.wait_for_function('window.FocoV5');ck('interface nova é o padrão',q.evaluate("FocoV5.on&&document.body.classList.contains('v5')"))
+ q.clock.install();q.goto(URL);q.wait_for_function('window.FocoV5');ck('interface V5 disponível',q.evaluate("FocoV5.on&&document.body.classList.contains('v5')"))
  q.evaluate(SEED)
  # Hoje curta, uma sugestão, quatro áreas
  ck('no máximo três tarefas à vista',q.locator('.v5-queue>div>.v5-task:visible').count()==3)

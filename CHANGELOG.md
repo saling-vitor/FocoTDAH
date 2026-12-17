@@ -140,6 +140,17 @@
 
 # Histórico
 
+
+## V6.0 — Animum intendere (17 de dezembro de 2026)
+
+- Nome, marca (Chama em relevo), ícones do app, tipografia (Archivo, IBM Plex Sans, IBM Plex Mono) e desenho novos em todas as telas.
+- Cinco áreas: Hoje, Foco, Plano, Edital e Jornada, com Perfil e Ajustes. Arranjos próprios para PC, iPad deitado, iPad em pé e celular.
+- Capas das três expedições acendem conforme as identidades são conquistadas. Cada duração de foco tem sua gravura.
+- Os registros continuam na mesma chave e no mesmo formato. `assets/js/animum-ponte.js` traduz a leitura e grava só o que mudou.
+- Campos novos, todos opcionais: `tarefa.passo`, `tarefa.quando`, `sessao.previsto` e `db.animum` (perfil e preferências da interface).
+- As telas completas anteriores ficam em Ajustes › Ferramentas. `foco.interface` aceita `v5` e `classica` para as interfaces antigas.
+- Se a interface nova não carregar, a página abre a anterior com os mesmos dados.
+
 ## V1.5
 - Hoje simplificado com foco e fila diária em primeiro plano; detalhes progressivos.
 - Até dois atalhos configuráveis, Hoje e Foco fixos e Mais para todas as ferramentas.

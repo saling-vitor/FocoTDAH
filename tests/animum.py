@@ -1,0 +1,103 @@
+"""Animum intendere: interface padrão sobre os registros reais. Seletores do Playwright atravessam a raiz própria."""
+from pathlib import Path
+import functools,json,os,threading
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1];checks=[];(ROOT/'v5-captures').mkdir(exist_ok=True)
+class Q(SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+srv=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(ROOT)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+URL=f'http://127.0.0.1:{srv.server_port}/';DADOS=(ROOT/'tests/animum_dados.js').read_text(encoding='utf-8');DADOS=DADOS[DADOS.index('()=>'):]
+TELAS=['hoje','foco','agenda','semana','ciclo','revisoes','rotina','concursos','erros','medalhas','missoes','mapa','numeros','perfil','ajustes']
+def ck(n,v,d=''):
+ assert v,(n,d)
+ checks.append(n)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--autoplay-policy=no-user-gesture-required'])
+ c=b.new_context(viewport={'width':390,'height':844},service_workers='block',locale='pt-BR',timezone_id='America/Sao_Paulo',permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
+ g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.on('console',lambda m:E.append(m.text) if m.type=='error' else None);g.on('dialog',lambda d:d.accept())
+ J=lambda s:g.evaluate(s);W=lambda s:g.wait_for_function(s)
+ dl=lambda:g.locator('#dlg').inner_text();tx=lambda:g.locator('#view').inner_text();aberto=lambda:g.locator('#dlg[open]').count()==1
+ def a(k,v=None):g.locator(('#dlg ' if aberto() else '#corpo ')+f'[data-a="{k}"]'+(f'[data-v="{v}"]' if v is not None else '')+':visible').first.click();g.wait_for_timeout(40)
+ def go(v):g.evaluate('v=>Animum.ir(v)',v);g.wait_for_timeout(40)
+ def envia():g.locator('#dlg [type=submit]').click();g.wait_for_timeout(40)
+ def fechaD():
+  if aberto():a('fechar')
+ g.clock.install();g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Animum intendere'&&!document.querySelector('body>.main')"))
+ ck('primeiro uso','Comece por cinco minutos' in tx());g.screenshot(path=str(ROOT/'v5-captures/animum-inicio.png'))
+ ck('dados válidos',J(DADOS));antes=J('JSON.stringify(db)')
+ for v in TELAS:go(v)
+ ck('navegar não altera registros',J('JSON.stringify(db)')==antes);ck('paridade das conquistas',J("(()=>{const m=AnimumPonte.metricas(),c=FocoAtlas.catalog();return ['medals','identities','specs','specials'].every(f=>c[f].every(x=>m.$[x.id]===x.value))})()"))
+ go('hoje');ck('onde parou aparece','mapa do zoneamento' in tx());ck('três à vista',g.locator('#view .two>div>.sec').first.locator('.li:visible').count()==3)
+ # tarefa: cria, edita e preserva o que não conhece
+ a('nova');g.fill('#dlg [name=titulo]','Ler <b>x</b>');envia();ck('tarefa criada',J("(()=>{const t=db.tasks.at(-1);return t.title==='Ler <b>x</b>'&&t.type==='study'&&t.priority===2&&validateBackup(db)})()") and 'Ler <b>x</b>' in g.locator('#view').text_content())
+ a('tmenu','k1');a('editar','k1');g.fill('#dlg [name=min]','30');envia();ck('edição preserva campos',J("(()=>{const t=db.tasks.find(x=>x.id==='k1');return t.minutes===30&&t.extra===7&&t.parou&&t.time==='09:00'&&t.topic==='t2'})()"))
+ a('feita','k3');ck('concluir',J("db.tasks.find(x=>x.id==='k3').done"));a('undo');ck('desfazer',J("!db.tasks.find(x=>x.id==='k3').done"))
+ a('espalhar');ck('distribuir',J("db.tasks.filter(t=>!t.done&&t.date<today()).length===0&&validateBackup(db)"));a('undo');ck('desfazer distribuição',J("db.tasks.filter(t=>!t.done&&t.date<today()).length===3"))
+ a('guardar');ck('guardar',J("db.tasks.filter(t=>t.guardada).length===3&&pending().length===5"));a('undo')
+ a('energia','1');ck('energia',J("routineDay().energy==='low'"));a('energia','1');ck('energia sai',J("routineDay().energy===null"))
+ # foco até o fim, com registro antes da pergunta
+ n=J('db.sessions.length');a('iniciar','k1');W('db.timer?.running');ck('sessão aberta',J("db.timer.task==='k1'&&db.timer.target===1800&&db.timer.previsto===30"));g.clock.run_for(5000);ck('relógio',g.locator('#ptime').text_content() in ('29:53','29:54','29:55','29:56'))
+ g.keyboard.press('Space');W('!db.timer.running');g.wait_for_timeout(60);parado=g.locator('#ptime').text_content();g.clock.run_for(60000);ck('espaço pausa uma vez',not J('db.timer.running')and g.locator('#ptime').text_content()==parado);g.keyboard.press('Space');W('db.timer.running')
+ a('anotar');g.locator('#dlg textarea').click();g.keyboard.type('a b');ck('espaço no texto não pausa',J('db.timer.running') and g.input_value('#dlg textarea')=='a b');envia();ck('pensamento',J("db.notes.at(-1).text==='a b'"))
+ go('agenda');ck('mini relógio',g.locator('#mini').is_visible());g.reload();W('window.Animum&&db.timer?.running');ck('recarregar mantém a sessão',J("Animum.tela==='agenda'"),J('Animum.tela'))
+ a('ir','foco');a('mais5');W('db.timer.target===2100');g.clock.run_for(2200000);W('!db.timer');g.wait_for_timeout(80);ck('registrada antes de perguntar',J("(()=>{const s=db.sessions.at(-1);return db.sessions.length===%d&&s.seconds===2100&&s.tarefa==='k1'&&s.previsto===30})()"%(n+1)) and 'Tempo cumprido' in dl(),dl())
+ g.fill('#fparou','art. 40');a('fecha','nao');fechaD();ck('onde parei volta',J("db.tasks.find(x=>x.id==='k1').parou==='art. 40'") and 'art. 40' in tx(),tx()[:200])
+ a('iniciar','k1');W('db.timer');g.clock.run_for(61000);a('concluir');W('!db.timer');g.wait_for_timeout(60);a('fecha','sim');fechaD();ck('tarefa terminada',J("(()=>{const t=db.tasks.find(x=>x.id==='k1');return t.done&&t.parou===undefined&&db.sessions.at(-1).seconds>=60})()"))
+ # descarte com volta
+ go('foco');a('comecar');W('db.timer');g.clock.run_for(20000);a('cancelar');W('!db.timer');g.wait_for_timeout(60);a('undo');W('db.timer&&!db.timer.running');ck('sessão recuperada em pausa',J('db.timer.accum>=20'));a('cancelar');W('!db.timer')
+ a('livre');W("db.timer?.mode==='free'");g.clock.run_for(3000);ck('sem limite conta para cima',g.locator('#ptime').text_content() in ('00:02','00:03','00:04'),g.locator('#ptime').text_content());a('cancelar');W('!db.timer')
+ a('travei');a('trav2');W('db.timer?.target===120');g.clock.run_for(121000);W('!db.timer');g.wait_for_timeout(60);ck('pausa depois',aberto());a('fimpausar');W("db.timer?.kind==='break'");g.clock.run_for(400000);W('!db.timer');g.wait_for_timeout(60);ck('pausa acaba','A pausa acabou' in dl() and J('db.routine.breaks.length===1'));a('fechar')
+ a('ruido','rain');W('FocoEnvironment.active()');ck('som real',J("FocoEnvironment.info().type==='rain'"));go('hoje');ck('som para ao sair',not J('FocoEnvironment.active()'))
+ # plano
+ go('semana');k=J('db.tasks.length');m=g.locator('[data-a=pbloco]').count();ck('há sugestão',m>0);g.locator('[data-a=pbloco]').first.click();a('confirmar');ck('plano entra na agenda',J("validateBackup(db)") and J('db.tasks.length')>k);a('undo');ck('plano desfeito',J('db.tasks.length')==k)
+ go('agenda');a('ag','lista');a('ag','mes');a('mes','1');a('mes','0');g.locator('summary:visible').last.click()
+ with g.expect_download() as d:a('ics')
+ ck('ics real','BEGIN:VEVENT' in Path(d.value.path()).read_text())
+ g.set_input_files('[data-c=icsin]',{'name':'x.ics','mimeType':'text/calendar','buffer':b'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:a1\r\nDTSTART:20270105T090000\r\nDTEND:20270105T100000\r\nSUMMARY:Reuniao\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'});W("db.tasks.some(t=>t.title==='Reuniao'&&t.type==='event'&&t.icsUid==='a1')");ck('ics entra',True)
+ go('ciclo');a('csobe','b1');ck('ordem do ciclo',J("db.cycle[0].id==='b1'&&db.cycle.length===5"));a('bloco');g.fill('#dlg [name=mat]','Redação');envia();ck('bloco',J("db.cycle.at(-1).title==='Redação'"));a('cicloin','b1');W("db.timer?.cycle==='b1'");g.clock.run_for(1501000);W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();go('ciclo');ck('ciclo anda',J("cycleSeconds(db.cycle.find(x=>x.id==='b1'))===1500") and '25 de 25' in tx())
+ go('revisoes');a('revelar');x=J("db.tasks.filter(t=>t.type==='review'&&!t.done&&t.date<=today()).sort((a,b)=>a.date.localeCompare(b.date))[0].id");a('nota','-1');ck('esquecer marca para amanhã',J(f"(()=>{{const t=db.tasks.find(x=>x.id==='{x}'),n=db.tasks.find(x=>x.anterior==='{x}');return t.done&&t.esqueci===true&&n&&n.date===plusDays(today(),1)&&n.passo===0}})()"))
+ fechaD();go('rotina');a('ritock','inicio:0');ck('ritual',J("routineDay().done.includes('start-desk')"));a('rito','inicio');g.fill('#dlg [name=p]','Óculos');envia();ck('passo novo',J("db.routine.templates.start.at(-1).text==='Óculos'"));a('descanso');ck('descanso',J('routineDay().rest'));a('descanso');a('amanha');g.fill('#dlg [name=p]','Abrir p. 10');envia();ck('passo de amanhã',J("routineDay().next==='Abrir p. 10'"));a('atencao','3');ck('concentração',J("db.routine.ratings.some(r=>r.quality===4)"))
+ # edital
+ go('concursos');a('curso');g.fill('#dlg [name=nome]','Cargo <i>');g.fill('#dlg [name=edital]','Urbanismo: Plano; Estatuto\nProjeto: 1. NBR 9050; Luz; Som');envia();ck('edital colado',J("db.topics.length===19&&db.topics.some(t=>t.name==='NBR 9050')&&validateBackup(db)"));g.locator('[data-a=st]').first.click();ck('visto marca revisão',J("(()=>{const t=db.topics.at(-5);return t.status==='studied'&&t.reviewCreated&&db.tasks.some(x=>x.topic===t.id&&x.type==='review')})()"))
+ g.locator('#q').click();g.keyboard.type('NBR');ck('busca mantém o foco',g.input_value('#q')=='NBR');g.fill('#q','');a('cid','c1');a('topedit','t2');g.select_option('#dlg [name=peso]','4');envia();ck('assunto preserva campos',J("(()=>{const t=db.topics[2];return t.weight===4&&t.material==='COD2'&&t.antigo==='fica'&&t.difficulty===4})()"))
+ s=J('db.sessions.length');a('cedit','c1');a('cursox','c1');ck('apagar concurso mantém o tempo',J("db.sessions.length===%d&&!db.courses.some(c=>c.id==='c1')&&db.tasks.some(t=>t.id==='k3'&&t.course==='')&&validateBackup(db)"%s));a('undo');ck('concurso volta',J("db.courses.some(c=>c.id==='c1')&&db.tasks.find(t=>t.id==='k3').course==='c1'"))
+ go('erros');a('erro');g.fill('#dlg [name=texto]','Errei');envia();ck('erro',J("db.errors.at(-1).title==='Errei'&&db.errors.at(-1).reason==='content'"));a('errrev','e0');ck('erro vira revisão',J("db.tasks.some(t=>t.error==='e0'&&t.type==='review')"))
+ # jornada
+ go('medalhas');g.locator('.gal button').first.click();ck('medalha',g.locator('#dlg .art').count()==1);a('fechar');a('fam','specs');a('fam','medals');a('maism');ck('mais medalhas',g.locator('.gal button').count()==48)
+ go('missoes');a('mis','mission-one');a('pegar','mission-one');ck('missão real',J("db.atlasV3.mission.id==='one'"));go('foco');a('comecar');W('db.timer');g.clock.run_for(65000);a('concluir');W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();go('missoes');a('guardamis');fechaD();ck('missão guardada',J("db.atlasV3.completed.some(x=>x.id==='one')&&!db.atlasV3.mission"))
+ go('perfil');a('trocaid');a('usaid','identity-2');ck('identidade',J("db.atlasV3.identity==='identity-2'"));a('vitrine','0');g.locator('#dlg [data-a=vitp]').nth(3).click();ck('vitrine',J('db.animum.perfil.vitrine.length===3&&validateBackup(db)'));a('perfed');g.fill('#dlg [name=nome]','Vitor');envia();ck('nome',J("db.animum.perfil.nome==='Vitor'"));a('resumo');ck('resumo','conquistas' in J('navigator.clipboard.readText()'))
+ go('numeros');a('manual');envia();ck('registro à mão',J("db.sessions.at(-1).manual&&db.sessions.at(-1).seconds===1500"));g.locator('summary:visible').last.click();n=J('db.sessions.length');g.locator('[data-a=sessx]').first.click();ck('apagar sessão guarda cópia',J("db.sessions.length===%d&&Object.keys(localStorage).some(k=>k.startsWith('meus-mapas-foco.history.recovery.'))"%(n-1)))
+ # ajustes
+ go('ajustes');a('aj','estudo');g.locator('[data-c=num][data-v=meta]').evaluate("e=>{e.value=90;e.dispatchEvent(new Event('change',{bubbles:true}))}");ck('meta',J('db.settings.goal===90'));a('cfg','rev1');ck('revisão automática',J('!db.settings.autoReview'));a('cfg','rev1')
+ a('ajv');a('aj','ritmo');a('durp','15');ck('duração',J('db.animum.cfg.dur===15'));a('ajv');a('aj','interface');a('cfg','oculto');ck('ocultar relógio',J("db.adhd.clockView==='hidden'"));a('cfg','oculto');a('letra','1.12');ck('letra é do aparelho',J("JSON.parse(localStorage.getItem('animum.aparelho')).letra===1.12"));a('letra','1')
+ a('ajv');a('aj','dados');ck('conta real',g.locator('#focoCloudLogin').is_visible())
+ def nuvem(r):
+  u=r.request.url;corpo={'access_token':'a','refresh_token':'r','expires_in':3600} if '/token' in u else {'id':'u1','email':'teste@exemplo.com'} if '/user' in u else {}
+  r.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*','access-control-allow-headers':'*'},body=json.dumps(corpo))
+ g.route('https://hapyzjfhbobtaellaejv.supabase.co/**',nuvem);g.fill('#focoCloudLogin [name=email]','teste@exemplo.com');g.fill('#focoCloudLogin [name=password]','senha-ficticia');g.locator('#focoCloudLogin [type=submit]').click();W("!!localStorage.getItem('meus-mapas-foco.cloud.auth.v1')");g.wait_for_timeout(120);ck('conta entra por dentro do app','teste@exemplo.com' in g.locator('#focoCloud').inner_text() and 'Conta conectada' in g.locator('#corpo').inner_text() or g.locator('.syn').text_content()=='Conta conectada',g.locator('.syn').text_content());g.locator('[data-cloud=logout]').click();W("!localStorage.getItem('meus-mapas-foco.cloud.auth.v1')")
+ with g.expect_download() as d:a('backup')
+ raw=Path(d.value.path()).read_text(encoding='utf-8');ck('cópia válida',g.evaluate('x=>validateBackup(JSON.parse(x))',raw));J("()=>{db.notes=[];save();render()}");g.set_input_files('#importFile',{'name':'c.json','mimeType':'application/json','buffer':raw.encode()});W('db.notes.length>0');ck('cópia volta',J('JSON.stringify(db.tasks)')==json.dumps(json.loads(raw)['tasks'],ensure_ascii=False,separators=(',',':')))
+ a('busca');g.fill('#bq','estatuto');ck('busca geral',g.locator('#br button').count()>0);fechaD()
+ # ferramentas: telas completas dentro do desenho novo
+ for k in ('week','calendar','focus','routine','reviews','courses','errors','stats','settings'):
+  go('ajustes');g.evaluate("()=>0");
+  if g.locator('[data-a=ajv]:visible').count():a('ajv')
+  a('aj','ferramentas');a('ferr',k);ck('ferramenta '+k,J('page')==k and g.locator('#content').is_visible() and len(g.locator('#content').inner_text())>40)
+ go('hoje');ck('volta limpa',not g.locator('#content').is_visible())
+ # quatro formatos
+ for w,h in ((320,700),(390,844),(820,1180),(1180,820),(1440,900)):
+  g.set_viewport_size({'width':w,'height':h})
+  for v in TELAS:
+   go(v);g.wait_for_timeout(30);ck(f'{v} sem sobra em {w}',J('document.documentElement.scrollWidth<=innerWidth'))
+   if w<=820:
+    r=g.evaluate("()=>[...document.querySelector('#animum').shadowRoot.querySelectorAll('button,select,input')].filter(e=>e.getClientRects().length).map(e=>[e.className+' '+(e.dataset.a||e.name||e.id),e.getBoundingClientRect()]).filter(([n,q])=>q.height<33||q.width<30).map(x=>x[0])");ck(f'{v} toque em {w}',not r,r[:5])
+  go('hoje');g.screenshot(path=str(ROOT/f'v5-captures/animum-{w}.png'))
+ # telas V5 e interface anterior continuam disponíveis, com os mesmos dados
+ t=J('db.tasks.length')
+ for m,q in (('v5',"FocoV5.on&&!window.Animum"),('classica',"!FocoV5.on&&!window.Animum")):
+  J(f"localStorage.setItem('foco.interface','{m}')");g.goto(URL);W('window.FocoV5');ck('modo '+m,J(q) and J('db.tasks.length')==t and g.locator('#content').is_visible())
+ J("localStorage.removeItem('foco.interface')");g.goto(URL);W('window.Animum')
+ ck('sem erros no console',not E,E[:4])
+ q=c.new_page();q.route('**/animum.js',lambda r:r.fulfill(body="throw Error('teste')",content_type='text/javascript'));q.goto(URL);q.wait_for_function('window.FocoV5');ck('falha abre a interface anterior',q.locator('#content').is_visible());b.close()
+srv.shutdown();print(f'ANIMUM: {len(checks)}/{len(checks)} checks passed')

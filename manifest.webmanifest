@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MEUS MAPAS FOCO",
-  "short_name": "FOCO",
-  "description": "Organização e concentração para concursos. Estude no Goodnotes.",
+  "name": "Animum intendere",
+  "short_name": "Animum",
+  "description": "Foco e estudo para concursos, um passo de cada vez.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
