@@ -4,7 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
-const RELEASE='6.1';let checking=false,applying=false,updateText='',applyTimeout=null;
+const RELEASE='6.2';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -87,7 +87,7 @@ navigator.serviceWorker?.addEventListener('message',e=>{const d=e.data;if(d?.typ
 const procuraQuieta=()=>{if(navigator.onLine&&registration&&!registration.waiting&&!registration.installing&&document.visibilityState==='visible')registration.update().catch(()=>{})};
 setInterval(procuraQuieta,36e5);document.addEventListener('visibilitychange',procuraQuieta);
 async function copiasValidas(){await pending;return (await list()).filter(r=>valid(r.raw)).map(r=>({id:r.id,quando:r.created,tipo:r.id.endsWith(':restore')?'antes de restaurar':r.id.endsWith(':transfer')?'antes de transferir':r.id.endsWith(':inicio')?'início do dia':'mais recente'}))}
-async function usarCopia(id,acao){const row=await read(id);if(!row||!valid(row.raw))throw Error('Cópia inválida ou indisponível.');if(acao==='baixar'){download('ANIMUM_INTENDERE_COPIA_'+row.day+'.json',row.raw,'application/json');return}await trocaPelaCopia(row)}
+async function usarCopia(id,acao){const row=await read(id);if(!row||!valid(row.raw))throw Error('Cópia inválida ou indisponível.');if(acao==='baixar'){download('INTENTIO_COPIA_'+row.day+'.json',row.raw,'application/json');return}await trocaPelaCopia(row)}
 async function trocaPelaCopia(row){
  if(db.timer)throw Error('Encerre a sessão antes de restaurar uma cópia.');
  const current=JSON.stringify(db),stored=localStorage.getItem(KEY);if(!storageOK||!valid(current))throw Error('Exporte os dados atuais antes de restaurar.');

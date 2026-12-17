@@ -113,8 +113,8 @@ function dataRevisao(n,curso,teto){const prova=course(curso)?.exam,q=new Map();f
 const foto=()=>JSON.stringify(db);
 function voltar(raw){const x=JSON.parse(raw),tem=new Set(x.sessions.map(s=>s.id));x.timer=db.timer;void tem;if(!validateBackup(x))return false;db=x;save();return true}
 /* ---------- cópias, agenda e aparelho ---------- */
-const backup=()=>download('ANIMUM_INTENDERE_COPIA_'+today()+'.json',JSON.stringify(db,null,2),'application/json'),restaurar=()=>document.getElementById('importFile').click(),csv=()=>exportCSV();
-const ics=dias=>download('ANIMUM_INTENDERE_AGENDA_'+today()+'.ics',FocoExchange.exportICS(today(),plusDays(today(),dias),false,true),'text/calendar;charset=utf-8');
+const backup=()=>download('INTENTIO_COPIA_'+today()+'.json',JSON.stringify(db,null,2),'application/json'),restaurar=()=>document.getElementById('importFile').click(),csv=()=>exportCSV();
+const ics=dias=>download('INTENTIO_AGENDA_'+today()+'.ics',FocoExchange.exportICS(today(),plusDays(today(),dias),false,true),'text/calendar;charset=utf-8');
 function icsEntra(txt){const p=FocoExchange.parseICS(txt,60),n=FocoExchange.newEvents(p.rows).add;if(n.length)db.tasks.push(...n.map(r=>({id:id(),title:r.title,date:r.date,time:r.time||'',course:'',topic:'',type:'event',minutes:r.minutes||60,priority:2,done:false,icsUid:r.icsUid})));if(n.length)save();return {novos:n.length,fora:p.skipped.length,repetidos:p.rows.length-n.length}}
 const cmd=sel=>document.querySelector(sel)?.click();
 return {ler,gravar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,

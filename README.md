@@ -1,4 +1,6 @@
-# Animum intendere — V6.1
+# Intentio — V6.2
+
+Do latim *intentio animi*, a mente apontada para uma coisa só. Até a V6.1 o app se chamava Animum intendere; os nomes internos de arquivos e chaves continuam os mesmos.
 
 Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de leitura e aprendizagem. Sem biblioteca, leitor PDF ou servidor de dados.
 

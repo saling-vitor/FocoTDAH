@@ -1,3 +1,10 @@
+# V6.2 Intentio
+
+- Novo nome: Intentio (de *intentio animi*). Dados, endereço e chaves locais não mudam.
+- Transições refeitas com uma só curva, que parte parada e assenta sem quicar: telas, abas, opções, calendário, listas, janelas, seções, avisos e atualização.
+- Começar o foco apaga a cena e acende a chama; conquistas surgem em sombra e se iluminam; a capa de Hoje abre em hexágono; a medalha cresce até a janela, com luz da própria cor, e volta para o lugar.
+- Barra inferior com traço e losango; item selecionado com a cor da própria área.
+
 # V6.1 Animum intendere
 
 - Cantos arredondados, uma só marcação de selecionado e um só ritmo de espaços em todas as telas; nada anda de lado ao trocar de tela.

@@ -23,7 +23,7 @@ with sync_playwright() as p:
  def envia():g.locator('#dlg [type=submit]').click();g.wait_for_timeout(40)
  def fechaD():
   if aberto():a('fechar')
- g.clock.install();g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Animum intendere'&&getComputedStyle(document.querySelector('body>.main')).display==='none'&&[...document.styleSheets].filter(x=>!x.disabled&&x.href).every(x=>/animum/.test(x.href))"))
+ g.clock.install();g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Intentio'&&getComputedStyle(document.querySelector('body>.main')).display==='none'&&[...document.styleSheets].filter(x=>!x.disabled&&x.href).every(x=>/animum/.test(x.href))"))
  ck('primeiro uso','Comece por cinco minutos' in tx());g.screenshot(path=str(ROOT/'v5-captures/animum-inicio.png'))
  ck('dados válidos',J(DADOS));antes=J('JSON.stringify(db)')
  for v in TELAS:go(v)
@@ -109,7 +109,19 @@ with sync_playwright() as p:
  def vt(sel):q.locator(sel+':visible').first.click();q.wait_for_function('vts.length>0');q.wait_for_timeout(500);return q.evaluate('vts.pop()')
  x=vt('#side [data-v=foco]');ck('tela desliza','new(tela)' in x and 'group(mk-lado)' in x,x);x=vt('[data-a=dur][data-v="50"]');ck('marcação desliza','group(mk-duracao)' in x,x);vt('#side [data-v=medalhas]');x=vt('.gal [data-a=med]');ck('medalha cresce até a janela','group(arte)' in x and q.locator('#dlg[open]').count()==1,x);q.locator('#dlg [data-a=fechar]').click()
  for v in ('hoje','medalhas','agenda','ajustes','foco'):q.locator(f'#side [data-v={v}]').click()
- q.wait_for_function("Animum.tela==='foco'");B=[q.locator(f'#side [data-v={v}]').bounding_box() for v in ('agenda','medalhas','hoje')]
+ q.wait_for_function("Animum.tela==='foco'&&!document.documentElement.dataset.vt")
+ # toda troca precisa concluir de verdade: nome repetido ou erro faz o navegador desistir da animação em silêncio
+ q.evaluate("()=>{window.ruins=[];window.feitas=0;const o=document.startViewTransition;document.startViewTransition=f=>{const t=o(f),k=document.documentElement.dataset.vt;t.ready.then(()=>feitas++,e=>{if(!/skip|abort/i.test(e.message))ruins.push(k+': '+e.message)});return t}}")
+ def tq(sel,v=None):
+  if v:
+   if v!='hoje' or not q.evaluate('document.querySelector("#dlg").open'):q.evaluate(DADOS)
+   q.evaluate('v=>Animum.ir(v)',v)
+  q.locator(sel).locator('visible=true').first.click();q.wait_for_timeout(700)
+ for v,sel in (('hoje','#view .li [data-a=feita]'),(None,'#av [data-a=undo]'),(None,'[data-a=espalhar]'),(None,'[data-a=energia][data-v="2"]'),('agenda','[data-a=mes][data-v="1"]'),(None,'[data-a=mes][data-v="0"]'),(None,'[data-a=dia]'),(None,'[data-a=ag][data-v=lista]'),(None,'#view .li [data-a=feita]'),('semana','[data-a=pbloco]'),(None,'[data-a=confirmar]'),('ciclo','[data-a=csobe]:not([disabled])'),(None,'[data-a=cdel]'),('revisoes','[data-a=revelar]'),(None,'[data-a=nota][data-v="1"]'),('rotina','[data-a=ritock]'),(None,'[data-a=descanso]'),('concursos','[data-a=st]'),(None,'[data-a=cid][data-v=c2]'),('erros','[data-a=errok]'),(None,'[data-a=errf][data-v=todos]'),('medalhas','[data-a=fam][data-v=specs]'),(None,'.gal [data-a=med]'),(None,'#dlg [data-a=fechar]'),('missoes','.gal [data-a=mis]'),(None,'#dlg [data-a=pegar]'),('mapa','.trail [data-a=med]'),(None,'#dlg [data-a=usaid],#dlg [data-a=fechar]'),('numeros','[data-a=per][data-v="30"]'),('perfil','[data-a=vitrine]'),(None,'#dlg [data-a=vitp]'),(None,'[data-a=trocaid]'),(None,'#dlg [data-a=usaid]'),('ajustes','[data-a=aj][data-v=interface]'),(None,'[data-a=letra][data-v="1.12"]'),(None,'[data-a=letra][data-v="1"]'),('hoje','[data-a=capas]'),(None,'#dlg [data-a=capa][data-v=farol]'),('foco','[data-a=durm][data-v="5"]'),(None,'[data-a=travei]'),(None,'#dlg [data-a=trocar]'),(None,'#dlg [data-a=trocap]'),(None,'[data-a=pausar]'),(None,'[data-a=seguir]'),(None,'[data-a=tela]'),(None,'[data-a=tela]'),(None,'[data-a=concluir]')):tq(sel,v)
+ q.wait_for_function("document.querySelector('#dlg').open");q.locator('#dlg [data-a=fecha]').last.click();q.wait_for_timeout(900)
+ if q.locator('#dlg[open]').count():q.locator('#dlg [data-a=fechar]').last.click();q.wait_for_timeout(800)
+ z=q.evaluate('[ruins,feitas,document.documentElement.dataset.vt||""]');ck('todas as trocas concluem',not z[0] and z[1]>35 and z[2]=='',z);ck('registros íntegros com transição',q.evaluate('validateBackup(db)'));q.evaluate("Animum.ir('foco')")
+ q.wait_for_function("Animum.tela==='foco'");B=[q.locator('#side .nav',has_text=v).bounding_box() for v in ('Plano','Jornada','Hoje')]
  for r in B:q.mouse.click(r['x']+40,r['y']+12);q.wait_for_timeout(70)
  q.wait_for_function("Animum.tela==='hoje'",timeout=3000);ck('toque durante a transição não se perde',True);q.evaluate("AnimumPonte.gravar(Object.assign(AnimumPonte.ler(),{cfg:{...AnimumPonte.ler().cfg,parado:true}}))");q.evaluate("vts.length=0;Animum.ir('hoje')");q.locator('#side [data-v=foco]').click();q.wait_for_timeout(200);ck('sem movimento',q.evaluate("vts.length===0&&Animum.tela==='foco'"));ck('transições sem erros',not X,X[:3]);m.close()
  # Spotify: entrada com PKCE e controle, com o serviço simulado
@@ -143,8 +155,8 @@ with sync_playwright() as p:
     time.sleep(.06);super().do_GET()
   s2=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Lento,directory=tmp));threading.Thread(target=s2.serve_forever,daemon=True).start()
   m=b.new_context(viewport={'width':1440,'height':900},locale='pt-BR');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(f'http://127.0.0.1:{s2.server_port}/');q.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
-  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'6.1-animum'","'6.1-animum-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
+  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'6.2-intentio'","'6.2-intentio-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
   q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=app]').click();q.locator('#view [data-a=atualizar]').click();q.wait_for_function("focoPwa.estado().fase==='pronta'",timeout=60000);z=q.evaluate('pc');ck('progresso do download',len(set(z))>2 and z==sorted(z) and max(z)<=100,z)
-  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-6.1-animum-seguinte')&&!k.includes('foco-tdah-shell-6.1-animum'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
+  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-6.2-intentio-seguinte')&&!k.includes('foco-tdah-shell-6.2-intentio'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
  q=c.new_page();q.route('**/animum.js',lambda r:r.fulfill(body="throw Error('teste')",content_type='text/javascript'));q.goto(URL);q.wait_for_function('window.FocoV5');ck('falha abre a interface anterior',q.locator('#content').is_visible());b.close()
 srv.shutdown();print(f'ANIMUM: {len(checks)}/{len(checks)} checks passed')

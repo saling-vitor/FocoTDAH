@@ -60,7 +60,7 @@ function liga(){
  abrindo=new Promise(ok=>{
   const fim=v=>{clearTimeout(lim);abrindo=null;ok(v)},lim=setTimeout(()=>fim(null),9000);
   const monta=()=>{
-   player=new window.Spotify.Player({name:'Animum intendere',getOAuthToken:cb=>acesso().then(cb).catch(()=>{}),volume:Math.min(1,Math.max(0,(pref().vol??60)/100))});
+   player=new window.Spotify.Player({name:'Intentio',getOAuthToken:cb=>acesso().then(cb).catch(()=>{}),volume:Math.min(1,Math.max(0,(pref().vol??60)/100))});
    player.addListener('ready',({device_id})=>{local=device_id;fim(device_id);muda()});player.addListener('not_ready',()=>{local=null;muda()});
    player.addListener('player_state_changed',s=>{if(!s)return;const t=s.track_window?.current_track;E.tocando=!s.paused;E.aparelho='Este navegador';E.volume=pref().vol??60;if(t)E.faixa=molda(t);muda()});
    player.addListener('account_error',()=>{diz('O Spotify só toca aqui em contas Premium. Dá para controlar outro aparelho.');fim(null)});player.addListener('initialization_error',()=>fim(null));player.addListener('authentication_error',()=>fim(null));
