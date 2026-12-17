@@ -2931,7 +2931,7 @@
  "release_controls": {
   "tests/rewards.py": "f110c0470d6abddca92d0a4f28740c3c9b3b7c622abec01c4160a2db1c579155",
   "tests/editorial.py": "a8665a439890388642d7d65358f347332a60ea89260c7a503fa4b20b061a1a83",
-  ".github/workflows/pages.yml": "b14744bd948bedbda727ce8c74e0740a346d9f016c229d0170ab03cb911f34b7",
+  ".github/workflows/pages.yml": "2858655ffbf4a6510853ddac3805bcb8b0d39b1215e814823903275ca9b6f99e",
   "tests/visual.py": "eeeeef4fb85c842d9fab8618c26adb826588ca44a5d06f7bafd2395484cb3279",
   "tests/pwa.py": "f1af122e0b39101c5e9852ad8687e6d1e338237f389d10301e33d8a950227546",
   "tests/update.py": "b776edeebd502cd7a0e87d777eeb2dc0eca32a39927adf14f8596d1a8c96be62",

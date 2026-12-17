@@ -1,7 +1,7 @@
 name: Pages
 on:
   push:
-    branches: [main, v4-integrado-rc1, v4-missoes-drive, v41-evolucao-rc1, v41-identidades-rc1, v41-medalhas-rc2, v42-cromatica-rc1, v42-medalhas-r03]
+    branches: [main, v4-integrado-rc1, v4-missoes-drive, v41-evolucao-rc1, v41-identidades-rc1, v41-medalhas-rc2, v42-cromatica-rc1, v42-medalhas-r03, v5-foco-tdah]
   workflow_dispatch:
 permissions:
   contents: read
