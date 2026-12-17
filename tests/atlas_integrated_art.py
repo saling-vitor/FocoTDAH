@@ -29,6 +29,14 @@ try:
   for offline in (False,True):
    if offline:
     ctx.set_offline(True);page.reload(wait_until='domcontentloaded');page.wait_for_function('!!window.FocoAtlas&&db.atlasV3.enabled');page.evaluate("go('stats')")
+   progress_click(page,'#atlasGlobalNav [data-value=map]')
+   identity=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['identity_art']
+   route=page.locator('.atlas-route-node img.atlas-art')
+   assert route.count()==18
+   assert route.evaluate_all("(imgs)=>imgs.map(i=>i.getAttribute('src'))")==[identity[f'identity-{i}']['path'] for i in range(1,19)]
+   assert page.evaluate("""async paths=>{const loaded=await Promise.all(paths.map(async p=>{const i=new Image();i.src=p;await i.decode();return i.naturalWidth===620&&i.naturalHeight===1024}));return loaded.every(Boolean)}""",[x['path'] for x in identity.values()])
+   assert page.locator('.atlas-map-hero img.atlas-art').get_attribute('src')==identity['identity-1']['path']
+   checks.append(f'18/18 current identities decoded {"offline" if offline else "online"}')
    progress_click(page,'#atlasGlobalNav [data-value=studio]')
    # Exercise the new studio and both variants, including offline decoding.
    assert page.evaluate("""expected=>['medals','identities','specs','specials'].flatMap(k=>FocoAtlas.catalog()[k]).every(x=>expected.some(y=>y.id===x.id&&y.name===x.name&&y.key===x.key&&y.target===x.target))""",rev['artworks'])

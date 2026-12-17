@@ -69,7 +69,7 @@
     "assets/especializacoes/equilibrio.webp": "e1a7fcde32cec7e51ecda11bafd0fecd3b8db28ca37fdbb0dcd89ad6e5eb292e",
     "assets/js/atlas-catalog.js": "76abebe6a150dd84734a9bdded34c3112e4f8fbe40cf1b1d9577aa23d73d582f",
     "assets/js/atlas-engine.js": "215c925985a6af9d30efb46579659355052735fddb47ad2153c30b1673d3f735",
-    "assets/js/atlas-ui.js": "dc8d7961ac1c616758505e4a5b052288f1fc1bb9d52f64192b382526311c0125",
+    "assets/js/atlas-ui.js": "16c9c7be05ef87f6586402d6f472afb33ba1d011bb6c638aaf1a8955c6267a62",
     "assets/css/atlas.css": "ef6a6025911776b7a3ab7b6938535f004bdeddda9ac6e10d1e91b64d2695facb",
     "assets/atlas-medals/01.svg": "8148526bb28d7e4b422c0fdcefe4e8b6c67558036125cd46e5e17c46cd406907",
     "assets/atlas-medals/02.svg": "2be368564d9e3f219e4f4c11cbc1e522b7cefb51e2c8b3d908e0433bc5580414",
@@ -209,7 +209,7 @@
     "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
     "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
     "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-    "sw.js": "9470ebebfda81ffc5eb523f2e327d15d27566119fde71182afd64eba4ba917d6",
+    "sw.js": "2d006721f016e259fa110b445279b6614651cc3128964216deee9fa4a8c043a6",
     "assets/atlas-rev07/identity-1/principal.svg": "293305802f7e58f7bc08e31adfaa0ac325c760caf1ec1ad5f17af63ee0bd61fa",
     "assets/atlas-rev07/identity-1/alternativa.svg": "f60e1a081950cde71079c2fe9e911338a2b28bde7c1f30f36880ae2878007beb",
     "assets/atlas-rev07/identity-2/principal.svg": "739b5762c8a2a4c06220299891adb2b685ac9bc28cc0a81fe60f62d34e5a573c",
@@ -624,7 +624,25 @@
     "assets/css/evolucao-profissional.css": "25861c0e9ba6e143807e68a8d3d1166e7c4041e930e4f5f8c6a80a3f3dcddaac",
     "assets/js/intelligence-r05.js": "d55720d081d56b8eabcdf7e89822e5d57f95c1358159afeb9e59bbf949b58d1c",
     "assets/js/experience-r05.js": "6f3ce7ee453363e35b2f1c78edf0a878ea8fa4fba7c154ef27e91a6c8ecbdc87",
-    "assets/js/progress-organized.js": "6666d7e95a29d4b7c5d4c1ea8adbcff428f0bfc0ef665dfc49d15a1d855da847"
+    "assets/js/progress-organized.js": "6666d7e95a29d4b7c5d4c1ea8adbcff428f0bfc0ef665dfc49d15a1d855da847",
+    "assets/atlas-identities-new/identity-1.webp": "1acc567393e2bbc4f7c75ae32d9cd9387caec625375074cfcd29dd41fc258a4f",
+    "assets/atlas-identities-new/identity-2.webp": "f7bf49dc8ba20bef7f01e24904b7721f4e3192d909daa3ea5617851d9f8c26ca",
+    "assets/atlas-identities-new/identity-3.webp": "339388fb2e3dbafaa708d975b69d0ac836164cdb2e16a216747a81bb8acc6fc4",
+    "assets/atlas-identities-new/identity-4.webp": "515e4aee2f30e4631d7b5d7fef6bfdf8ea3daae71dc41b49a701091e175826ac",
+    "assets/atlas-identities-new/identity-5.webp": "aa96d0a3c2f760f46f44bb4922584b84f3541f12296b38e4d98140ddeaf44f3d",
+    "assets/atlas-identities-new/identity-6.webp": "bca63638d38967ab135e22baa121cda922479bd2458fb164197aeb0df0fbcc9f",
+    "assets/atlas-identities-new/identity-7.webp": "eb99d8a29430c259abff305a8d17cdfcd0566c8715b2daa76537babe97445470",
+    "assets/atlas-identities-new/identity-8.webp": "c2281d97b379cbc3cb1c34d7684e1975b45ae510eafff36f7887dee23a1db9f8",
+    "assets/atlas-identities-new/identity-9.webp": "2005ceedfed33cd2f68f9cc77f2123e796687cf066a972d4b6ffb001dd975251",
+    "assets/atlas-identities-new/identity-10.webp": "c46a27376aad8728538e1c76eecfc0dbc94a6d8c6bd5b717a8d6fd2e144ef54a",
+    "assets/atlas-identities-new/identity-11.webp": "568cacd5fb019798fbdb91359d42283c99e3b5db49b913680b4138197d34b5f2",
+    "assets/atlas-identities-new/identity-12.webp": "01fd9a705296eb9c8f7c63ca019c3ede9b6c62951d48fd32227025262994c0c1",
+    "assets/atlas-identities-new/identity-13.webp": "d6a659376e683361b4330904db333ba2fe10d433eacb5af43179573ed487f18f",
+    "assets/atlas-identities-new/identity-14.webp": "a0726c4bae5cfc4682f66b61ff0883464b885cf480ab994fb17c2d321b2d834b",
+    "assets/atlas-identities-new/identity-15.webp": "7c4e7aed1c3457fa59e78edf2e77910f42e7902f6166e14acc396ee3334d65d6",
+    "assets/atlas-identities-new/identity-16.webp": "3ffb596a4f185bd465a3c93a2afc38dbda8480a42831598f278696d80010e8a8",
+    "assets/atlas-identities-new/identity-17.webp": "2284651d91bd101882b9bd1eb600133d057c13e94f271655ce8d33eb33b9c93f",
+    "assets/atlas-identities-new/identity-18.webp": "de2a277194a09bf5a2f64c1f84320624f65aa02032584c2b853909532ccbc69a"
   },
   "preserved_files": {
     "manifest.webmanifest": "6cc2b195a313366f9520b6147511bb212bac7ae68b9c7b025828a1c2768796e0",
@@ -2465,22 +2483,22 @@
   "release_controls": {
     "tests/rewards.py": "f110c0470d6abddca92d0a4f28740c3c9b3b7c622abec01c4160a2db1c579155",
     "tests/editorial.py": "a8665a439890388642d7d65358f347332a60ea89260c7a503fa4b20b061a1a83",
-    ".github/workflows/pages.yml": "761847f5a103192667ae447fad2e0a10321b8ec3bf5901981ed0c3ca2ac0a49b",
+    ".github/workflows/pages.yml": "0ddf09d997f4a566e0e2cbf4d0f26e6d1044ddc81f8220643a265ca387fe4d81",
     "tests/visual.py": "4306f2fa359630e6ca623d23cae1be970bffd658b4f5474173d05ea896465555",
-    "tests/pwa.py": "2215f0d685d4d9cf9f14f9d9fb7c66683382f52ec2c38719587ea961bfbd3a34",
-    "tests/update.py": "48d83d97c0d0f94326aa97858f0caad5cee70188301c29b6cb5b76dc41c487a5",
+    "tests/pwa.py": "33268bd36c035453ed4f8adaab0de03eb674d81e640ad6e9e958e25f8aa0d201",
+    "tests/update.py": "ec4f0c2cbb8c3d2d22f7a005fc3be5bd6acd98927e5cb1e104e47161272d4f82",
     "tests/shell.py": "0b87e974039622a1c8df7f6fb7f8f3a3771bbdc99566d3c589bd0b5f0c6e0422",
     "tests/v31_visual.py": "13afc9ef4bad0c73f2203211069dbaa22354bab01f6bf0053f24eace5c062d07",
     "tests/focus_priority.py": "0ee7b906ffceccf20a354d30819e5d1b3580acbab79f490cc745139b7f45021b",
-    "tests/atlas_integration_manifest.py": "86aa5cfba1d665455424a82b084dd4dda321a49f00d02ac6bccf0379977d0c00",
-    "tests/live.py": "cc0ff0e710b926769abbd7bab0be324e6676df65cd7405cd0002ec9d46dc9a83",
+    "tests/atlas_integration_manifest.py": "ec8f207d8cec7ce98533bc5f630d868d463ecf69c2dba52b2ea6048a9e5d14c9",
+    "tests/live.py": "dcf2576bb608d143273540489749a7d099c5c8e43da2df89e663fd066ad968e4",
     "tests/atlas_visual_fidelity.py": "eca5b39b233ca8e31d68451e49aec2df070bc76425757f654a4ca9aa34daf0dd",
     "README.md": "7ec6d10e95ae37a1b4bcf3eff129596a599bf2c24c0b9e7c4e844d90108fb148",
     "CHANGELOG.md": "768741c335abffeb0cbfe6d0f02f5651597e63586649d1ad1a9026d4e51a3d23",
     "tests/v4_preparation.py": "438aab8f73c5bb02390b5ff15e2bb9e6ac125a1e8cd05c91f4cfde95fbfe96c8",
     "tests/smoke.py": "3b17107860b37dd6006136805e60a98ee4e20bbfec6af1f70948793d9ead2c63",
     "docs/ATLAS_MISSIONS_DRIVE_MANIFEST.json": "3f003f36f27a1bf985a916aea2639453d3dc3d3f57ee48f21ad5fdc649526633",
-    "tests/atlas_integrated_art.py": "a546069519a2031ec031eefc80482215010b13f3e8af83739db91744a7b59333",
+    "tests/atlas_integrated_art.py": "7ea3209d3505c8dae33bac25805f35b7fabce85f5bfc8209324f55ceec1a99b3",
     "tests/atlas.py": "23a82f301c1844a90241041fe9515661ee2ec0138a1ab8d0d94ae0849694583f",
     "tests/graphic_audit.py": "4ced609deb91c18814df5db1cbec36026216d56e0943b687af9f21634db4a7d6",
     "tests/final_editorial.py": "09086bb95280b6cd5c3e64a94436b11530111136c47c6210e084aee643ccd6dd",
@@ -2490,5 +2508,313 @@
     "tests/v41_engine.js": "34d3a8e65c43da582576691d19ddac300ac237d457aa3badf3b70e8657b53980",
     "tests/v41_evolution.py": "a956def220e8e2a4d72ba58840933e97bdd553b5ae22c91b7d72bec3d67f3810",
     "docs/V41_EVOLUCAO.md": "429b8ba90692d270b4e00b752eb6213e845fa59d496fbfa1b4937fcd7aadb58c"
+  },
+  "identity_art": {
+    "identity-1": {
+      "id": "identity-1",
+      "name": "Origem",
+      "source": "Gemini_Generated_Image_c9631195c4d2d765.png",
+      "sha256": "1acc567393e2bbc4f7c75ae32d9cd9387caec625375074cfcd29dd41fc258a4f",
+      "master_sha256": "bd7ebe40d43ebb07e3eebadb42164643a87cadf912416ea84c68cb1ce14bbe4f",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 136542,
+      "path": "assets/atlas-identities-new/identity-1.webp"
+    },
+    "identity-2": {
+      "id": "identity-2",
+      "name": "Explorador",
+      "source": "Gemini_Generated_Image_c9631195c4d2d765 (1).png",
+      "sha256": "f7bf49dc8ba20bef7f01e24904b7721f4e3192d909daa3ea5617851d9f8c26ca",
+      "master_sha256": "d3d319ce888bf2cdcddd9cf6a506f3766ccfaa5adbb779a0387f135aca2c81ab",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 139716,
+      "path": "assets/atlas-identities-new/identity-2.webp"
+    },
+    "identity-3": {
+      "id": "identity-3",
+      "name": "Cartógrafo",
+      "source": "Gemini_Generated_Image_c9631195c4d2d765 (2).png",
+      "sha256": "339388fb2e3dbafaa708d975b69d0ac836164cdb2e16a216747a81bb8acc6fc4",
+      "master_sha256": "749b17cd2b4dca8c8ea73c6c86500a2dbda4bda15309ef8b4b240fead642e7ab",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 125010,
+      "path": "assets/atlas-identities-new/identity-3.webp"
+    },
+    "identity-4": {
+      "id": "identity-4",
+      "name": "Navegador",
+      "source": "Gemini_Generated_Image_c9631195c4d2d765 (3).png",
+      "sha256": "515e4aee2f30e4631d7b5d7fef6bfdf8ea3daae71dc41b49a701091e175826ac",
+      "master_sha256": "4ad4b50d33a8a27e8aea1f28dc30e839bd44873448ea1d8e6a324c136469ec28",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 251422,
+      "path": "assets/atlas-identities-new/identity-4.webp"
+    },
+    "identity-5": {
+      "id": "identity-5",
+      "name": "Estrategista",
+      "source": "Gemini_Generated_Image_38431c8f7b4c720f.png",
+      "sha256": "aa96d0a3c2f760f46f44bb4922584b84f3541f12296b38e4d98140ddeaf44f3d",
+      "master_sha256": "724065447b7a2a78f0dd3e7de15fc82b0e060e69de6caf989ab26f55318b4d78",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 127644,
+      "path": "assets/atlas-identities-new/identity-5.webp"
+    },
+    "identity-6": {
+      "id": "identity-6",
+      "name": "Horizonte",
+      "source": "Gemini_Generated_Image_38431c8f7b4c720f (1).png",
+      "sha256": "bca63638d38967ab135e22baa121cda922479bd2458fb164197aeb0df0fbcc9f",
+      "master_sha256": "ccb07b667f170d4a8779f6acd2e7419f829b6d0a459181cab83710be25e774ed",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 138146,
+      "path": "assets/atlas-identities-new/identity-6.webp"
+    },
+    "identity-7": {
+      "id": "identity-7",
+      "name": "Desbravador",
+      "source": "Gemini_Generated_Image_38431c8f7b4c720f (2).png",
+      "sha256": "eb99d8a29430c259abff305a8d17cdfcd0566c8715b2daa76537babe97445470",
+      "master_sha256": "ba88fe60f99da75d82031b31aebdc7c7d784cd0b7c174de7c92511466b134b3c",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 134498,
+      "path": "assets/atlas-identities-new/identity-7.webp"
+    },
+    "identity-8": {
+      "id": "identity-8",
+      "name": "Batedor de fronteiras",
+      "source": "Gemini_Generated_Image_3a7e340afeeb1994.png",
+      "sha256": "c2281d97b379cbc3cb1c34d7684e1975b45ae510eafff36f7887dee23a1db9f8",
+      "master_sha256": "e4146e0c285fc76d54e5af88105597635d301f24e07c61833b9757c574eea566",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 120024,
+      "path": "assets/atlas-identities-new/identity-8.webp"
+    },
+    "identity-9": {
+      "id": "identity-9",
+      "name": "Guia de trilhas",
+      "source": "Gemini_Generated_Image_3a7e340afeeb1994 (1).png",
+      "sha256": "2005ceedfed33cd2f68f9cc77f2123e796687cf066a972d4b6ffb001dd975251",
+      "master_sha256": "9d8aa05f5c5315ccdd215fb34f84df4ec5fa6ff275233b97feeb3b5c84a4b1d0",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 133820,
+      "path": "assets/atlas-identities-new/identity-9.webp"
+    },
+    "identity-10": {
+      "id": "identity-10",
+      "name": "Topógrafo",
+      "source": "Gemini_Generated_Image_3a7e340afeeb1994 (2).png",
+      "sha256": "c46a27376aad8728538e1c76eecfc0dbc94a6d8c6bd5b717a8d6fd2e144ef54a",
+      "master_sha256": "491ea599e6a59e08118d9b29a59a434573288e6ccaa61facd3792117f2253165",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 130950,
+      "path": "assets/atlas-identities-new/identity-10.webp"
+    },
+    "identity-11": {
+      "id": "identity-11",
+      "name": "Mestre de rotas",
+      "source": "Gemini_Generated_Image_3a7e340afeeb1994 (3).png",
+      "sha256": "568cacd5fb019798fbdb91359d42283c99e3b5db49b913680b4138197d34b5f2",
+      "master_sha256": "7828dfb51413955374c85ef208863edb0315e2bf473b1122cd0b52201164a977",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 135642,
+      "path": "assets/atlas-identities-new/identity-11.webp"
+    },
+    "identity-12": {
+      "id": "identity-12",
+      "name": "Pioneiro",
+      "source": "Gemini_Generated_Image_38431c8f7b4c720f (3).png",
+      "sha256": "01fd9a705296eb9c8f7c63ca019c3ede9b6c62951d48fd32227025262994c0c1",
+      "master_sha256": "0a2e998156ce3ff1dbb0b77aa116f064f25c412f01d8bdf89021269ef4904d8a",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 151112,
+      "path": "assets/atlas-identities-new/identity-12.webp"
+    },
+    "identity-13": {
+      "id": "identity-13",
+      "name": "Guardião do atlas",
+      "source": "Gemini_Generated_Image_12c1fc65d99e18b5.png",
+      "sha256": "d6a659376e683361b4330904db333ba2fe10d433eacb5af43179573ed487f18f",
+      "master_sha256": "6338b73bb3b547cb875ba11ac1332bc4b49435037a83f7f71f4cd92a05bacbdb",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 124460,
+      "path": "assets/atlas-identities-new/identity-13.webp"
+    },
+    "identity-14": {
+      "id": "identity-14",
+      "name": "Arquiteto de caminhos",
+      "source": "Gemini_Generated_Image_12c1fc65d99e18b5 (1).png",
+      "sha256": "a0726c4bae5cfc4682f66b61ff0883464b885cf480ab994fb17c2d321b2d834b",
+      "master_sha256": "0c48d993e503ebd5d8af26c41a4e6918da6fdef9cb69a2ad486b5d3e145e90b7",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 117034,
+      "path": "assets/atlas-identities-new/identity-14.webp"
+    },
+    "identity-15": {
+      "id": "identity-15",
+      "name": "Mestre cartógrafo",
+      "source": "Gemini_Generated_Image_12c1fc65d99e18b5 (2).png",
+      "sha256": "7c4e7aed1c3457fa59e78edf2e77910f42e7902f6166e14acc396ee3334d65d6",
+      "master_sha256": "3bfecc18f8acabc8bede61f6ad645d111d295f23cb6ebfa0567f9792ac2ade9a",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 127928,
+      "path": "assets/atlas-identities-new/identity-15.webp"
+    },
+    "identity-16": {
+      "id": "identity-16",
+      "name": "Faroleiro",
+      "source": "Gemini_Generated_Image_f7c863508b7c6fc8 (1).png",
+      "sha256": "3ffb596a4f185bd465a3c93a2afc38dbda8480a42831598f278696d80010e8a8",
+      "master_sha256": "bec0801caca4d4ed0a8e8b2211544a6c74200285d6f37ab56672c2d47350303e",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 133676,
+      "path": "assets/atlas-identities-new/identity-16.webp"
+    },
+    "identity-17": {
+      "id": "identity-17",
+      "name": "Vanguarda",
+      "source": "Gemini_Generated_Image_313a00f53083c75a (2).png",
+      "sha256": "2284651d91bd101882b9bd1eb600133d057c13e94f271655ce8d33eb33b9c93f",
+      "master_sha256": "ab8862e47af9a6754ae342c9ce382ba6c849e454009482a9bd45050de82db846",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 143350,
+      "path": "assets/atlas-identities-new/identity-17.webp"
+    },
+    "identity-18": {
+      "id": "identity-18",
+      "name": "Lenda do atlas",
+      "source": "Gemini_Generated_Image_c7ef7172544b81b4.png",
+      "sha256": "de2a277194a09bf5a2f64c1f84320624f65aa02032584c2b853909532ccbc69a",
+      "master_sha256": "470ad4e3d515348fb04fd381a286d0c3939a40b25b07f84e2c783c649e910d89",
+      "master_size": [
+        1752,
+        2336
+      ],
+      "web_size": [
+        620,
+        1024
+      ],
+      "bytes": 130738,
+      "path": "assets/atlas-identities-new/identity-18.webp"
+    }
   }
 }
