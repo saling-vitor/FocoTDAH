@@ -44,7 +44,7 @@ with sync_playwright() as p:
  q.keyboard.press('Escape');ck('Esc fecha o menu',q.locator('.v5-menu[open]').count()==0)
  q.locator('.v5-queue .v5-menu summary').first.click();q.locator('.v5-menu[open] [data-v5=tomorrow]').click();ck('passar para amanhã',q.evaluate("db.tasks.find(t=>t.id==='h1').date===plusDays(today(),1)"));q.locator('.v5-undo').click()
  # sessão até o fim, com aviso e fechamento
- q.evaluate("()=>{window.__chimes=0;const o=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){window.__chimes++;return o.call(this)};window.__vib=0;navigator.vibrate=()=>{window.__vib++;return true}}")
+ q.evaluate("()=>{window.__chimes=0;const o=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){window.__chimes++;return o.call(this)};const o2=AudioContext.prototype.createBufferSource;AudioContext.prototype.createBufferSource=function(){window.__chimes+=2;return o2.call(this)};window.__vib=0;navigator.vibrate=()=>{window.__vib++;return true}}")
  q.locator('[data-daily=quick]').click();q.wait_for_function('db.timer?.running');q.wait_for_timeout(150);q.screenshot(path=str(OUT/'sessao.png'))
  ck('relógio cabe no anel',q.evaluate("(()=>{const a=document.querySelector('#clock').getBoundingClientRect(),b=document.querySelector('.ringinner').getBoundingClientRect();return a.width<b.width&&b.width>200})()"))
  q.clock.fast_forward(301000);q.wait_for_selector('#focoV5Dialog[open]')

@@ -1,3 +1,14 @@
+# V6.4 Intentio
+
+- Aviso do fim da sessão: som novo, muito mais alto, com três volumes, repetição até tocar na tela e pausa do Spotify enquanto toca.
+- Hoje com uma pergunta só: tempo e cabeça escolhem o próximo estudo e explicam o porquê; volta curta depois de dias fora; menos quadros e capa com a luz da hora.
+- Edital vivo: cole o texto como veio; o app separa matérias, assuntos e prazos e aproveita o que já foi estudado.
+- Em comum: assuntos que se repetem entre concursos; marcar em um vale para os outros.
+- Caminho do edital à posse, com prazos, documentos, recurso, última semana, véspera e dia da prova.
+- Raio-X da prova, placar de questões, retrato da semana e modo mesa para dividir a tela com o caderno.
+- Relevo do edital em curvas de nível, conquistas do concurso e medalhas que respondem à luz.
+- Recomeçar do zero em Ajustes › Dados, com cópia de recuperação antes de apagar.
+
 # V6.3 Intentio
 
 - Capas de concurso: 33 temas gravados, escolhidos sozinhos pelo nome digitado, com prévia no cadastro e troca manual.

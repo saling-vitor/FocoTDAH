@@ -99,6 +99,9 @@ const mover=id=>vai(async()=>{await api('/me/player',{m:'PUT',b:{device_ids:[id]
 /* acompanha o foco: toca quando o estudo começa, para na pausa e no fim */
 let antes=null;
 function foco(t){const a=t&&t.run&&!t.pausa,id=a?'estudo':t?'parado':'nada';if(antes===null){antes=id;return}if(id===antes)return;const era=antes;antes=id;if(!E.ligado||!pref().junto)return;if(id==='estudo'&&!E.tocando&&(E.faixa||pref().lista))tocar();else if(era==='estudo'&&E.tocando)pausar()}
+/* no aviso do fim, a música para um instante e volta. Se ela já acompanha o foco, quem decide é o foco. */
+let calado=0;
+document.addEventListener('foco-aviso',async e=>{if(!e.detail.calar||!E.ligado||!E.tocando||pref().junto||calado)return;calado=1;const aqui=local&&E.aparelho==='Este navegador'&&player;try{aqui?await player.pause():await api('/me/player/pause',{m:'PUT'});await new Promise(r=>setTimeout(r,e.detail.ms+200));aqui?await player.resume():await api('/me/player/play',{m:'PUT'});depois()}catch{}finally{calado=0}});
 setInterval(()=>{if(E.ligado&&document.visibilityState==='visible'&&Date.now()>espera&&!(local&&E.aparelho==='Este navegador'))le_estado()},E.movel?12000:15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&E.ligado)le_estado()});
 addEventListener('online',()=>{if(E.ligado&&!E.listas)abre()});

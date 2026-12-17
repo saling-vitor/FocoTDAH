@@ -53,17 +53,40 @@ document.addEventListener('change',e=>{
 /* ---------- avisos: som, vibração e notificação ---------- */
 const alerts=()=>{try{return {som:true,vibrar:true,notificar:false,...JSON.parse(read(DEVICE,'{}'))}}catch{return {som:true,vibrar:true,notificar:false}}};
 let audio=null;
-const unlock=()=>{if(!alerts().som)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}};
-function chime(up=true){
- if(!audio||audio.state!=='running')return false;
- const at=audio.currentTime+.03;(up?[523.25,659.25,783.99]:[659.25,523.25]).forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),s=at+i*.24;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.16,s+.03);g.gain.exponentialRampToValueAtTime(.0008,s+1.1);o.connect(g).connect(audio.destination);o.start(s);o.stop(s+1.15)});return true;
+/* o aviso é um som gravado (assets/som/aviso.mp3), lido uma vez e guardado pronto; sem ele, as notas geradas assumem */
+let gravado=null,lendo=null;
+const leAviso=ctx=>lendo??=fetch('assets/som/aviso.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const p=ctx.decodeAudioData(b,ok,no);p?.then?.(ok,no)})).then(b=>gravado=b).catch(()=>{lendo=null;return null});
+V.leAviso=leAviso;
+const unlock=()=>{if(!alerts().som)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});leAviso(audio)}catch{}};
+/* o aviso precisa vencer a música: passa por compressor e limitador. Nível 1 é suave, 2 é alto (padrão) e 3 é muito alto. */
+let vozes=[],volta=0;
+function calaAviso(){clearTimeout(volta);volta=0;for(const o of vozes)try{o.stop()}catch{}vozes=[]}
+function somAviso(ctx,saida,nivel=2,up=true,som=null){
+ const N=[0,{v:.34,r:1,x:1.1},{v:.95,r:2,x:2.6},{v:1.25,r:3,x:5}][nivel]||{v:.95,r:2,x:2.6},ent=ctx.createGain(),com=ctx.createDynamicsCompressor(),cur=ctx.createWaveShaper(),fim=ctx.createGain();
+ com.threshold.value=-20;com.knee.value=8;com.ratio.value=nivel>1?14:3;com.attack.value=.002;com.release.value=.16;
+ cur.curve=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*N.x)/Math.tanh(N.x));cur.oversample='2x';fim.gain.value=nivel>1?.88:.7;ent.gain.value=N.v;ent.connect(com).connect(cur).connect(fim).connect(saida);
+ if(som){const L=[],t0=ctx.currentTime+.03,p=som.duration*.8;ent.gain.value=[0,1,3.2,4.6][nivel]||2.6;for(let r=0;r<N.r;r++){const o=ctx.createBufferSource();o.buffer=som;o.connect(ent);o.start(t0+r*p);L.push(o)}return{vozes:L,dura:(N.r-1)*p+som.duration+.1}}
+ const L=[],notas=up?[659.25,880,1174.66]:[1174.66,880,1318.51],passo=.2,bloco=1.25,t0=ctx.currentTime+.04;
+ for(let r=0;r<N.r;r++)notas.forEach((f,i)=>{const s=t0+r*bloco+i*passo,d=i===2?1:.5;[[1,.62],[2,.5],[3,.34],[4.02,.16]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(a,s+.012);g.gain.exponentialRampToValueAtTime(.0008,s+d/(.7+m*.3));o.connect(g).connect(ent);o.start(s);o.stop(s+d+.05);L.push(o)})});
+ return{vozes:L,dura:(t0-ctx.currentTime)+(N.r-1)*bloco+1.5}
 }
+V.somAviso=somAviso;
+function chime(up=true){
+ if(!audio)return false;const a={nivel:2,insistir:false,calar:true,...alerts()},toca=()=>{try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch{}const r=somAviso(audio,audio.destination,a.nivel,up,gravado);vozes=r.vozes;return r.dura};
+ /* outro app com som pode ter interrompido o áudio da página: retoma antes de tocar */
+ if(audio.state!=='running'){const p=audio.resume?.();if(!p)return false;p.then(()=>{if(audio.state==='running')toca()}).catch(()=>{})}
+ const dura=audio.state==='running'?toca():4;
+ document.dispatchEvent(new CustomEvent('foco-aviso',{detail:{ms:dura*1000,calar:a.calar}}));return true;
+}
+/* repetir até a pessoa tocar na tela, no máximo seis vezes */
+function insiste(up,n=6){clearTimeout(volta);if(n<1||!alerts().insistir)return;volta=setTimeout(()=>{chime(up);insiste(up,n-1)},7000)}
+for(const t of ['pointerdown','keydown'])document.addEventListener(t,()=>{if(volta)calaAviso()},{capture:true,passive:true});
 async function notify(title,body){
  if(!alerts().notificar||!('Notification' in window)||Notification.permission!=='granted'||document.visibilityState==='visible')return;
- const opt={body,tag:'foco-sessao',renotify:true,icon:'assets/brand/pwa-icon-192.png'};
+ const opt={body,tag:'foco-sessao',renotify:true,requireInteraction:true,vibrate:[160,90,160],icon:'assets/brand/animum-192.png',badge:'assets/brand/animum-192.png',data:{url:location.href.split('#')[0]+'#foco'}};
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.showNotification(title,opt);else new Notification(title,opt)}catch{}
 }
-function alertEnd(title,body,up=true){const a=alerts();if(a.som)chime(up);if(a.vibrar)try{navigator.vibrate?.([160,90,160])}catch{}notify(title,body)}
+function alertEnd(title,body,up=true){const a=alerts();if(a.som){calaAviso();chime(up);insiste(up)}if(a.vibrar)try{navigator.vibrate?.([160,90,160])}catch{}notify(title,body)}
 V.alert=alertEnd;
 
 /* ---------- janela própria, independente dos formulários existentes ---------- */

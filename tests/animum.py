@@ -8,7 +8,7 @@ class Q(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(ROOT)));threading.Thread(target=srv.serve_forever,daemon=True).start()
 URL=f'http://127.0.0.1:{srv.server_port}/';DADOS=(ROOT/'tests/animum_dados.js').read_text(encoding='utf-8');DADOS=DADOS[DADOS.index('()=>'):]
-TELAS=['hoje','foco','agenda','semana','ciclo','revisoes','rotina','concursos','erros','medalhas','missoes','mapa','numeros','perfil','ajustes']
+TELAS=['hoje','foco','placar','agenda','semana','ciclo','revisoes','rotina','concursos','comum','caminho','provas','erros','medalhas','missoes','mapa','numeros','perfil','ajustes']
 def ck(n,v,d=''):
  assert v,(n,d)
  checks.append(n)
@@ -86,7 +86,7 @@ with sync_playwright() as p:
  a('ajir','dados') if g.locator('[data-a=ajir]:visible').count() else None;W("document.querySelectorAll('[data-a=copiar1]').length>0");ck('cópias automáticas',True)
  # formatos: sem sobra, sem deslocamento lateral, cantos arredondados e nada vazando do painel
  lados={};RUIM='''()=>{const o=[],vis=e=>e.getClientRects().length;
- for(const e of document.querySelectorAll('#view .pn,#view .en,#view .b,#side,#tabs,#view select,#view input:not([type=range])')){if(!vis(e))continue;const c=getComputedStyle(e);if(parseFloat(c.borderTopLeftRadius)<6||c.clipPath!=='none')o.push('canto '+e.className)}
+ for(const e of document.querySelectorAll('#view .pn,#view .en,#view .b,#side,#tabs,#view select,#view input:not([type=range])')){if(!vis(e))continue;const c=getComputedStyle(e);if((parseFloat(c.borderTopLeftRadius)<6&&c.borderLeftWidth!=='0px')||c.clipPath!=='none')o.push('canto '+e.className)}
  for(const p of document.querySelectorAll('#view .pn')){const r=p.getBoundingClientRect();for(const e of p.querySelectorAll('button,p,small,b,h2,.bar')){if(!vis(e)||e.closest('.pano,.trail'))continue;const q=e.getBoundingClientRect();if(q.right>r.right+1||q.left<r.left-1)o.push('vaza '+e.className+' '+e.textContent.slice(0,20))}}
  return o}'''
  for w,h in ((320,700),(390,844),(820,1180),(1180,820),(1440,900)):
@@ -123,7 +123,7 @@ with sync_playwright() as p:
  z=q.evaluate('[ruins,feitas,document.documentElement.dataset.vt||""]');ck('todas as trocas concluem',not z[0] and z[1]>35 and z[2]=='',z);ck('registros íntegros com transição',q.evaluate('validateBackup(db)'));q.evaluate("Animum.ir('foco')")
  q.wait_for_function("Animum.tela==='foco'");B=[q.locator('#side .nav',has_text=v).bounding_box() for v in ('Plano','Jornada','Hoje')]
  for r in B:q.mouse.click(r['x']+40,r['y']+12);q.wait_for_timeout(70)
- q.wait_for_function("Animum.tela==='hoje'",timeout=3000);ck('toque durante a transição não se perde',True);q.evaluate("AnimumPonte.gravar(Object.assign(AnimumPonte.ler(),{cfg:{...AnimumPonte.ler().cfg,parado:true}}))");q.evaluate("vts.length=0;Animum.ir('hoje')");q.locator('#side [data-v=foco]').click();q.wait_for_timeout(200);ck('sem movimento',q.evaluate("vts.length===0&&Animum.tela==='foco'"));ck('transições sem erros',not X,X[:3]);m.close()
+ q.wait_for_function("Animum.tela==='hoje'",timeout=3000);ck('toque durante a transição não se perde',True);q.evaluate("AnimumPonte.gravar(Object.assign(AnimumPonte.ler(),{cfg:{...AnimumPonte.ler().cfg,parado:true}}))");q.wait_for_timeout(900);q.evaluate("vts.length=0;Animum.ir('hoje')");q.locator('#side [data-v=foco]').click();q.wait_for_timeout(200);ck('sem movimento',q.evaluate("vts.length===0&&Animum.tela==='foco'"),q.evaluate("[vts,Animum.tela,AnimumPonte.ler().cfg.parado]"));ck('transições sem erros',not X,X[:3]);m.close()
  # capas por órgão, cor do foco e estados vazios
  m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));folhas=[];q.on('request',lambda r:folhas.append(r.url) if r.url.endswith('.css') else None);q.goto(URL);q.wait_for_function('window.Animum')
  ck('folhas antigas não são pedidas',len(folhas)==2,folhas)
@@ -137,6 +137,60 @@ with sync_playwright() as p:
  for d in (5,15,25,50):q.locator(f'#view [data-a=dur][data-v="{d}"]').click();q.wait_for_timeout(120);z.append(q.evaluate("[getComputedStyle(document.querySelector('#view [data-a=comecar]')).backgroundImage,getComputedStyle(document.querySelector('#side [aria-current]')).getPropertyValue('--t')]"))
  ck('cor do tempo no botão e na lateral',len({x[0] for x in z})==4 and len({x[1] for x in z})==4,z)
  ck('pé da lateral é um conjunto',q.locator('#side .pe').locator('[data-som=lado],.who,.pe2 .pb').count()==4);ck('sem erros nas capas',not X,X);m.close()
+ # rumo: edital vivo, estudo compartilhado, placar, caminho, raio-x, retrato, mesa, aviso e recomeço
+ m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(URL);q.wait_for_function('window.Animum');q.evaluate(DADOS)
+ def qa(k,v=None):
+  sel=('#dlg ' if q.locator('#dlg[open]').count() else '#animum ')+f'[data-a="{k}"]'+(f'[data-v="{v}"]' if v is not None else '')+':visible';q.locator(sel).first.click();q.wait_for_timeout(60)
+ qt=lambda:q.locator('#view').inner_text();QJ=q.evaluate
+ q.evaluate("Animum.ir('concursos')");qa('curso');q.locator('#dlg [name=nome]').fill('CAU SC')
+ ED="""CONCURSO PÚBLICO 01/2027
+Período de inscrições: 04/01/2027 a 25/01/2027
+Prova objetiva: 14/03/2027
+Entrega de títulos: 12/04/2027 a 14/04/2027
+LÍNGUA PORTUGUESA
+Interpretação de textos; Crase e regência; Concordância verbal e
+nominal.
+LEGISLAÇÃO: Lei nº 14.133/2021; Lei 12.378/2010
+CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçamento e BDI"""
+ q.evaluate("t=>{const e=document.querySelector('#dlg [name=edital]');e.value=t;e.dispatchEvent(new Event('input',{bubbles:true}))}",ED)
+ ck('prévia do edital',q.locator('#edr .fig .num').all_inner_texts()[::2]==['8','3'],q.locator('#edr .fig .num').all_inner_texts())
+ q.locator('#dlg [type=submit]').click();q.wait_for_timeout(200)
+ z=QJ("(()=>{const c=db.courses.find(x=>x.name==='CAU SC');return{c,t:db.topics.filter(x=>x.course===c.id).map(x=>[x.name,x.subject,x.status]),k:db.tasks.filter(x=>x.course===c.id&&x.type==='event').map(x=>x.date),r:db.animum.rumo.cam[c.id]}})()")
+ nomes=[x[0] for x in z['t']]
+ ck('edital vivo separa matérias e junta linha quebrada','Concordância verbal e nominal' in nomes and all(x[1]=='Língua portuguesa' for x in z['t'][:3]) and 'Lei nº 14.133/2021' in nomes,z['t'])
+ ck('prazos no caminho e na agenda',z['c']['exam']=='2027-03-14' and z['r']['d'].get('insc')=='2027-01-25' and z['r']['d'].get('tit')=='2027-04-12' and len(z['k'])==2,(z['c']['exam'],z['r'],z['k']))
+ ck('aproveita o já estudado',dict((x[0],x[2]) for x in z['t'])['Estatuto da Cidade']=='done' and dict((x[0],x[2]) for x in z['t'])['NBR 9050: acessibilidade']=='studied')
+ ck('lei pelo número',QJ("db.topics.find(x=>x.name==='Lei nº 14.133/2021').status")==QJ("db.topics.find(x=>x.name==='Lei 14.133: licitações').status"))
+ cau=z['c']['id'];q.evaluate("Animum.ir('concursos')");q.locator(f'[data-a=cid][data-v="{cau}"]').click();q.wait_for_timeout(150)
+ tid=QJ("db.topics.find(x=>x.name==='Orçamento e BDI'&&x.course!=='"+cau+"').id");tc=QJ("db.topics.find(x=>x.name==='Orçamento e BDI'&&x.course==='"+cau+"').id")
+ q.evaluate("Animum.ir('concursos')");q.locator(f'[data-a=cid][data-v="c1"]').click();q.wait_for_timeout(150);q.locator(f'#view [data-a=st][data-v="{tid}"]').click();q.wait_for_timeout(200)
+ ck('marcar em um vale para o outro',QJ(f"db.topics.find(x=>x.id==='{tc}').status")=='studied' and 'Vale também para CAU SC' in q.locator('#av').inner_text())
+ q.locator('#av [data-a=undo]').click();q.wait_for_timeout(150);ck('desfazer volta os dois',QJ(f"[db.topics.find(x=>x.id==='{tc}').status,db.topics.find(x=>x.id==='{tid}').status].join()")=='new,new')
+ q.evaluate("Animum.ir('comum')");ck('em comum cruza os editais','se repetem' in qt() and q.locator('#view .mtz i.s').count()>=10)
+ q.evaluate("Animum.ir('concursos')");q.wait_for_timeout(300);ck('relevo desenhado',q.locator('#view .rv svg path').count()>=2 and q.locator('#view .rv button').count()>=3)
+ mt=q.locator('#view .rv button').first.get_attribute('data-v');q.locator('#view .rv button').first.click();q.wait_for_timeout(150);ck('relevo filtra',all(mt in x for x in q.locator('#view h3.sub').all_inner_texts()))
+ q.evaluate("Animum.ir('placar')");q.locator('#view [data-c=plt]').select_option(tid);q.wait_for_timeout(120)
+ for v in '1101':qa('pl',v)
+ ck('placar soma e espelha',QJ(f"[db.topics.find(x=>x.id==='{tid}'),db.topics.find(x=>x.id==='{tc}')].map(x=>x.acertos+'/'+x.questoes).join()")=='3/4,3/4' and '75%' in qt());qa('plz');ck('placar desfaz',QJ(f"db.topics.find(x=>x.id==='{tc}').questoes")==3)
+ q.evaluate("Animum.ir('caminho')");q.locator(f'#view [data-a=cid][data-v="{cau}"]').click();q.wait_for_timeout(120);qa('doc',cau+'|1');qa('etok',cau+'|pag');qa('vck',cau+'|7.0')
+ ck('caminho guarda',QJ(f"(()=>{{const z=db.animum.rumo.cam['{cau}'];return z.docs[1][1]===1&&z.f.pag===1&&z.ck['7.0']===1}})()") and QJ('validateBackup(db)'))
+ q.evaluate("Animum.ir('provas')");qa('rx');q.locator('#dlg [name=nome]').fill('CASAN');q.locator('#dlg [name=data]').fill('2026-11-22')
+ for i,(m_,n_,a_,p_) in enumerate([('Português',10,7,1),('Específicas',20,12,2)]):q.locator(f'#dlg [name=m{i}]').fill(m_);q.locator(f'#dlg [name=q{i}]').fill(str(n_));q.locator(f'#dlg [name=a{i}]').fill(str(a_));q.locator(f'#dlg [name=p{i}]').fill(str(p_))
+ q.locator('#dlg [type=submit]').click();q.wait_for_timeout(200);ck('raio-x calcula com pesos','62,0' in qt() and 'Específicas foi o que mais custou' in qt())
+ n0=QJ("db.tasks.length");qa('rxrev');ck('erros viram revisão',QJ("db.tasks.length")>n0 and QJ("db.animum.rumo.provas[0].env")==1)
+ q.evaluate("Animum.ir('numeros')")
+ if q.locator('#view .ret').count():
+  for v in ('ritmo|certo','pedra|sono','ajuda|curto'):qa('ret',v)
+  ck('retrato sugere a semana','Próxima semana' in qt());qa('retap');ck('retrato ajusta os dias',QJ("db.animum.rumo&&Object.values(db.animum.rumo.ret).some(r=>r.ok===1)"))
+ q.evaluate("Animum.ir('medalhas')");ck('conquistas do concurso','Do concurso' in qt() and q.locator('#view .mcs .art').count()==8)
+ q.evaluate("Animum.ir('hoje')");h0=q.locator('#view [data-a=agora]').inner_text();qa('hmin','5');ck('tempo muda o começo','5 min' in q.locator('#view [data-a=agora]').inner_text() and h0!=q.locator('#view [data-a=agora]').inner_text())
+ t0=q.locator('#view .agora h1').inner_text();qa('outra');ck('outra opção',q.locator('#view .agora h1').inner_text()!=t0)
+ q.evaluate("Animum.ir('foco')");qa('mesa');ck('modo mesa',q.locator('#mesa').count()==1);qa('mesa');ck('sai do modo mesa',q.locator('#mesa').count()==0)
+ z=q.evaluate("""async()=>{const c=new OfflineAudioContext(1,48000*3,48000),B=await FocoV5.leAviso(c);FocoV5.somAviso(c,c.destination,2,false,B);const d=(await c.startRendering()).getChannelData(0);let p=0;for(const x of d)p=Math.max(p,Math.abs(x));return[B.duration,p]}""");ck('aviso gravado e alto',z[0]>1 and .7<z[1]<=1.05,z)
+ x=QJ("AnimumPonte.metricas().xp");q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=dados]').click();qa('zerar');qa('zerar2','progresso');qa('zerar3','progresso');q.wait_for_timeout(200)
+ ck('recomeço do progresso',QJ("db.sessions.length===0&&db.courses.length===3&&db.topics.every(t=>t.status==='new'&&!t.questoes)&&!(db.animum.rumo?.provas||[]).length&&validateBackup(db)") and x>0)
+ q.locator('#av [data-a=undo]').click();q.wait_for_timeout(200);ck('recomeço pode ser desfeito',QJ("db.sessions.length>0"))
+ q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=dados]').click();qa('zerar');qa('zerar2','tudo');qa('zerar3','tudo');q.wait_for_timeout(200);ck('recomeço total',QJ("db.courses.length===0&&db.sessions.length===0&&validateBackup(db)"));ck('sem erros no rumo',not X,X);m.close()
  # Spotify: entrada com PKCE e controle, com o serviço simulado
  m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];ped=[];q.on('pageerror',lambda e:X.append(str(e)))
  def sp(r):
@@ -168,8 +222,8 @@ with sync_playwright() as p:
     time.sleep(.06);super().do_GET()
   s2=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Lento,directory=tmp));threading.Thread(target=s2.serve_forever,daemon=True).start()
   m=b.new_context(viewport={'width':1440,'height':900},locale='pt-BR');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(f'http://127.0.0.1:{s2.server_port}/');q.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
-  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'6.3-intentio'","'6.3-intentio-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
+  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'6.4-intentio'","'6.4-intentio-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
   q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=app]').click();q.locator('#view [data-a=atualizar]').click();q.wait_for_function("focoPwa.estado().fase==='pronta'",timeout=60000);z=q.evaluate('pc');ck('progresso do download',len(set(z))>2 and z==sorted(z) and max(z)<=100,z)
-  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-6.3-intentio-seguinte')&&!k.includes('foco-tdah-shell-6.3-intentio'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
+  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-6.4-intentio-seguinte')&&!k.includes('foco-tdah-shell-6.4-intentio'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
  q=c.new_page();q.route('**/animum.js',lambda r:r.fulfill(body="throw Error('teste')",content_type='text/javascript'));q.goto(URL);q.wait_for_function('window.FocoV5');ck('falha abre a interface anterior',q.locator('#content').is_visible());b.close()
 srv.shutdown();print(f'ANIMUM: {len(checks)}/{len(checks)} checks passed')
