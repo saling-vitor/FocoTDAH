@@ -1,3 +1,17 @@
+# V6.6 Intentio · Focu
+
+- Capa viva em todas as capas (Hoje, concursos e identidades): o céu segue a hora, com sol, lua na fase real, estrelas e nuvens. À noite o terreno escurece e fogo, farol, lanterna e janelas acendem. Nas Dunas, a linha dourada acompanha a meta e passa uma estrela cadente quando ela é batida.
+- Capas novas de Hoje: Cidade, Observatório e Casa na serra; Compasso saiu. Fogueira e Lanterna assentadas no chão.
+- Pé do menu Toca-discos.
+- Hoje 2: o tempo acompanha a cabeça, o edital aparece no topo quando falta colar e o porquê da sugestão.
+- Conquistas com raridade: comum, rara e lendária.
+- Ofícios (Leitor, Resolvedor, Revisor) e constância sem corrente.
+- Campanha do concurso em cinco atos, com recompensas.
+- Relatório da prova no Raio-X: erros por motivo, plano de sete dias e envio aos Meus Erros.
+- Colar edital lê peso, dificuldade, frequência na banca e situação de cada assunto, e a prévia deixa ajustar tudo antes de confirmar.
+- Avisos com o app fechado (precisa da função na nuvem: docs/AVISOS.md).
+- Segunda linha do nome: Focu. Sem miniaturas de capa nos botões de concurso e na próxima prova.
+
 # V6.5 Intentio
 
 - Painéis de Hoje voltam a ter fundo; capa de Hoje mais baixa no computador.
