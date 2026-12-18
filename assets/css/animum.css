@@ -323,7 +323,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .sc.viva{overflow:hidden;container-type:size;background:#07070d;--vz:1;--vpx:1;--vpy:.2}
 .sc.viva .vv{position:absolute;width:max(100cqw,calc(100cqh*var(--vz)*var(--va)));aspect-ratio:var(--va);left:calc((100cqw - max(100cqw,calc(100cqh*var(--vz)*var(--va))))*var(--vpx));top:calc((100cqh - max(calc(100cqw/var(--va)),calc(100cqh*var(--vz))))*var(--vpy))}
 /* dois quadros pintados: largo para computador e iPad, estreito para celular; a largura da tela escolhe */
-.sc.viva .vv.l{--va:2.8182}.sc.viva .vv.s{--va:1.9091;--vpx:.5}
+.sc.viva .vv.l{--va:2.8182}.sc.viva .vv.s{--va:1.6526;--vpx:.5}
 @media (max-width:639px){.sc.viva .vv.l{display:none}}@media (min-width:640px){.sc.viva .vv.s{display:none}}
 .vv.s .v-sol{width:7.6%}.vv.s .v-lua{width:9.2%}
 /* as camadas aparecem juntas, só depois de decodificadas */

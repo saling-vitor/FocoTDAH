@@ -5,6 +5,8 @@
 - Canteiro na placa do Foco: o prédio do assunto sobe do risco à gravura e à cor durante a sessão; pausado, fica de andaime com lona e o aprendiz para de bater. A duração escolhe o prédio (casa, sobrado, edifício, marco). Nos Ajustes, em Ritmo e foco, a chave "Obra na placa" volta à vela, fogueira e farol.
 - Praça dos marcos: nove tipologias liberadas por medalhas reais (farol, biblioteca, observatório, torre do relógio, casa de saúde, ponte, plenário, oficina, matriz). Tocar mostra a medalha que falta e o progresso.
 - Obra do mês: um monumento por mês, pronto aos 20 dias com a meta mínima, sem exigir sequência. Os meses fechados entram na praça.
+- Capas que já tinham sido vistas apareciam antigas no computador e no iPad: o cache das artes foi renovado, então todas as capas novas aparecem em todos os aparelhos.
+- Capa de Hoje no celular reenquadrada: o chão e a base dos prédios ficam acima do texto, sem parecer que flutuam; a casa na serra perdeu o círculo escuro do céu.
 - Temporada do edital: sete desafios calculados dos dados (edital colado, 5 assuntos vistos, primeira prova anterior, metade vista, revisões em dia, simulado com tempo, véspera calma), com metas de data até a prova. O marco do órgão ganha cor a cada desafio.
 
 # V6.8 Intentio · Focu
