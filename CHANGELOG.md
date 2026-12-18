@@ -7,6 +7,11 @@
 - Obra do mês: um monumento por mês, pronto aos 20 dias com a meta mínima, sem exigir sequência. Os meses fechados entram na praça.
 - Capas que já tinham sido vistas apareciam antigas no computador e no iPad: o cache das artes foi renovado, então todas as capas novas aparecem em todos os aparelhos.
 - Capa de Hoje no celular reenquadrada: o chão e a base dos prédios ficam acima do texto, sem parecer que flutuam; a casa na serra perdeu o círculo escuro do céu.
+- Nuvem: o app confere a nuvem ao abrir, ao voltar para ele e a cada 20 segundos (antes, só a cada 45). Quando os dois aparelhos mudaram coisas diferentes, as alterações são juntadas sozinhas, registro por registro; a escolha só aparece se o mesmo campo mudou dos dois lados. Um aparelho vazio nunca sobrescreve a nuvem com dados, e uma nuvem vazia recebe os dados do aparelho.
+- Edital → Concursos: cada matéria virou um bloco com resumo (assuntos, % visto, dominados, peso); abre ao tocar, mostra 10 assuntos e "Mostrar mais". A busca e o filtro abrem as matérias com resultado.
+- Em comum: blocos por matéria, começando pelos que se repetem, com "Só os que se repetem" ou "Todos".
+- Cidade em vistas (Bairros, Rua de hoje, Praça, Temporada, Obra do mês). Lotes em linhas que cabem na largura, bairros recolhíveis com resumo e o filtro "Só o que pede atenção".
+- Hoje: títulos longos de assunto encolhem; em lei e norma, o número fica no título e a ementa vira a linha de baixo.
 - Temporada do edital: sete desafios calculados dos dados (edital colado, 5 assuntos vistos, primeira prova anterior, metade vista, revisões em dia, simulado com tempo, véspera calma), com metas de data até a prova. O marco do órgão ganha cor a cada desafio.
 
 # V6.8 Intentio · Focu

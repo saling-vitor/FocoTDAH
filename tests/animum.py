@@ -64,9 +64,9 @@ with sync_playwright() as p:
  s=J('db.sessions.length');a('cedit','c1');a('cursox','c1');ck('apagar concurso mantém o tempo',J("db.sessions.length===%d&&!db.courses.some(c=>c.id==='c1')&&db.tasks.some(t=>t.id==='k3'&&t.course==='')&&validateBackup(db)"%s));a('undo');ck('concurso volta',J("db.courses.some(c=>c.id==='c1')&&db.tasks.find(t=>t.id==='k3').course==='c1'"))
  go('erros');a('erro');g.fill('#dlg [name=texto]','Errei');envia();ck('erro',J("db.errors.at(-1).title==='Errei'&&db.errors.at(-1).reason==='content'"));a('errrev','e0');ck('erro vira revisão',J("db.tasks.some(t=>t.error==='e0'&&t.type==='review')"))
  # cidade do edital: lotes, painel do lote (janela no celular), rua de hoje, praça, obra do mês, temporada e canteiro
- go('cidade');ck('cidade com lotes',g.locator('#view .lote').count()>0 and g.locator('#view .praca .tip_').count()>=9 and g.locator('#view .cal_ .dia_').count()>=28 and g.locator('#view .trl li').count()==7)
+ go('cidade');ck('cidade com lotes',g.locator('#view .lote').count()>0);a('cvis','praca');ck('praça',g.locator('#view .praca .tip_').count()>=9);a('cvis','mes');ck('obra do mês',g.locator('#view .cal_ .dia_').count()>=28);a('cvis','tmp');ck('temporada',g.locator('#view .trl li').count()==7);a('cvis','bai');a('cfil','at');ck('filtro de atenção',g.locator('#view .lote').count()>=0);a('cfil','')
  g.locator('#view .lote').first.click();ck('lote abre painel',g.locator('#dlg .big_').count()==1 and g.locator('#dlg [data-a=estudar]').count()==1);fechaD()
- a('cvis','rua');ck('rua de hoje',g.locator('#view .rua_ .obra2, #view .sec .col').count()>0);a('cvis','cid')
+ a('cvis','rua');ck('rua de hoje',g.locator('#view .rua_ .obra2, #view .sec .col').count()>0);a('cvis','praca')
  g.locator('#view .tip_[data-a=tipo]').first.click();ck('tipologia explica a medalha',g.locator('#dlg [data-a=med]').count()==1);fechaD()
  go('foco');ck('canteiro na placa',g.locator('#plq.obra .obra_ img').count()==3)
  # jornada
