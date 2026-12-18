@@ -3,7 +3,7 @@
 - A medalha que inclinava com a luz saiu por completo.
 - Raridade no metal: comum em latão fosco, rara com halo prateado e brilho frio, lendária dourada que pulsa e solta faíscas.
 - A conquista que falta aparece em gravura cinza e se enche de cor de baixo para cima conforme o progresso.
-- Coleção e vitrine em prateleiras de madeira e latão.
+- Coleção, missões e vitrine em prateleiras de madeira e latão.
 - Verso gravado: ao tocar na medalha conquistada ela vira e mostra o selo, a data, o número na coleção e as horas de estudo. As datas passam a ser guardadas a partir desta versão.
 - Momento da conquista: a tela escurece, a medalha cai em foco, estala e solta faíscas.
 - Miniaturas com anel da raridade e nível das especializações.
