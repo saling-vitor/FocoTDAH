@@ -403,11 +403,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .art.no{background-size:0 0!important;filter:none}
 .art.no::before,.art.no::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:inherit;background-size:100% 100%;background-repeat:no-repeat;background-position:50%}
 .art.no::before{filter:grayscale(1) sepia(.35) contrast(1.22) brightness(.5)}
-.art.no::after{clip-path:inset(calc(100% - var(--p,0%)) 0 0 0);transition:clip-path .5s var(--ease)}
-/* sem nenhum progresso: um encaixe vazio no formato dela */
-.art.vaz{filter:drop-shadow(0 -1px 0 #c9ad8066) drop-shadow(0 1px 0 #000)}
-.art.vaz::before{background:radial-gradient(circle at 50% 30%,#2a251d,#110f0c 75%);-webkit-mask:var(--a) 50%/100% 100% no-repeat;mask:var(--a) 50%/100% 100% no-repeat;filter:none}
-.art.vaz::after{display:none}
+.art.no::after{clip-path:inset(calc(100% - var(--p,0%)) 0 0 0);transition:clip-path .5s var(--ease);filter:saturate(1.1) brightness(1.06)}
 /* prateleira de madeira e latão */
 .gal button,.shelf button{isolation:isolate}
 .prat{display:block;height:9px;width:calc(100% + 18px);margin:-8px -9px 8px;border-radius:2px;position:relative;z-index:-1;background:linear-gradient(#bf9f66,#6b5532 46%,#2b2216);box-shadow:0 9px 14px #000d,inset 0 1px #ffe6b088}
