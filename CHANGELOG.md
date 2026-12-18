@@ -1,3 +1,12 @@
+# V6.9 Intentio · Focu
+
+- Cidade do Edital (Edital → Cidade): cada matéria é um bairro e cada assunto um lote. O prédio cresce com o domínio (lote vazio, casa, sobrado, edifício, e o marco do bairro para o dominado de maior peso). Revisão vencida desbota a fachada; erro em aberto racha a parede. Tocar num prédio mostra sessões, minutos, questões e o botão de estudar.
+- Rua de hoje: cada sessão do dia vira um prédio do tamanho do tempo, na cor da matéria.
+- Canteiro na placa do Foco: o prédio do assunto sobe do risco à gravura e à cor durante a sessão; pausado, fica de andaime com lona e o aprendiz para de bater. A duração escolhe o prédio (casa, sobrado, edifício, marco). Nos Ajustes, em Ritmo e foco, a chave "Obra na placa" volta à vela, fogueira e farol.
+- Praça dos marcos: nove tipologias liberadas por medalhas reais (farol, biblioteca, observatório, torre do relógio, casa de saúde, ponte, plenário, oficina, matriz). Tocar mostra a medalha que falta e o progresso.
+- Obra do mês: um monumento por mês, pronto aos 20 dias com a meta mínima, sem exigir sequência. Os meses fechados entram na praça.
+- Temporada do edital: sete desafios calculados dos dados (edital colado, 5 assuntos vistos, primeira prova anterior, metade vista, revisões em dia, simulado com tempo, véspera calma), com metas de data até a prova. O marco do órgão ganha cor a cada desafio.
+
 # V6.8 Intentio · Focu
 
 - Todas as capas foram repintadas no mesmo motor das medalhas: 32 órgãos, 18 identidades e as 4 ilustrações das telas.
