@@ -10,7 +10,8 @@
 - Relatório da prova no Raio-X: erros por motivo, plano de sete dias e envio aos Meus Erros.
 - Colar edital lê peso, dificuldade, frequência na banca e situação de cada assunto, e a prévia deixa ajustar tudo antes de confirmar.
 - Avisos com o app fechado (precisa da função na nuvem: docs/AVISOS.md).
-- Segunda linha do nome: Focu. Sem miniaturas de capa nos botões de concurso e na próxima prova.
+- Segunda linha do nome: Focu.
+- Ajustes finos: janelas largas ocupam a tela inteira no celular; medalha do perfil abre sozinha (troca pelo botão); marcos do concurso abrem em cartão; siglas dos concursos na tabela Em comum; pé do menu na lateral estreita do iPad; "25 min" sem quebrar linha; teste de notificação pela nuvem. Sem miniaturas de capa nos botões de concurso e na próxima prova.
 
 # V6.5 Intentio
 

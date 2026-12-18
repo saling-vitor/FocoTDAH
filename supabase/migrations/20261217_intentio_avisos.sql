@@ -37,3 +37,20 @@ $$;
 
 -- O agendador (a cada minuto) fica no passo 5 de docs/AVISOS.md,
 -- porque precisa do endereço do projeto e do segredo CRON_SECRET.
+
+-- troca a agenda de um usuário de uma vez só (sem avisos duplicados)
+create or replace function public.intentio_agenda(p_user uuid, p_itens jsonb) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+  perform pg_advisory_xact_lock(hashtext(p_user::text));
+  delete from public.intentio_avisos where user_id = p_user and not enviado;
+  insert into public.intentio_avisos(user_id, quando, titulo, corpo, tag)
+  select distinct on (x->>'tag', (x->>'quando')::timestamptz) p_user, (x->>'quando')::timestamptz,
+         left(coalesce(x->>'titulo','Intentio'),80), left(coalesce(x->>'corpo',''),200), left(coalesce(x->>'tag',''),80)
+  from jsonb_array_elements(coalesce(p_itens,'[]'::jsonb)) x where (x->>'quando') is not null limit 48;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke execute on function public.intentio_agenda(uuid, jsonb) from public, anon, authenticated;
+grant execute on function public.intentio_agenda(uuid, jsonb) to service_role;

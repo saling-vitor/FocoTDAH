@@ -29,7 +29,8 @@ function agenda(){const S=K.S,L=[],agora=Date.now(),poe=(q,t,c,tag)=>{if(new Dat
  if(E.prazo){const r=P.rumo();for(const c of S.cursos){const z=r.cam[c.id]||{},ds=Object.entries(z.d||{}).map(([k,v])=>[{insc:'Inscrição',pag:'Pagamento',hom:'Homologação',gab:'Gabarito e recurso',tit:'Prova de títulos',res:'Resultado final',posse:'Nomeação e posse'}[k]||k,v]);if(c.prova)ds.push(['Prova',c.prova]);
   for(const[n,d]of ds){if(!d||d<hoje())continue;const ti=n+' · '+curto(c);for(const a of [3,1,0]){const q=add(d,-a);if(q>=hoje()&&q<=add(hoje(),20))poe(em(q,9),a?`${n} em ${pl(a,'dia','dias')}`:`${n} é hoje`,curto(c)+', '+fd(d,{day:'numeric',month:'long'}),'prazo-'+c.id+'-'+n+'-'+a)}}}}
  return L.sort((x,y)=>x.quando<y.quando?-1:1).slice(0,48)}
-async function sincroniza(forca){if(!E.on||estado!=='pronto')return;const l=agenda(),k=JSON.stringify(l);if(!forca&&k===ult)return;try{await chama({acao:'agenda',itens:l});ult=k}catch{}}
+let indo=false;
+async function sincroniza(forca){if(!E.on||estado!=='pronto'||indo)return;const l=agenda(),k=JSON.stringify(l);if(!forca&&k===ult)return;indo=true;try{await chama({acao:'agenda',itens:l});ult=k}catch{}finally{indo=false}}
 const liga=()=>{clearInterval(tm);if(E.on)tm=setInterval(()=>sincroniza(),30000)};
 /* ---------- painel em Ajustes › Avisos ---------- */
 const MSG={sem:['Este navegador não recebe avisos com o app fechado.',''],conta:['Entre na sua conta para receber avisos com o app fechado.','Os avisos são mandados pela sua nuvem.'],servidor:['A função de avisos ainda não está instalada na sua nuvem.','O passo a passo está em docs/AVISOS.md, no projeto. Depois disso, este botão passa a funcionar.'],'?':['Verificando…','']};
@@ -42,5 +43,7 @@ A.avon=async()=>{if(E.on){E.on=0;grava();liga();try{const reg=await navigator.se
  try{const p=await Notification.requestPermission();if(p!=='granted'){aviso('Sem permissão de notificação. Ela pode ser dada nos ajustes do navegador.');return}await inscreve();E.on=1;grava();liga();await sincroniza(1);aviso('Pronto. Os avisos chegam mesmo com o app fechado.')}catch(e){aviso('Não deu para ligar agora. Confira a conexão e tente de novo.')}draw()};
 /* ao sair do app (trocar de app, bloquear a tela) a agenda vai atualizada */
 document.addEventListener('visibilitychange',()=>sincroniza());
+/* com os avisos da nuvem ligados, o teste também vai pela nuvem: chega com o app fechado e a tela bloqueada */
+const teste0=A.notiteste;A.notiteste=(...a)=>{if(!(E.on&&estado==='pronto'))return teste0?.(...a);chama({acao:'teste'}).then(j=>{if(!j.aparelhos)aviso('Nenhum aparelho recebeu. Desligue e ligue os avisos de novo.')}).catch(()=>aviso('Não deu para mandar o teste agora. Confira a conexão.'));aviso('Saia do app ou bloqueie a tela agora. O teste chega em uns 10 segundos.')};
 sonda().then(()=>{liga();sincroniza(1)});
 return{painel,agenda,sincroniza}};

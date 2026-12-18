@@ -2,7 +2,8 @@
 // GET            → devolve a chave pública VAPID (o app usa para se inscrever).
 // POST inscrever → guarda a inscrição Web Push do aparelho do usuário.
 // POST sair      → apaga a inscrição de um aparelho.
-// POST agenda    → troca os avisos pendentes do usuário pela agenda nova (até 48).
+// POST agenda    → troca os avisos pendentes do usuário pela agenda nova (até 48), de uma vez só.
+// POST teste     → manda, 8 segundos depois, um aviso de teste a todos os aparelhos do usuário.
 // POST disparar  → chamada pelo agendador a cada minuto: manda os avisos vencidos.
 // Chaves: na tabela privada public.intentio_config (vapid_public, vapid_private, vapid_subject, cron_secret),
 // lida só com a chave de serviço. Variáveis de ambiente de mesmo nome em maiúsculas, se existirem, têm preferência.
@@ -80,12 +81,26 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
   if (corpo.acao === "agenda") {
-    const itens = (Array.isArray(corpo.itens) ? corpo.itens : []).slice(0, 48).filter((x: { quando?: string }) => x && !isNaN(Date.parse(x.quando ?? "")));
-    await db.from("intentio_avisos").delete().eq("user_id", u.id).eq("enviado", false);
-    if (itens.length) await db.from("intentio_avisos").insert(itens.map((x: { quando: string; titulo?: string; corpo?: string; tag?: string }) => ({
-      user_id: u.id, quando: x.quando, titulo: String(x.titulo ?? "Intentio").slice(0, 80), corpo: String(x.corpo ?? "").slice(0, 200), tag: String(x.tag ?? "").slice(0, 80),
-    })));
-    return json({ ok: true, n: itens.length });
+    const itens = (Array.isArray(corpo.itens) ? corpo.itens : []).filter((x: { quando?: string }) => x && !isNaN(Date.parse(x.quando ?? ""))).slice(0, 48);
+    const { data, error } = await db.rpc("intentio_agenda", { p_user: u.id, p_itens: itens });
+    if (error) return json({ erro: "não deu para guardar a agenda" }, 500);
+    return json({ ok: true, n: data });
+  }
+  if (corpo.acao === "teste") {
+    // dá tempo de sair do app: o iPhone não mostra o aviso com o app aberto na frente
+    await new Promise((r) => setTimeout(r, 8000));
+    const { data: subs } = await db.from("intentio_push").select("*").eq("user_id", u.id);
+    let n = 0;
+    for (const s of subs ?? []) {
+      try {
+        await webpush.sendNotification(s.sub, JSON.stringify({ titulo: "Teste do Intentio", corpo: "Chegou com o app fechado. Os avisos estão funcionando.", tag: "teste" }), { TTL: 600, urgency: "high" });
+        n++;
+      } catch (e) {
+        const c = (e as { statusCode?: number }).statusCode;
+        if (c === 404 || c === 410) await db.from("intentio_push").delete().eq("id", s.id);
+      }
+    }
+    return json({ ok: true, aparelhos: n });
   }
   return json({ erro: "ação desconhecida" }, 400);
 });
