@@ -455,7 +455,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .who .art,.who2 .art,.fra .art{border-radius:50%;aspect-ratio:1;background-size:150% auto!important;background-position:50% 32%!important;filter:none!important;animation:none!important;box-shadow:0 0 0 1.5px #000,0 0 0 3px var(--rc)}
 .who .art::after,.who2 .art::after,.fra .art::after{display:none}
 .fra .art{width:36px}.fra .art.sp3{width:36px;margin-inline:0}
-.fra .art[data-nv]::before{content:attr(data-nv);position:absolute;bottom:-8px;left:50%;translate:-50% 0;font:700 9.5px/1.45 var(--d);padding:0 5px;border-radius:99px;background:var(--rc);color:#120d06;box-shadow:0 0 0 1.5px #000}
+.fra .art[data-nuvem]::before{content:attr(data-nv);position:absolute;bottom:-8px;left:50%;translate:-50% 0;font:700 9.5px/1.45 var(--d);padding:0 5px;border-radius:99px;background:var(--rc);color:#120d06;box-shadow:0 0 0 1.5px #000}
 .still .art,.still .art::after,.still .vit .pf_,.still .ganho .fa{animation:none!important}
 @media (prefers-reduced-motion:reduce){.art,.art::after,.vit .pf_ i,.ganho .fa i,.ganho.cena .surge{animation:none!important}.vit .pf_,.ganho .fa{display:none}}
 /* ================= capas fixas V6.7 ================= */
@@ -642,9 +642,9 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .agora .ementa{margin-top:-4px;font-size:calc(15px*var(--z));color:color-mix(in srgb,var(--ink) 78%,#0000);max-width:52ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:639px){.agora h1.t2{font-size:calc(24px*var(--z))}.agora h1.t3{font-size:calc(21px*var(--z))}}
 /* ================= nuvem à vista, cartão do perfil, vitrine alinhada e semana mais calma ================= */
-[data-nv] .ic{transition:color .3s}
-[data-nv][data-e=online] .ic{color:#7fd19a}[data-nv][data-e=warn] .ic,[data-nv][data-e=syncing] .ic{color:#e0b678}[data-nv][data-e=error] .ic{color:var(--bad)}
-[data-nv][data-e=online]{background:color-mix(in srgb,#7fd19a 10%,#0000)}
+[data-nuvem] .ic{transition:color .3s}
+[data-nuvem][data-e=online] .ic{color:#7fd19a}[data-nuvem][data-e=warn] .ic,[data-nuvem][data-e=syncing] .ic{color:#e0b678}[data-nuvem][data-e=error] .ic{color:var(--bad)}
+[data-nuvem][data-e=online]{background:color-mix(in srgb,#7fd19a 10%,#0000)}
 .nvb{position:relative}.nvb .pto3{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:1.5px;rotate:45deg;background:#7a7266}
 .nvb[data-e=online] .pto3{background:#7fd19a}.nvb[data-e=warn] .pto3,.nvb[data-e=syncing] .pto3{background:#e0b678}.nvb[data-e=error] .pto3{background:var(--bad)}
 .nvb[data-e=syncing] .ic{animation:pulsa_n 1.2s ease-in-out infinite}@keyframes pulsa_n{50%{opacity:.4}}

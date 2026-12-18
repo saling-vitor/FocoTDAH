@@ -1,3 +1,10 @@
+# V7.0 Intentio · Focu
+
+- Atualização em cache novo: as publicações de hoje usavam o mesmo nome de cache, então um aparelho podia misturar o estilo antigo com o código novo (medalhas cortadas, vitrine torta). Agora cada versão instala num cache próprio e entra inteira.
+- Medalhas cortadas e com fundo escuro (vitrine, marcos do concurso, especializações): o botão novo da nuvem usava o mesmo marcador das medalhas de especialização, e ao atualizar o estado da nuvem trocava o fundo delas. Os dois foram separados.
+- Toda medalha conquistada aberta numa janela (marcos do concurso, ofícios, missões guardadas e as demais) vira moeda, com a borda e o verso com as informações, como a do perfil.
+- Tudo da V6.9 abaixo.
+
 # V6.9 Intentio · Focu
 
 - Cidade do Edital (Edital → Cidade): cada matéria é um bairro e cada assunto um lote. O prédio cresce com o domínio (lote vazio, casa, sobrado, edifício, e o marco do bairro para o dominado de maior peso). Revisão vencida desbota a fachada; erro em aberto racha a parede. Tocar num prédio mostra sessões, minutos, questões e o botão de estudar.
