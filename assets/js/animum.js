@@ -120,7 +120,8 @@ const cadente=p=>{if(p<1)return false;const k='intentio.cadente';try{if(localSto
 const capaHoje=p=>{const k=capaDe(S.cfg.capa);if(k==='identidade')return capa(S.perfil.id);if(k==='concurso')return capaConcurso(proximoC());if(viva())return IntentioCapa.cena('hoje-'+k,{meta:k==='sol'?p:null,cadente:cadente(p)});return k==='sol'?cena('dia',p):`<div class="sc capa hj-${k}" aria-hidden="true"></div>`};
 const amostra=k=>k==='sol'?'<span class="capa hj-sol"></span>':k==='identidade'?`<span class="capa cp${S.perfil.id.split('-')[1]}"></span>`:k==='concurso'?`<span class="capa or-${orgao(proximoC())}"></span>`:k==='dia'?'<span class="capa quatro"><i class="capa hj-barco"></i><i class="capa hj-sol"></i><i class="capa hj-farol"></i><i class="capa hj-lua"></i></span>':`<span class="capa hj-${k}"></span>`;
 const galCapas=()=>`<div class="cps" role="group" aria-label="Capa de Hoje">${Object.entries(CAPAS).map(([k,[n,d]])=>`<button class="cp_" data-a="capa" data-v="${k}" aria-pressed="${S.cfg.capa===k}">${S.cfg.capa===k?mk('mk-capa'):''}${amostra(k)}<span>${n}<small>${d}</small></span></button>`).join('')}</div>`;
-const orgao=c=>Orgaos?Orgaos.tema(c):'federal',tomDe=c=>Orgaos?.temas[orgao(c)].tom||COR.edital,capaConcurso=c=>window.IntentioCapa&&S.cfg.luzhora!==false?IntentioCapa.cena('orgao-'+orgao(c),{ouro:typeof Jornada!=='undefined'&&Jornada.ouro(cur(c?.id))}):`<div class="sc capa or-${orgao(c)}" aria-hidden="true"></div>`;
+const orgao=c=>Orgaos?Orgaos.tema(c):'federal',tomDe=c=>Orgaos?.temas[orgao(c)].tom||COR.edital,/* dia e noite só nas capas de Hoje; concurso e identidade usam o desenho fixo */
+capaConcurso=c=>`<div class="sc capa or-${orgao(c)}${typeof Jornada!=='undefined'&&Jornada.ouro(cur(c?.id))?' ouro':''}" aria-hidden="true"></div>`;
 const cena=(k,p=.5)=>k==='dia'?`<svg class="sc cov" viewBox="0 0 1300 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><image href="assets/animum/hoje_f.webp" width="1300" height="440"/><image href="assets/animum/sol.webp" x="965" y="${(232-p*178).toFixed(0)}" width="150" height="150"/><image href="assets/animum/hoje_d.webp" width="1300" height="440"/></svg>`:`<div class="sc capa hc-${k}" aria-hidden="true"></div>`;
 /* o progresso corre sobre a moldura da gravura e para antes dos losangos laterais */
 const HEX='M310 32.600 561 209.600V814.400L310 991.400 59 814.400V209.600Z';
@@ -142,7 +143,7 @@ const linha=(t,o={})=>`<div class="li ${t.feita?'done':''}"><button class="ck" r
 const TI={oficios:"motiva",campanha:"bandeira",agenda:"plano",semana:"semana",ciclo:"ciclo",revisoes:"revisao",rotina:"rotina",concursos:"edital",foco:"foco",placar:"numeros",comum:"padrao",caminho:"mapa",provas:"resumo",erros:"erro",medalhas:"trofeu",missoes:"missao",mapa:"mapa",numeros:"numeros",perfil:"perfil",ajustes:"ajuste"};
 const cab=(t,s,x='')=>`<header class="pg"><span class="ti">${I(TI[tela]||"hoje")}</span><div class="pt1"><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><div class="row">${x}</div></header>`;
 const nada=(t,x='')=>`<div class="col"><p class="mu">${t}</p><div class="row">${x}</div></div>`;
-const capa=id=>window.IntentioCapa&&S.cfg.luzhora!==false?IntentioCapa.cena('capa-'+id.split('-')[1]):`<div class="sc capa cp${id.split('-')[1]}" aria-hidden="true"></div>`;
+const capa=id=>`<div class="sc capa cp${id.split('-')[1]}" aria-hidden="true"></div>`;
 /* ---------- telas ---------- */
 const V={};
 const noApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,podeInstalar=()=>!noApp()&&(P.instalavel()||Som?.E.apple||Som?.E.movel);

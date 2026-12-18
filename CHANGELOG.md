@@ -1,7 +1,8 @@
 # V6.6 Intentio · Focu
 
-- Capa viva em todas as capas (Hoje, concursos e identidades): o céu segue a hora, com sol, lua na fase real, estrelas e nuvens. À noite o terreno escurece e fogo, farol, lanterna e janelas acendem. Nas Dunas, a linha dourada acompanha a meta e passa uma estrela cadente quando ela é batida.
-- Capas novas de Hoje: Cidade, Observatório e Casa na serra; Compasso saiu. Fogueira e Lanterna assentadas no chão.
+- Capa viva nas capas de Hoje: o céu segue a hora, com sol, lua na fase real, estrelas e nuvens. À noite o terreno escurece e fogo, farol, lanterna e janelas acendem. Nas Dunas, a linha dourada acompanha a meta e passa uma estrela cadente quando ela é batida.
+- As dez capas de Hoje redesenhadas do zero em camadas, para o dia e a noite: Dunas, Travessia, Farol, Fogueira, Lanterna, Lua, Órbita, Cidade, Observatório e Casa na serra (Compasso saiu). Montanhas, prédios e objetos assentados no chão, sem vãos.
+- Concursos, campanha e identidades voltam ao desenho fixo de antes; a moldura de latão da campanha continua.
 - Pé do menu Toca-discos.
 - Hoje 2: o tempo acompanha a cabeça, o edital aparece no topo quando falta colar e o porquê da sugestão.
 - Conquistas com raridade: comum, rara e lendária.

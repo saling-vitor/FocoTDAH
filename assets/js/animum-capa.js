@@ -8,12 +8,12 @@ const TEMA=/*TEMAS*/{"orgao-agro":[84,50,23],"orgao-ambiente":[22,67,47],"orgao-
 /* luzes e água de cada gravura, em fração do quadro 1300x440 */
 const CFG={
  'hoje-sol':{fg:'hoje-sol',dunas:1},
- 'hoje-farol':{luz:[['aceso',.8,.23,2.6,5.5],['farol',.8,.235]],agua:.695},
- 'hoje-barco':{agua:.695},
- 'hoje-fogueira':{luz:[['aceso',.795,.4,6,24],['fogo',.795,.45]]},
- 'hoje-lanterna':{luz:[['aceso',.8,.4,4.6,17],['lanterna',.8,.41]]},
- 'hoje-lua':{semLua:1,luz:[['luar',.78,.32]]},
- 'hoje-planeta':{},
+ 'hoje-farol':{l:['frente','acende'],luz:[['farol',.8,.143]],agua:.682},
+ 'hoje-barco':{l:['boia','frente','acende'],agua:.685},
+ 'hoje-fogueira':{l:['semp','acende'],luz:[['fogo',.8,.64]]},
+ 'hoje-lanterna':{l:['semp','acende'],luz:[['lanterna',.757,.47]]},
+ 'hoje-lua':{l:['acende'],agua:.682},
+ 'hoje-planeta':{l:['-astro']},
  'hoje-cidade':{luz:[['janelas']]},
  'hoje-observatorio':{luz:[['cupula']]},
  'hoje-serra':{luz:[['casa',.824,.665],['fumaca',.834,.49]]},
@@ -42,12 +42,14 @@ const LUZ={farol:(x,y)=>`<i class="v-l v-farol" style="left:${x*100}%;top:${y*10
  janelas:(x,y,k)=>`<i class="v-img v-acende" style="background-image:url(assets/animum/viva/${k}-luz.webp)"></i>`,cupula:(x,y,k)=>`<i class="v-img v-abre" style="background-image:url(assets/animum/viva/${k}-noite.webp)"></i><i class="v-img v-acende" style="background-image:url(assets/animum/viva/${k}-luz.webp)"></i>`,
  casa:(x,y,k)=>`<i class="v-img v-acende" style="background-image:url(assets/animum/viva/${k}-luz.webp)"></i><i class="v-l v-lant pq" style="left:${x*100}%;top:${y*100}%"></i>`,fumaca:(x,y)=>`<i class="v-fum" style="left:${x*100}%;top:${y*100}%"><b></b><b></b><b></b></i>`};
 /* a linha dourada das dunas segue a crista e avança com a meta do dia */
-const CRISTA=/*CRISTA*/'M0 297 L26 301 L52 303 L78 305 L104 306 L130 305 L156 304 L182 302 L208 300 L234 298 L260 296 L286 295 L312 294 L338 293 L364 293 L390 292 L416 292 L442 291 L468 290 L494 288 L520 286 L546 283 L572 279 L598 275 L624 272 L650 268 L676 265 L702 262 L728 261 L754 261 L780 263 L806 265 L832 268 L858 272 L884 276 L910 280 L936 284 L962 288 L988 290 L1014 292 L1040 294 L1066 294 L1092 295 L1118 295 L1144 295 L1170 295 L1196 296 L1222 297 L1248 298 L1274 300 L1300 301';
+const CRISTA=/*CRISTA*/'M0 358 L60 358 L120 357 L180 353 L240 347 L300 344 L360 349 L420 360 L480 371 L540 378 L600 379 L660 377 L720 378 L780 381 L840 384 L900 383 L960 375 L1020 362 L1080 352 L1140 348 L1200 350 L1260 354 L1320 355';
 function cena(k,o={}){const c=CFG[k]||{},tm=TEMA[k]||[40,44,60],img=`assets/animum/viva/${c.fg||k}.webp`,e=estado();
  return`<div class="sc capa viva${o.ouro?' ouro':''}" aria-hidden="true" data-v="${k}" style="--tema:${tm.join(',')}"><div class="vv">
  <i class="v-ceu"></i><i class="v-est"></i><i class="v-brilho"></i>${c.semSol?'':`<i class="v-sol"></i>`}${c.semLua?'':`<svg class="v-lua" viewBox="0 0 100 100" data-f="${e.f.toFixed(2)}">${lua(e.f)}</svg>`}<i class="v-nuv"></i>
+ ${(c.l||[]).filter(n=>n[0]==='-').map(n=>`<i class="v-img v-${n.slice(1)}" style="background-image:url(assets/animum/viva/${c.fg||k}-${n.slice(1)}.webp)"></i>`).join('')}
  ${c.agua?`<i class="v-ref" style="top:${c.agua*100}%"></i>`:''}
  <i class="v-img v-fg" style="background-image:url(${img})"></i><i class="v-img v-tom" style="-webkit-mask-image:url(${img});mask-image:url(${img})"></i>
+${(c.l||[]).filter(n=>n[0]!=='-').map(n=>`<i class="v-img v-${n}" style="background-image:url(assets/animum/viva/${c.fg||k}-${n}.webp)"></i>`).join('')}
  ${(c.luz||[]).map(([t,x,y,rx,ry])=>t==='aceso'?`<i class="v-img v-aceso" style="background-image:url(${img});-webkit-mask-image:radial-gradient(${rx}% ${ry}% at ${x*100}% ${y*100}%,#000 55%,#0000);mask-image:radial-gradient(${rx}% ${ry}% at ${x*100}% ${y*100}%,#000 55%,#0000)"></i>`:LUZ[t](x,y,k)).join('')}
  ${c.dunas&&o.meta!=null?`<svg class="v-meta" viewBox="0 0 1300 440" preserveAspectRatio="none"><path d="${CRISTA}" pathLength="100" style="stroke-dasharray:${(o.meta*100).toFixed(1)} 100"/></svg>`:''}
  ${o.cadente?'<i class="v-cad"></i>':''}</div></div>`}

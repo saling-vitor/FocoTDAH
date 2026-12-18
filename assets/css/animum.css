@@ -335,7 +335,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .v-est{background:url("../animum/viva/estrelas.webp") 0 0/100% 100%;opacity:calc(var(--vn,0)*.95);-webkit-mask-image:linear-gradient(#000 35%,#0000 78%);mask-image:linear-gradient(#000 35%,#0000 78%)}
 .v-est::after{content:"";position:absolute;inset:0;background:url("../animum/viva/estrelas2.webp") 0 0/100% 100%;animation:pisca 5.5s ease-in-out infinite alternate}
 @keyframes pisca{from{opacity:.15}to{opacity:1}}
-.v-sol{left:var(--vsx);top:var(--vsy);width:7.2%;aspect-ratio:1;translate:-50% -50%;background:url("../animum/sol.webp") 50%/contain no-repeat;opacity:var(--vso,0);filter:saturate(calc(1 + .5*var(--vgo,0))) brightness(calc(1 + .1*var(--vgo,0)))}
+.v-sol{left:var(--vsx);top:var(--vsy);width:5.4%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fff8e2 0,#ffe7ad 38%,#f3c36f 72%,#e7a54f 100%);box-shadow:0 0 0 1px #fff2c844,0 0 28px 6px rgb(255 214 140/.45),0 0 90px 30px rgb(255 196 120/.18);opacity:var(--vso,0);filter:saturate(calc(1 + .5*var(--vgo,0))) brightness(calc(1 + .1*var(--vgo,0)))}
 .v-lua{left:var(--vmx);top:var(--vmy);width:6.6%;aspect-ratio:1;translate:-50% -50%;opacity:var(--vmo,0);filter:drop-shadow(0 0 10px #c9d4ff55)}
 .v-nuv{background:url("../animum/viva/nuvens.webp") 0 8%/46% auto repeat-x;opacity:calc(.26 - .2*var(--vn,0));filter:brightness(calc(1.08 - .55*var(--vn,0))) sepia(calc(.6*var(--vgo,0)));animation:vento 240s linear infinite}
 @keyframes vento{from{background-position:0 8%}to{background-position:-58% 8%}}
@@ -347,7 +347,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .v-l::before{content:"";position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen}
 .v-fogo::before{width:30cqw;height:30cqw;max-width:330px;max-height:330px;background:radial-gradient(closest-side,rgb(255 170 80/.75),rgb(255 120 40/.28) 45%,#0000);opacity:calc(.22 + .78*var(--vn,0));animation:chama 2.6s ease-in-out infinite alternate}
 @keyframes chama{0%{scale:1;opacity:calc(.22 + .7*var(--vn,0))}40%{scale:1.06}70%{scale:.96;opacity:calc(.22 + .78*var(--vn,0))}100%{scale:1.03}}
-.v-lant::before{width:20cqw;height:20cqw;max-width:220px;max-height:220px;background:radial-gradient(closest-side,rgb(255 214 140/.8),rgb(255 170 80/.22) 50%,#0000);opacity:calc(.12 + .88*var(--vn,0));animation:chama 3.4s ease-in-out infinite alternate}
+.v-lant::before{width:11cqw;height:11cqw;max-width:150px;max-height:150px;background:radial-gradient(closest-side,rgb(255 214 140/.8),rgb(255 170 80/.22) 50%,#0000);opacity:calc(.12 + .88*var(--vn,0));animation:chama 3.4s ease-in-out infinite alternate}
 .v-lant.pq::before{width:9cqw;height:9cqw}
 .v-luar::before{width:26cqw;height:26cqw;background:radial-gradient(closest-side,rgb(220 228 255/.5),#0000);opacity:calc(.1 + .7*var(--vn,0))}
 .v-brasa::before{width:12cqw;height:12cqw;background:radial-gradient(closest-side,rgb(255 160 80/.6),#0000);opacity:calc(.5*var(--vn,0))}
@@ -366,6 +366,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .v-meta path{fill:none;stroke:#f3d28c;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffcf7aaa);vector-effect:non-scaling-stroke;transition:stroke-dasharray 1.2s var(--onda)}
 .v-cad{left:70%;top:8%;width:12%;height:2px;background:linear-gradient(90deg,#0000,#fff6dc);rotate:-16deg;opacity:0;animation:cadente 1.6s .6s ease-out 1 both}
 @keyframes cadente{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:-180% 120%;opacity:0}}
+.sc.capa.ouro:not(.viva){filter:saturate(.75) sepia(.55) hue-rotate(-8deg) contrast(1.05)}
 .sc.viva.ouro .v-fg{filter:brightness(var(--vfb,1)) saturate(calc(var(--vfs,1)*.75)) sepia(.55) hue-rotate(-8deg) contrast(1.05)}
 .still .vv *,.still .vv *::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){.vv *,.vv *::before{animation:none!important}}
@@ -386,3 +387,10 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 /* lateral estreita (iPad deitado): o pé mostra só a medalha do perfil, sem nome cortado */
 #side .pe-disco{container-type:inline-size}
 @container (max-width:200px){.pe-disco .ics{grid-template-columns:repeat(3,minmax(0,1fr))}.pe-disco .who2{justify-content:center;padding:0}.pe-disco .who2 b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pe-disco .who2 .art{width:22px}}
+
+.v-semp{z-index:2}
+.v-noite{opacity:clamp(0,calc(var(--vn,0)*1.8 - .5),1);filter:brightness(calc(.55 + .45*var(--vfb,1)))}
+.v-boia{filter:brightness(var(--vfb,1)) saturate(var(--vfs,1));animation:boia 6s ease-in-out infinite}
+@keyframes boia{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 .35%;rotate:.35deg}}
+.v-frente{filter:brightness(var(--vfb,1)) saturate(var(--vfs,1));z-index:1}
+.v-astro{opacity:calc(.1 + .9*var(--vn,0))}
