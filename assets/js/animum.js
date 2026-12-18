@@ -119,7 +119,7 @@ const verso=m=>{const d=P.datas()[m.id],L=TODAS.filter(q=>q.fam===m.fam),i=L.ind
 const nivel=()=>{const xp=metricas().xp;return{xp,n:Math.floor(xp/100)+1,r:xp%100}};
 const progMis=()=>S.missao?{m:MIS.find(q=>q.id===S.missao.id),v:S.missao.v}:null;
 /* ---------- gravuras ---------- */
-const CAPAS={sol:['Dunas','A linha dourada segue a meta'],farol:['Farol','O feixe gira à noite'],fogueira:['Fogueira','A chama acende ao anoitecer'],barco:['Travessia','O sol e a lua na água'],lua:['Lua','Para quem estuda à noite'],lanterna:['Lanterna','Um trecho por vez'],cidade:['Cidade','As janelas acendem'],observatorio:['Observatório','A cúpula abre à noite'],serra:['Casa na serra','Janela acesa, lenha no fogo'],planeta:['Órbita','Longe do barulho'],dia:['Ao longo do dia','Troca com as horas'],identidade:['Minha identidade','A capa do perfil'],concurso:['Próximo concurso','A capa do órgão']};
+const CAPAS={sol:['Dunas','A linha dourada segue a meta'],farol:['Farol','O feixe gira'],fogueira:['Fogueira','Faíscas sobem do fogo'],barco:['Travessia','O barco navega'],lua:['Lua','A lua flutua no céu'],lanterna:['Lanterna','Balança devagar'],cidade:['Cidade','As janelas acendem'],observatorio:['Observatório','Estrelas cadentes passam'],serra:['Casa na serra','Fumaça sobe da chaminé'],planeta:['Órbita','O planeta gira devagar'],dia:['Ao longo do dia','Troca com as horas'],identidade:['Minha identidade','A capa do perfil'],concurso:['Próximo concurso','A capa do órgão']};
 const capaDe=k=>{if(k==='compasso')k='cidade';if(k==='dia'){const h=new Date().getHours();return h<5||h>=20?'lua':h<11?'barco':h<17?'sol':'farol'}return CAPAS[k]?k:'sol'};
 const proximoC=()=>S.cursos.filter(q=>q.prova>=hoje()).sort((p,q)=>p.prova<q.prova?-1:1)[0]||S.cursos[0]||{};
 const viva=()=>!!window.IntentioCapa&&S.cfg.luzhora!==false;
@@ -377,7 +377,7 @@ const copiar=async(t,m)=>{try{await navigator.clipboard.writeText(t);aviso(m)}ca
 /* ---------- ações ---------- */
 const tar=v=>S.tarefas.find(t=>t.id===v),ok=(m,u)=>{save();draw();if(m)aviso(m,u)},tira=(k,v,m)=>{undo();S[k]=S[k].filter(x=>x.id!==v);ok(m,1)};
 const A={ir:v=>ir(v),irf:v=>{fechar();ir(v)},fechar,busca:buscaD,ajir(v){fechar();ui.aj=v;ui.ajd=1;ir('ajustes')},
-capas(){abrir('Capa de Hoje',galCapas()+sw('luzhora','Capa viva','O céu segue a hora: sol, lua na fase do dia e estrelas. À noite, fogo, farol e janelas acendem.',S.cfg.luzhora),{largo:1})},capa(v){S.cfg.capa=v;save();if(tela==='hoje')fechar();draw()},
+capas(){abrir('Capa de Hoje',galCapas()+sw('luzhora','Capa animada','Cada capa com o seu movimento: o farol gira a luz, o barco navega, a fogueira solta faíscas, as janelas acendem.',S.cfg.luzhora),{largo:1})},capa(v){S.cfg.capa=v;save();if(tela==='hoje')fechar();draw()},
 frases:frasesD,usalema(v){P.perfil({lema:Frases[v]});fechar();draw();aviso('Frase no perfil.')},
 somcon(){Som.conectar()},somsai(){Som.sair();aviso('Spotify desconectado deste aparelho.')},somtoca(){Som.alterna()},somante(){Som.pula(-1)},somprox(){Som.pula(1)},somlista(v){v===Som.E.contexto?Som.alterna():Som.tocar(v)},sommais(){ui.somn=(ui.somn||12)+20;pintaSom()},somjunto(){Som.setPref({junto:!Som.pref().junto})},
 somd(){ui.somn=12;abrir('Música',`<div class="som-g" data-som="janela">${SOM.janela()}</div>`,{largo:1});if(Som.E.ligado&&!Som.E.listas)Som.listas()},
