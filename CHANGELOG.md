@@ -1,3 +1,15 @@
+# V6.7 Intentio · Focu
+
+- A medalha que inclinava com a luz saiu por completo.
+- Raridade no metal: comum em latão fosco, rara com halo prateado e brilho frio, lendária dourada que pulsa e solta faíscas.
+- A conquista que falta aparece em gravura e se enche de cor conforme o progresso; sem progresso, vira um encaixe vazio no formato dela.
+- Coleção e vitrine em prateleiras de madeira e latão.
+- Verso gravado: ao tocar na medalha conquistada ela vira e mostra o selo, a data, o número na coleção e as horas de estudo. As datas passam a ser guardadas a partir desta versão.
+- Momento da conquista: a tela escurece, a medalha cai em foco, estala e solta faíscas.
+- Miniaturas com anel da raridade e nível das especializações.
+- Capas fixas: sombra do título no tom do órgão, grão de papel, aproximação lenta, faixa de luz e poeira dourada; selo do concurso; flâmula com os dias até a prova; retrato da identidade no Mapa e no Hoje.
+- Moldura da campanha por ato: latão, bronze, prata, ouro e ouro vivo.
+
 # V6.6 Intentio · Focu
 
 - Capa viva nas capas de Hoje: o céu segue a hora, com sol, lua na fase real, estrelas e nuvens. À noite o terreno escurece e fogo, farol, lanterna e janelas acendem. Nas Dunas, a linha dourada acompanha a meta e passa uma estrela cadente quando ela é batida.

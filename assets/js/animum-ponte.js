@@ -79,6 +79,9 @@ const gravar=S=>{if(S)escrever(S);save()};
 /* ---------- conta ---------- */
 function conta(){const a=le('meus-mapas-foco.cloud.auth.v1',{}),t=k=>document.getElementById(k)?.textContent||'';return {email:a.user?.email||'',titulo:t('sidebarStorageText')||'Dados locais',sub:t('focoCloudSideMeta'),estado:document.getElementById('sidebarStorage')?.dataset.cloudState||'idle'}}
 const perfil=x=>{db.animum={...ext(),v:1,perfil:{...obj(ext().perfil),...x}};save()};
+/* dia em que cada conquista chegou, para o verso gravado: [data, minutos estudados até ali, 1 se já era sua antes do registro] */
+const datas=()=>obj(ext().datas);
+function marcaDatas(ids,min,antes){const d={...datas()};let n=0;for(const i of ids)if(!Array.isArray(d[i])){d[i]=antes?[today(),0,1]:[today(),Math.round(min)||0];n++}if(n){db.animum={...ext(),v:1,datas:d};save()}return n}
 /* ---------- rumo: caminho dos concursos, provas registradas e retratos da semana ---------- */
 function rumo(){const r=structuredClone(obj(ext().rumo));r.cam=obj(r.cam);r.ret=obj(r.ret);for(const k in r.cam){const z=obj(r.cam[k]);r.cam[k]={...z,d:obj(z.d),f:obj(z.f),ck:obj(z.ck),...(Array.isArray(z.docs)?{docs:z.docs.filter(x=>Array.isArray(x)&&typeof x[0]==='string')}:{docs:undefined})}}
  r.provas=(Array.isArray(r.provas)?r.provas:[]).filter(p=>p&&typeof p==='object'&&/^\d{4}-\d\d-\d\d$/.test(p.data)&&Array.isArray(p.l)&&p.l.length&&p.l.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]>0&&x[2]>=0&&x[2]<=x[1]&&x[3]>0)).map(p=>({...p,id:String(p.id),nome:String(p.nome||'Prova'),min:+p.min||0}));return r}
@@ -131,7 +134,7 @@ const backup=()=>download('INTENTIO_COPIA_'+today()+'.json',JSON.stringify(db,nu
 const ics=dias=>download('INTENTIO_AGENDA_'+today()+'.ics',FocoExchange.exportICS(today(),plusDays(today(),dias),false,true),'text/calendar;charset=utf-8');
 function icsEntra(txt){const p=FocoExchange.parseICS(txt,60),n=FocoExchange.newEvents(p.rows).add;if(n.length)db.tasks.push(...n.map(r=>({id:id(),title:r.title,date:r.date,time:r.time||'',course:'',topic:'',type:'event',minutes:r.minutes||60,priority:2,done:false,icsUid:r.icsUid})));if(n.length)save();return {novos:n.length,fora:p.skipped.length,repetidos:p.rows.length-n.length}}
 const cmd=sel=>document.querySelector(sel)?.click();
-return {ler,gravar,rumo,rumoGrava,recomecar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,
+return {ler,gravar,rumo,rumoGrava,datas,marcaDatas,recomecar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,
  sessoesDe:k=>db.sessions.filter(s=>s.tarefa===k),giro(){if(db.timer||!db.cycle.length)return false;db.cycleRound++;save();return true},
  minutos:k=>(totalDay(k)+activeDay(k))/60,meta:()=>effectiveGoal(),previsto(k,n){const s=db.sessions.find(x=>x.id===k);if(s&&n){s.previsto=n;save()}},
  ocupado:()=>!!db.timer,MOTIVOS:Object.values(MOTIVO),id:()=>id(),atualizar:()=>cmd('.app-update'),versao:()=>document.querySelector('.app-update [data-update-status]')?.textContent||'',
