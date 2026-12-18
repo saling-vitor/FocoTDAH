@@ -1,3 +1,11 @@
+# V6.8 Intentio · Focu
+
+- Todas as capas foram repintadas no mesmo motor das medalhas: 32 órgãos, 18 identidades e as 4 ilustrações das telas.
+- Cada capa tem um enquadramento próprio para computador, iPad e celular; as miniaturas usam o quadro do celular, com o emblema no meio.
+- As 10 capas de Hoje foram pintadas em camadas (terreno e emblema com céu transparente, janelas que acendem à noite), com quadro largo e quadro de celular.
+- As camadas da capa de Hoje aparecem todas juntas, já prontas, sem surgir aos pedaços.
+- Selo da banca legível, flâmula dos dias no estilo gravura e prateleira contínua.
+
 # V6.7 Intentio · Focu
 
 - A medalha que inclinava com a luz saiu por completo.
