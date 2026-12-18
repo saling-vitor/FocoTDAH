@@ -3,6 +3,7 @@
 - Atualização em cache novo: as publicações de hoje usavam o mesmo nome de cache, então um aparelho podia misturar o estilo antigo com o código novo (medalhas cortadas, vitrine torta). Agora cada versão instala num cache próprio e entra inteira.
 - Medalhas cortadas e com fundo escuro (vitrine, marcos do concurso, especializações): o botão novo da nuvem usava o mesmo marcador das medalhas de especialização, e ao atualizar o estado da nuvem trocava o fundo delas. Os dois foram separados.
 - Toda medalha conquistada aberta numa janela (marcos do concurso, ofícios, missões guardadas e as demais) vira moeda, com a borda e o verso com as informações, como a do perfil.
+- Spotify no iPad e no celular: tocar procura primeiro o app do Spotify do próprio aparelho, em vez de mandar a música para o computador que estava ativo. Para tocar em outro lugar, use Escolher aparelho; a escolha é respeitada.
 - Tudo da V6.9 abaixo.
 
 # V6.9 Intentio · Focu

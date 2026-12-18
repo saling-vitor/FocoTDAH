@@ -50,7 +50,7 @@ async function api(c,{m='GET',b,de2}={}){
 }
 function erro(e){
  if(e.message==='desconectado')return;
- diz(e.st===404||e.mot==='NO_ACTIVE_DEVICE'?(movel?'Abra o Spotify neste aparelho, dê play uma vez e volte aqui.':'Nenhum aparelho do Spotify respondeu. Tente de novo em instantes.'):e.mot==='PREMIUM_REQUIRED'||e.st===403&&/premium/i.test(e.message)?'O Spotify só deixa outros apps tocarem em contas Premium.':e.st===403?'O Spotify recusou este comando. Confira se a tua conta está liberada no painel do app.':e.st===429?'Muitos pedidos seguidos. Espere alguns segundos.':navigator.onLine?'O Spotify não respondeu. Tente de novo.':'Sem internet. A música volta quando a conexão voltar.');
+ diz(e.st===404||e.mot==='NO_ACTIVE_DEVICE'?(movel?'Abra o app do Spotify neste aparelho, dê play uma vez e volte aqui. Para tocar no computador, use Escolher aparelho.':'Nenhum aparelho do Spotify respondeu. Tente de novo em instantes.'):e.mot==='PREMIUM_REQUIRED'||e.st===403&&/premium/i.test(e.message)?'O Spotify só deixa outros apps tocarem em contas Premium.':e.st===403?'O Spotify recusou este comando. Confira se a tua conta está liberada no painel do app.':e.st===429?'Muitos pedidos seguidos. Espere alguns segundos.':navigator.onLine?'O Spotify não respondeu. Tente de novo.':'Sem internet. A música volta quando a conexão voltar.');
 }
 const vai=async f=>{E.ocupado=true;muda();try{await f();E.aviso=''}catch(e){erro(e)}finally{E.ocupado=false;muda()}};
 /* ---------- a página como aparelho ---------- */
@@ -85,17 +85,21 @@ async function abre(){
 async function listas(){try{const r=await api('/me/playlists?limit=50');E.listas=(r?.items||[]).filter(Boolean).map(p=>({uri:p.uri,nome:p.name,n:p.items?.total??p.tracks?.total??null,img:(p.images||[]).at(-1)?.url||p.images?.[0]?.url||'',url:p.external_urls?.spotify||''}));muda()}catch(e){E.listas??=[];erro(e)}}
 async function aparelhos(){try{const r=await api('/me/player/devices');E.aparelhos=(r?.devices||[]).filter(d=>d.id&&!d.is_restricted).map(d=>({id:d.id,nome:d.id===local?'Este navegador':d.name,ativo:d.is_active,tipo:d.type}));muda()}catch(e){erro(e)}return E.aparelhos}
 /* decide onde tocar: o que já está ativo, depois esta página, depois o primeiro disponível */
-async function onde(){if(E.aparelho&&E.aparelho!=='Este navegador')return'';const l=await liga();if(l)return l;const a=await aparelhos();return(a.find(d=>d.ativo)||a[0])?.id||''}
+/* no iPad e no celular, tocar é tocar aqui: procura o Spotify deste aparelho antes do que estiver ativo em outro lugar.
+   Se você escolheu outro aparelho em "Escolher aparelho", vale a sua escolha. */
+const daqui=a=>{const t=innerWidth>=700||/iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent)?'Tablet':'Smartphone';return a.find(d=>d.tipo===t)||a.find(d=>/Tablet|Smartphone/i.test(d.tipo))};
+async function onde(){if(movel&&!E.escolha){const a=await aparelhos(),m=daqui(a);if(m)return m.id;const e=Error('sem aparelho aqui');e.mot='NO_ACTIVE_DEVICE';e.st=404;e.aqui=1;throw e}
+ if(E.aparelho&&E.aparelho!=='Este navegador')return'';const l=await liga();if(l)return l;const a=await aparelhos();return(a.find(d=>d.ativo)||a[0])?.id||''}
 const q=d=>d?'?device_id='+encodeURIComponent(d):'';
 const depois=()=>setTimeout(le_estado,700);
 const tocar=uri=>{player?.activateElement?.();return vai(async()=>{const d=await onde();if(uri)setPref({lista:uri});const alvo=uri||(!E.faixa&&pref().lista)||null;const b=alvo?{context_uri:alvo}:undefined;
   /* o aparelho pode ter dormido desde a última vez: procura de novo e tenta mais uma vez */
-  try{await api('/me/player/play'+q(d),{m:'PUT',b})}catch(e){if(e.st!==404&&e.mot!=='NO_ACTIVE_DEVICE')throw e;E.aparelho=null;const n=await onde();if(!n)throw e;await new Promise(r=>setTimeout(r,600));await api('/me/player/play'+q(n),{m:'PUT',b})}E.tocando=true;depois()})};
+  try{await api('/me/player/play'+q(d),{m:'PUT',b})}catch(e){if(e.aqui||e.st!==404&&e.mot!=='NO_ACTIVE_DEVICE')throw e;E.aparelho=null;const n=await onde();if(!n)throw e;await new Promise(r=>setTimeout(r,600));await api('/me/player/play'+q(n),{m:'PUT',b})}E.tocando=true;depois()})};
 const pausar=()=>vai(async()=>{if(local&&E.aparelho==='Este navegador'&&player)await player.pause();else await api('/me/player/pause',{m:'PUT'});E.tocando=false});
 const alterna=()=>E.tocando?pausar():tocar();
 const pula=s=>vai(async()=>{if(local&&E.aparelho==='Este navegador'&&player)await(s>0?player.nextTrack():player.previousTrack());else await api('/me/player/'+(s>0?'next':'previous'),{m:'POST'});depois()});
 let tv;const volume=v=>{E.volume=+v;setPref({vol:+v});clearTimeout(tv);tv=setTimeout(()=>{if(local&&E.aparelho==='Este navegador'&&player)player.setVolume(v/100);else api('/me/player/volume?volume_percent='+Math.round(v),{m:'PUT'}).catch(erro)},180)};
-const mover=id=>vai(async()=>{await api('/me/player',{m:'PUT',b:{device_ids:[id],play:true}});depois()});
+const mover=id=>vai(async()=>{E.escolha=id;await api('/me/player',{m:'PUT',b:{device_ids:[id],play:true}});depois()});
 /* acompanha o foco: toca quando o estudo começa, para na pausa e no fim */
 let antes=null;
 function foco(t){const a=t&&t.run&&!t.pausa,id=a?'estudo':t?'parado':'nada';if(antes===null){antes=id;return}if(id===antes)return;const era=antes;antes=id;if(!E.ligado||!pref().junto)return;if(id==='estudo'&&!E.tocando&&(E.faixa||pref().lista))tocar();else if(era==='estudo'&&E.tocando)pausar()}
