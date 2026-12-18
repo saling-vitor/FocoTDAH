@@ -5,6 +5,7 @@
 - As 10 capas de Hoje foram pintadas em camadas (terreno e emblema com céu transparente, janelas que acendem à noite), com quadro largo e quadro de celular.
 - As camadas da capa de Hoje aparecem todas juntas, já prontas, sem surgir aos pedaços.
 - Selo da banca legível, flâmula dos dias no estilo gravura e prateleira contínua.
+- Datas do caminho: opção "Este edital não tem prova de títulos", que tira a etapa do caminho daquele concurso.
 
 # V6.7 Intentio · Focu
 
