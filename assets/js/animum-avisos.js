@@ -26,7 +26,7 @@ function agenda(){const S=K.S,L=[],agora=Date.now(),poe=(q,t,c,tag)=>{if(new Dat
  for(let i=0;i<7;i++){const d=add(hoje(),i);
   if(E.rev){const r=S.tarefas.filter(x=>!x.feita&&!x.guardada&&x.tipo==='revisao'&&x.data===d);if(r.length)poe(em(d,19),pl(r.length,'revisão para hoje','revisões para hoje'),r.slice(0,3).map(x=>x.titulo).join(' · ').slice(0,140),'rev-'+d)}
   if(E.meta&&!(i===0&&minDia()>=1))poe(em(d,21),'Ainda dá tempo','Quinze minutos já contam como estudo de hoje.','meta-'+d)}
- if(E.prazo){const r=P.rumo();for(const c of S.cursos){const z=r.cam[c.id]||{},ds=Object.entries(z.d||{}).map(([k,v])=>[{insc:'Inscrição',pag:'Pagamento',hom:'Homologação',gab:'Gabarito e recurso',tit:'Prova de títulos',res:'Resultado final',posse:'Nomeação e posse'}[k]||k,v]);if(c.prova)ds.push(['Prova',c.prova]);
+ if(E.prazo){const r=P.rumo();for(const c of S.cursos){const z=r.cam[c.id]||{},ds=Object.entries(z.d||{}).filter(([k])=>k!=='posse'&&!(k==='tit'&&z.semtit)).map(([k,v])=>[{insc:'Inscrição',pag:'Pagamento',hom:'Homologação',gab:'Gabarito e recurso',tit:'Prova de títulos',res:'Resultado final',posse:'Nomeação e posse'}[k]||k,v]);if(c.prova)ds.push(['Prova',c.prova]);
   for(const[n,d]of ds){if(!d||d<hoje())continue;const ti=n+' · '+curto(c);for(const a of [3,1,0]){const q=add(d,-a);if(q>=hoje()&&q<=add(hoje(),20))poe(em(q,9),a?`${n} em ${pl(a,'dia','dias')}`:`${n} é hoje`,curto(c)+', '+fd(d,{day:'numeric',month:'long'}),'prazo-'+c.id+'-'+n+'-'+a)}}}}
  return L.sort((x,y)=>x.quando<y.quando?-1:1).slice(0,48)}
 let indo=false;

@@ -6,6 +6,7 @@
 - As camadas da capa de Hoje aparecem todas juntas, já prontas, sem surgir aos pedaços.
 - Selo da banca legível, flâmula dos dias no estilo gravura e prateleira contínua.
 - Datas do caminho: opção "Este edital não tem prova de títulos", que tira a etapa do caminho daquele concurso.
+- Nomeação e posse deixou de ser etapa: aparece no fim do caminho como o objetivo, sem data, sem aviso e sem contar no progresso.
 
 # V6.7 Intentio · Focu
 
