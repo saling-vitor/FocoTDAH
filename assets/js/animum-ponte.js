@@ -52,7 +52,7 @@ function ler(){
  const ult=ultimaHoje();if(ult)(S.dias[today()]??={}).atencao=ult.q==null?0:ult.q<=2?1:ult.q===3?2:3;
  const a=E.config(db),m=metricas(),p=obj(ext().perfil),c=conta(),lib=i=>(m.$['identity-'+i]??0)>=(ALVO[i]??Infinity);
  let ident=IDS.includes(a.identity)?'identity-'+(IDS.indexOf(a.identity)+1):a.identity;if(!ident||!lib(+ident.split('-')[1])){let i=18;while(i>1&&!lib(i))i--;ident='identity-'+i}
- S.perfil={conectado:!!c.email,email:c.email,nome:typeof p.nome==='string'?p.nome.slice(0,40):'',lema:typeof p.lema==='string'?p.lema.slice(0,80):'',id:ident,vitrine:Array.isArray(p.vitrine)?p.vitrine.slice(0,6).map(x=>/^(medal|spec|special)-\d+$/.test(x)?x:null):[a.medal,a.specialization].filter(Boolean),desde:db.sessions.reduce((k,s)=>s.date<k?s.date:k,today())};
+ S.perfil={conectado:!!c.email,email:c.email,nome:typeof p.nome==='string'?p.nome.slice(0,40):'',lema:typeof p.lema==='string'?p.lema.slice(0,80):'',id:ident,vitrine:Array.isArray(p.vitrine)?p.vitrine.slice(0,6).map(x=>/^((medal|spec|special)-\d+|mission-[\w-]+)$/.test(x)?x:null):[a.medal,a.specialization].filter(Boolean),desde:db.sessions.reduce((k,s)=>s.date<k?s.date:k,today())};
  S.missoes=Object.fromEntries(a.completed.map(x=>['mission-'+x.id,1]));const pr=E.missionProgress(db);S.missao=pr?{id:'mission-'+pr.def.id,v:pr.value,done:pr.done}:null;
  S.cfg=cfg();base.cfg=JSON.stringify(S.cfg);S.metricas=m;S.nuvem=c;return S;
 }

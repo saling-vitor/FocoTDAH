@@ -64,5 +64,5 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-clou
 window.addEventListener('online',()=>{if(auth()&&meta().owner&&!db.timer&&!conflict)runSync();else paint()});window.addEventListener('offline',paint);
 window.addEventListener('storage',e=>{if([AUTH,META].includes(e.key))paint()});
 const confere=async()=>{if(!auth()||!meta().owner||db.timer||busy||conflict)return;try{const m=meta(),h=await digest(snapshot());if(meta().owner!==m.owner||meta().revision!==m.revision)return;if(h!==m.hash&&!m.pending)write(META,{...m,pending:true});if(network())runSync();else if(meta().pending)paint()}catch{}};setInterval(confere,20000);setTimeout(()=>{if(auth()&&meta().owner&&!db.timer&&!conflict&&network())runSync()},2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth()&&meta().owner&&!db.timer&&!conflict&&network())runSync()});
-window.FocoCloud={pintar:paint};mount();paintSidebar();
+window.FocoCloud={pintar:paint,sincronizar:()=>runSync()};mount();paintSidebar();
 })();

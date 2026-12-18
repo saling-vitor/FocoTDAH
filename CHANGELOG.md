@@ -12,6 +12,10 @@
 - Em comum: blocos por matéria, começando pelos que se repetem, com "Só os que se repetem" ou "Todos".
 - Cidade em vistas (Bairros, Rua de hoje, Praça, Temporada, Obra do mês). Lotes em linhas que cabem na largura, bairros recolhíveis com resumo e o filtro "Só o que pede atenção".
 - Hoje: títulos longos de assunto encolhem; em lei e norma, o número fica no título e a ementa vira a linha de baixo.
+- Nuvem à vista: no celular e no iPad, um botão de nuvem no topo mostra o estado (verde em dia, âmbar esperando envio, vermelho com erro) e sincroniza ao tocar. No computador, o ícone da nuvem no pé do menu fica verde quando está tudo em dia.
+- Perfil no celular e no iPad: o botão abre um cartão com a identidade, nível, tempo, conquistas e a nuvem, e daí "Abrir perfil".
+- Vitrine: cada lugar tem a mesma altura, e a prateleira fica alinhada com ou sem medalha. Medalhas de missões guardadas também podem ir para a vitrine, e abrem como moeda com verso, como as outras.
+- Semana: blocos sem contorno aceso; a cor fica só num filete à esquerda.
 - Temporada do edital: sete desafios calculados dos dados (edital colado, 5 assuntos vistos, primeira prova anterior, metade vista, revisões em dia, simulado com tempo, véspera calma), com metas de data até a prova. O marco do órgão ganha cor a cada desafio.
 
 # V6.8 Intentio · Focu
