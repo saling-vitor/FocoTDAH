@@ -4,7 +4,7 @@
 - Raridade no metal: comum em latão fosco, rara com halo prateado e brilho frio, lendária dourada que pulsa e solta faíscas.
 - A conquista que falta aparece em gravura cinza e se enche de cor de baixo para cima conforme o progresso.
 - Coleção, missões e vitrine em prateleiras de madeira e latão.
-- Verso gravado: ao tocar na medalha conquistada ela vira e mostra o selo, a data, o número na coleção e as horas de estudo. As datas passam a ser guardadas a partir desta versão.
+- Verso cunhado: ao tocar na medalha conquistada ela vira e mostra as costas em latão polido, com a moldura em relevo, o selo, a data, o número na coleção e as horas de estudo. As datas passam a ser guardadas a partir desta versão.
 - Momento da conquista: a tela escurece, a medalha cai em foco, estala e solta faíscas.
 - Miniaturas com anel da raridade e nível das especializações.
 - Capas fixas: sombra do título no tom do órgão, grão de papel, aproximação lenta, faixa de luz e poeira dourada; selo do concurso; flâmula com os dias até a prova; retrato da identidade no Mapa e no Hoje.
