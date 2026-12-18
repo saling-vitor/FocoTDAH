@@ -346,7 +346,8 @@ function guardaParou(){const f=ui.fim,e=$('#fparou');if(!f||!e)return;const v=e.
 function conta0(x0,ms){const nv=novas(x0);if(nv.length)ganhou(nv,ms);else muda('pagina',()=>{ir('hoje');if(ms)aviso(ms,!!desf)},{nova:'hoje'})}
 function subir(t,g){t.feita=true;t.quando=hoje();if(g==null)return'';if(g<0)t.esqueci=true;const p=g>0?Math.min(4,(t.passo||0)+1):g<0?0:t.passo||0;save();if(S.tarefas.some(x=>x.tipo==='revisao'&&!x.feita&&x.topico&&x.topico===t.topico))return' A próxima já está na agenda.';const k=P.dataRevisao(g<0?1:LADDER[p],t.curso,S.cfg.teto);if(!k)return' A prova vem antes da próxima revisão.';S.tarefas.push({id:uid(),titulo:t.titulo,data:k,min:t.min,tipo:'revisao',topico:t.topico,curso:t.curso,hora:'',feita:false,prio:t.prio||2,passo:p,parou:'',guardada:false,anterior:t.id,erro:t.erro||''});return' Próxima revisão '+quando(k)+'.'}
 function prim(tp){if(!S.cfg.rev1||!tp||tp.marcada||S.tarefas.some(x=>x.tipo==='revisao'&&x.topico===tp.id&&!x.feita))return;save();const k=P.dataRevisao(1,tp.curso,S.cfg.teto);tp.marcada=true;if(!k)return;S.tarefas.push({id:uid(),titulo:'Revisão · '+tp.nome,data:k,min:15,tipo:'revisao',topico:tp.id,curso:tp.curso,hora:'',feita:false,prio:2,passo:0,parou:'',guardada:false});return k}
-function novas(x0){save();const x=metricas(),n=TODAS.filter(m=>tem(m,x)&&!tem(m,x0));if(n.length)P.marcaDatas(n.map(m=>m.id),x.xp);return n}
+/* a data de cada conquista é gravada junto com a próxima ação que já salva; as que já eram suas antes do verso ficam marcadas como anteriores */
+function novas(x0){save();const x=metricas(),n=TODAS.filter(m=>tem(m,x)&&!tem(m,x0));if(n.length)P.marcaDatas(n.map(m=>m.id),x.xp);P.marcaDatas(TODAS.filter(m=>tem(m,x)&&tem(m,x0)).map(m=>m.id),0,1);return n}
 /* a arte surge em sombra e acende de baixo para cima */
 const surge=(id,g)=>`<span class="surge ${g?'so':''}">${art(id,'sombra',g)}${art(id,'luz',g)}</span>`;
 const FA=Array.from({length:24},(_,i)=>{const a=i/24*6.283+Math.random()*.3,d=110+Math.random()*90;return`<i style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d)}px;animation-delay:${(.62+Math.random()*.12).toFixed(2)}s"></i>`}).join('');
@@ -449,8 +450,7 @@ const Rumo=window.AnimumRumo({P,ui,I,H,b,bar,seg,ops,fi,mk,esc,hoje,add,dif,fd,q
 for(const [t,l] of Object.entries(Rumo.tipos))for(const k of l.split(' '))TIPO_[k]=t;
 const Jornada=window.AnimumJornada({dlg,P,ui,I,H,b,bar,seg,ops,esc,hoje,add,dif,fd,hm,pl,clamp,sum,D,TOM,art,med,V,A,uid,cur,curto,minDia,cab,nada,save,draw,ir,orgao,tomDe,capaConcurso,tem,TODAS,metricas,aviso,undo,get S(){return S}});
 for(const [t,l] of Object.entries(Jornada.tipos))for(const k of l.split(' '))TIPO_[k]=t;
-/* conquistas que já eram suas antes do verso gravado: ficam com a data de hoje, marcadas como anteriores */
-setTimeout(()=>{try{const x=metricas();P.marcaDatas(TODAS.filter(m=>tem(m,x)).map(m=>m.id),0,1)}catch(e){console.warn('Animum datas',e)}},1500);
+
 const Avisos=window.AnimumAvisos?.({P,A,I,b,esc,hoje,add,pl,fd,cur,curto,minDia,aviso,draw,get S(){return S}});
 {const h0=V.hoje;V.hoje=()=>{const h=h0(),f=Jornada.fraseHoje();return f?h.replace('</h1>','</h1>'+f):h}}
 /* ---------- encaixe com o motor existente ---------- */
