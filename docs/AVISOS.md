@@ -1,5 +1,7 @@
 # Avisos com o app fechado
 
+> **Instalado em 18/12/2026** no projeto `hapyzjfhbobtaellaejv`: tabelas, função `intentio-avisos` e agendador a cada minuto. As chaves ficam na tabela privada `intentio_config`. O passo a passo abaixo só serve para reinstalar.
+
 O Intentio já está pronto no aparelho. Falta instalar, uma vez, a função que dispara os avisos na sua nuvem (Supabase). Leva uns 10 minutos.
 
 Enquanto a função não existir, o painel em **Ajustes › Avisos** mostra "A função de avisos ainda não está instalada" e nada é tentado.

@@ -4,7 +4,8 @@
 // POST sair      → apaga a inscrição de um aparelho.
 // POST agenda    → troca os avisos pendentes do usuário pela agenda nova (até 48).
 // POST disparar  → chamada pelo agendador a cada minuto: manda os avisos vencidos.
-// Segredos (supabase secrets set): VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT, CRON_SECRET.
+// Chaves: na tabela privada public.intentio_config (vapid_public, vapid_private, vapid_subject, cron_secret),
+// lida só com a chave de serviço. Variáveis de ambiente de mesmo nome em maiúsculas, se existirem, têm preferência.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
@@ -16,7 +17,16 @@ const cors = {
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 const env = (k: string) => Deno.env.get(k) ?? "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
-webpush.setVapidDetails(env("VAPID_SUBJECT") || "mailto:intentio@example.com", env("VAPID_PUBLIC"), env("VAPID_PRIVATE"));
+let CFG: Record<string, string> | null = null;
+async function cfg() {
+  if (CFG) return CFG;
+  const { data } = await db.from("intentio_config").select("chave,valor");
+  const c: Record<string, string> = {};
+  for (const r of data ?? []) c[r.chave] = r.valor;
+  for (const k of ["vapid_public", "vapid_private", "vapid_subject", "cron_secret"]) if (env(k.toUpperCase())) c[k] = env(k.toUpperCase());
+  webpush.setVapidDetails(c.vapid_subject || "mailto:intentio@example.com", c.vapid_public, c.vapid_private);
+  return (CFG = c);
+}
 
 async function usuario(req: Request) {
   const t = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
@@ -50,10 +60,11 @@ async function disparar() {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method === "GET") return json({ chave: env("VAPID_PUBLIC") });
+  const c = await cfg();
+  if (req.method === "GET") return json({ chave: c.vapid_public ?? null });
   const corpo = await req.json().catch(() => ({}));
   if (corpo.acao === "disparar") {
-    if (!env("CRON_SECRET") || req.headers.get("x-intentio-cron") !== env("CRON_SECRET")) return json({ erro: "proibido" }, 403);
+    if (!c.cron_secret || req.headers.get("x-intentio-cron") !== c.cron_secret) return json({ erro: "proibido" }, 403);
     return json({ enviados: await disparar() });
   }
   const u = await usuario(req);

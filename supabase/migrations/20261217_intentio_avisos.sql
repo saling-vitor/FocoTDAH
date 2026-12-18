@@ -23,6 +23,10 @@ create table if not exists public.intentio_avisos (
 );
 create index if not exists intentio_avisos_fila on public.intentio_avisos(enviado, quando);
 
+-- chaves dos avisos e segredo do agendador: só a função (chave de serviço) lê
+create table if not exists public.intentio_config (chave text primary key, valor text not null);
+alter table public.intentio_config enable row level security;
+
 alter table public.intentio_push enable row level security;
 alter table public.intentio_avisos enable row level security;
 
