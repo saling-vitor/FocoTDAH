@@ -416,6 +416,8 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .vira .fr{transform:translateZ(3.8px)}
 .vira .vs{transform:rotateY(180deg) translateZ(3.8px);opacity:0}
 .vira .bd{position:absolute;inset:0;transform:translateZ(var(--z));-webkit-mask:var(--a) 50%/100% 100% no-repeat;mask:var(--a) 50%/100% 100% no-repeat;background:linear-gradient(rgb(0 0 0/var(--l)),rgb(0 0 0/var(--l))),repeating-linear-gradient(0deg,#0000 0 1.4px,#0000004d 1.4px 2.2px),linear-gradient(90deg,#6b4f27,#e7c98f 30%,#fff1c9 46%,#b48c4e 62%,#5e4321);pointer-events:none}
+/* a borda só existe enquanto a moeda gira: parada, nem a abertura da janela nem a foto da transição a mostram */
+.vira .bd{visibility:hidden}.vira.ida .bd,.vira.volta .bd{visibility:visible}
 .vira.virada .moeda{transform:rotateY(180deg)}.vira.virada .fr{opacity:0}.vira.virada .vs{opacity:1}
 .vira.ida .moeda{animation:gira-ida .95s cubic-bezier(.45,0,.55,1) both}.vira.volta .moeda{animation:gira-volta .95s cubic-bezier(.45,0,.55,1) both}
 @keyframes gira-ida{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}@keyframes gira-volta{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}
