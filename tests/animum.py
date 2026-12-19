@@ -1,4 +1,5 @@
 """Animum intendere: interface padrão sobre os registros reais."""
+import datetime
 from pathlib import Path
 import functools,json,os,threading
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -23,7 +24,7 @@ with sync_playwright() as p:
  def envia():g.locator('#dlg [type=submit]').click();g.wait_for_timeout(40)
  def fechaD():
   if aberto():a('fechar')
- g.clock.install();g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Intentio'&&getComputedStyle(document.querySelector('body>.main')).display==='none'&&[...document.styleSheets].filter(x=>!x.disabled&&x.href).every(x=>/animum/.test(x.href))"))
+ g.clock.install(time=datetime.datetime(2026,12,16,13,0));g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Intentio'&&getComputedStyle(document.querySelector('body>.main')).display==='none'&&[...document.styleSheets].filter(x=>!x.disabled&&x.href).every(x=>/animum/.test(x.href))"))
  ck('primeiro uso','Comece por cinco minutos' in tx());g.screenshot(path=str(ROOT/'v5-captures/animum-inicio.png'))
  ck('dados válidos',J(DADOS));antes=J('JSON.stringify(db)')
  for v in TELAS:go(v)
@@ -229,8 +230,8 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
     time.sleep(.06);super().do_GET()
   s2=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Lento,directory=tmp));threading.Thread(target=s2.serve_forever,daemon=True).start()
   m=b.new_context(viewport={'width':1440,'height':900},locale='pt-BR');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(f'http://127.0.0.1:{s2.server_port}/');q.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
-  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'7.0-intentio'","'7.0-intentio-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
+  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'7.1-intentio'","'7.1-intentio-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
   q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=app]').click();q.locator('#view [data-a=atualizar]').click();q.wait_for_function("focoPwa.estado().fase==='pronta'",timeout=60000);z=q.evaluate('pc');ck('progresso do download',len(set(z))>2 and z==sorted(z) and max(z)<=100,z)
-  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-7.0-intentio-seguinte')&&!k.includes('foco-tdah-shell-7.0-intentio'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
+  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-7.1-intentio-seguinte')&&!k.includes('foco-tdah-shell-7.1-intentio'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
  q=c.new_page();q.route('**/animum.js',lambda r:r.fulfill(body="throw Error('teste')",content_type='text/javascript'));q.goto(URL);q.wait_for_function('window.FocoV5');ck('falha abre a interface anterior',q.locator('#content').is_visible());b.close()
 srv.shutdown();print(f'ANIMUM: {len(checks)}/{len(checks)} checks passed')

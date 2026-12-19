@@ -1,3 +1,10 @@
+# V7.1 Intentio · Focu
+
+- Botão de 90 min (Marco) no Foco, no Hoje e nos Ajustes, junto dos outros tempos, numa linha só.
+- Foco de 50 minutos com a obra na placa: o fundo azul virou roxo, combinando com a moldura e os botões.
+- Com a Obra na placa ligada, os botões de tempo usam ícones de construção (casa, casa com chaminé, sobrado, edifício e marco). Desligada, voltam a vela, a lanterna, a fogueira, o farol e o sol.
+- Teste de interface com relógio fixo num dia útil, para não depender da hora em que roda.
+
 # V7.0 Intentio · Focu
 
 - Atualização em cache novo: as publicações de hoje usavam o mesmo nome de cache, então um aparelho podia misturar o estilo antigo com o código novo (medalhas cortadas, vitrine torta). Agora cada versão instala num cache próprio e entra inteira.
