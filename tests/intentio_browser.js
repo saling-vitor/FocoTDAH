@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');
+const {spawn}=require('node:child_process');
+const assert=require('node:assert/strict');
+(async()=>{const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});let browser;try{await new Promise(r=>setTimeout(r,1500));browser=await chromium.launch({headless:true});for(const viewport of [{width:1440,height:900},{width:820,height:1180}]){const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});await page.waitForTimeout(1500);assert.equal(await page.evaluate(()=>typeof window.AnimumRumo),'function');assert.ok(await page.locator('body').innerText());assert.deepEqual(errors,[]);await page.close()}console.log('Desktop e viewport iPad: inicialização aprovada')}finally{if(browser)await browser.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});
