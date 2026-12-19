@@ -1,7 +1,7 @@
 """Animum intendere: interface padrão sobre os registros reais."""
 import datetime
 from pathlib import Path
-import functools,json,os,threading
+import functools,json,os,threading,time
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];checks=[];(ROOT/'v5-captures').mkdir(exist_ok=True)
@@ -199,25 +199,21 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
  ck('recomeço do progresso',QJ("db.sessions.length===0&&db.courses.length===3&&db.topics.every(t=>t.status==='new'&&!t.questoes)&&!(db.animum.rumo?.provas||[]).length&&validateBackup(db)") and x>0)
  q.locator('#av [data-a=undo]').click();q.wait_for_timeout(200);ck('recomeço pode ser desfeito',QJ("db.sessions.length>0"))
  q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=dados]').click();qa('zerar');qa('zerar2','tudo');qa('zerar3','tudo');q.wait_for_timeout(200);ck('recomeço total',QJ("db.courses.length===0&&db.sessions.length===0&&validateBackup(db)"));ck('sem erros no rumo',not X,X);m.close()
- # Spotify: entrada com PKCE e controle, com o serviço simulado
+ # Música própria: acervo particular pelo porteiro (Cloudflare), com o serviço simulado
  m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];ped=[];q.on('pageerror',lambda e:X.append(str(e)))
- def sp(r):
-  u=r.request.url;ped.append((r.request.method,u,r.request.post_data or ''));j=None
-  if '/api/token' in u:j={'access_token':'A','refresh_token':'R','expires_in':3600}
-  elif u.endswith('/me'):j={'display_name':'Pessoa','product':'premium'}
-  elif '/me/playlists' in u:j={'items':[{'uri':f'spotify:playlist:{i}','name':f'Lista {i}','tracks':{'total':i},'images':[]} for i in range(20)]}
-  elif '/devices' in u:j={'devices':[{'id':'d1','name':'Celular','type':'Smartphone','is_active':True}]}
-  elif u.endswith('/me/player') and r.request.method=='GET':j={'is_playing':False,'device':{'name':'Celular','volume_percent':40},'item':{'name':'Faixa <b>','artists':[{'name':'Artista'}],'album':{'images':[]},'external_urls':{'spotify':'https://open.spotify.com/track/1'}}}
-  h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'}
-  r.fulfill(status=200 if j else 204,content_type='application/json',headers=h,body=json.dumps(j) if j else '')
- m.route('https://api.spotify.com/**',sp);m.route('https://accounts.spotify.com/api/token',sp);m.route('https://sdk.scdn.co/**',lambda r:r.abort())
- def autoriza(r):
-  from urllib.parse import urlparse,parse_qs
-  z=parse_qs(urlparse(r.request.url).query);ped.append(('AUT',z['code_challenge_method'][0],z['redirect_uri'][0]));r.fulfill(status=302,headers={'location':z['redirect_uri'][0]+'?code=C&state='+z['state'][0]})
- m.route('https://accounts.spotify.com/authorize**',autoriza);q.goto(URL+'#foco');q.wait_for_function('window.Animum');q.locator('#view [data-a=somcon]').click();q.wait_for_function("window.AnimumSom?.E.faixa&&AnimumSom.E.listas",timeout=9000)
- ck('Spotify entra com PKCE',any(x[0]=='AUT' and x[1]=='S256' and x[2]==URL for x in ped) and any('code_verifier' in x[2] for x in ped) and not any('secret' in x[2] for x in ped) and q.evaluate("location.search===''"))
- ck('faixa na lateral e no foco',q.locator('#side .disco .dtx b').inner_text().startswith('Faixa <b>') and q.locator('#view .faixa').count()==1);q.locator('#side [data-a=somd]').click();ck('playlists',q.locator('#dlg .pl').count()==12);q.locator('#dlg .pl').nth(2).click();q.wait_for_timeout(200);ck('toca a playlist',any(x[0]=='PUT' and '/me/player/play' in x[1] and 'playlist:2' in x[2] for x in ped),ped[-3:])
- ck('acesso fora dos registros',q.evaluate("!JSON.stringify(db).toLowerCase().includes('spotify:playlist')"));q.locator('#dlg [data-a=fechar]').click();q.evaluate('AnimumSom.sair()');ck('desconectar',q.evaluate("localStorage.getItem('animum.spotify')===null") and q.locator('#view [data-a=somcon]').count()==1);ck('música sem erros',not X,X[:3]);m.close()
+ PORTA='https://intentio-musica.vitorsaling.workers.dev'
+ def lista(r):
+  ped.append(('LISTA',r.request.headers.get('authorization','')))
+  j={'playlists':[{'id':f'Lista {i} - TDAH','nome':f'Lista {i}','capa':None,'faixas':[{'key':f'l{i}/{k}.mp3','nome':f'Faixa {k} <b>','bytes':1,'url':f'{PORTA}/a/l{i}/{k}.mp3?e=1&s=x'} for k in range(3)]} for i in range(5)],'expira':int(time.time())+21600}
+  r.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps(j))
+ m.route(PORTA+'/lista',lista);m.route(PORTA+'/a/**',lambda r:r.fulfill(status=200,content_type='audio/wav',headers={'access-control-allow-origin':'*'},body=b''));m.route('**/*.supabase.co/**',lambda r:r.fulfill(status=200,content_type='application/json',body='[]'))
+ q.goto(URL+'#foco');q.wait_for_function('window.Animum');ck('sem nuvem pede entrar',q.locator('#view [data-a=ajir][data-v=dados]').count()>=1 and 'Spotify' not in q.locator('body').inner_text())
+ q.evaluate("localStorage.setItem('meus-mapas-foco.cloud.auth.v1',JSON.stringify({access_token:'A',refresh_token:'R',expires_at:Math.floor(Date.now()/1000)+3600,user:{id:'u',email:'p@x'}}))");q.reload();q.wait_for_function("window.AnimumSom?.E.listas?.length===5",timeout=9000)
+ ck('porteiro recebe o login da nuvem',('LISTA','Bearer A') in ped)
+ ck('capas no foco e disco na lateral',q.locator('#view .capas .cp').count()==5 and q.locator('#side [data-a=somd]').count()>=1)
+ q.locator('#side [data-a=somd]').first.click();ck('playlists',q.locator('#dlg .pl').count()==5);q.locator('#dlg .pl').nth(2).click();q.wait_for_timeout(300);ck('escolhe a playlist',q.evaluate("AnimumSom.E.contexto==='Lista 2 - TDAH'&&AnimumSom.E.faixas.length===3") and q.locator('#dlg .fxs .fx').count()==3)
+ ck('nome escapado',q.locator('#dlg .fxs .fx b').first.inner_text()=='Faixa 0 <b>')
+ ck('acesso fora dos registros',q.evaluate("!JSON.stringify(db).includes('Lista 2 - TDAH')"));q.locator('#dlg [data-a=fechar]').click();ck('música sem erros',not X,X[:3]);m.close()
  # atualização com progresso, a partir de uma versão seguinte fictícia
  import shutil,tempfile
  with tempfile.TemporaryDirectory() as tmp:
