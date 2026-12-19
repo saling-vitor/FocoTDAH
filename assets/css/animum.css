@@ -660,3 +660,5 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .wk .it[aria-checked=true]{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--cc) 85%,#14120f),inset 0 0 0 1px #3a342a}
 .wk .bar i{background:color-mix(in srgb,var(--br) 70%,#3a342a)!important;box-shadow:none!important}
 .wk .it small{color:var(--mu)}
+/* sem progresso informado, a medalha que falta fica inteira em cinza */
+.art.no{--p:0%}

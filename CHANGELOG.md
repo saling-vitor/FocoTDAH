@@ -5,6 +5,7 @@
 - Toda medalha conquistada aberta numa janela (marcos do concurso, ofícios, missões guardadas e as demais) vira moeda, com a borda e o verso com as informações, como a do perfil.
 - Spotify no iPad e no celular: tocar procura primeiro o app do Spotify do próprio aparelho, em vez de mandar a música para o computador que estava ativo. Para tocar em outro lugar, use Escolher aparelho; a escolha é respeitada.
 - Vitrine: tocar numa medalha abre a moeda dela (frente, verso com a data e as informações) com o botão "Trocar por outra"; o lugar vazio continua abrindo a escolha.
+- Medalhas que faltam ficam cinza e se enchem de cor conforme o progresso também no Mapa, nas Missões (grade, missão em andamento e janela) e nas três mais próximas das Conquistas. Sem progresso, ficam inteiras em cinza.
 - Tudo da V6.9 abaixo.
 
 # V6.9 Intentio · Focu
