@@ -3329,7 +3329,7 @@
   "tests/v31_visual.py": "13afc9ef4bad0c73f2203211069dbaa22354bab01f6bf0053f24eace5c062d07",
   "tests/focus_priority.py": "dec29b428bd2bfa3c6b5a8bff4f0a8dac87a568d990b11dd414e5882b7625747",
   "tests/atlas_integration_manifest.py": "be070595e7ae4a2822a1d9587a3088f1477a9bce04dee8791eba5aac718cb282",
-  "tests/live.py": "78e7c696b6f7c3baf058a8d48ae19f18a6f88cd12dc3b64a63f6389721301ccb",
+  "tests/live.py": "e6f8c07f19c2619f208cce1046f366e209aefd5e7e0598966cef2c8a5108fd56",
   "tests/atlas_visual_fidelity.py": "eca5b39b233ca8e31d68451e49aec2df070bc76425757f654a4ca9aa34daf0dd",
   "README.md": "69142c027fe99ccdb490a70a9c2eedb72ceddc4753ea8d9d065e1593a4ad6d72",
   "CHANGELOG.md": "f39c721ec8588ea6ebb77f98413f13aeb92481c7c0fbf4ecec9f053d960416a6",
