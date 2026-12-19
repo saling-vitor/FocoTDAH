@@ -210,8 +210,17 @@ const v4Concepts=[
 ['Improbidade',/improbidade|8429|8\.429/],
 ['Processo administrativo',/processo administrativo|9784|9\.784/]
 ];
-const v4Tokens=n=>new Set(nrm(n).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!MUDAS.has(w)));
-const v4Score=(a,b)=>{const x=v4Tokens(a),y=v4Tokens(b),i=[...x].filter(w=>y.has(w)).length;return i>=2?i/Math.max(x.size,y.size):0};
+const v4Syn=[
+[/\b(?:pessoa com deficiencia|pessoas com deficiencia|pcd)\b/g,'deficiencia'],
+[/\b(?:desenho universal|acessibilidade universal)\b/g,'acessibilidade'],
+[/\b(?:composicao de custos|custos unitarios|orcamento de obras)\b/g,'orcamento custos'],
+[/\b(?:cronograma fisico financeiro|planejamento e controle de obras)\b/g,'planejamento obras'],
+[/\b(?:uso e ocupacao do solo|zoneamento urbano)\b/g,'zoneamento solo'],
+[/\b(?:restauro|restauracao)\b/g,'restauracao'],
+[/\b(?:regencia verbal e nominal|regencia nominal e verbal)\b/g,'regencia verbal nominal']
+];
+const v4Tokens=n=>{let x=nrm(n).replace(/(\d)\.(?=\d{3}\b)/g,'$1').replace(/[^a-z0-9 ]/g,' ');for(const [r,k] of v4Syn)x=x.replace(r,k);return new Set(x.split(/\s+/).filter(w=>w.length>2&&!MUDAS.has(w)).map(w=>w.length>4?w.replace(/s$/,''):w))};
+const v4Score=(a,b)=>{const x=v4Tokens(a),y=v4Tokens(b),i=[...x].filter(w=>y.has(w)).length;const nx=porNumero(a),ny=porNumero(b);if(nx&&ny&&nx!==ny)return 0;const thematic=v4Concepts.some(([,r])=>r.test(nrm(a))&&r.test(nrm(b)));return Math.max(i>=2?i/Math.max(x.size,y.size):0,thematic?.5:0)};
 const v4Pair=(a,b)=>JSON.stringify([a,b].map(t=>[t.id,t.nome,t.mat]).sort((x,y)=>String(x[0]).localeCompare(String(y[0]))));
 const comumOriginal=V.comum;
 V.comum=()=>{const base=comumOriginal(),ts=K.S.topicos.filter(t=>!(ui.cfora||[]).includes(t.curso)),rows=v4Concepts.map(([nome,re])=>({nome,l:ts.filter(t=>re.test(nrm(t.nome)))})).filter(x=>new Set(x.l.map(t=>t.curso)).size>1&&new Set(x.l.map(t=>porNome(t.nome))).size>1),dec=R().v4dec||{},pairs=[];
