@@ -20,3 +20,8 @@ jobs:
       - run: node --check assets/js/animum.js
       - run: node tests/animum_dados.js
       - run: node tests/v41_engine.js
+
+      - run: node --check sw.js
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/intentio_browser.js
