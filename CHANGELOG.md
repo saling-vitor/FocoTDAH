@@ -4,6 +4,7 @@
 - Medalhas cortadas e com fundo escuro (vitrine, marcos do concurso, especializações): o botão novo da nuvem usava o mesmo marcador das medalhas de especialização, e ao atualizar o estado da nuvem trocava o fundo delas. Os dois foram separados.
 - Toda medalha conquistada aberta numa janela (marcos do concurso, ofícios, missões guardadas e as demais) vira moeda, com a borda e o verso com as informações, como a do perfil.
 - Spotify no iPad e no celular: tocar procura primeiro o app do Spotify do próprio aparelho, em vez de mandar a música para o computador que estava ativo. Para tocar em outro lugar, use Escolher aparelho; a escolha é respeitada.
+- Vitrine: tocar numa medalha abre a moeda dela (frente, verso com a data e as informações) com o botão "Trocar por outra"; o lugar vazio continua abrindo a escolha.
 - Tudo da V6.9 abaixo.
 
 # V6.9 Intentio · Focu
