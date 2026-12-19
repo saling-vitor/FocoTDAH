@@ -4,7 +4,10 @@ from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import os, tempfile, shutil
+import re, json
 ROOT=Path(__file__).resolve().parents[1]
+VERSION=re.search(r"const CACHE=PREFIX\+'([^']+)'",(ROOT/'sw.js').read_text()).group(1)
+CACHE='foco-tdah-shell-'+VERSION
 # SimpleHTTPRequestHandler uses second-resolution Last-Modified. During the
 # simulated deployment, sw.js can change twice in the same second. Serve
 # the worker unconditionally so a stale 304 cannot hide the new bytes.
@@ -48,7 +51,7 @@ with tempfile.TemporaryDirectory() as tmp:
         page.evaluate("db.settings.goal=151;save();go('focus');duration=5;startTimer()")
         page.evaluate("minimal=false;render()")
         # Publish a test-only successor with a distinct cache version.
-        sw=root/'sw.js';sw.write_text(sw.read_text().replace("'7.1-intentio'","'7.1-intentio-test-next'"))
+        sw=root/'sw.js';NEXT=VERSION+'-test-next';sw.write_text(sw.read_text().replace("'"+VERSION+"'","'"+NEXT+"'"))
         page.locator('.app-update').click()
         page.wait_for_function("document.querySelector('.app-update').dataset.ready==='true'",timeout=35000)
         page.wait_for_function("!document.querySelector('.app-update').disabled")
@@ -70,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check('cancel leaves update waiting',page.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r.waiting)"))
         page.once('dialog',lambda d:d.accept())
         page.locator('.app-update').click()
-        page.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-7.1-intentio-test-next')&&!k.includes('foco-tdah-shell-7.1-intentio'))",timeout=35000)
+        page.wait_for_function("caches.keys().then(k=>k.includes("+json.dumps('foco-tdah-shell-'+NEXT)+")&&!k.includes("+json.dumps(CACHE)+"))",timeout=35000)
         page.wait_for_function("typeof db!=='undefined' && db.settings.goal===151 && !document.body.inert")
         check('explicit activation preserves records',page.evaluate("db.settings.goal===151 && !db.timer"))
         page.set_viewport_size({'width':390,'height':844})
