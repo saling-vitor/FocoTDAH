@@ -1,3 +1,19 @@
+# V7.2 Intentio · Focu — Central inteligente de concursos (INTENTIO V4)
+
+- Concursos: painel "Melhor próximo estudo" com até três sugestões e o botão "Por quê?", que mostra cada parcela da pontuação (peso × 6, lacuna, desempenho com 10+ questões, erros abertos, revisão de hoje, prova em 30 dias, incidência e aproveitamento confirmado). Estratégias Equilíbrio, Questões, Revisão e Energia baixa; sessões de 5, 15, 25 ou 50 min. A pontuação é prioridade, não chance de aprovação.
+- Assuntos: página própria no Edital, com concurso ativo, resumo (peso visto, peso dominado, acertos), busca, filtros por matéria, situação e diagnóstico (revisão, erros, acerto abaixo de 70%, poucas questões, peso alto), ordenação, expandir/recolher e carregamento de 24 em 24.
+- Seleção individual, por matéria ou de todos os resultados; peso, situação e matéria em lote; exclusão múltipla com confirmação. Sessões, erros, tarefas e ciclos dos assuntos excluídos ficam no histórico, só desvinculados. Nada em lote com sessão aberta; tudo pode ser desfeito.
+- Cores por matéria (paleta de 12 cores terrosas) e cor própria por assunto, com "Restaurar cor automática". A cor acompanha o assunto no relevo, na lista, no Hoje, no Foco e nas tarefas.
+- Em comum: motor local (sem IA externa) que reconhece leis, normas ABNT, siglas e conceitos escritos de formas diferentes, com as classes Forte candidato, Provável, Parcial e Atenção ao recorte. Você decide: Mesmo conteúdo, Apenas parte ou Não corresponde, ou cria um vínculo manual. Núcleos de estudo, Sem correspondência e um laboratório para testar duas descrições. Uma decisão perde a validade se o texto do assunto mudar.
+- Nada é copiado entre editais: acertos, domínio, peso e sessões ficam no concurso de origem. O placar deixou de espelhar questões em assuntos de mesmo nome, e o edital colado não herda progresso de outro concurso.
+- Cidade: "Do mapa à ação". Caminho: capacidade livre até a prova contra a necessidade estimada (75 min por assunto novo, 35 por visto, até 366 dias). Raio-X: os cinco piores assuntos com 10+ questões. Erros: ciclo de recuperação com revisão de 15 min sem duplicar. Questões: evidência por amostra (0, 1–9, 10+).
+- As cores e decisões da V4 anterior são migradas automaticamente; os dados antigos não são apagados.
+- Assuntos ganhou lugar próprio no menu lateral e na barra do celular.
+- Em comum reorganizado: os números do topo são as abas (Para conferir, Decididos, Núcleos, Sem correspondência), concursos em chips, pares em linhas enxutas e a explicação do motor numa nota no rodapé. Núcleos com os mesmos assuntos aparecem uma vez só.
+- Raio-X: peso e nota mínima aceitam quantas casas decimais precisar (0,75; 4,125; 52,75).
+- Caminho: Pagamento deixou de ser etapa; o prazo do boleto continua indo para a Agenda.
+- Placa do Foco com a obra: o andaime e a lona ficam dentro da janela da moldura quando pausa, e o aprendiz fica na frente, sem cortar o braço do martelo.
+
 # V7.1 Intentio · Focu
 
 - Botão de 90 min (Marco) no Foco, no Hoje e nos Ajustes, junto dos outros tempos, numa linha só.

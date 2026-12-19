@@ -1,7 +1,7 @@
 name: INTENTIO V4 validation
 on:
   push:
-    branches: ['dev/intentio-v4']
+    branches: ['dev/intentio-v4', 'dev/intentio-v4-2']
   pull_request:
     branches: [main]
 permissions:
@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check assets/js/intentio-temas.js
       - run: node --check assets/js/animum-rumo.js
       - run: node tests/intentio_v4.js
 
