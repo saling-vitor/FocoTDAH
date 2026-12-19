@@ -664,3 +664,13 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .art.no{--p:0%}
 /* 90 min entra na mesma linha das outras durações */
 .seg.up{flex-wrap:nowrap}.seg.up .b,.en .seg.up .b:not(.p,.g){flex:1 1 0;min-width:0;padding-inline:2px}
+
+/* INTENTIO V4.1 — identidade cromática contextual dos assuntos */
+#animum .v41-mat .msum .mti b,#animum .v41-mat .msum>.ic{color:var(--mc)}
+#animum .v41-topic{border-inline-start:3px solid var(--tc);padding:8px 10px;gap:10px;background:color-mix(in srgb,var(--tc) 5%,transparent);grid-template-columns:110px minmax(0,1fr) auto;min-height:64px}
+#animum .v41-topic.v41-bulk{grid-template-columns:44px 110px minmax(0,1fr) auto}
+#animum .v41-topic .nm>b,#animum .v41-topic .st,#animum .v41-topic .row .b{color:var(--tc)}
+#animum .v41-topic .row .b{min-width:44px;min-height:44px;border-color:color-mix(in srgb,var(--tc) 35%,transparent)}
+#animum .v41-topic [data-a=estudar]{background:color-mix(in srgb,var(--tc) 18%,transparent)}
+#animum .v41-stats{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--tc);margin-top:4px}
+@media(max-width:850px){#animum .v41-topic,#animum .v41-topic.v41-bulk{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}#animum .v41-topic .nm{grid-column:1/-1;grid-row:auto}#animum .v41-topic.v41-bulk .nm{grid-row:2}#animum .v41-topic .row{justify-content:flex-end}}
