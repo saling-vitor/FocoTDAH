@@ -10,14 +10,21 @@ const nrm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCa
 const MUDAS=new Set('a o as os de da do das dos e em no na nos nas para por com ao aos'.split(' '));
 /* lei, norma ou decreto: vale o número. O resto: as palavras, sem acento nem plural. */
 const porNumero=n=>{const m=/\b(lei complementar|lc|lei|nbr|decreto|resolucao|rdc)\b[^\d]{0,16}(\d[\d.]*)/.exec(nrm(n)),d=m?.[2].replace(/\D/g,'');return d&&d.length>=(m[1]==='lei'?4:2)?m[1].replace('lei complementar','lc')+d:''};
-const porNome=n=>nrm(n).replace(/[^a-z0-9 ]+/g,' ').split(' ').filter(w=>w&&!MUDAS.has(w)).map(w=>w.length>3?w.replace(/s$/,''):w).join(' ');
+const aliases=[
+[/^(?:nova )?lei (?:de )?licitacoes(?: e contratos(?: administrativos)?)?$/,'lei 14133 2021'],
+[/^(?:lei de )?improbidade administrativa$/,'lei 8429 1992'],
+[/^(?:regime juridico (?:unico|dos servidores publicos federais)|rju federal)$/,'lei 8112 1990'],
+[/^(?:lei do )?processo administrativo federal$/,'lei 9784 1999'],
+[/^(?:estatuto da cidade)$/,'lei 10257 2001'],
+[/^(?:parcelamento do solo urbano)$/,'lei 6766 1979'],
+[/^(?:lei brasileira de inclusao|estatuto da pessoa com deficiencia)$/,'lei 13146 2015']
+];
+const porNome=n=>{let x=nrm(n).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();for(const [r,k] of aliases)if(r.test(x))return k;const m=/^(?:lei\s*(?:n\s*)?)(\d{4,5})\s+(\d{4})$/.exec(x.replace(/(\d)\s+(\d{3})\b/g,'$1$2'));if(m)return 'lei '+m[1]+' '+m[2];return x.split(' ').filter(w=>w&&!MUDAS.has(w)).map(w=>w.length>3?w.replace(/s$/,''):w).join(' ')};
 let memo={};
-function grupos(){const S=K.S;if(memo.S===S&&memo.n===S.topicos.length)return memo;const cont={};for(const t of S.topicos){const k=porNumero(t.nome);if(k)cont[t.curso+'|'+k]=(cont[t.curso+'|'+k]||0)+1}
- const partida=new Set(Object.keys(cont).filter(k=>cont[k]>1).map(k=>k.slice(k.indexOf('|')+1))),g=new Map(),de=new Map();
- for(const t of S.topicos){const n=porNumero(t.nome),k=n&&!partida.has(n)?n:porNome(t.nome)||t.id;de.set(t.id,k);(g.get(k)||g.set(k,[]).get(k)).push(t)}return memo={S,n:S.topicos.length,g,de,partida}}
-const irmaos=t=>(grupos().g.get(grupos().de.get(t.id))||[t]).filter(x=>x!==t&&x.curso!==t.curso);
+function grupos(){const S=K.S,sig=JSON.stringify(S.topicos.map(t=>[t.id,t.curso,t.nome,t.mat]));if(memo.S===S&&memo.sig===sig)return memo;const g=new Map(),de=new Map();for(const t of S.topicos){const k=porNome(t.nome)||t.id;de.set(t.id,k);(g.get(k)||g.set(k,[]).get(k)).push(t)}return memo={S,sig,g,de}}
+const irmaos=t=>t?(grupos().g.get(grupos().de.get(t.id))||[t]).filter(x=>x!==t&&x.curso!==t.curso):[];
 const nCursos=t=>1+new Set(irmaos(t).map(x=>x.curso)).size;
-const acha=nome=>{const {g,partida}=grupos(),n=porNumero(nome);return g.get(n&&!partida.has(n)?n:porNome(nome))||[]};
+const acha=nome=>grupos().g.get(porNome(nome))||[];
 /* estudar uma vez vale para todos: a situação e as questões acompanham */
 const espelha=(t,c)=>{const l=irmaos(t);for(const x of l)for(const k of c)x[k]=t[k];return l.length?[...new Set(l.map(x=>curto(cur(x.curso))))].filter(Boolean):[]};
 const tambem=l=>l.length?' Vale também para '+l.slice(0,2).join(' e ')+(l.length>2?' e mais '+(l.length-2):'')+'.':'';
