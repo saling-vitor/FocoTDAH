@@ -197,4 +197,19 @@ Object.assign(F,{
 docn(d,v){const n=d.n.trim();if(!n)return;undo();grava(r=>{const z=cam(r,v).docs;if(z.length<30)z.push([n,0])});return'Documento adicionado.'},
 etapas(d,v){undo();const c=cur(v);c.prova=d.prova;save();grava(r=>{const z=cam(r,v);for(const [k] of ETP)if(k!=='prova'){if(d[k]&&!(k==='tit'&&d.semtit))z.d[k]=d[k];else delete z.d[k]}if(d.semtit){z.semtit=1;delete z.f.tit}else delete z.semtit});return'Datas guardadas.'},
 rx(d,v){const l=[];for(let i=0;i<12;i++){const q=Math.round(+d['q'+i]||0);if(q>0)l.push([(d['m'+i]||'').trim()||'Prova inteira',q,clamp(Math.round(+d['a'+i]||0),0,q),clamp(+d['p'+i]||1,.1,20)])}if(!l.length)return'Informe ao menos uma linha com questões.';undo();const id=v||uid();grava(r=>{const a=r.provas.find(x=>x.id===v),o={id,nome:d.nome.trim()||'Prova',data:d.data,min:clamp(+d.min||0,0,100),curso:a?.curso??(cur(ui.cid)?.id||''),l};a?Object.assign(a,o,{env:0}):r.provas.push(o)});ui.prv=id;return'Prova guardada. Nota '+v1(nota({l}))+'.'}});
+/* Sugestões parciais: nunca transferem progresso automaticamente. */
+const v4Concepts=[
+['Acessibilidade',/acessibil|desenho universal|nbr\s*9050/],
+['Conforto térmico',/conforto termic|desempenho termic|ventilacao natural/],
+['Conforto acústico',/acustic|isolamento sonoro/],
+['Orçamento de obras',/orcament|sinapi|composicao de custo|\bbdi\b/],
+['Planejamento de obras',/cronograma|planejamento de obra|caminho critico/],
+['Urbanismo',/zoneamento|uso e ocupacao|planejamento urbano|plano diretor/],
+['Patrimônio',/patrimonio|restauro|restauracao|tombamento/],
+['Licitações',/licitac|14133|14\.133/],
+['Improbidade',/improbidade|8429|8\.429/],
+['Processo administrativo',/processo administrativo|9784|9\.784/]
+];
+const comumOriginal=V.comum;
+V.comum=()=>{const base=comumOriginal(),ts=K.S.topicos,rows=v4Concepts.map(([nome,re])=>({nome,l:ts.filter(t=>re.test(nrm(t.nome)))})).filter(x=>new Set(x.l.map(t=>t.curso)).size>1&&new Set(x.l.map(t=>porNome(t.nome))).size>1);return base+(rows.length?'<section class="sec"><h2>Possíveis conteúdos em comum</h2><p class="mu">Núcleos temáticos para revisão. Não compartilham progresso automaticamente.</p>'+rows.map(x=>'<details class="edm"><summary><b>'+esc(x.nome)+'</b> · '+new Set(x.l.map(t=>t.curso)).size+' concursos</summary>'+x.l.map(t=>'<div class="li"><div><b>'+esc(t.nome)+'</b><small>'+esc(curto(cur(t.curso))||'')+'</small></div></div>').join('')+'</details>').join('')+'</section>':'')};
 return{mudaEd,depois:relevo,edital,fraseEd,previaEd,melhores,espelha,tipos:{opcao:'pq hmin outra pl plz cfora fase prv relm mesa pag',leve:'clim vck doc rec ret cab_ cmais crep',lista:'etok docx rxx rxrev retap zerar3'}}};
