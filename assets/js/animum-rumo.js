@@ -10,14 +10,21 @@ const nrm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCa
 const MUDAS=new Set('a o as os de da do das dos e em no na nos nas para por com ao aos'.split(' '));
 /* lei, norma ou decreto: vale o número. O resto: as palavras, sem acento nem plural. */
 const porNumero=n=>{const m=/\b(lei complementar|lc|lei|nbr|decreto|resolucao|rdc)\b[^\d]{0,16}(\d[\d.]*)/.exec(nrm(n)),d=m?.[2].replace(/\D/g,'');return d&&d.length>=(m[1]==='lei'?4:2)?m[1].replace('lei complementar','lc')+d:''};
-const porNome=n=>nrm(n).replace(/[^a-z0-9 ]+/g,' ').split(' ').filter(w=>w&&!MUDAS.has(w)).map(w=>w.length>3?w.replace(/s$/,''):w).join(' ');
+const aliases=[
+[/^(?:nova )?lei (?:de )?licitacoes(?: e contratos(?: administrativos)?)?$/,'lei 14133 2021'],
+[/^(?:lei de )?improbidade administrativa$/,'lei 8429 1992'],
+[/^(?:regime juridico (?:unico|dos servidores publicos federais)|rju federal)$/,'lei 8112 1990'],
+[/^(?:lei do )?processo administrativo federal$/,'lei 9784 1999'],
+[/^(?:estatuto da cidade)$/,'lei 10257 2001'],
+[/^(?:parcelamento do solo urbano)$/,'lei 6766 1979'],
+[/^(?:lei brasileira de inclusao|estatuto da pessoa com deficiencia)$/,'lei 13146 2015']
+];
+const porNome=n=>{let x=nrm(n).replace(/(\d)\.(?=\d{3}\b)/g,'$1').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();for(const [r,k] of aliases)if(r.test(x))return k;const m=/^lei\s*(?:n\s*)?(\d{4,5})\s+(\d{4})(?:\s+(.+))?$/.exec(x);if(m){const k='lei '+m[1]+' '+m[2];if(!m[3]||aliases.some(([r,id])=>id===k&&r.test(m[3])))return k;return k+' escopo '+m[3]}return x.split(' ').filter(w=>w&&!MUDAS.has(w)).join(' ')};
 let memo={};
-function grupos(){const S=K.S;if(memo.S===S&&memo.n===S.topicos.length)return memo;const cont={};for(const t of S.topicos){const k=porNumero(t.nome);if(k)cont[t.curso+'|'+k]=(cont[t.curso+'|'+k]||0)+1}
- const partida=new Set(Object.keys(cont).filter(k=>cont[k]>1).map(k=>k.slice(k.indexOf('|')+1))),g=new Map(),de=new Map();
- for(const t of S.topicos){const n=porNumero(t.nome),k=n&&!partida.has(n)?n:porNome(t.nome)||t.id;de.set(t.id,k);(g.get(k)||g.set(k,[]).get(k)).push(t)}return memo={S,n:S.topicos.length,g,de,partida}}
-const irmaos=t=>(grupos().g.get(grupos().de.get(t.id))||[t]).filter(x=>x!==t&&x.curso!==t.curso);
+function grupos(){const S=K.S,sig=JSON.stringify(S.topicos.map(t=>[t.id,t.curso,t.nome,t.mat]));if(memo.S===S&&memo.sig===sig)return memo;const g=new Map(),de=new Map();for(const t of S.topicos){const k=porNome(t.nome)||t.id;de.set(t.id,k);(g.get(k)||g.set(k,[]).get(k)).push(t)}return memo={S,sig,g,de}}
+const irmaos=t=>t?(grupos().g.get(grupos().de.get(t.id))||[t]).filter(x=>x!==t&&x.curso!==t.curso):[];
 const nCursos=t=>1+new Set(irmaos(t).map(x=>x.curso)).size;
-const acha=nome=>{const {g,partida}=grupos(),n=porNumero(nome);return g.get(n&&!partida.has(n)?n:porNome(nome))||[]};
+const acha=nome=>grupos().g.get(porNome(nome))||[];
 /* estudar uma vez vale para todos: a situação e as questões acompanham */
 const espelha=(t,c)=>{const l=irmaos(t);for(const x of l)for(const k of c)x[k]=t[k];return l.length?[...new Set(l.map(x=>curto(cur(x.curso))))].filter(Boolean):[]};
 const tambem=l=>l.length?' Vale também para '+l.slice(0,2).join(' e ')+(l.length>2?' e mais '+(l.length-2):'')+'.':'';
@@ -190,4 +197,36 @@ Object.assign(F,{
 docn(d,v){const n=d.n.trim();if(!n)return;undo();grava(r=>{const z=cam(r,v).docs;if(z.length<30)z.push([n,0])});return'Documento adicionado.'},
 etapas(d,v){undo();const c=cur(v);c.prova=d.prova;save();grava(r=>{const z=cam(r,v);for(const [k] of ETP)if(k!=='prova'){if(d[k]&&!(k==='tit'&&d.semtit))z.d[k]=d[k];else delete z.d[k]}if(d.semtit){z.semtit=1;delete z.f.tit}else delete z.semtit});return'Datas guardadas.'},
 rx(d,v){const l=[];for(let i=0;i<12;i++){const q=Math.round(+d['q'+i]||0);if(q>0)l.push([(d['m'+i]||'').trim()||'Prova inteira',q,clamp(Math.round(+d['a'+i]||0),0,q),clamp(+d['p'+i]||1,.1,20)])}if(!l.length)return'Informe ao menos uma linha com questões.';undo();const id=v||uid();grava(r=>{const a=r.provas.find(x=>x.id===v),o={id,nome:d.nome.trim()||'Prova',data:d.data,min:clamp(+d.min||0,0,100),curso:a?.curso??(cur(ui.cid)?.id||''),l};a?Object.assign(a,o,{env:0}):r.provas.push(o)});ui.prv=id;return'Prova guardada. Nota '+v1(nota({l}))+'.'}});
-return{mudaEd,depois:relevo,edital,fraseEd,previaEd,melhores,espelha,tipos:{opcao:'pq hmin outra pl plz cfora fase prv relm mesa pag',leve:'clim vck doc rec ret cab_ cmais crep',lista:'etok docx rxx rxrev retap zerar3'}}};
+/* Sugestões parciais: nunca transferem progresso automaticamente. */
+const v4Concepts=[
+['Acessibilidade',/acessibil|desenho universal|nbr\s*9050/],
+['Conforto térmico',/conforto termic|desempenho termic|ventilacao natural/],
+['Conforto acústico',/acustic|isolamento sonoro/],
+['Orçamento de obras',/orcament|sinapi|composicao de custo|\bbdi\b/],
+['Planejamento de obras',/cronograma|planejamento de obra|caminho critico/],
+['Urbanismo',/zoneamento|uso e ocupacao|planejamento urbano|plano diretor/],
+['Patrimônio',/patrimonio|restauro|restauracao|tombamento/],
+['Licitações',/licitac|14133|14\.133/],
+['Improbidade',/improbidade|8429|8\.429/],
+['Processo administrativo',/processo administrativo|9784|9\.784/]
+];
+const v4Syn=[
+[/\b(?:pessoa com deficiencia|pessoas com deficiencia|pcd)\b/g,'deficiencia'],
+[/\b(?:desenho universal|acessibilidade universal)\b/g,'acessibilidade'],
+[/\b(?:composicao de custos|custos unitarios|orcamento de obras)\b/g,'orcamento custos'],
+[/\b(?:cronograma fisico financeiro|planejamento e controle de obras)\b/g,'planejamento obras'],
+[/\b(?:uso e ocupacao do solo|zoneamento urbano)\b/g,'zoneamento solo'],
+[/\b(?:restauro|restauracao)\b/g,'restauracao'],
+[/\b(?:regencia verbal e nominal|regencia nominal e verbal)\b/g,'regencia verbal nominal']
+];
+const v4Tokens=n=>{let x=nrm(n).replace(/(\d)\.(?=\d{3}\b)/g,'$1').replace(/[^a-z0-9 ]/g,' ');for(const [r,k] of v4Syn)x=x.replace(r,k);return new Set(x.split(/\s+/).filter(w=>w.length>2&&!MUDAS.has(w)).map(w=>w.length>4?w.replace(/s$/,''):w))};
+const v4Score=(a,b)=>{const x=v4Tokens(a),y=v4Tokens(b),i=[...x].filter(w=>y.has(w)).length;const nx=porNumero(a),ny=porNumero(b);if(nx&&ny&&nx!==ny)return 0;const thematic=v4Concepts.some(([,r])=>r.test(nrm(a))&&r.test(nrm(b)));return Math.max(i>=2?i/Math.max(x.size,y.size):0,thematic?.5:0)};
+const v4Pair=(a,b)=>JSON.stringify([a,b].map(t=>[t.id,t.nome,t.mat]).sort((x,y)=>String(x[0]).localeCompare(String(y[0]))));
+const comumOriginal=V.comum;
+V.comum=()=>{const base=comumOriginal(),ts=K.S.topicos.filter(t=>!(ui.cfora||[]).includes(t.curso)),rows=v4Concepts.map(([nome,re])=>({nome,l:ts.filter(t=>re.test(nrm(t.nome)))})).filter(x=>new Set(x.l.map(t=>t.curso)).size>1&&new Set(x.l.map(t=>porNome(t.nome))).size>1),dec=R().v4dec||{},pairs=[];
+for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++){const a=ts[i],b=ts[j];if(a.curso===b.curso||porNome(a.nome)===porNome(b.nome))continue;const score=v4Score(a.nome,b.nome),key=v4Pair(a,b);if(score>=.5||dec[key]==='confirmado')pairs.push({a,b,score,key})}
+pairs.sort((a,b)=>Number(dec[b.key]==='confirmado')-Number(dec[a.key]==='confirmado')||b.score-a.score);
+return base+(rows.length?'<section class="sec"><h2>Possíveis conteúdos em comum</h2><p class="mu">Núcleos temáticos para revisão. Não compartilham progresso automaticamente.</p>'+rows.map(x=>'<details class="edm"><summary><b>'+esc(x.nome)+'</b> · '+new Set(x.l.map(t=>t.curso)).size+' concursos</summary>'+x.l.map(t=>'<div class="li"><div><b>'+esc(t.nome)+'</b><small>'+esc(curto(cur(t.curso))||'')+'</small></div></div>').join('')+'</details>').join('')+'</section>':'')+'<section class="sec"><h2>Comparação inteligente</h2><p class="mu">Similaridade textual; confirme ou descarte cada sugestão. O progresso permanece independente.</p>'+pairs.filter(x=>dec[x.key]!=='descartado').slice(0,60).map(x=>'<div class="li"><div><b>'+esc(x.a.nome)+'</b><small>'+esc(x.b.nome)+' · '+Math.round(x.score*100)+'% · '+(dec[x.key]||'sugestão')+'</small><div class="row">'+b('v4dec','Confirmar',{v:JSON.stringify([x.key,'confirmado']),c:'sm'})+b('v4dec','Descartar',{v:JSON.stringify([x.key,'descartado']),c:'sm'})+'</div></div></div>').join('')+b('v4reset','Limpar decisões',{c:'g sm'})+'</section>'};
+A.v4dec=v=>{const [key,state]=JSON.parse(v);grava(r=>{(r.v4dec??={})[key]=state});draw()};
+A.v4reset=()=>{if(window.confirm('Limpar as decisões de comparação?')){grava(r=>{r.v4dec={}});draw()}};
+return{mudaEd,depois:relevo,edital,fraseEd,previaEd,melhores,espelha,tipos:{opcao:'pq hmin outra pl plz cfora fase prv relm mesa pag',leve:'clim vck doc rec ret cab_ cmais crep',lista:'etok docx rxx rxrev retap zerar3 v4dec v4reset'}}};

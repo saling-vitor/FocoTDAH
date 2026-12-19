@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const s=fs.readFileSync('assets/js/animum-rumo.js','utf8');
+new vm.Script(s);
+const start=s.indexOf('const nrm='),end=s.indexOf('let memo=',start);
+assert.ok(start>=0&&end>start);
+const key=vm.runInNewContext(s.slice(start,end)+'\nporNome');
+assert.equal(key('Lei nº 14.133/2021'),key('Nova Lei de Licitações'));
+assert.equal(key('Lei 8.429/1992'),key('Lei de Improbidade Administrativa'));
+assert.notEqual(key('Lei 14.133/2021'),key('Lei 14.133/2021 — Art. 1º'));
+assert.notEqual(key('Lei 14.133/2021 — Art. 1º'),key('Lei 14.133/2021 — Art. 2º'));
+assert.notEqual(key('Lei 14.133/2021'),key('Lei 14.133/2020'));
+console.log('INTENTIO V4: sintaxe e 5 casos aprovados');
