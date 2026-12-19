@@ -797,3 +797,44 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 #animum .cm-nota{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:4px 2px 0;max-width:80ch}#animum .cm-nota .ic{flex:none;width:15px;margin-top:2px}
 @media(max-width:720px){#animum .cm-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#animum .cm-row{grid-template-columns:minmax(0,1fr) auto}#animum .cm-row>.lab-pair-titles{grid-column:1/-1;order:2}#animum .cm-row>.lab-match-reason{grid-column:1/-1;order:3}#animum .lab-match-filters{grid-template-columns:minmax(0,1fr)}}
 #animum .cm-nucleo .cm-chips{display:flex;flex-wrap:wrap;gap:6px}#animum .cm-nucleo .cm-chips .subject-chip{margin:0}
+
+/* Música própria (V7.3): capas das playlists no cartão do Foco e faixas na biblioteca */
+#animum .capas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin:4px 0 2px}
+#animum .capas .cp{display:grid;gap:6px;text-align:left;min-width:0}
+#animum .capas .cp img{width:100%;aspect-ratio:1;border-radius:9px;object-fit:cover;box-shadow:inset 0 0 0 1px #ffffff14;background:#1c1a17;transition:box-shadow .2s,translate .2s}
+#animum .capas .cp:hover img{translate:0 -2px}
+#animum .capas .cp[aria-pressed=true] img{box-shadow:0 0 0 2px var(--br)}
+#animum .capas .cp b{font-size:12.5px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#animum .fxs{display:grid;gap:2px;margin-top:4px}
+#animum .fxs h3{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}#animum .fxs h3 small{font-weight:400}
+#animum .fxs .fx{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;min-height:40px;padding:6px 8px;border-radius:8px;text-align:left}
+#animum .fxs .fx:hover{background:#ffffff08}
+#animum .fxs .fx .num{font-size:12px;color:var(--mu);text-align:center;display:grid;place-items:center}
+#animum .fxs .fx b{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#animum .fxs .fx[aria-current=true]{background:#ffffff0b}#animum .fxs .fx[aria-current=true] b{color:var(--br)}
+/* toca-discos do menu: capa da playlist com o vinil que gira ao tocar */
+#animum .disco.vin{min-height:0;padding:8px 8px 4px;background:#0c0b09;gap:6px;align-content:start}
+#animum .disco.vin::before{display:none}
+#animum .disco.vin .vinil{position:relative;display:block;width:100%;aspect-ratio:2.1;overflow:hidden;border-radius:8px;background:#1c1a17}
+#animum .disco.vin .vinil img,#animum .disco.vin .vinil .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.8)}
+#animum .disco.vin .lp{position:absolute;right:-18%;top:50%;width:62%;aspect-ratio:1;translate:0 -50%;border-radius:50%;background:repeating-radial-gradient(circle,#121110 0 2px,#1b1915 2px 3px);box-shadow:0 0 0 1px #000,-6px 0 18px #000c}
+#animum .disco.vin .lp i{position:absolute;inset:33%;border-radius:50%;background:var(--br);opacity:.85;box-shadow:0 0 0 2px #0008}
+#animum .disco.vin.toca .lp{animation:gira_ 3.2s linear infinite}
+@keyframes gira_{to{rotate:360deg}}
+.still #animum .disco.vin .lp{animation:none}
+#animum .prog{display:block;height:3px;border-radius:2px;background:#2a261f;overflow:hidden;margin-top:7px}
+#animum .prog i{display:block;height:100%;width:0;background:var(--br);transition:width .9s linear}
+#animum .disco.vin .faixa .prog{display:none}
+/* mini player: tablet e celular, acima da barra de baixo, em todas as telas */
+#musmini{display:none}
+@media(max-width:879px){
+ #musmini:not([hidden]){display:block;position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:29}
+ #corpo:has(#musmini:not([hidden])) #view{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+}
+#musmini .mpi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;align-items:center;padding:7px 8px 9px;border-radius:12px;background:#17140f;border:1px solid #3e3628;box-shadow:0 10px 30px #000a;overflow:hidden}
+#musmini .mpc{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;text-align:left;min-width:0}
+#musmini .mpc img{width:40px;height:40px;border-radius:7px;object-fit:cover;background:#1c1a17}
+#musmini .dtx b,#musmini .dtx small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#musmini .dtx b{font-size:14px;font-weight:600}#musmini .dtx small{font-size:12px}
+#musmini .b.i{width:40px;min-height:40px}#musmini .b.p.i{border-radius:50%}
+#musmini .prog{position:absolute;left:0;right:0;bottom:0;margin:0;height:2px;border-radius:0;background:#ffffff10}
+#animum .disco.vin .dtx b,#animum .disco.vin .dtx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -1,7 +1,7 @@
 name: INTENTIO V4 validation
 on:
   push:
-    branches: ['dev/intentio-v4', 'dev/intentio-v4-2']
+    branches: ['dev/intentio-v4', 'dev/intentio-v4-2', 'musica-propria']
   pull_request:
     branches: [main]
 permissions:
@@ -26,3 +26,5 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/intentio_browser.js
+      - run: node --check assets/js/animum-som.js
+      - run: node tests/musica.js

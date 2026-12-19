@@ -1,3 +1,14 @@
+# V7.3 Intentio · Focu — Música própria
+
+- Sai o Spotify; entram as suas playlists, tocadas pelo próprio app, sem conta de música, sem Premium e sem anúncio.
+- As faixas ficam num acervo particular na Cloudflare (R2). Só toca para quem está logado na nuvem do Intentio e liberado; os links expiram em 6 horas.
+- Toca online, por streaming: nada fica guardado no aparelho. Cada pasta do acervo é uma playlist; capa.jpg dentro da pasta vira a capa, ou o app desenha uma em gravura.
+- Capas: a capa embutida em cada música (MP3 ou M4A) aparece no vinil, no mini player, na biblioteca e na tela bloqueada. Playlist sem capa.jpg usa a capa da primeira faixa; sem nenhuma, o app desenha uma em gravura.
+- Toca-discos do menu com o vinil que gira enquanto toca. No celular e no tablet, mini player acima da barra de baixo, em todas as telas, com barra de progresso.
+- Mesmos lugares de sempre: toca-discos no pé do menu, cartão Música no Foco (agora com as capas das playlists) e a Biblioteca com as faixas da playlist e todas as playlists.
+- Volume lembrado, entrada e saída suaves, troca de faixa automática, faixa única em repetição, controles na tela bloqueada e no fone.
+- "Tocar junto com o foco" continua nos Ajustes: começa com o estudo, para na pausa e no fim. No aviso do fim da sessão, a música abaixa e volta.
+
 # V7.2 Intentio · Focu — Central inteligente de concursos (INTENTIO V4)
 
 - Concursos: painel "Melhor próximo estudo" com até três sugestões e o botão "Por quê?", que mostra cada parcela da pontuação (peso × 6, lacuna, desempenho com 10+ questões, erros abertos, revisão de hoje, prova em 30 dias, incidência e aproveitamento confirmado). Estratégias Equilíbrio, Questões, Revisão e Energia baixa; sessões de 5, 15, 25 ou 50 min. A pontuação é prioridade, não chance de aprovação.
