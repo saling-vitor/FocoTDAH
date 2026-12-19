@@ -16,3 +16,7 @@ jobs:
           node-version: '22'
       - run: node --check assets/js/animum-rumo.js
       - run: node tests/intentio_v4.js
+
+      - run: node --check assets/js/animum.js
+      - run: node tests/animum_dados.js
+      - run: node tests/v41_engine.js
