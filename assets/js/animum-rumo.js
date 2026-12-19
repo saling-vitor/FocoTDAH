@@ -19,7 +19,7 @@ const aliases=[
 [/^(?:parcelamento do solo urbano)$/,'lei 6766 1979'],
 [/^(?:lei brasileira de inclusao|estatuto da pessoa com deficiencia)$/,'lei 13146 2015']
 ];
-const porNome=n=>{let x=nrm(n).replace(/(\d)\.(?=\d{3}\b)/g,'$1').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();for(const [r,k] of aliases)if(r.test(x))return k;const m=/^lei\s*(?:n\s*)?(\d{4,5})\s+(\d{4})(?:\s+(.+))?$/.exec(x);if(m){const k='lei '+m[1]+' '+m[2];if(!m[3]||aliases.some(([r,id])=>id===k&&r.test(m[3])))return k;return k+' escopo '+m[3]}return x.split(' ').filter(w=>w&&!MUDAS.has(w)).join(' ')};
+const porNome=n=>{let x=nrm(n).replace(/(\d)\.(?=\d{3}\b)/g,'$1').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();for(const [r,k] of aliases)if(r.test(x))return k;if(/^lei 14133 licitacoes(?: e contratos(?: administrativos)?)?$/.test(x))return 'lei 14133 2021';const m=/^lei\s*(?:n\s*)?(\d{4,5})\s+(\d{4})(?:\s+(.+))?$/.exec(x);if(m){const k='lei '+m[1]+' '+m[2];if(!m[3]||aliases.some(([r,id])=>id===k&&r.test(m[3])))return k;return k+' escopo '+m[3]}return x.split(' ').filter(w=>w&&!MUDAS.has(w)).join(' ')};
 let memo={};
 function grupos(){const S=K.S,sig=JSON.stringify(S.topicos.map(t=>[t.id,t.curso,t.nome,t.mat]));if(memo.S===S&&memo.sig===sig)return memo;const g=new Map(),de=new Map();for(const t of S.topicos){const k=porNome(t.nome)||t.id;de.set(t.id,k);(g.get(k)||g.set(k,[]).get(k)).push(t)}return memo={S,sig,g,de}}
 const irmaos=t=>t?(grupos().g.get(grupos().de.get(t.id))||[t]).filter(x=>x!==t&&x.curso!==t.curso):[];
