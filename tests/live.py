@@ -32,12 +32,13 @@ new_medals=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(enc
 paths.extend(x['path'] for x in new_medals.values())
 assert len(new_medals)==44 and len(paths)==686 and len(set(paths))==686
 paths.append('assets/css/design-system/foco-contextual.css')
-assert len(paths)==687 and len(set(paths))==687
+paths.append('assets/css/design-system/mineral.css')
+assert len(paths)==688 and len(set(paths))==688
 v5=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['v5_art']
 paths.extend(['assets/css/foco-v5.css','assets/js/foco-v5.js',*(p for x in v5.values() for p in (x['path'],x['mini']))])
-assert len(v5)==202 and len(paths)==1093 and len(set(paths))==1093
+assert len(v5)==202 and len(paths)==1094 and len(set(paths))==1094
 paths.extend(['assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/intentio-temas.js','assets/js/animum-ponte.js','assets/js/animum-frases.js','assets/js/animum-som.js','assets/js/animum-orgaos.js','assets/js/animum-rumo.js','assets/js/animum-capa.js','assets/js/animum-jornada.js','assets/js/animum-avisos.js','assets/js/animum-cidade.js',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/viva').glob('*.webp')),*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/obra').glob('*.webp')),'assets/som/aviso.mp3','assets/brand/animum.ico',*('assets/brand/animum-%s.png'%k for k in ('32','180','192','512','maskable')),'assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum').glob('*.webp'))])
-assert len(paths)==1489 and len(set(paths))==1489
+assert len(paths)==1490 and len(set(paths))==1490
 # Independently enumerated paths must exactly match the sealed release manifest.
 sealed=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['distribution_sha256']
 assert set(paths)==set(sealed), ('Missing',sorted(set(sealed)-set(paths)),'Unexpected',sorted(set(paths)-set(sealed)))
@@ -129,8 +130,8 @@ with sync_playwright() as p:
     assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
     assert page.evaluate("getComputedStyle(document.querySelector('.hero'),'::after').display==='none'")
     assert page.locator('#sidebarStorageText').text_content()=='Dados locais'
-    assert page.evaluate("getComputedStyle(document.querySelector('.card:not(.hero)')).backgroundColor==='rgb(10, 10, 9)'")
-    assert page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter.includes('blur(22px)')")
+    assert page.evaluate("getComputedStyle(document.querySelector('.card:not(.hero)')).backgroundColor==='rgb(25, 27, 25)'")
+    assert page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter.includes('blur(12px)')")
     assert page.evaluate("FocoAdaptive.recommendation().minutes===5")
     page.evaluate("go('calendar')")
     assert page.locator("#exchangeCalendar").is_visible()

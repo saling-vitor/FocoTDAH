@@ -1489,7 +1489,8 @@
   "assets/animum/obra/t-plenario.webp": "ce6762fd945f9b53032cd600c0ef82a1f9cb1ae01caec3ee86bcd1fe9edab93c",
   "assets/animum/obra/t-ponte.webp": "ccdb6416a0204587dc2e94d78e539dad3605d37a4de00e480a868f600d2d4ae6",
   "assets/animum/obra/t-torre.webp": "0cc79184aa9ed485f046416d7f6c61aa21530516a362e619bd3373d1a7e04cc7",
-  "assets/js/intentio-temas.js": "4c6905df5840f9d3ca2b4b3c348d25ddc622f86452d769462b5e16c9d25a4039"
+  "assets/js/intentio-temas.js": "4c6905df5840f9d3ca2b4b3c348d25ddc622f86452d769462b5e16c9d25a4039",
+  "assets/css/design-system/mineral.css": "ed8965fa3af5705f61382228dede5a48ebdbc5cb7f4d98f26a9b6ccfb68509e5"
  },
  "preserved_files": {
   "docs/ATLAS_VISUAL_REVIEW.md": "7792f71f15720d21ed60fcf72818392012d4514fd7014d1bd6b238e2f8a2c6e7",
@@ -3321,15 +3322,15 @@
  "release_controls": {
   "tests/rewards.py": "f110c0470d6abddca92d0a4f28740c3c9b3b7c622abec01c4160a2db1c579155",
   "tests/editorial.py": "a8665a439890388642d7d65358f347332a60ea89260c7a503fa4b20b061a1a83",
-  ".github/workflows/pages.yml": "5092844560f26829ce162b7719e791f1a7dd7a6fb2b374cda212614f30aa9b90",
+  ".github/workflows/pages.yml": "4c686e469483b54aa4db8039cf4e45946202e291827a2c8acb97021b592408a3",
   "tests/visual.py": "eb3acbae6de90da9c666459b5f1cbb36f8a8d4fe34fc1b2bc1f56a9de14383be",
   "tests/pwa.py": "7b2438bcbce24481896fb9ced5529538669a0647cb1aa97c299577590e8978f0",
   "tests/update.py": "ccb96f2c9d759e924945e8696e4ec0a72dafc97719eba16aa41389fc58d0c2fa",
   "tests/shell.py": "cb43277c1c08f8c5fed34b294be80c3b72ce85e76f5b30a179c0ed9f1a13e9ad",
   "tests/v31_visual.py": "13afc9ef4bad0c73f2203211069dbaa22354bab01f6bf0053f24eace5c062d07",
   "tests/focus_priority.py": "dec29b428bd2bfa3c6b5a8bff4f0a8dac87a568d990b11dd414e5882b7625747",
-  "tests/atlas_integration_manifest.py": "be070595e7ae4a2822a1d9587a3088f1477a9bce04dee8791eba5aac718cb282",
-  "tests/live.py": "e6f8c07f19c2619f208cce1046f366e209aefd5e7e0598966cef2c8a5108fd56",
+  "tests/atlas_integration_manifest.py": "661a77ea9c8d0a49ad7ba3bbe0259248e96ed5d638a4562488c03dcb4be32409",
+  "tests/live.py": "374c1ba901d15cca17845ef650d9b5fa3acafcd6953ce50676806b1e4c27fb13",
   "tests/atlas_visual_fidelity.py": "eca5b39b233ca8e31d68451e49aec2df070bc76425757f654a4ca9aa34daf0dd",
   "README.md": "cb1c6df3074aeb194e0624ff3b8e52b7594eca56c92eb08d9374bd24a0ce3efc",
   "CHANGELOG.md": "41c9943545a9afef9ad598f1f964fec7e2938db3e9dcee404afa598bc15f8a06",
@@ -3349,7 +3350,7 @@
   "tests/v42_context.py": "85a6f6af22a9d3e1ed049c4a1a4d264e7581a0996d701bc0b3e819729dae5811",
   "tests/foco_v5.py": "48703d74e573d56a58f170ff8e828aac7bd16368fd5284ff9833359c29017729",
   "tests/classica/sitecustomize.py": "2e8b3125446614984e315c914d991a50221b9fdbd470daa169aa86ba0ae08214",
-  "tests/animum.py": "a2953a4edcd7d07bedb143cb2ec08bfb97b53aa2e86047cb4452d7e79fb6448f",
+  "tests/animum.py": "c10dc20a995d642152360be4396af590871d80cd65b6c68550c944ef7180a0c6",
   "tests/animum_dados.js": "3804d195f5f91c01bb42a548ef7d6c236ce07b8342622fbdbdfd81908bde9956"
  },
  "identity_art": {

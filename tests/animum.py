@@ -24,7 +24,7 @@ with sync_playwright() as p:
  def envia():g.locator('#dlg [type=submit]').click();g.wait_for_timeout(40)
  def fechaD():
   if aberto():a('fechar')
- g.clock.install(time=datetime.datetime(2026,12,16,13,0));g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Intentio'&&getComputedStyle(document.querySelector('body>.main')).display==='none'&&[...document.styleSheets].filter(x=>!x.disabled&&x.href).every(x=>/animum/.test(x.href))"))
+ g.clock.install(time=datetime.datetime(2026,12,16,13,0));g.goto(URL);W('window.Animum');ck('Animum é o padrão',J("FocoV5.animum&&document.title==='Intentio'&&getComputedStyle(document.querySelector('body>.main')).display==='none'&&[...document.styleSheets].filter(x=>!x.disabled&&x.href).every(x=>/animum/.test(x.href)||x.href.endsWith('/assets/css/design-system/mineral.css'))"))
  ck('primeiro uso','Comece por cinco minutos' in tx());g.screenshot(path=str(ROOT/'v5-captures/animum-inicio.png'))
  ck('dados válidos',J(DADOS));antes=J('JSON.stringify(db)')
  for v in TELAS:go(v)
@@ -124,17 +124,19 @@ with sync_playwright() as p:
   if v:
    if v!='hoje' or not q.evaluate('document.querySelector("#dlg").open'):q.evaluate(DADOS)
    q.evaluate('v=>Animum.ir(v)',v)
-  q.locator(sel).locator('visible=true').first.click();q.wait_for_timeout(700)
+   q.wait_for_function("!document.documentElement.dataset.vt",timeout=5000)
+  q.locator(sel).locator('visible=true').first.click();q.wait_for_function("!document.documentElement.dataset.vt",timeout=5000)
  for v,sel in (('hoje','#view .li [data-a=feita]'),(None,'#av [data-a=undo]'),(None,'[data-a=espalhar]'),(None,'[data-a=energia][data-v="2"]'),('agenda','[data-a=mes][data-v="1"]'),(None,'[data-a=mes][data-v="0"]'),(None,'[data-a=dia]'),(None,'[data-a=ag][data-v=lista]'),(None,'#view .li [data-a=feita]'),('semana','[data-a=pbloco]'),(None,'[data-a=confirmar]'),('ciclo','[data-a=csobe]:not([disabled])'),(None,'[data-a=cdel]'),('revisoes','[data-a=revelar]'),(None,'[data-a=nota][data-v="1"]'),('rotina','[data-a=ritock]'),(None,'[data-a=descanso]'),('concursos','[data-a=st]'),(None,'[data-a=cid][data-v=c2]'),('erros','[data-a=errok]'),(None,'[data-a=errf][data-v=todos]'),('medalhas','[data-a=fam][data-v=specs]'),(None,'.gal [data-a=med]'),(None,'#dlg [data-a=fechar]'),('missoes','.gal [data-a=mis]'),(None,'#dlg [data-a=pegar]'),('mapa','.trail [data-a=med]'),(None,'#dlg [data-a=usaid],#dlg [data-a=fechar]'),('numeros','[data-a=per][data-v="30"]'),('perfil','[data-a=vitrine]'),(None,'#dlg [data-a=vitp]'),(None,'[data-a=trocaid]'),(None,'#dlg [data-a=usaid]'),('ajustes','[data-a=aj][data-v=interface]'),(None,'[data-a=letra][data-v="1.12"]'),(None,'[data-a=letra][data-v="1"]'),('hoje','[data-a=capas]'),(None,'#dlg [data-a=capa][data-v=farol]'),('foco','[data-a=durm][data-v="5"]'),(None,'[data-a=travei]'),(None,'#dlg [data-a=trocar]'),(None,'#dlg [data-a=trocap]'),(None,'[data-a=pausar]'),(None,'[data-a=seguir]'),(None,'[data-a=tela]'),(None,'[data-a=tela]'),(None,'[data-a=concluir]')):tq(sel,v)
  q.wait_for_function("document.querySelector('#dlg').open");q.locator('#dlg [data-a=fecha]').last.click();q.wait_for_timeout(900)
  if q.locator('#dlg[open]').count():q.locator('#dlg [data-a=fechar]').last.click();q.wait_for_timeout(800)
+ q.wait_for_function("!document.documentElement.dataset.vt",timeout=5000)
  z=q.evaluate('[ruins,feitas,document.documentElement.dataset.vt||""]');ck('todas as trocas concluem',not z[0] and z[1]>35 and z[2]=='',z);ck('registros íntegros com transição',q.evaluate('validateBackup(db)'));q.evaluate("Animum.ir('foco')")
  q.wait_for_function("Animum.tela==='foco'");B=[q.locator('#side .nav',has_text=v).bounding_box() for v in ('Plano','Jornada','Hoje')]
  for r in B:q.mouse.click(r['x']+40,r['y']+12);q.wait_for_timeout(70)
  q.wait_for_function("Animum.tela==='hoje'",timeout=3000);ck('toque durante a transição não se perde',True);q.evaluate("AnimumPonte.gravar(Object.assign(AnimumPonte.ler(),{cfg:{...AnimumPonte.ler().cfg,parado:true}}))");q.wait_for_timeout(900);q.evaluate("vts.length=0;Animum.ir('hoje')");q.locator('#side [data-v=foco]').click();q.wait_for_timeout(200);ck('sem movimento',q.evaluate("vts.length===0&&Animum.tela==='foco'"),q.evaluate("[vts,Animum.tela,AnimumPonte.ler().cfg.parado]"));ck('transições sem erros',not X,X[:3]);m.close()
  # capas por órgão, cor do foco e estados vazios
  m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));folhas=[];q.on('request',lambda r:folhas.append(r.url) if r.url.endswith('.css') else None);q.goto(URL);q.wait_for_function('window.Animum')
- ck('folhas antigas não são pedidas',len(folhas)==2,folhas)
+ ck('folhas de estilo Animum e Mineral apenas',len(folhas)==3 and sum(u.endswith('/assets/css/design-system/mineral.css') for u in folhas)==1 and sum(u.endswith(('assets/css/animum-base.css','assets/css/animum.css')) for u in folhas)==2,folhas)
  NO={'IFFar Farroupilha':'instituto','CAU SC':'arquitetura','CREA-RS':'engenharia','Prefeitura de Lajeado':'prefeitura','Município de Bento Gonçalves':'prefeitura','Câmara Municipal de Canoas':'plenario','UFRGS':'universidade','CASAN':'saneamento','CELESC':'energia','Petrobras':'petroleo','Caixa Econômica Federal':'banco','TJRS':'justica','TCE-SC':'contas','Polícia Civil':'seguranca','Corpo de Bombeiros Militar':'bombeiros','EBSERH':'saude','DNIT':'estrada','Infraero':'aviacao','IPHAN':'patrimonio','Exército Brasileiro':'militar','Correios':'correio','INCRA':'territorio','Embrapa':'agro','Trensurb':'trem','Concurso novo':'federal'}
  z=q.evaluate("n=>n.map(x=>AnimumOrgaos.tema({nome:x}))",list(NO));ck('capa pelo nome do órgão',z==list(NO.values()),[x for x in zip(NO,z) if NO[x[0]]!=x[1]])
  ck('toda capa tem gravura',q.evaluate("Object.keys(AnimumOrgaos.temas).every(k=>{const e=document.createElement('i');e.className='or-'+k;document.querySelector('#animum').append(e);const u=getComputedStyle(e).backgroundImage;e.remove();return u.includes('.webp')})") and all((ROOT/f'assets/animum/orgao-{k}.webp').is_file() for k in q.evaluate("Object.keys(AnimumOrgaos.temas)") if k!='federal'))
@@ -143,7 +145,7 @@ with sync_playwright() as p:
  q.evaluate("Animum.ir('concursos')");q.locator('#view [data-a=cedit]').first.click();q.locator('#dlg [name=capa]').select_option('agro');q.locator('#dlg [type=submit]').click();q.wait_for_timeout(200);ck('capa trocada à mão',q.evaluate("db.courses[0].capa==='agro'&&validateBackup(db)") and q.locator('#view .hero .or-agro, #view .hero.or-agro, #view .hero [data-v=orgao-agro]').count()>=1)
  q.evaluate("Animum.ir('foco')");z=[]
  for d in (5,15,25,50):q.locator(f'#view [data-a=dur][data-v="{d}"]').click();q.wait_for_timeout(120);z.append(q.evaluate("[getComputedStyle(document.querySelector('#view [data-a=comecar]')).backgroundImage,getComputedStyle(document.querySelector('#side [aria-current]')).getPropertyValue('--t')]"))
- ck('cor do tempo no botão e na lateral',len({x[0] for x in z})==4 and len({x[1] for x in z})==4,z)
+ ck('tempo fosco com acento Mineral contido',{x[0] for x in z}=={'none'} and {x[1] for x in z}=={'#AD8977','#8C9C85','#B09B75'},z)
  ck('pé da lateral é um conjunto',q.locator('#side .pe').locator('[data-som=lado],.who2,.pi2').count()==4);ck('sem erros nas capas',not X,X);m.close()
  # rumo: edital vivo, estudo compartilhado, placar, caminho, raio-x, retrato, mesa, aviso e recomeço
  m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(URL);q.wait_for_function('window.Animum');q.evaluate(DADOS)
