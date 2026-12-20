@@ -3,34 +3,34 @@
    All destinations share these tokens; nested navigation owns its own accent.
    Paper/Nanquim and semantic success/error are intentionally unchanged. */
 :root{
- --fc-home:#C9AD80;
- --fc-focus:#80B8AD;
- --fc-stats:#B3A0CD;
- --fc-calendar:#8FAFCF;
- --fc-reviews:#D2A17C;
- --fc-routine:#A6B78A;
- --fc-more:#AFB3B0;
- --fc-week:#8196CF;
- --fc-courses:#91B7C8;
- --fc-cycle:#93AA81;
- --fc-errors:#D39483;
- --fc-settings:#ADB9C5;
- --fc-atlas-map:#C9AD80;
- --fc-atlas-missions:#80B8AD;
- --fc-atlas-gallery:#B3A0CD;
- --fc-atlas-history:#ADB9C5;
- --fc-atlas-campaigns:#8FAFCF;
- --fc-atlas-expeditions:#A6B78A;
- --fc-atlas-compass:#8196CF;
- --fc-atlas-specials:#D2A17C;
- --fc-atlas-studio:#D394A8;
- --fc-atlas-audit:#AFB3B0;
+ --fc-home:#B09B75;
+ --fc-focus:#B09B75;
+ --fc-stats:#8C9C85;
+ --fc-calendar:#829DA8;
+ --fc-reviews:#829DA8;
+ --fc-routine:#8C9C85;
+ --fc-more:#B9B2A5;
+ --fc-week:#829DA8;
+ --fc-courses:#AD8977;
+ --fc-cycle:#8C9C85;
+ --fc-errors:#829DA8;
+ --fc-settings:#E1DED5;
+ --fc-atlas-map:#968A9E;
+ --fc-atlas-missions:#968A9E;
+ --fc-atlas-gallery:#968A9E;
+ --fc-atlas-history:#968A9E;
+ --fc-atlas-campaigns:#968A9E;
+ --fc-atlas-expeditions:#968A9E;
+ --fc-atlas-compass:#968A9E;
+ --fc-atlas-specials:#968A9E;
+ --fc-atlas-studio:#968A9E;
+ --fc-atlas-audit:#968A9E;
  --fc-context:var(--fc-home);
  --fc-settings-context:var(--fc-settings);
  --fc-atlas-context:var(--fc-stats);
- --fc-ink:#000;
- --fc-edge-strength:34%;
- --fc-selected-strength:14%;
+ --fc-ink:#101110;
+ --fc-edge-strength:8%;
+ --fc-selected-strength:7%;
 }
 body:has(#content[data-final-page="home"]){--fc-context:var(--fc-home)}
 body:has(#content[data-final-page="focus"]){--fc-context:var(--fc-focus)}

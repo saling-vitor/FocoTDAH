@@ -1,4 +1,4 @@
-"""V4.2: real UI color tokens, 12 destinations, six settings and ten Atlas areas.
+"""Mineral: real UI color tokens, 12 destinations, six settings and ten Atlas areas.
 No application data is used; isolated synthetic fixtures only."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -8,9 +8,9 @@ from playwright.sync_api import sync_playwright
 from progress_navigation import progress_click
 import os,json
 ROOT=Path(__file__).resolve().parents[1]
-PAGES={"home":"rgb(201, 173, 128)","focus":"rgb(128, 184, 173)","stats":"rgb(179, 160, 205)","calendar":"rgb(143, 175, 207)","reviews":"rgb(210, 161, 124)","routine":"rgb(166, 183, 138)","more":"rgb(175, 179, 176)","week":"rgb(129, 150, 207)","courses":"rgb(145, 183, 200)","cycle":"rgb(147, 170, 129)","errors":"rgb(211, 148, 131)","settings":"rgb(173, 185, 197)"}
-SETTINGS={"study":"rgb(210, 161, 124)","interface":"rgb(143, 175, 207)","rhythm":"rgb(128, 184, 173)","motivation":"rgb(179, 160, 205)","data":"rgb(166, 183, 138)","app":"rgb(201, 173, 128)"}
-ATLAS={"map":"rgb(201, 173, 128)","missions":"rgb(128, 184, 173)","gallery":"rgb(179, 160, 205)","history":"rgb(173, 185, 197)","campaigns":"rgb(143, 175, 207)","expeditions":"rgb(166, 183, 138)","compass":"rgb(129, 150, 207)","specials":"rgb(210, 161, 124)","studio":"rgb(211, 148, 168)","audit":"rgb(175, 179, 176)"}
+PAGES={"home":"rgb(176, 155, 117)","focus":"rgb(176, 155, 117)","stats":"rgb(140, 156, 133)","calendar":"rgb(130, 157, 168)","reviews":"rgb(130, 157, 168)","routine":"rgb(140, 156, 133)","more":"rgb(185, 178, 165)","week":"rgb(130, 157, 168)","courses":"rgb(173, 137, 119)","cycle":"rgb(140, 156, 133)","errors":"rgb(130, 157, 168)","settings":"rgb(225, 222, 213)"}
+SETTINGS={"study":"rgb(130, 157, 168)","interface":"rgb(130, 157, 168)","rhythm":"rgb(176, 155, 117)","motivation":"rgb(140, 156, 133)","data":"rgb(140, 156, 133)","app":"rgb(176, 155, 117)"}
+ATLAS={"map":"rgb(150, 138, 158)","missions":"rgb(150, 138, 158)","gallery":"rgb(150, 138, 158)","history":"rgb(150, 138, 158)","campaigns":"rgb(150, 138, 158)","expeditions":"rgb(150, 138, 158)","compass":"rgb(150, 138, 158)","specials":"rgb(150, 138, 158)","studio":"rgb(150, 138, 158)","audit":"rgb(150, 138, 158)"}
 def luminance(rgb):
     a=[int(x.strip())/255 for x in rgb[4:-1].split(',')]
     return sum(w*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),a))
@@ -31,10 +31,10 @@ srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directo
 Thread(target=srv.serve_forever,daemon=True).start()
 try:
  for label,c in [*PAGES.items(),*SETTINGS.items(),*ATLAS.items()]:
-    check(label+' accessible pigment on card',contrast(c,'rgb(10, 10, 9)')>=4.5)
-    check(label+' accessible dark text on primary',contrast(c,'rgb(0, 0, 0)')>=4.5)
- check('12 distinct top-level colors',len(set(PAGES.values()))==12)
- check('10 distinct Atlas colors',len(set(ATLAS.values()))==10)
+    check(label+' accessible pigment on Mineral surface',contrast(c,'rgb(25, 27, 25)')>=4.5)
+    check(label+' accessible Nanquim text on primary',contrast(c,'rgb(16, 17, 16)')>=4.5)
+ check('destinations use at most six Mineral tones',len(set(PAGES.values()))<=6)
+ check('all Atlas areas share the lavender mineral accent',len(set(ATLAS.values()))==1)
  with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
     ctx=browser.new_context(viewport={'width':1440,'height':900},timezone_id='America/Sao_Paulo',reduced_motion='reduce')
@@ -50,27 +50,27 @@ try:
         content=pg.locator('#content')
         check(f'{w} {key} content pigment',accent(content)==c)
         heading=content.locator('.pageheading h1')
-        if heading.count():check(f'{w} {key} heading pigment',color(heading.first)==c)
+        if heading.count():check(f'{w} {key} heading remains neutral',color(heading.first)=='rgb(225, 222, 213)')
         check(f'{w} {key} fits',fits(pg))
-        check(f'{w} {key} Nanquim retained',pg.evaluate("getComputedStyle(document.body).backgroundColor==='rgb(0, 0, 0)'"))
+        check(f'{w} {key} Nanquim retained',pg.evaluate("getComputedStyle(document.documentElement).backgroundColor==='rgb(16, 17, 16)'"))
       pg.evaluate("go('more')")
       pg.locator('#finalToolSearch').fill('') 
       for key in ('courses','cycle','errors'):
         tool=pg.locator(f'#content [data-final-tool][data-nav={key}]')
-        check(f'{w} {key} tool title',color(tool.locator('strong'))==PAGES[key])
+        check(f'{w} {key} tool title remains neutral',color(tool.locator('strong'))==tool.evaluate("e=>{const s=document.createElement('i');s.style.color='var(--mineral-muted)';e.append(s);const c=getComputedStyle(s).color;s.remove();return c}"))
         check(f'{w} {key} tool minimum target',tool.evaluate("e=>{const r=e.getBoundingClientRect();return e.hidden||r.height>=44}"))
       pg.evaluate("go('settings')")
       for key,c in SETTINGS.items():
         b=pg.locator(f'[data-final=setting-tab][data-value={key}]');b.click()
         pane=pg.locator(f'[data-setting-pane={key}]')
-        check(f'{w} {key} preference color',pane.is_visible() and accent(pane)==c and color(pane.locator('.final-section-title h2'))==c)
+        check(f'{w} {key} preference color',pane.is_visible() and accent(pane)==c and color(pane.locator('.final-section-title h2'))=='rgb(225, 222, 213)')
         check(f'{w} {key} selected color',b.get_attribute('aria-pressed')=='true' and color(b.locator('strong'))==c)
         check(f'{w} {key} preference fit',fits(pg) and b.evaluate('e=>e.getBoundingClientRect().height>=44'))
       pg.evaluate("go('stats')")
       for key,c in ATLAS.items():
         progress_click(pg,f'#atlasGlobalNav [data-value={key}]')
         area=pg.locator('#focoAtlas')
-        check(f'{w} {key} Atlas pigment',accent(area)==c and color(area.locator('.atlas-page-head h2'))==c)
+        check(f'{w} {key} Atlas pigment',accent(area)==c and color(area.locator('.atlas-page-head h2'))=='rgb(225, 222, 213)')
         check(f'{w} {key} Atlas selected',pg.locator(f'#atlasGlobalNav [data-value={key}]').get_attribute('aria-pressed')=='true')
         check(f'{w} {key} Atlas fits',fits(pg))
       progress_click(pg,'#atlasGlobalNav [data-value=map]')
@@ -88,6 +88,7 @@ try:
       pg.evaluate('(m)=>document.body.classList.remove(m)',mode)
     saved=pg.evaluate('localStorage.getItem(KEY)');ctx.set_offline(True);pg.reload();pg.evaluate("go('focus')")
     check('offline contextual stylesheet cached',pg.evaluate("caches.match(new URL('assets/css/design-system/foco-contextual.css',location.href).href).then(Boolean)"))
+    check('offline Mineral stylesheet cached',pg.evaluate("caches.match(new URL('assets/css/design-system/mineral.css',location.href).href).then(Boolean)"))
     check('offline contextual pigment',accent(pg.locator('#content'))==PAGES['focus'])
     check('offline data preserved',pg.evaluate('localStorage.getItem(KEY)')==saved)
     check('no script errors',not errors)

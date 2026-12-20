@@ -1,14 +1,14 @@
 /* MEUS MAPAS · base proposta global · Nanquim / Papel / Latão.
    Tokens semanticamente separados das cores próprias de capas e conteúdo. */
 :root{
- --nq-nanquim:#000000;--nq-grafite-0:#050505;--nq-grafite-1:#0a0a09;
- --nq-grafite-2:#111110;--nq-grafite-3:#191817;--nq-linha:#242320;
- --nq-linha-suave:rgba(236,226,208,.06);
- --nq-papel:#ece6da;--nq-papel-2:#b9b2a5;--nq-papel-3:#857e72;
- --nq-latao:#c3aa84;--nq-latao-claro:#d8c59e;--nq-latao-escuro:#8a7756;
- --nq-oxido:#b8614e;--nq-musgo:#8c9a6c;
- --nq-terracota:#c08a6e;--nq-salvia:#a3ad8a;--nq-argila:#b98a8a;
- --nq-ametista:#a294b4;--nq-ardosia:#8fa1b3;--nq-pedra:#a8a29a;
+ --nq-nanquim:#101110;--nq-grafite-0:#151715;--nq-grafite-1:#191B19;
+ --nq-grafite-2:#202320;--nq-grafite-3:#292D29;--nq-linha:#373B37;
+ --nq-linha-suave:rgba(225,222,213,.08);
+ --nq-papel:#E1DED5;--nq-papel-2:#B9B2A5;--nq-papel-3:#A9A69D;
+ --nq-latao:#B09B75;--nq-latao-claro:color-mix(in srgb,var(--nq-latao) 86%,var(--nq-papel));--nq-latao-escuro:color-mix(in srgb,var(--nq-latao) 84%,var(--nq-nanquim));
+ --nq-oxido:#b8614e;--nq-musgo:#8C9C85;
+ --nq-terracota:#AD8977;--nq-salvia:#8C9C85;--nq-argila:#AD8977;
+ --nq-ametista:#968A9E;--nq-ardosia:#829DA8;--nq-pedra:#B9B2A5;
  --nq-font-sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
  --nq-font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
  --nq-font-display:"Anton","Archivo Narrow",Impact,sans-serif;

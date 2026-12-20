@@ -151,6 +151,9 @@ jobs:
         timeout-minutes: 8
         run: |
           python tests/visual.py
+      - name: Test Mineral visual contract across interfaces and devices
+        timeout-minutes: 12
+        run: python tests/mineral.py
       - name: V3.1 full visual inventory and geometry
         timeout-minutes: 8
         run: python tests/v31_visual.py
@@ -442,4 +445,3 @@ jobs:
         env:
           FOCO_LIVE_URL: https://saling-vitor.github.io/FocoTDAH/
         run: python tests/live.py
-
