@@ -81,7 +81,7 @@ const vencido=()=>!expira||Date.now()>expira-10*60e3;
 
 /* ---------- o tocador ---------- */
 const au=new Audio();au.preload='auto';
-let fade=null,alvo=1;
+let fade=null,alvo=1,inicio=0;
 function nivel(v,ms=600){clearInterval(fade);const de=au.volume,para=Math.max(0,Math.min(1,v)),t0=performance.now();if(ms<=0){au.volume=para;return Promise.resolve()}return new Promise(ok=>{fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=de+(para-de)*k;if(k>=1){clearInterval(fade);ok()}},40)})}
 const volUser=()=>(pref().vol??70)/100;
 function info(){const l=E.listas?.find(x=>x.uri===E.contexto),f=E.faixas[E.idx],fc=f&&CAPAS.get(f.key);E.faixa=f?{nome:f.nome,quem:l?.nome||'',img:fc||l?.img||'',url:''}:null;
@@ -89,7 +89,7 @@ function info(){const l=E.listas?.find(x=>x.uri===E.contexto),f=E.faixas[E.idx],
 async function carrega(i,seguir=true){
  if(!E.faixas.length)return;E.idx=(i+E.faixas.length)%E.faixas.length;info();
  if(vencido())await listas();
- const f=E.faixas[E.idx];if(!f)return;if(!CAPAS.has(f.key))capaDe(f).then(u=>{if(u&&E.faixas[E.idx]===f){info();muda()}});au.src=f.url;au.loop=E.faixas.length===1;
+ const f=E.faixas[E.idx];if(!f)return;inicio=Date.now();if(!CAPAS.has(f.key))capaDe(f).then(u=>{if(u&&E.faixas[E.idx]===f){info();muda()}});au.src=f.url;au.loop=E.faixas.length===1;
  if(seguir){E.carregando=true;muda();try{au.volume=0;await au.play();E.tocando=true;nivel(volUser(),900)}catch(e){E.tocando=false;if(e.name!=='AbortError')diz(e.name==='NotAllowedError'?'Toque em tocar para começar a música.':'Não foi possível tocar esta faixa.')}finally{E.carregando=false;muda()}}
 }
 async function tocar(uri){
@@ -105,7 +105,10 @@ const pula=s=>E.faixas.length?carrega(E.idx+s,true):tocar();
 const vai=i=>carrega(i,true);
 function volume(v){E.volume=+v;setPref({vol:+v});if(!fade||E.tocando)nivel(v/100,120)}
 au.addEventListener('timeupdate',()=>{E.pos=au.currentTime||0;E.dur=isFinite(au.duration)?au.duration:0});
-au.addEventListener('ended',()=>{if(!au.loop)carrega(E.idx+1,true)});
+/* só passa para a próxima quando a faixa chegou mesmo ao fim. No Safari (iPhone/iPad) a troca de faixa pode
+   disparar um "ended" falso logo no começo; nesse caso a faixa escolhida continua. */
+au.addEventListener('ended',()=>{if(au.loop)return;const d=au.duration,t=au.currentTime,cedo=Date.now()-inicio<4000;
+ if(cedo||!(isFinite(d)&&d>0&&t>=d-2)){if(E.tocando)au.play().catch(()=>{});return}carrega(E.idx+1,true)});
 au.addEventListener('pause',()=>{if(E.tocando&&!au.ended){E.tocando=false;muda()}});
 au.addEventListener('play',()=>{if(!E.tocando){E.tocando=true;muda()}});
 au.addEventListener('error',()=>{if(!au.src)return;/* link vencido ou rede: renova uma vez e tenta de novo */if(!au.__tentou){au.__tentou=1;expira=0;carrega(E.idx,E.tocando).finally(()=>{au.__tentou=0})}else{E.tocando=false;diz('A música parou: sem conexão com o acervo.');au.__tentou=0}});
@@ -125,5 +128,5 @@ const conectar=()=>{try{window.Animum?.ir?.('ajustes')}catch{}};
 const sair=()=>{pausar();E.listas=null;muda()};
 const aparelhos=async()=>[],mover=()=>{},liga=async()=>null,volta=()=>{};
 const pronto=Promise.resolve().then(()=>{if(E.ligado)setTimeout(listas,1200)});
-return {E,pref,setPref,conectar,sair,tocar,pausar,alterna,pula,vai,volume,mover,aparelhos,listas,liga,foco,volta,pronto,capa,ouvir:f=>{ouvir=f;muda()}};
+return {audio:au,E,pref,setPref,conectar,sair,tocar,pausar,alterna,pula,vai,volume,mover,aparelhos,listas,liga,foco,volta,pronto,capa,ouvir:f=>{ouvir=f;muda()}};
 })();
