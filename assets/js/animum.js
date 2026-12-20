@@ -81,8 +81,8 @@ const hm=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' 
 const pl=(n,a,b)=>n.toLocaleString('pt-BR')+' '+(n===1?a:b);const uid=()=>P.id();
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 /* um tom por área; ícones, abas, barras e botões ativos seguem o tom da tela */
-const COR={assuntos:'#AD8977',hoje:'#B09B75',foco:'#B09B75',plano:'#829DA8',edital:'#AD8977',jornada:'#8C9C85',ajustes:'#E1DED5',terracota:'#AD8977',oliva:'#8C9C85',vinho:'#df9696',ardosia:'#829DA8'};
-const TIPOS={estudo:['Estudo',COR.foco],revisao:['Revisão',COR.ardosia],compromisso:['Compromisso',COR.plano],prova:['Prova',COR.terracota]};
+const COR={assuntos:'#c8ad87',hoje:'#d9b880',foco:'#88c4cc',plano:'#93b5de',edital:'#97c7a4',jornada:'#b9a6de',ajustes:'#b9c0bf',terracota:'#e3a274',oliva:'#b6c786',vinho:'#df9696',ardosia:'#a0bcd8'};
+const TIPOS={estudo:['Estudo',COR.foco],revisao:['Revisão',COR.jornada],compromisso:['Compromisso',COR.plano],prova:['Prova',COR.terracota]};
 const LUZ={5:['vela','Vela','Só para acender.',COR.terracota],15:['lanterna','Lanterna','Um trecho do caminho.',COR.oliva],25:['fogueira','Fogueira','Um bloco inteiro de atenção.',COR.foco],50:['farol','Farol','Travessia longa, com pausa depois.',COR.jornada],90:['sol','Sol','Sessão extensa. Combine uma pausa.',COR.hoje],pausa:['pausa','Pausa','O fogo fica aceso enquanto você descansa.',COR.ardosia]};
 const luz=d=>d<=5?'5':d<=15?'15':d<=30?'25':d<=60?'50':'90';
 const LADDER=[1,7,15,30,60];
@@ -506,14 +506,14 @@ Object.assign(A,{
 
 /* V3: identidade contextual, gestão em lote, cruzamento assistido. */
 const temaEngine=window.IntentioTemas;
-const labPalette=[['Latão','#B09B75'],['Ardósia','#829DA8'],['Sálvia','#8C9C85'],['Argila','#AD8977'],['Lavanda','#968A9E']];
-const labKnown={legislacao:0,especificos:1,portugues:2,urbanismo:3,informatica:4,raciocinio:0,administracao:2};
+const labPalette=[['Cobre', '#e3a274'],['Azul petróleo','#88c4cc'],['Latão','#d9b880'],['Azul ardósia','#93b5de'],['Verde sálvia','#97c7a4'],['Lavanda','#b9a6de'],['Vinho claro','#df9696'],['Oliva','#b6c786'],['Ardósia','#a0bcd8'],['Areia','#c6ab97'],['Rosa queimado','#cda4b0'],['Verde água','#81b8ae']];
+const labKnown={legislacao:0,especificos:1,portugues:2,urbanismo:3,informatica:4,raciocinio:5,administracao:7};
 let labPrefMemo={s:null,v:null};
 function labGetPrefs(){if(labPrefMemo.s!==S){const r=P.rumo(),x=r.propostaV3||{};labPrefMemo={s:S,v:{materias:x.materias||{},assuntos:x.assuntos||{},decisoes:x.decisoes||{}}}}return labPrefMemo.v}
 function labWritePrefs(f){const r=P.rumo(),x=r.propostaV3||{};x.materias={...(x.materias||{})};x.assuntos={...(x.assuntos||{})};x.decisoes={...(x.decisoes||{})};f(x);r.propostaV3=x;P.rumoGrava(r);labPrefMemo.s=null}
 const labHex=x=>typeof x==='string'&&/^#[\da-f]{6}$/i.test(x)?x:'';
 const labMatKey=m=>temaEngine.materia(m)||'geral';
-function labColorMateria(m){const name=labMatKey(m),x=labHex(labGetPrefs().materias[name]);if(x)return x;let h=0;for(const c of name)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return labPalette[labKnown[name]??(h%labPalette.length)][1]}
+function labColorMateria(m){const name=labMatKey(m),x=labHex(labGetPrefs().materias[name]);if(x)return x;let h=0;for(const c of name)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return labPalette[labKnown[name]??(5+h%7)][1]}
 function labColor(t){return t?(labHex(labGetPrefs().assuntos[t.id])||labColorMateria(t.mat)):COR.assuntos}
 function labStyle(t){const c=labColor(t);return '--t:'+c+';--mat:'+c}
 const labChip=t=>t?`<span class="subject-chip" style="${labStyle(t)}"><i></i>${esc(t.mat)}</span>`:'';

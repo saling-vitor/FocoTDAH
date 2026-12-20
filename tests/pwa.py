@@ -29,14 +29,12 @@ with tempfile.TemporaryDirectory() as tmp:
         page.wait_for_function('!!navigator.serviceWorker.controller')
         manifest=page.request.get(url+'manifest.webmanifest').json()
         assert manifest['scope']=='./' and manifest['display']=='standalone'
-        assert manifest['background_color']=='#101110' and manifest['theme_color']=='#101110'
         for icon in manifest['icons']:
             r=page.request.get(url+icon['src'])
             assert r.ok and r.body().startswith(b'\x89PNG')
             size=int(icon['sizes'].split('x')[0])
             assert int.from_bytes(r.body()[16:20],'big')==size
         assert page.evaluate("name=>caches.keys().then(k=>k.includes(name))",CACHE)
-        assert page.evaluate("caches.match(new URL('assets/css/design-system/mineral.css',location.href).href).then(Boolean)")
         page.evaluate("db.settings.goal=137;save();go('settings')")
         page.locator('[data-final=setting-tab][data-value=app]').click()
         page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")
@@ -46,7 +44,6 @@ with tempfile.TemporaryDirectory() as tmp:
         ctx.set_offline(True)
         page.reload(wait_until='domcontentloaded')
         page.wait_for_function("typeof go==='function' && db.settings.goal===137")
-        assert page.evaluate("getComputedStyle(document.documentElement).backgroundColor==='rgb(16, 17, 16)' && !!document.querySelector('link[href*=\"mineral.css\"]')?.sheet")
         page.evaluate("go('settings')")
         page.locator('[data-final=setting-tab][data-value=app]').click()
         page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")

@@ -22,12 +22,12 @@ try:
     page.evaluate('document.fonts.ready')
     check('14 responsive typography tokens',page.evaluate("""['display','h1','h2','h3','title','body','body-sm','label','input','caption','eyebrow','tabbar','kpi','kpi-sm'].every(t=>getComputedStyle(document.documentElement).getPropertyValue('--fs-'+t).trim())"""))
     check('Archivo local loaded',page.evaluate("document.fonts.check('15px Archivo') && [...document.fonts].some(f=>f.family==='Archivo'&&f.status==='loaded')"))
-    check('Mineral palette',page.evaluate("getComputedStyle(document.documentElement).backgroundColor==='rgb(16, 17, 16)' && getComputedStyle(document.body).color==='rgb(225, 222, 213)'"))
-    check('neutral opaque cards',page.evaluate("[...document.querySelectorAll('.card:not(.hero)')].every(e=>getComputedStyle(e).backgroundColor==='rgb(25, 27, 25)'&&getComputedStyle(e).backdropFilter==='none')"))
-    check('bar discreet frosted material',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='blur(12px) saturate(1.12)'"))
-    check('panel discreet frosted material',page.evaluate("getComputedStyle(document.querySelector('.sidebar')).backdropFilter==='blur(12px) saturate(1.12)'"))
+    check('Nanquim palette',page.evaluate("getComputedStyle(document.body).backgroundColor==='rgb(0, 0, 0)' && getComputedStyle(document.body).color==='rgb(236, 230, 218)'"))
+    check('opaque cards',page.evaluate("[...document.querySelectorAll('.card:not(.hero)')].every(e=>getComputedStyle(e).backgroundColor==='rgb(10, 10, 9)'&&getComputedStyle(e).backdropFilter==='none')"))
+    check('bar optical material',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='blur(22px) saturate(1.4)'"))
+    check('panel optical material',page.evaluate("getComputedStyle(document.querySelector('.sidebar')).backdropFilter==='blur(28px) saturate(1.3)'"))
     check('no nested blur',page.evaluate("[...document.querySelectorAll('.glass button')].every(e=>getComputedStyle(e).backdropFilter==='none')"))
-    check('primary solid Mineral brass',page.evaluate("let s=getComputedStyle(document.querySelector('.daily-action .primary'));s.backgroundColor==='rgb(176, 155, 117)' && s.backgroundImage==='none' && s.color==='rgb(16, 17, 16)'"))
+    check('primary solid contextual brass',page.evaluate("let s=getComputedStyle(document.querySelector('.daily-action .primary'));s.backgroundColor==='rgb(201, 173, 128)' && s.backgroundImage==='none' && s.color==='rgb(0, 0, 0)'"))
     check('Lucide geometry',page.evaluate("let s=getComputedStyle(document.querySelector('#nav .icon'));s.width==='20px' && s.height==='20px' && s.strokeWidth==='2px'"))
     check('sidebar subtitle removed',page.locator('#sidebar .brand-sub').count()==0)
     # Atlas is explicitly opt-in. Exercise the real enabled navigation using the
@@ -113,20 +113,48 @@ try:
     page.set_viewport_size({'width':1440,'height':900})
     page.evaluate("(raw)=>{db=JSON.parse(raw);go('home')}",original_db)
     page.evaluate("go('calendar')")
-    check('selected agenda retains slate cue with neutral label',page.evaluate("()=>{const b=document.querySelector('#nav [data-nav=calendar]'),s=document.createElement('i');s.style.color='var(--nav-pigment)';b.append(s);const c=getComputedStyle(s).color,t=getComputedStyle(b).color;s.remove();return b.getAttribute('aria-current')==='page'&&c==='rgb(130, 157, 168)'&&t!=='rgb(130, 157, 168)'}"))
-    check('inactive navigation remains neutral',page.evaluate("()=>{const b=document.querySelector('#nav [data-nav=home]');return !b.classList.contains('active')&&['rgb(225, 222, 213)','rgb(185, 178, 165)','rgb(169, 166, 157)'].includes(getComputedStyle(b).color)}"))
-    check('six restrained destination accents',page.evaluate("""()=>{const expected={home:'rgb(176, 155, 117)',focus:'rgb(176, 155, 117)',stats:'rgb(140, 156, 133)',calendar:'rgb(130, 157, 168)',reviews:'rgb(130, 157, 168)',routine:'rgb(140, 156, 133)',more:'rgb(185, 178, 165)',week:'rgb(130, 157, 168)',courses:'rgb(173, 137, 119)',cycle:'rgb(140, 156, 133)',errors:'rgb(130, 157, 168)',settings:'rgb(225, 222, 213)'};const n=document.createElement('nav');n.className='nav';document.body.append(n);const colors=[];for(const [k,w] of Object.entries(expected)){const b=document.createElement('button');b.dataset.nav=k;const s=document.createElement('i');s.style.color='var(--nav-pigment)';b.append(s);n.append(b);const c=getComputedStyle(s).color;if(c!==w){n.remove();return false}colors.push(c)}n.remove();return new Set(colors).size<=6}"""))
+    check('selected agenda pigment',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=calendar]')).color==='rgb(143, 175, 207)'"))
+    check('inactive navigation neutral',page.evaluate("getComputedStyle(document.querySelector('#nav [data-nav=home]')).color==='rgb(185, 178, 165)'"))
+    # Verify all twelve approved pigments in the actual navigation CSS, with and without quiet mode.
+    check('12 unique module pigments in desktop, mobile and tools, including quiet mode',page.evaluate("""expected=>{
+        const hadQuiet=document.body.classList.contains('ui-quiet');
+        const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none';document.body.append(host);
+        try{
+            for(const quiet of [false,true]){
+                document.body.classList.toggle('ui-quiet',quiet);
+                for(const scope of ['nav','mobile-nav','ui-tools','final-tool-group']){
+                    const nav=document.createElement('nav');nav.className=scope;host.append(nav);
+                    const colors=[];
+                    for(const [key,want] of Object.entries(expected)){
+                        const b=document.createElement('button');b.dataset.nav=key;b.textContent=key;b.className='active';nav.append(b);
+                        const c=getComputedStyle(b);
+                        if(scope==='final-tool-group'){
+                            const swatch=document.createElement('span');swatch.style.color='var(--nav-pigment)';b.append(swatch);colors.push(getComputedStyle(swatch).color);
+                        }else{
+                            colors.push(c.color);
+                            if(c.color!==want||c.borderTopColor==='rgba(0, 0, 0, 0)'||c.backgroundColor==='rgba(0, 0, 0, 0)')return false;
+                            b.classList.remove('active');if(getComputedStyle(b).color!=='rgb(185, 178, 165)')return false;
+                        }
+                        if(colors[colors.length-1]!==want)return false;
+                    }
+                    if(new Set(colors).size!==12)return false;
+                    nav.remove();
+                }
+            }
+            return true;
+        }finally{host.remove();document.body.classList.toggle('ui-quiet',hadQuiet)}
+    }""",{"home":"rgb(201, 173, 128)","focus":"rgb(128, 184, 173)","stats":"rgb(179, 160, 205)","calendar":"rgb(143, 175, 207)","reviews":"rgb(210, 161, 124)","routine":"rgb(166, 183, 138)","more":"rgb(175, 179, 176)","week":"rgb(129, 150, 207)","courses":"rgb(145, 183, 200)","cycle":"rgb(147, 170, 129)","errors":"rgb(211, 148, 131)","settings":"rgb(173, 185, 197)"}))
     for quiet in (False,True):
         page.evaluate("(quiet)=>{db.ui={...db.ui,quiet};go('home')}",quiet)
-        for name,color in [('home','rgb(176, 155, 117)'),('focus','rgb(176, 155, 117)')]:
+        for name,color in [('home','rgb(201, 173, 128)'),('focus','rgb(128, 184, 173)')]:
             page.evaluate('(name)=>go(name)',name)
-            check(f'actual {name} quiet context and neutral label={quiet}',page.evaluate("([name,color])=>{const b=document.querySelector('#nav [data-nav='+name+']'),s=document.createElement('i');s.style.color='var(--nav-pigment)';b.append(s);const c=getComputedStyle(s).color,t=getComputedStyle(b).color;s.remove();return b&&b.classList.contains('active')&&b.getAttribute('aria-current')==='page'&&c===color&&t!==color}",[name,color]))
+            check(f'actual {name} pigment quiet={quiet}',page.evaluate("([name,color])=>{const b=document.querySelector('#nav [data-nav='+name+']');return b&&b.classList.contains('active')&&b.getAttribute('aria-current')==='page'&&getComputedStyle(b).color===color}",[name,color]))
     page.evaluate("db.ui={...db.ui,quiet:false};go('calendar')")
     page.locator('[data-act=newTask]').first.click()
-    check('dialog discreet glass panel',page.evaluate("getComputedStyle(document.querySelector('dialog')).backdropFilter.includes('blur(12px)')"))
+    check('dialog optical panel',page.evaluate("getComputedStyle(document.querySelector('dialog')).backdropFilter.includes('blur(28px)')"))
     page.evaluate("document.querySelector('dialog').close();go('home')")
     page.emulate_media(reduced_motion='reduce',contrast='more')
-    check('OS contrast opaque',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='none' && getComputedStyle(document.querySelector('.topbar')).backgroundColor==='rgb(25, 27, 25)'"))
+    check('OS contrast opaque',page.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter==='none' && getComputedStyle(document.querySelector('.topbar')).backgroundColor==='rgb(11, 10, 9)'"))
     check('OS reduced motion',page.evaluate("getComputedStyle(document.querySelector('.topbar')).animationName==='none'"))
     page.emulate_media(reduced_motion='no-preference',contrast='no-preference')
     for flag,expr in [('quiet',"db.ui={simple:true,pins:['calendar','routine'],quiet:true}"),('calm',"db.ui=undefined;db.settings.calm=true"),('daily',"db.settings.calm=false;db.daily21={quick:5,immersive:true,autoPlan:false,finish:'stop',soft:true,reward:false,cycle:false,days:[]}"),('environment',"db.daily21=undefined;db.env22={sound:'brown',volume:15,visual:'legacy',guard:false,calm:true}")]:
