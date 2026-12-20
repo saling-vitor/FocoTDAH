@@ -55,6 +55,10 @@ try{await new Promise(r=>setTimeout(r,1200));
   await page.locator('#dlg [data-a="somfxn"]').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dlg .fxs .fx').count(),40);
   await page.locator('#dlg [data-a="somver"][data-v="listas"]').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dlg .fxs').count(),0,'volta para as playlists');assert.equal(await page.locator('#dlg .pls .pl').count(),3);
   await page.locator('#dlg .pls .pl').nth(1).click();await page.waitForFunction(()=>window.AnimumSom.E.contexto==='Ruídos da Natureza - TDAH'&&window.AnimumSom.E.tocando);
+  // Safari: "ended" falso logo depois de escolher a faixa não pode pular para outra
+  await page.evaluate(()=>window.AnimumSom.vai(0));await page.waitForTimeout(300);
+  await page.evaluate(()=>window.AnimumSom.audio.dispatchEvent(new Event('ended')));await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(()=>window.AnimumSom.E.idx),0,'fim falso não troca de faixa');
   // volume guardado
   await page.evaluate(()=>window.AnimumSom.volume(35));assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('animum.musica.pref')).vol),35);
   // em todas as telas: mini player no celular, vinil no menu do computador

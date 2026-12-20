@@ -6,6 +6,7 @@
 - Capas: a capa embutida em cada música (MP3 ou M4A) aparece no vinil, no mini player, na biblioteca e na tela bloqueada. Playlist sem capa.jpg usa a capa da primeira faixa; sem nenhuma, o app desenha uma em gravura.
 - Toca-discos do menu com o vinil que gira enquanto toca. No celular e no tablet, mini player acima da barra de baixo, em todas as telas, com barra de progresso.
 - Biblioteca: o número do arquivo some do nome quando só repete a ordem; playlists longas mostram 20 faixas por vez, com "Mostrar mais"; o botão "‹ Playlists" volta para a escolha da playlist em qualquer aparelho.
+- iPhone e iPad: tocar numa faixa da lista não pula mais para outra (o Safari avisava um fim de faixa falso na troca).
 - Mesmos lugares de sempre: toca-discos no pé do menu, cartão Música no Foco (agora com as capas das playlists) e a Biblioteca com as faixas da playlist e todas as playlists.
 - Volume lembrado, entrada e saída suaves, troca de faixa automática, faixa única em repetição, controles na tela bloqueada e no fone.
 - "Tocar junto com o foco" continua nos Ajustes: começa com o estudo, para na pausa e no fim. No aviso do fim da sessão, a música abaixa e volta.
