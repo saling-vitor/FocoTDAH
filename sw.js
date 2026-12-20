@@ -1,7 +1,7 @@
 /* V5: instala primeiro o essencial, de forma atômica. As artes ficam em cache próprio, preenchido sob demanda.
    Nunca guarda registros pessoais nem requisições externas. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'7.3-musica-propria-3';
+const CACHE=PREFIX+'7.3-musica-vidro-1';
 const ART_CACHE='foco-tdah-artes-v8';
 /* soma em bytes dos arquivos essenciais; calculada por docs/selar_manifesto.py */
 const PESO=1802163;
