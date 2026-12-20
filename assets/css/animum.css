@@ -839,3 +839,12 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 #musmini .prog{position:absolute;left:0;right:0;bottom:0;margin:0;height:2px;border-radius:0;background:#ffffff10}
 #animum .disco.vin .dtx b,#animum .disco.vin .dtx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #animum .fxs .fxh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}#animum .fxs .fxh h3{margin:0}
+
+/* Paleta da capa: somente miniplayer, mantendo o latão como fallback. */
+#musmini .mpi{background:var(--mp-bg,#17140f);border-color:var(--mp-border,#3e3628);transition:background-color .25s,border-color .25s}
+#animum #musmini .mpi .b.p.i{background:var(--mp-accent,#c9ad80);border-color:var(--mp-accent,#c9ad80);color:#11100e}
+#animum #musmini .mpi .b.g.i,#animum #musmini .mpi .dtx small{color:var(--mp-accent,#c9ad80)}
+#animum #musmini .mpi .dtx b{color:#f3eee6}
+#animum #musmini .mpi .prog i{background:var(--mp-accent,#c9ad80)}
+#musmini .b.i{width:44px;min-height:44px}
+@media(prefers-reduced-motion:reduce){#musmini .mpi{transition:none}}
