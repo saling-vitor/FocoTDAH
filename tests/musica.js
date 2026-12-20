@@ -9,7 +9,8 @@ const PORT=8767,URL_=`http://127.0.0.1:${PORT}/`,BASE='https://intentio-musica.v
 const wav=f=>{const sr=8000,n=sr*2,b=Buffer.alloc(44+n*2);b.write('RIFF',0);b.writeUInt32LE(36+n*2,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(sr,24);b.writeUInt32LE(sr*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(n*2,40);for(let i=0;i<n;i++)b.writeInt16LE(Math.round(3000*Math.sin(2*Math.PI*f*i/sr)),44+i*2);return b};
 const lista={playlists:[
  {id:'Ruído Marrom - TDAH',nome:'Ruído Marrom',capa:null,faixas:[{key:'m/1.wav',nome:'01 Marrom grave',bytes:1,url:BASE+'/a/m1.wav?e=1&s=x'},{key:'m/2.wav',nome:'02 Marrom longo',bytes:1,url:BASE+'/a/m2.wav?e=1&s=x'}]},
- {id:'Ruídos da Natureza - TDAH',nome:'Ruídos da Natureza',capa:null,faixas:[{key:'n/1.wav',nome:'Chuva na mata',bytes:1,url:BASE+'/a/n1.wav?e=1&s=x'}]}],expira:Math.floor(Date.now()/1000)+21600};
+ {id:'Ruídos da Natureza - TDAH',nome:'Ruídos da Natureza',capa:null,faixas:[{key:'n/1.wav',nome:'Chuva na mata',bytes:1,url:BASE+'/a/n1.wav?e=1&s=x'}]},
+ {id:'Ruído Azul - TDAH',nome:'Ruído Azul',capa:null,faixas:Array.from({length:45},(_,k)=>({key:'z/'+k+'.wav',nome:(k+1)+'. Blue '+k,bytes:1,url:BASE+'/a/z'+k+'.wav?e=1&s=x'}))}],expira:Math.floor(Date.now()/1000)+21600};
 (async()=>{const server=spawn('python3',['-m','http.server',String(PORT),'--bind','127.0.0.1'],{stdio:'ignore'});let browser;
 try{await new Promise(r=>setTimeout(r,1200));
  browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
@@ -28,11 +29,11 @@ try{await new Promise(r=>setTimeout(r,1200));
   await ctx.route('**/*.supabase.co/**',r=>r.fulfill({status:200,contentType:'application/json',body:'[]'}));
   await ctx.addInitScript(()=>{localStorage.setItem('meus-mapas-foco.cloud.auth.v1',JSON.stringify({access_token:'tok-teste',refresh_token:'r',expires_at:Math.floor(Date.now()/1000)+3600,user:{id:'u1',email:'vitorsaling@gmail.com'}}))});
   await page.goto(URL_+'#foco',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.AnimumSom&&window.Animum);
-  await page.waitForFunction(()=>window.AnimumSom.E.listas?.length===2,null,{timeout:10000});
+  await page.waitForFunction(()=>window.AnimumSom.E.listas?.length===3,null,{timeout:10000});
   assert.equal(auth,'Bearer tok-teste','o porteiro recebe o login da nuvem');
   assert.equal(await page.evaluate(()=>!!document.body.innerText.match(/Spotify/)),false,'nenhum Spotify na tela');
   // cartão do Foco: capas das playlists
-  await page.waitForSelector('#view .capas .cp',{timeout:5000});assert.equal(await page.locator('#view .capas .cp').count(),2);
+  await page.waitForSelector('#view .capas .cp',{timeout:5000});assert.equal(await page.locator('#view .capas .cp').count(),3);
   await page.locator('#view .capas .cp').first().click();
   await page.waitForFunction(()=>window.AnimumSom.E.tocando===true,null,{timeout:8000});
   assert.equal(await page.evaluate(()=>window.AnimumSom.E.faixa.nome),'01 Marrom grave');
@@ -45,6 +46,14 @@ try{await new Promise(r=>setTimeout(r,1200));
   await page.evaluate(()=>window.Animum.ir('hoje'));await page.waitForTimeout(200);
   await page.evaluate(()=>document.querySelector('[data-a="somd"]')?.click());await page.waitForSelector('#dlg .fxs .fx',{timeout:5000});
   assert.equal(await page.locator('#dlg .fxs .fx').count(),2,'faixas da playlist');
+  await page.locator('#dlg [data-a="somver"][data-v="listas"]').click();await page.waitForTimeout(150);
+  await page.locator('#dlg .pls .pl').nth(1).click();await page.waitForFunction(()=>window.AnimumSom.E.contexto==='Ruídos da Natureza - TDAH'&&window.AnimumSom.E.tocando);
+  // playlist longa: número do arquivo some, 20 por vez, recolhe
+  await page.locator('#dlg [data-a="somver"][data-v="listas"]').click();await page.waitForTimeout(150);
+  await page.locator('#dlg .pls .pl').nth(2).click();await page.waitForFunction(()=>window.AnimumSom.E.contexto==='Ruído Azul - TDAH');await page.waitForTimeout(200);
+  assert.equal(await page.locator('#dlg .fxs .fx').count(),20);assert.equal(await page.locator('#dlg .fxs .fx b').first().innerText(),'Blue 0');
+  await page.locator('#dlg [data-a="somfxn"]').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dlg .fxs .fx').count(),40);
+  await page.locator('#dlg [data-a="somver"][data-v="listas"]').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dlg .fxs').count(),0,'volta para as playlists');assert.equal(await page.locator('#dlg .pls .pl').count(),3);
   await page.locator('#dlg .pls .pl').nth(1).click();await page.waitForFunction(()=>window.AnimumSom.E.contexto==='Ruídos da Natureza - TDAH'&&window.AnimumSom.E.tocando);
   // volume guardado
   await page.evaluate(()=>window.AnimumSom.volume(35));assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('animum.musica.pref')).vol),35);
