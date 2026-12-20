@@ -10,7 +10,7 @@ https://saling-vitor.github.io/FocoTDAH/ — abra com rede uma vez. Em Chrome/Ed
 
 ## Música própria
 
-As playlists ficam num bucket privado da Cloudflare (R2) e tocam por streaming dentro do app. Um Worker (código em `cloudflare/`) confere o login da nuvem do Intentio e devolve links assinados que expiram em 6 h. Cada pasta do bucket é uma playlist. Nada é guardado no aparelho. Teste `node tests/musica.js`.
+As playlists ficam num bucket privado da Cloudflare (R2) e tocam por streaming dentro do app. Um Worker (código em `cloudflare/`) confere o login da nuvem do Intentio e devolve links assinados que expiram em 6 h. Cada pasta do bucket é uma playlist. Nada é guardado no aparelho. O mini-player e a biblioteca adotam a cor da capa ativa e glassmorphism responsivo para smartphone e iPad. Teste `node tests/musica.js`.
 
 ## Dados e atualização
 

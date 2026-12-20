@@ -839,3 +839,19 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 #musmini .prog{position:absolute;left:0;right:0;bottom:0;margin:0;height:2px;border-radius:0;background:#ffffff10}
 #animum .disco.vin .dtx b,#animum .disco.vin .dtx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #animum .fxs .fxh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}#animum .fxs .fxh h3{margin:0}
+/* V7.3.1 — vidro musical com pigmento extraído da capa ativa; controles continuam legíveis. */
+:root{--music-accent:rgb(176 133 96);--music-accent-rgb:176,133,96}
+#animum #musmini .mpi{background:radial-gradient(125% 150% at 0% 0%,rgba(var(--music-accent-rgb),.28),transparent 66%),linear-gradient(125deg,rgba(18,17,15,.78),rgba(7,7,6,.82));border-color:color-mix(in srgb,var(--music-accent) 42%,rgba(236,226,208,.16));-webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 34px rgba(0,0,0,.58)}
+#animum #musmini .prog i,#animum #side .disco.vin .prog i,#dlg:has(.som-g) .prog i{background:var(--music-accent)}
+#animum #musmini .b.p.i,#animum #side .disco.vin .b.p.i,#dlg:has(.som-g) .som-g .b.p{background:color-mix(in srgb,var(--music-accent) 82%,#ece6da 18%);border-color:color-mix(in srgb,var(--music-accent) 78%,#fff 22%);color:#15120e;box-shadow:0 3px 14px rgba(var(--music-accent-rgb),.24)}
+#animum #side .pe-disco{background:radial-gradient(110% 110% at 0 0,rgba(var(--music-accent-rgb),.20),transparent 68%),rgba(8,8,7,.76);border-color:color-mix(in srgb,var(--music-accent) 34%,var(--ln));-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 30px rgba(0,0,0,.34)}
+#animum #side .disco.vin{background:transparent;border:0}
+#animum #side .disco.vin .lp i{background:var(--music-accent)}
+#dlg:has(.som-g){background:radial-gradient(125% 110% at 0 0,rgba(var(--music-accent-rgb),.18),transparent 68%),rgba(8,8,7,.86);border-color:color-mix(in srgb,var(--music-accent) 36%,var(--ln2));-webkit-backdrop-filter:blur(26px) saturate(145%);backdrop-filter:blur(26px) saturate(145%)}
+#dlg:has(.som-g)::backdrop{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#dlg:has(.som-g) .som-g .pl[aria-pressed=true],#dlg:has(.som-g) .som-g .fx[aria-current=true]{background:color-mix(in srgb,var(--music-accent) 17%,rgba(255,255,255,.025));border-color:color-mix(in srgb,var(--music-accent) 48%,var(--ln))}
+#dlg:has(.som-g) .som-g .fx[aria-current=true] b{color:var(--music-accent)}
+#dlg:has(.som-g) .som-g .cp[aria-pressed=true] img{box-shadow:0 0 0 2px var(--music-accent),0 5px 18px rgba(var(--music-accent-rgb),.24)}
+@media(max-width:900px){#animum #bot{background:radial-gradient(115% 160% at 50% 0,rgba(var(--music-accent-rgb),.12),transparent 72%),rgba(7,7,6,.82);border-top-color:color-mix(in srgb,var(--music-accent) 22%,var(--ln));-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%)}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#animum #musmini .mpi,#animum #side .pe-disco,#dlg:has(.som-g){background:#0b0a09;-webkit-backdrop-filter:none;backdrop-filter:none}#animum #bot{background:#0b0a09;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){#animum #musmini .mpi,#animum #side .pe-disco,#dlg:has(.som-g){background:#0b0a09}#animum #bot{background:#0b0a09}}

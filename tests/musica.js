@@ -14,7 +14,7 @@ const lista={playlists:[
 (async()=>{const server=spawn('python3',['-m','http.server',String(PORT),'--bind','127.0.0.1'],{stdio:'ignore'});let browser;
 try{await new Promise(r=>setTimeout(r,1200));
  browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
- for(const [nome,viewport] of [['computador',{width:1440,height:900}],['celular',{width:390,height:844}]]){
+ for(const [nome,viewport] of [['computador',{width:1440,height:900}],['iPad retrato',{width:820,height:1180}],['iPad paisagem',{width:1180,height:820}],['celular',{width:390,height:844}]]){
   const ctx=await browser.newContext({viewport,serviceWorkers:'block'}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   let pedidos=0,auth='';
   await ctx.route(BASE+'/lista',r=>{pedidos++;auth=r.request().headers().authorization||'';r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(lista)})});
@@ -52,8 +52,8 @@ try{await new Promise(r=>setTimeout(r,1200));
   await page.locator('#dlg [data-a="somver"][data-v="listas"]').click();await page.waitForTimeout(150);
   await page.locator('#dlg .pls .pl').nth(2).click();await page.waitForFunction(()=>window.AnimumSom.E.contexto==='Ruído Azul - TDAH');await page.waitForTimeout(200);
   assert.equal(await page.locator('#dlg .fxs .fx').count(),20);assert.equal(await page.locator('#dlg .fxs .fx b').first().innerText(),'Blue 0');
-  await page.locator('#dlg [data-a="somfxn"]').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dlg .fxs .fx').count(),40);
-  await page.locator('#dlg [data-a="somver"][data-v="listas"]').click();await page.waitForTimeout(150);assert.equal(await page.locator('#dlg .fxs').count(),0,'volta para as playlists');assert.equal(await page.locator('#dlg .pls .pl').count(),3);
+  await page.locator('#dlg [data-a="somfxn"]').click();await page.waitForFunction(()=>document.querySelectorAll('#dlg .fxs .fx').length===40,null,{timeout:3000});
+  await page.locator('#dlg [data-a="somver"][data-v="listas"]').click();await page.waitForFunction(()=>document.querySelectorAll('#dlg .fxs').length===0,null,{timeout:3000});assert.equal(await page.locator('#dlg .pls .pl').count(),3);
   await page.locator('#dlg .pls .pl').nth(1).click();await page.waitForFunction(()=>window.AnimumSom.E.contexto==='Ruídos da Natureza - TDAH'&&window.AnimumSom.E.tocando);
   // Safari: "ended" falso logo depois de escolher a faixa não pode pular para outra
   await page.evaluate(()=>window.AnimumSom.vai(0));await page.waitForTimeout(300);
@@ -61,11 +61,12 @@ try{await new Promise(r=>setTimeout(r,1200));
   assert.equal(await page.evaluate(()=>window.AnimumSom.E.idx),0,'fim falso não troca de faixa');
   // volume guardado
   await page.evaluate(()=>window.AnimumSom.volume(35));assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('animum.musica.pref')).vol),35);
-  // em todas as telas: mini player no celular, vinil no menu do computador
+  // em todas as telas: vidro e paleta no mini-player portátil e no menu lateral do iPad paisagem/desktop
   await page.keyboard.press('Escape');
   for(const t of ['hoje','foco','concursos','assuntos','semana']){await page.evaluate(t=>window.Animum.ir(t),t);await page.waitForTimeout(250);
-   if(nome==='celular'){assert.ok(await page.locator('#musmini:not([hidden]) .mpi').isVisible(),'mini player em '+t);const r=await page.locator('#musmini').boundingBox(),q=await page.locator('#bot').boundingBox();assert.ok(r.y+r.height<=q.y+1,'mini player acima da barra em '+t)}
-   else{assert.ok(await page.locator('#side .disco.vin.toca .lp').isVisible(),'vinil girando em '+t);assert.equal(await page.locator('#musmini').isVisible(),false)}}
+   if(viewport.width<=879){assert.ok(await page.locator('#musmini:not([hidden]) .mpi').isVisible(),'mini player em '+t);const r=await page.locator('#musmini').boundingBox(),q=await page.locator('#bot').boundingBox();assert.ok(r.y+r.height<=q.y+1,'mini player acima da barra em '+t);const glass=await page.locator('#musmini .mpi').evaluate(e=>getComputedStyle(e).backdropFilter);assert.match(glass,/blur\(/,'glass no mini-player em '+t)}
+   else{assert.ok(await page.locator('#side .disco.vin.toca .lp').isVisible(),'vinil girando em '+t);assert.equal(await page.locator('#musmini').isVisible(),false);const glass=await page.locator('#side .pe-disco').evaluate(e=>getComputedStyle(e).backdropFilter);assert.match(glass,/blur\(/,'glass no menu lateral em '+t)}}
+  assert.ok(await page.evaluate(()=>{const p=AnimumSom.E.paleta;return p&&[p.r,p.g,p.b].every(v=>Number.isInteger(v)&&v>=0&&v<=255)}),'paleta extraída da capa ativa');
   await page.waitForFunction(()=>[...document.querySelectorAll('[data-prog]')].some(e=>parseFloat(e.style.width)>0),null,{timeout:6000}).catch(async()=>{throw Error('progresso parado: '+JSON.stringify(await page.evaluate(()=>({t:AnimumSom.E.tocando,p:AnimumSom.E.pos,d:AnimumSom.E.dur,n:document.querySelectorAll('[data-prog]').length}))))});
   await page.evaluate(()=>window.AnimumSom.pausar());
   assert.deepEqual(errors,[]);console.log(nome+': música própria aprovada ('+pedidos+' pedido(s) de lista)');await ctx.close()}

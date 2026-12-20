@@ -55,6 +55,13 @@ const capaEmbutida=async(url,pega=(u,a,b)=>fetch(u,{headers:{Range:`bytes=${a}-$
   const d=i+4;if(b[d+4]===0x64&&b[d+5]===0x61&&b[d+6]===0x74&&b[d+7]===0x61){const sz=b[d]<<24|b[d+1]<<16|b[d+2]<<8|b[d+3],a=d+16,z=Math.min(b.length,d+sz);if(z>a)return new Blob([b.slice(a,z)],{type:tipo(b,a)})}}}
  return null};
 const CAPAS=new Map();/* chave do arquivo → endereço da capa (ou '' se não tem) */
+/* A cor da capa colore somente os controles de música. A amostragem local não envia pixels nem dados ao servidor. */
+const PALETA_PADRAO={r:176,g:133,b:96};E.paleta={...PALETA_PADRAO};let urlTema='',seqTema=0;
+function aplicaPaleta(p){E.paleta=p;const r=document.documentElement;r.style.setProperty('--music-accent',`rgb(${p.r} ${p.g} ${p.b})`);r.style.setProperty('--music-accent-rgb',`${p.r}, ${p.g}, ${p.b}`)}
+function rgbHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d+(g<b?6:0))*60;else if(mx===g)h=((b-r)/d+2)*60;else h=((r-g)/d+4)*60}return[h,mx===0?0:d/(1-Math.abs(2*((mx+mn)/2)-1)),(mx+mn)/2]}
+function hslRgb(h,s,l){const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return{r:Math.round((r+m)*255),g:Math.round((g+m)*255),b:Math.round((b+m)*255)}}
+function paletaPixels(data){const bins=Array.from({length:24},()=>({w:0,r:0,g:0,b:0}));for(let i=0;i<data.length;i+=4){const r=data[i],g=data[i+1],b=data[i+2],a=data[i+3],lum=(r*299+g*587+b*114)/1000,[h,s]=rgbHsl(r,g,b);if(a<160||lum<22||lum>246||s<.16)continue;const w=s*(.45+Math.min(lum,255-lum)/255),q=bins[Math.min(23,Math.floor(h/15))];q.w+=w;q.r+=r*w;q.g+=g*w;q.b+=b*w}const q=bins.reduce((a,b)=>b.w>a.w?b:a,{w:0});if(!q.w)return{...PALETA_PADRAO};const [h,s,l]=rgbHsl(q.r/q.w,q.g/q.w,q.b/q.w);return hslRgb(h,Math.max(.40,Math.min(.78,s)),Math.max(.44,Math.min(.68,l)))}
+function temaDaCapa(url){url=url||'';if(url===urlTema)return;urlTema=url;const seq=++seqTema;if(!url){aplicaPaleta({...PALETA_PADRAO});return}const im=new Image();if(/^https?:/i.test(url))im.crossOrigin='anonymous';im.onload=()=>{if(seq!==seqTema)return;try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);aplicaPaleta(paletaPixels(x.getImageData(0,0,24,24).data))}catch{aplicaPaleta({...PALETA_PADRAO})}};im.onerror=()=>{if(seq===seqTema)aplicaPaleta({...PALETA_PADRAO})};im.src=url}
 async function capaDe(f){if(!f?.key)return'';if(CAPAS.has(f.key))return CAPAS.get(f.key);let u='';try{const b=await capaEmbutida(f.url);if(b&&b.size>200)u=URL.createObjectURL(b)}catch{}CAPAS.set(f.key,u);return u}
 /* playlists sem capa.jpg usam a capa embutida da primeira faixa */
 async function capasDasListas(){for(const l of E.listas||[]){if(l.propria||!l.faixas[0])continue;const u=await capaDe(l.faixas[0]);if(u&&E.listas?.includes(l)){l.img=u;l.embutida=1;muda()}}}
@@ -84,7 +91,7 @@ const au=new Audio();au.preload='auto';
 let fade=null,alvo=1,inicio=0;
 function nivel(v,ms=600){clearInterval(fade);const de=au.volume,para=Math.max(0,Math.min(1,v)),t0=performance.now();if(ms<=0){au.volume=para;return Promise.resolve()}return new Promise(ok=>{fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=de+(para-de)*k;if(k>=1){clearInterval(fade);ok()}},40)})}
 const volUser=()=>(pref().vol??70)/100;
-function info(){const l=E.listas?.find(x=>x.uri===E.contexto),f=E.faixas[E.idx],fc=f&&CAPAS.get(f.key);E.faixa=f?{nome:f.nome,quem:l?.nome||'',img:fc||l?.img||'',url:''}:null;
+function info(){const l=E.listas?.find(x=>x.uri===E.contexto),f=E.faixas[E.idx],fc=f&&CAPAS.get(f.key);E.faixa=f?{nome:f.nome,quem:l?.nome||'',img:fc||l?.img||'',url:''}:null;temaDaCapa(E.faixa?.img||'');
  if('mediaSession' in navigator&&f){try{navigator.mediaSession.metadata=new MediaMetadata({title:f.nome,artist:l?.nome||'Intentio',album:'Intentio · Foco',artwork:E.faixa?.img&&!E.faixa.img.startsWith('data:')?[{src:E.faixa.img,sizes:'512x512'}]:[]})}catch{}}}
 async function carrega(i,seguir=true){
  if(!E.faixas.length)return;E.idx=(i+E.faixas.length)%E.faixas.length;info();

@@ -1,3 +1,9 @@
+# V7.3.1 Intentio · Focu — Cores do álbum e vidro musical
+
+- O mini-player e o menu de música adotam uma nuance extraída localmente da capa da faixa ativa, aplicada com moderação a bordas, progresso, controles e seleção da playlist.
+- Glassmorphism com blur e translucidez no mini-player de iPhone/iPad, na navegação móvel, na biblioteca e no toca-discos lateral; mantém área segura, contraste e fallback sem transparência.
+- A extração da cor usa a capa já exibida pelo app; nenhum pixel, histórico ou dado pessoal é enviado ou armazenado. Reprodução, playlists e dados de estudo não mudam.
+
 # V7.3 Intentio · Focu — Música própria
 
 - Sai o Spotify; entram as suas playlists, tocadas pelo próprio app, sem conta de música, sem Premium e sem anúncio.
