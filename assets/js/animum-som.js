@@ -70,7 +70,7 @@ async function listas(){
   if(r.status===401)throw Error('Esta conta não tem acesso às músicas do Intentio.');
   if(!r.ok)throw Error(j.erro||'Não foi possível buscar as playlists.');
   expira=(j.expira||0)*1000;
-  E.listas=(j.playlists||[]).map(p=>({uri:p.id,nome:p.nome,n:p.faixas.length,img:p.capa||(E.listas?.find(x=>x.uri===p.id&&x.embutida)?.img)||capa(p.nome),propria:!!p.capa,faixas:p.faixas.map(f=>({key:f.key,nome:f.nome,url:f.url,bytes:f.bytes}))}));
+  E.listas=(j.playlists||[]).map(p=>({uri:p.id,nome:p.nome,n:p.faixas.length,img:p.capa||(E.listas?.find(x=>x.uri===p.id&&x.embutida)?.img)||capa(p.nome),propria:!!p.capa,faixas:p.faixas.map(f=>({key:f.key,nome:(f.nome.replace(/^\s*\d{1,3}\s*[.)\-–_]+\s*/,'').trim()||f.nome),url:f.url,bytes:f.bytes}))}));
   setTimeout(capasDasListas,400);
   E.plano='própria';if(E.aviso&&!/Tocando/.test(E.aviso))E.aviso='';
   /* links renovados: a faixa atual continua de onde estava */
