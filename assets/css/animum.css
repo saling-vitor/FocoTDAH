@@ -848,3 +848,12 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 #animum #musmini .mpi .prog i{background:var(--mp-accent,#c9ad80)}
 #musmini .b.i{width:44px;min-height:44px}
 @media(prefers-reduced-motion:reduce){#musmini .mpi{transition:none}}
+
+/* Tablet horizontal: mantém a navegação lateral e evita duplicar o tocador. */
+@media (min-width:880px) and (max-width:1400px) and (hover:none) and (pointer:coarse){
+ #musmini:not([hidden]){display:block;position:fixed;left:calc(236px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:29}
+ #corpo:has(#musmini:not([hidden])) #view{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+ #corpo:has(#musmini:not([hidden])) #side [data-som="lado"]{display:none}
+}
+#animum #musmini .mpi .b.p.i{box-shadow:inset 0 0 0 1px var(--mp-accent,#ecdaae);--ka:#11100e}
+#animum #musmini .mpi .b.g.i{--ka:var(--mp-accent,#c9ad80)}
