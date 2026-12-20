@@ -39,6 +39,19 @@ try{await new Promise(r=>setTimeout(r,1200));
   assert.equal(await page.evaluate(()=>window.AnimumSom.E.faixa.nome),'01 Marrom grave');
   await page.waitForFunction(()=>window.AnimumSom.E.faixa?.img?.startsWith('blob:'),null,{timeout:6000});
   await page.waitForFunction(()=>window.AnimumSom.E.listas[0].img.startsWith('blob:')&&window.AnimumSom.E.listas[1].img.startsWith('data:'),null,{timeout:6000});
+  // Paletas: capas sintéticas determinísticas, troca rápida e fallback.
+  await page.evaluate(()=>{
+   const img=document.querySelector('#musmini .mpc img');
+   if(!img)throw Error('miniplayer sem capa');
+   const cover=color=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="'+color+'"/></svg>');
+   img.src=cover('#b06030');
+  });
+  await page.waitForFunction(()=>document.querySelector('#musmini').style.getPropertyValue('--mp-accent'));
+  const warm=await page.locator('#musmini').evaluate(e=>e.style.getPropertyValue('--mp-accent'));
+  await page.evaluate(()=>{document.querySelector('#musmini .mpc img').src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="#3060b0"/></svg>')});
+  await page.waitForFunction(old=>{const v=document.querySelector('#musmini').style.getPropertyValue('--mp-accent');return v&&v!==old},warm);
+  await page.evaluate(()=>{document.querySelector('#musmini .mpc img').src='data:image/png;base64,invalid'});
+  await page.waitForFunction(()=>!document.querySelector('#musmini').style.getPropertyValue('--mp-accent'));
   // próxima faixa e pausa
   await page.evaluate(()=>window.AnimumSom.pula(1));await page.waitForFunction(()=>window.AnimumSom.E.idx===1&&window.AnimumSom.E.tocando);
   await page.evaluate(()=>window.AnimumSom.alterna());await page.waitForFunction(()=>window.AnimumSom.E.tocando===false);
