@@ -36,8 +36,8 @@ assert len(paths)==687 and len(set(paths))==687
 v5=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['v5_art']
 paths.extend(['assets/css/foco-v5.css','assets/js/foco-v5.js',*(p for x in v5.values() for p in (x['path'],x['mini']))])
 assert len(v5)==202 and len(paths)==1093 and len(set(paths))==1093
-paths.extend(['assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/animum-ponte.js','assets/js/animum-frases.js','assets/js/animum-som.js','assets/js/animum-orgaos.js','assets/js/animum-rumo.js','assets/js/animum-capa.js','assets/js/animum-jornada.js','assets/js/animum-avisos.js','assets/js/animum-cidade.js','assets/js/animum-civitas.js',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/civ').glob('*.webp')),*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/viva').glob('*.webp')),*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/obra').glob('*.webp')),'assets/som/aviso.mp3','assets/brand/animum.ico',*('assets/brand/animum-%s.png'%k for k in ('32','180','192','512','maskable')),'assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum').glob('*.webp'))])
-assert len(paths)==2689 and len(set(paths))==2689
+paths.extend(['assets/css/animum.css','assets/css/animum-base.css','assets/js/animum.js','assets/js/intentio-temas.js','assets/js/animum-ponte.js','assets/js/animum-frases.js','assets/js/animum-som.js','assets/js/animum-orgaos.js','assets/js/animum-rumo.js','assets/js/animum-capa.js','assets/js/animum-jornada.js','assets/js/animum-avisos.js','assets/js/animum-cidade.js','assets/js/animum-civitas.js',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/civ').glob('*.webp')),*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/viva').glob('*.webp')),*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum/obra').glob('*.webp')),'assets/som/aviso.mp3','assets/brand/animum.ico',*('assets/brand/animum-%s.png'%k for k in ('32','180','192','512','maskable')),'assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','assets/fonts/ibm-plex-sans-latin-wght-italic.woff2',*(f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/animum').glob('*.webp'))])
+assert len(paths)==2690 and len(set(paths))==2690
 # Independently enumerated paths must exactly match the sealed release manifest.
 sealed=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))['distribution_sha256']
 assert set(paths)==set(sealed), ('Missing',sorted(set(sealed)-set(paths)),'Unexpected',sorted(set(paths)-set(sealed)))
@@ -82,7 +82,7 @@ with sync_playwright() as p:
     if LOCAL_REHEARSAL: fresh.route('https://**/*',lambda route:route.abort())
     v5page=fresh.new_page();v5page.on('pageerror',lambda e:errors.append(str(e)));v5page.goto(URL,wait_until='domcontentloaded')
     v5page.evaluate("localStorage.setItem('foco.interface','nova')");v5page.reload(wait_until='domcontentloaded');v5page.wait_for_function("window.Animum")
-    assert v5page.title()=='Intentio' and v5page.locator('#bot button:visible').count()==5
+    assert v5page.title()=='Intentio' and v5page.locator('#bot button:visible').count()==6
     for tela in ['hoje','foco','agenda','semana','ciclo','revisoes','rotina','concursos','erros','medalhas','missoes','mapa','numeros','perfil','ajustes']:
         v5page.evaluate('n=>Animum.ir(n)',tela)
         assert v5page.evaluate('document.documentElement.scrollWidth<=innerWidth') and len(v5page.locator('#view').inner_text())>20,('animum',tela)

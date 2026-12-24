@@ -8,9 +8,9 @@ Organização pessoal para concurseiros com TDAH. Goodnotes é o ambiente de lei
 
 https://saling-vitor.github.io/FocoTDAH/ — abra com rede uma vez. Em Chrome/Edge (Windows) ou Chrome (Android), use o menu de instalação. No Safari do iPhone/iPad, Compartilhar → Adicionar à Tela de Início. As opções dependem do navegador. Configurações → Aplicativo e proteção dos dados mostra o estado do cache e permite solicitar persistência. A PWA funciona offline após concluir o cache inicial; as artes ficam disponíveis offline depois de vistas ou baixadas em segundo plano. Novidades em CHANGELOG.md; fundamentos para TDAH em docs/V5_FOCO_TDAH.md. O cronômetro usa marcas de tempo, não promete notificações com o sistema suspenso.
 
-## Spotify
+## Música própria
 
-O app usa o Client ID público e o fluxo Authorization Code com PKCE; não existe segredo no código. No painel do Spotify, a Redirect URI precisa ser exatamente `https://saling-vitor.github.io/FocoTDAH/`. Tocar exige conta Premium. O acesso fica só no aparelho, fora dos backups e da nuvem.
+As playlists ficam num bucket privado da Cloudflare (R2) e tocam por streaming dentro do app. Um Worker (código em `cloudflare/`) confere o login da nuvem do Intentio e devolve links assinados que expiram em 6 h. Cada pasta do bucket é uma playlist. Nada é guardado no aparelho. O mini-player e a biblioteca adotam a cor da capa ativa e glassmorphism responsivo para smartphone e iPad. Teste `node tests/musica.js`.
 
 ## Dados e atualização
 

@@ -4,7 +4,10 @@ from functools import partial
 from threading import Thread
 import tempfile, shutil, os, json
 from playwright.sync_api import sync_playwright
+import re, json
 ROOT=Path(__file__).resolve().parents[1]
+VERSION=re.search(r"const CACHE=PREFIX\+'([^']+)'",(ROOT/'sw.js').read_text()).group(1)
+CACHE='foco-tdah-shell-'+VERSION
 with tempfile.TemporaryDirectory() as tmp:
     target=Path(tmp)/'FocoTDAH'
     target.mkdir()
@@ -31,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert r.ok and r.body().startswith(b'\x89PNG')
             size=int(icon['sizes'].split('x')[0])
             assert int.from_bytes(r.body()[16:20],'big')==size
-        assert page.evaluate("caches.keys().then(k=>k.includes('foco-tdah-shell-7.2-intentio'))")
+        assert page.evaluate("name=>caches.keys().then(k=>k.includes(name))",CACHE)
         page.evaluate("db.settings.goal=137;save();go('settings')")
         page.locator('[data-final=setting-tab][data-value=app]').click()
         page.wait_for_function("document.querySelector('#pwaCopies').options.length>=3")

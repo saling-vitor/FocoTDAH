@@ -1,7 +1,7 @@
 """Animum intendere: interface padrão sobre os registros reais."""
 import datetime
 from pathlib import Path
-import functools,json,os,threading
+import functools,json,os,threading,time
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];checks=[];(ROOT/'v5-captures').mkdir(exist_ok=True)
@@ -19,7 +19,11 @@ with sync_playwright() as p:
  g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.on('console',lambda m:E.append(m.text) if m.type=='error' else None);g.on('dialog',lambda d:d.accept())
  J=lambda s:g.evaluate(s);W=lambda s:g.wait_for_function(s)
  dl=lambda:g.locator('#dlg').inner_text();tx=lambda:g.locator('#view').inner_text();aberto=lambda:g.locator('#dlg[open]').count()==1
- def a(k,v=None):g.locator(('#dlg ' if aberto() else '#animum ')+f'[data-a="{k}"]'+(f'[data-v="{v}"]' if v is not None else '')+':visible').first.click();g.wait_for_timeout(40)
+ def a(k,v=None):
+  base=('#dlg ' if aberto() else '#animum ')+f'[data-a="{k}"]'+(f'[data-v="{v}"]' if v is not None else '')
+  alvo=g.locator(base).first
+  if alvo.count() and not alvo.is_visible():alvo.evaluate("e=>e.closest('details')?.setAttribute('open','')")
+  g.locator(base+':visible').first.click();g.wait_for_timeout(40)
  def go(v):g.evaluate('v=>Animum.ir(v)',v);g.wait_for_timeout(40)
  def envia():g.locator('#dlg [type=submit]').click();g.wait_for_timeout(40)
  def fechaD():
@@ -52,12 +56,12 @@ with sync_playwright() as p:
  ck('som antigo saiu',g.locator('[data-a=ruido],#view iframe').count()==0)
  # plano
  go('semana');k=J('db.tasks.length');m=g.locator('[data-a=pbloco]').count();ck('há sugestão',m>0);g.locator('[data-a=pbloco]').first.click();a('confirmar');ck('plano entra na agenda',J("validateBackup(db)") and J('db.tasks.length')>k);a('undo');ck('plano desfeito',J('db.tasks.length')==k)
- go('agenda');a('ag','lista');a('ag','mes');a('mes','1');a('mes','0');g.locator('summary:visible').last.click()
+ go('agenda');ck('marcadores do calendário têm nome além da cor',g.locator('#view .dy[aria-label*=Estudo] .evt-estudo').count()>0 and 'Estudo' in g.locator('#view .dy[aria-label*=Estudo]').first.get_attribute('aria-label'));a('ag','lista');a('ag','mes');a('mes','1');a('mes','0');g.locator('summary:visible').last.click()
  with g.expect_download() as d:a('ics')
  ck('ics real','BEGIN:VEVENT' in Path(d.value.path()).read_text())
  g.set_input_files('[data-c=icsin]',{'name':'x.ics','mimeType':'text/calendar','buffer':b'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:a1\r\nDTSTART:20270105T090000\r\nDTEND:20270105T100000\r\nSUMMARY:Reuniao\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'});W("db.tasks.some(t=>t.title==='Reuniao'&&t.type==='event'&&t.icsUid==='a1')");ck('ics entra',True)
  go('ciclo');a('csobe','b1');ck('ordem do ciclo',J("db.cycle[0].id==='b1'&&db.cycle.length===5"));a('bloco');g.fill('#dlg [name=mat]','Redação');envia();ck('bloco',J("db.cycle.at(-1).title==='Redação'"));a('cicloin','b1');W("db.timer?.cycle==='b1'");g.clock.run_for(1501000);W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();go('ciclo');ck('ciclo anda',J("cycleSeconds(db.cycle.find(x=>x.id==='b1'))===1500") and '25 de 25' in tx())
- go('revisoes');a('revelar');x=J("db.tasks.filter(t=>t.type==='review'&&!t.done&&t.date<=today()).sort((a,b)=>a.date.localeCompare(b.date))[0].id");a('nota','-1');ck('esquecer marca para amanhã',J(f"(()=>{{const t=db.tasks.find(x=>x.id==='{x}'),n=db.tasks.find(x=>x.anterior==='{x}');return t.done&&t.esqueci===true&&n&&n.date===plusDays(today(),1)&&n.passo===0}})()"))
+ go('revisoes');a('novar');ck('modal identifica Nova revisão',g.locator('#dlg h2').inner_text()=='Nova revisão');ck('detalhes fechados não expõem campos',J("(()=>{const d=document.querySelector('#dlg details[data-d=tx]');return !!d&&!d.open&&d.querySelectorAll('input,select').length>=5&&[...d.querySelectorAll('input,select')].every(e=>!e.getClientRects().length)})()"));g.locator('#dlg details[data-d=tx]>summary').click();ck('conteúdo e rodapé cabem no diálogo',J("(()=>{const d=document.querySelector('#dlg'),f=d.querySelector('form'),z=f.getBoundingClientRect(),r=d.getBoundingClientRect();return d.querySelector('details[data-d=tx]').open&&z.top>=r.top-1&&z.bottom<=r.bottom+1&&d.scrollHeight<=d.clientHeight+2})()"));a('fechar');go('revisoes');a('revelar');x=J("db.tasks.filter(t=>t.type==='review'&&!t.done&&t.date<=today()).sort((a,b)=>a.date.localeCompare(b.date))[0].id");a('nota','-1');ck('esquecer marca para amanhã',J(f"(()=>{{const t=db.tasks.find(x=>x.id==='{x}'),n=db.tasks.find(x=>x.anterior==='{x}');return t.done&&t.esqueci===true&&n&&n.date===plusDays(today(),1)&&n.passo===0}})()"))
  fechaD();go('rotina');a('ritock','inicio:0');ck('ritual',J("routineDay().done.includes('start-desk')"));a('rito','inicio');g.fill('#dlg [name=p]','Óculos');envia();ck('passo novo',J("db.routine.templates.start.at(-1).text==='Óculos'"));a('descanso');ck('descanso',J('routineDay().rest'));a('descanso');a('amanha');g.fill('#dlg [name=p]','Abrir p. 10');envia();ck('passo de amanhã',J("routineDay().next==='Abrir p. 10'"));a('atencao','3');ck('concentração',J("db.routine.ratings.some(r=>r.quality===4)"))
  # edital
  go('concursos');a('curso');g.fill('#dlg [name=nome]','Cargo <i>');g.fill('#dlg [name=edital]','Urbanismo: Plano; Estatuto\nProjeto: 1. NBR 9050; Luz; Som');envia();ck('edital colado',J("db.topics.length===19&&db.topics.some(t=>t.name==='NBR 9050')&&validateBackup(db)"));g.locator('[data-a=st]').first.click();ck('visto marca revisão',J("(()=>{const t=db.topics.at(-5);return t.status==='studied'&&t.reviewCreated&&db.tasks.some(x=>x.topic===t.id&&x.type==='review')})()"))
@@ -130,7 +134,7 @@ with sync_playwright() as p:
  for v,sel in (('hoje','#view .li [data-a=feita]'),(None,'#av [data-a=undo]'),(None,'[data-a=espalhar]'),(None,'[data-a=energia][data-v="2"]'),('agenda','[data-a=mes][data-v="1"]'),(None,'[data-a=mes][data-v="0"]'),(None,'[data-a=dia]'),(None,'[data-a=ag][data-v=lista]'),(None,'#view .li [data-a=feita]'),('semana','[data-a=pbloco]'),(None,'[data-a=confirmar]'),('ciclo','[data-a=csobe]:not([disabled])'),(None,'[data-a=cdel]'),('revisoes','[data-a=revelar]'),(None,'[data-a=nota][data-v="1"]'),('rotina','[data-a=ritock]'),(None,'[data-a=descanso]'),('concursos','[data-a=st]'),(None,'[data-a=cid][data-v=c2]'),('erros','[data-a=errok]'),(None,'[data-a=errf][data-v=todos]'),('medalhas','[data-a=fam][data-v=specs]'),(None,'.gal [data-a=med]'),(None,'#dlg [data-a=fechar]'),('missoes','.gal [data-a=mis]'),(None,'#dlg [data-a=pegar]'),('mapa','.trail [data-a=med]'),(None,'#dlg [data-a=usaid],#dlg [data-a=fechar]'),('numeros','[data-a=per][data-v="30"]'),('perfil','[data-a=vitrine]'),(None,'#dlg [data-a=vitp]'),(None,'[data-a=trocaid]'),(None,'#dlg [data-a=usaid]'),('ajustes','[data-a=aj][data-v=interface]'),(None,'[data-a=letra][data-v="1.12"]'),(None,'[data-a=letra][data-v="1"]'),('hoje','[data-a=capas]'),(None,'#dlg [data-a=capa][data-v=farol]'),('foco','[data-a=durm][data-v="5"]'),(None,'[data-a=travei]'),(None,'#dlg [data-a=trocar]'),(None,'#dlg [data-a=trocap]'),(None,'[data-a=pausar]'),(None,'[data-a=seguir]'),(None,'[data-a=tela]'),(None,'[data-a=tela]'),(None,'[data-a=concluir]')):tq(sel,v)
  q.wait_for_function("document.querySelector('#dlg').open");q.locator('#dlg [data-a=fecha]').last.click();q.wait_for_timeout(900)
  if q.locator('#dlg[open]').count():q.locator('#dlg [data-a=fechar]').last.click();q.wait_for_timeout(800)
- z=q.evaluate('[ruins,feitas,document.documentElement.dataset.vt||""]');ck('todas as trocas concluem',not z[0] and z[1]>35 and z[2]=='',z);ck('registros íntegros com transição',q.evaluate('validateBackup(db)'));q.evaluate("Animum.ir('foco')")
+ q.wait_for_function("!document.documentElement.dataset.vt",timeout=5000);z=q.evaluate('[ruins,feitas,document.documentElement.dataset.vt||""]');ck('todas as trocas concluem',not z[0] and z[1]>35 and z[2]=='',z);ck('registros íntegros com transição',q.evaluate('validateBackup(db)'));q.evaluate("Animum.ir('foco')")
  q.wait_for_function("Animum.tela==='foco'");B=[q.locator('#side .nav',has_text=v).bounding_box() for v in ('Plano','Jornada','Hoje')]
  for r in B:q.mouse.click(r['x']+40,r['y']+12);q.wait_for_timeout(70)
  q.wait_for_function("Animum.tela==='hoje'",timeout=3000);ck('toque durante a transição não se perde',True);q.evaluate("AnimumPonte.gravar(Object.assign(AnimumPonte.ler(),{cfg:{...AnimumPonte.ler().cfg,parado:true}}))");q.wait_for_timeout(900);q.evaluate("vts.length=0;Animum.ir('hoje')");q.locator('#side [data-v=foco]').click();q.wait_for_timeout(200);ck('sem movimento',q.evaluate("vts.length===0&&Animum.tela==='foco'"),q.evaluate("[vts,Animum.tela,AnimumPonte.ler().cfg.parado]"));ck('transições sem erros',not X,X[:3]);m.close()
@@ -144,8 +148,8 @@ with sync_playwright() as p:
  ck('capa aplicada',q.locator('#view .hero .or-saneamento, #view .hero.or-saneamento, #view .hero [data-v=orgao-saneamento]').count()>=1);ck('sem assuntos mostra o próximo passo',q.locator('#view [data-a=colar]').count()>=2 and 'Estimativa' not in q.locator('#view').inner_text())
  q.evaluate("Animum.ir('concursos')");q.locator('#view [data-a=cedit]').first.click();q.locator('#dlg [name=capa]').select_option('agro');q.locator('#dlg [type=submit]').click();q.wait_for_timeout(200);ck('capa trocada à mão',q.evaluate("db.courses[0].capa==='agro'&&validateBackup(db)") and q.locator('#view .hero .or-agro, #view .hero.or-agro, #view .hero [data-v=orgao-agro]').count()>=1)
  q.evaluate("Animum.ir('foco')");z=[]
- for d in (5,15,25,50):q.locator(f'#view [data-a=dur][data-v="{d}"]').click();q.wait_for_timeout(120);z.append(q.evaluate("[getComputedStyle(document.querySelector('#view [data-a=comecar]')).backgroundImage,getComputedStyle(document.querySelector('#side [aria-current]')).getPropertyValue('--t')]"))
- ck('cor do tempo no botão e na lateral',len({x[0] for x in z})==4 and len({x[1] for x in z})==4,z)
+ for d in (5,15,25,50):q.locator(f'#view [data-a=dur][data-v="{d}"]').click();q.wait_for_timeout(120);z.append(q.evaluate("()=>[document.querySelector('#view [data-a=dur][aria-pressed=true]')?.dataset.v,getComputedStyle(document.querySelector('#view #foco')).getPropertyValue('--t').trim().toLowerCase()]"))
+ ck('duração selecionada e foco latão',all(x[0] in ('5','15','25','50') and x[1]=='#ae9567' for x in z),z)
  ck('pé da lateral é um conjunto',q.locator('#side .pe').locator('[data-som=lado],.who2,.pi2').count()==4);ck('sem erros nas capas',not X,X);m.close()
  # rumo: edital vivo, estudo compartilhado, placar, caminho, raio-x, retrato, mesa, aviso e recomeço
  m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(URL);q.wait_for_function('window.Animum');q.evaluate(DADOS)
@@ -169,21 +173,23 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
  nomes=[x[0] for x in z['t']]
  ck('edital vivo separa matérias e junta linha quebrada','Concordância verbal e nominal' in nomes and all(x[1]=='Língua portuguesa' for x in z['t'][:3]) and 'Lei nº 14.133/2021' in nomes,z['t'])
  ck('prazos no caminho e na agenda',z['c']['exam']=='2027-03-14' and z['r']['d'].get('insc')=='2027-01-25' and z['r']['d'].get('tit')=='2027-04-12' and len(z['k'])==2,(z['c']['exam'],z['r'],z['k']))
- ck('aproveita o já estudado',dict((x[0],x[2]) for x in z['t'])['Estatuto da Cidade']=='done' and dict((x[0],x[2]) for x in z['t'])['NBR 9050: acessibilidade']=='studied')
- ck('lei pelo número',QJ("db.topics.find(x=>x.name==='Lei nº 14.133/2021').status")==QJ("db.topics.find(x=>x.name==='Lei 14.133: licitações').status"))
+ ck('V4: edital novo não herda progresso de outro concurso',dict((x[0],x[2]) for x in z['t'])['Estatuto da Cidade']=='new' and dict((x[0],x[2]) for x in z['t'])['NBR 9050: acessibilidade']=='new',z['t'])
+ ck('V4: lei pelo número vira candidata em Em comum',QJ("(()=>{const a=db.topics.find(x=>x.name==='Lei nº 14.133/2021'),b=db.topics.find(x=>x.name==='Lei 14.133: licitações');return !!IntentioTemas.compare({id:a.id,curso:a.course,nome:a.name,mat:a.subject},{id:b.id,curso:b.course,nome:b.name,mat:b.subject})})()"))
  cau=z['c']['id'];q.evaluate("Animum.ir('concursos')");q.locator(f'[data-a=cid][data-v="{cau}"]').click();q.wait_for_timeout(150)
  tid=QJ("db.topics.find(x=>x.name==='Orçamento e BDI'&&x.course!=='"+cau+"').id");tc=QJ("db.topics.find(x=>x.name==='Orçamento e BDI'&&x.course==='"+cau+"').id")
  q.evaluate("Animum.ir('concursos')");q.locator(f'[data-a=cid][data-v="c1"]').click();q.wait_for_timeout(150);q.locator(f'#view [data-a=st][data-v="{tid}"]').click();q.wait_for_timeout(200)
- ck('marcar em um vale para o outro',QJ(f"db.topics.find(x=>x.id==='{tc}').status")=='studied' and 'Vale também para CAU SC' in q.locator('#av').inner_text())
- q.locator('#av [data-a=undo]').click();q.wait_for_timeout(150);ck('desfazer volta os dois',QJ(f"[db.topics.find(x=>x.id==='{tc}').status,db.topics.find(x=>x.id==='{tid}').status].join()")=='new,new')
- q.evaluate("Animum.ir('comum')");ck('em comum cruza os editais','se repetem' in qt() and q.locator('#view .mtz i.s').count()>=10)
+ ck('V4: marcar em um não muda o outro edital',QJ(f"db.topics.find(x=>x.id==='{tc}').status")=='new' and QJ(f"db.topics.find(x=>x.id==='{tid}').status")=='studied')
+ q.locator('#av [data-a=undo]').click();q.wait_for_timeout(150);ck('desfazer volta o assunto',QJ(f"[db.topics.find(x=>x.id==='{tc}').status,db.topics.find(x=>x.id==='{tid}').status].join()")=='new,new')
+ q.evaluate("Animum.ir('comum')");ck('em comum cruza os editais','Correspondências inteligentes' in qt() and q.locator('#view .lab-pair-card').count()>=3)
+ # QA isolado: decide um par apenas na fixture desta página, depois relê Decididos.
+ q.locator('#view .lab-pair-card [data-a=labPairOpen]').first.click();q.wait_for_timeout(100);q.locator('#dlg [data-a=labPairDecision]').first.click();q.wait_for_timeout(100);q.evaluate("Animum.ir('comum')");q.locator('#view [data-a=v4Mode][data-v=decididos]').click();q.wait_for_timeout(100);ck('Decididos reproduz decisão da fixture',q.locator('#view .cm-list .lab-pair-card .lab-match-status.confirmado').count()>=1 and 'Decididos' in q.locator('#view .cm-list').inner_text())
  q.evaluate("Animum.ir('concursos')");q.wait_for_timeout(300);ck('relevo desenhado',q.locator('#view .rv svg path').count()>=2 and q.locator('#view .rv button').count()>=3)
  mt=q.locator('#view .rv button').first.get_attribute('data-v');q.locator('#view .rv button').first.click();q.wait_for_timeout(150);ck('relevo filtra',all(mt in x for x in q.locator('#view h3.sub').all_inner_texts()))
  q.evaluate("Animum.ir('placar')");q.locator('#view [data-c=plt]').select_option(tid);q.wait_for_timeout(120)
  for v in '1101':qa('pl',v)
- ck('placar soma e espelha',QJ(f"[db.topics.find(x=>x.id==='{tid}'),db.topics.find(x=>x.id==='{tc}')].map(x=>x.acertos+'/'+x.questoes).join()")=='3/4,3/4' and '75%' in qt());qa('plz');ck('placar desfaz',QJ(f"db.topics.find(x=>x.id==='{tc}').questoes")==3)
- q.evaluate("Animum.ir('caminho')");q.locator(f'#view [data-a=cid][data-v="{cau}"]').click();q.wait_for_timeout(120);qa('doc',cau+'|1');qa('etok',cau+'|pag');qa('vck',cau+'|7.0')
- ck('caminho guarda',QJ(f"(()=>{{const z=db.animum.rumo.cam['{cau}'];return z.docs[1][1]===1&&z.f.pag===1&&z.ck['7.0']===1}})()") and QJ('validateBackup(db)'))
+ ck('placar soma só no assunto (V4)',QJ(f"[db.topics.find(x=>x.id==='{tid}'),db.topics.find(x=>x.id==='{tc}')].map(x=>(x.acertos||0)+'/'+(x.questoes||0)).join()")=='3/4,0/0' and '75%' in qt());qa('plz');ck('placar desfaz',QJ(f"db.topics.find(x=>x.id==='{tid}').questoes")==3)
+ q.evaluate("Animum.ir('caminho')");q.locator(f'#view [data-a=cid][data-v="{cau}"]').click();q.wait_for_timeout(120);qa('doc',cau+'|1');qa('etok',cau+'|hom');qa('vck',cau+'|7.0')
+ ck('caminho guarda',QJ(f"(()=>{{const z=db.animum.rumo.cam['{cau}'];return z.docs[1][1]===1&&z.f.hom===1&&z.ck['7.0']===1}})()") and QJ('validateBackup(db)'))
  q.evaluate("Animum.ir('provas')");qa('rx');q.locator('#dlg [name=nome]').fill('CASAN');q.locator('#dlg [name=data]').fill('2026-11-22')
  for i,(m_,n_,a_,p_) in enumerate([('Português',10,7,1),('Específicas',20,12,2)]):q.locator(f'#dlg [name=m{i}]').fill(m_);q.locator(f'#dlg [name=q{i}]').fill(str(n_));q.locator(f'#dlg [name=a{i}]').fill(str(a_));q.locator(f'#dlg [name=p{i}]').fill(str(p_))
  q.locator('#dlg [type=submit]').click();q.wait_for_timeout(200);ck('raio-x calcula com pesos','62,0' in qt() and 'Específicas foi o que mais custou' in qt())
@@ -201,25 +207,21 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
  ck('recomeço do progresso',QJ("db.sessions.length===0&&db.courses.length===3&&db.topics.every(t=>t.status==='new'&&!t.questoes)&&!(db.animum.rumo?.provas||[]).length&&validateBackup(db)") and x>0)
  q.locator('#av [data-a=undo]').click();q.wait_for_timeout(200);ck('recomeço pode ser desfeito',QJ("db.sessions.length>0"))
  q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=dados]').click();qa('zerar');qa('zerar2','tudo');qa('zerar3','tudo');q.wait_for_timeout(200);ck('recomeço total',QJ("db.courses.length===0&&db.sessions.length===0&&validateBackup(db)"));ck('sem erros no rumo',not X,X);m.close()
- # Spotify: entrada com PKCE e controle, com o serviço simulado
+ # Música própria: acervo particular pelo porteiro (Cloudflare), com o serviço simulado
  m=b.new_context(viewport={'width':1440,'height':900},service_workers='block',locale='pt-BR',reduced_motion='reduce');q=m.new_page();X=[];ped=[];q.on('pageerror',lambda e:X.append(str(e)))
- def sp(r):
-  u=r.request.url;ped.append((r.request.method,u,r.request.post_data or ''));j=None
-  if '/api/token' in u:j={'access_token':'A','refresh_token':'R','expires_in':3600}
-  elif u.endswith('/me'):j={'display_name':'Pessoa','product':'premium'}
-  elif '/me/playlists' in u:j={'items':[{'uri':f'spotify:playlist:{i}','name':f'Lista {i}','tracks':{'total':i},'images':[]} for i in range(20)]}
-  elif '/devices' in u:j={'devices':[{'id':'d1','name':'Celular','type':'Smartphone','is_active':True}]}
-  elif u.endswith('/me/player') and r.request.method=='GET':j={'is_playing':False,'device':{'name':'Celular','volume_percent':40},'item':{'name':'Faixa <b>','artists':[{'name':'Artista'}],'album':{'images':[]},'external_urls':{'spotify':'https://open.spotify.com/track/1'}}}
-  h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'}
-  r.fulfill(status=200 if j else 204,content_type='application/json',headers=h,body=json.dumps(j) if j else '')
- m.route('https://api.spotify.com/**',sp);m.route('https://accounts.spotify.com/api/token',sp);m.route('https://sdk.scdn.co/**',lambda r:r.abort())
- def autoriza(r):
-  from urllib.parse import urlparse,parse_qs
-  z=parse_qs(urlparse(r.request.url).query);ped.append(('AUT',z['code_challenge_method'][0],z['redirect_uri'][0]));r.fulfill(status=302,headers={'location':z['redirect_uri'][0]+'?code=C&state='+z['state'][0]})
- m.route('https://accounts.spotify.com/authorize**',autoriza);q.goto(URL+'#foco');q.wait_for_function('window.Animum');q.locator('#view [data-a=somcon]').click();q.wait_for_function("window.AnimumSom?.E.faixa&&AnimumSom.E.listas",timeout=9000)
- ck('Spotify entra com PKCE',any(x[0]=='AUT' and x[1]=='S256' and x[2]==URL for x in ped) and any('code_verifier' in x[2] for x in ped) and not any('secret' in x[2] for x in ped) and q.evaluate("location.search===''"))
- ck('faixa na lateral e no foco',q.locator('#side .disco .dtx b').inner_text().startswith('Faixa <b>') and q.locator('#view .faixa').count()==1);q.locator('#side [data-a=somd]').click();ck('playlists',q.locator('#dlg .pl').count()==12);q.locator('#dlg .pl').nth(2).click();q.wait_for_timeout(200);ck('toca a playlist',any(x[0]=='PUT' and '/me/player/play' in x[1] and 'playlist:2' in x[2] for x in ped),ped[-3:])
- ck('acesso fora dos registros',q.evaluate("!JSON.stringify(db).toLowerCase().includes('spotify:playlist')"));q.locator('#dlg [data-a=fechar]').click();q.evaluate('AnimumSom.sair()');ck('desconectar',q.evaluate("localStorage.getItem('animum.spotify')===null") and q.locator('#view [data-a=somcon]').count()==1);ck('música sem erros',not X,X[:3]);m.close()
+ PORTA='https://intentio-musica.vitorsaling.workers.dev'
+ def lista(r):
+  ped.append(('LISTA',r.request.headers.get('authorization','')))
+  j={'playlists':[{'id':f'Lista {i} - TDAH','nome':f'Lista {i}','capa':None,'faixas':[{'key':f'l{i}/{k}.mp3','nome':f'Faixa {k} <b>','bytes':1,'url':f'{PORTA}/a/l{i}/{k}.mp3?e=1&s=x'} for k in range(3)]} for i in range(5)],'expira':int(time.time())+21600}
+  r.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps(j))
+ m.route(PORTA+'/lista',lista);m.route(PORTA+'/a/**',lambda r:r.fulfill(status=200,content_type='audio/wav',headers={'access-control-allow-origin':'*'},body=b''));m.route('**/*.supabase.co/**',lambda r:r.fulfill(status=200,content_type='application/json',body='[]'))
+ q.goto(URL+'#foco');q.wait_for_function('window.Animum');ck('sem nuvem pede entrar',q.locator('#view [data-a=ajir][data-v=dados]').count()>=1 and 'Spotify' not in q.locator('body').inner_text())
+ q.evaluate("localStorage.setItem('meus-mapas-foco.cloud.auth.v1',JSON.stringify({access_token:'A',refresh_token:'R',expires_at:Math.floor(Date.now()/1000)+3600,user:{id:'u',email:'p@x'}}))");q.reload();q.wait_for_function("window.AnimumSom?.E.listas?.length===5",timeout=9000)
+ ck('porteiro recebe o login da nuvem',('LISTA','Bearer A') in ped)
+ ck('capas no foco e disco na lateral',q.locator('#view .capas .cp').count()==5 and q.locator('#side [data-a=somd]').count()>=1)
+ q.locator('#side [data-a=somd]').first.click();ck('playlists',q.locator('#dlg .pl').count()==5);q.locator('#dlg .pl').nth(2).click();q.wait_for_timeout(300);ck('escolhe a playlist',q.evaluate("AnimumSom.E.contexto==='Lista 2 - TDAH'&&AnimumSom.E.faixas.length===3") and q.locator('#dlg .fxs .fx').count()==3)
+ ck('nome escapado',q.locator('#dlg .fxs .fx b').first.inner_text()=='Faixa 0 <b>')
+ ck('acesso fora dos registros',q.evaluate("!JSON.stringify(db).includes('Lista 2 - TDAH')"));q.locator('#dlg [data-a=fechar]').click();ck('música sem erros',not X,X[:3]);m.close()
  # atualização com progresso, a partir de uma versão seguinte fictícia
  import shutil,tempfile
  with tempfile.TemporaryDirectory() as tmp:
@@ -232,8 +234,8 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
     time.sleep(.06);super().do_GET()
   s2=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Lento,directory=tmp));threading.Thread(target=s2.serve_forever,daemon=True).start()
   m=b.new_context(viewport={'width':1440,'height':900},locale='pt-BR');q=m.new_page();X=[];q.on('pageerror',lambda e:X.append(str(e)));q.goto(f'http://127.0.0.1:{s2.server_port}/');q.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
-  sw=raiz/'sw.js';sw.write_text(sw.read_text().replace("'7.2-intentio'","'7.2-intentio-seguinte'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
+  sw=raiz/'sw.js';import re; atual=re.search(r"const CACHE=PREFIX\+'([^']+)'",sw.read_text()).group(1); seguinte=atual+'-seguinte';sw.write_text(sw.read_text().replace("'"+atual+"'","'"+seguinte+"'"));os.utime(sw,(4e9,4e9));q.evaluate("window.pc=[];new MutationObserver(()=>{const t=document.querySelector('#nova .num');if(t)pc.push(parseInt(t.textContent))}).observe(document.querySelector('#nova'),{subtree:true,childList:true,characterData:true})")
   q.evaluate("Animum.ir('ajustes')");q.locator('[data-a=aj][data-v=app]').click();q.locator('#view [data-a=atualizar]').click();q.wait_for_function("focoPwa.estado().fase==='pronta'",timeout=60000);z=q.evaluate('pc');ck('progresso do download',len(set(z))>2 and z==sorted(z) and max(z)<=100,z)
-  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes('foco-tdah-shell-7.2-intentio-seguinte')&&!k.includes('foco-tdah-shell-7.2-intentio'))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
+  q.wait_for_timeout(300);q.locator('#nova [data-a=aplicar]:visible').click();q.wait_for_function("caches.keys().then(k=>k.includes("+json.dumps('foco-tdah-shell-'+seguinte)+")&&!k.includes("+json.dumps('foco-tdah-shell-'+atual)+"))",timeout=60000);q.wait_for_function("window.Animum&&!document.body.inert");ck('versão nova aplicada',not X,X[:3]);m.close();s2.shutdown()
  q=c.new_page();q.route('**/animum.js',lambda r:r.fulfill(body="throw Error('teste')",content_type='text/javascript'));q.goto(URL);q.wait_for_function('window.FocoV5');ck('falha abre a interface anterior',q.locator('#content').is_visible());b.close()
 srv.shutdown();print(f'ANIMUM: {len(checks)}/{len(checks)} checks passed')
