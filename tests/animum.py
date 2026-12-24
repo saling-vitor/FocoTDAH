@@ -74,6 +74,8 @@ with sync_playwright() as p:
  a('cvis','rua');ck('rua de hoje',g.locator('#view .rua_ .obra2, #view .sec .col').count()>0);a('cvis','praca')
  g.locator('#view .tip_[data-a=tipo]').first.click();ck('tipologia explica a medalha',g.locator('#dlg [data-a=med]').count()==1);fechaD()
  go('foco');ck('canteiro na placa',g.locator('#plq.obra .obra_ img').count()==3)
+ # civitas: a prévia da placa é a obra que sobe; ela fica no timer, passa para a sessão e entra na rua
+ pv=g.locator('#plq .obra_.civ .cr').get_attribute('src') or '';ck('obra civitas na placa',g.locator('#plq .obra_.civ img').count()==3 and '/civ/' in pv,pv);a('comecar');W('db.timer&&db.timer.obra');ck('obra presa ao timer',pv.endswith(J('db.timer.obra')+'.webp'),pv);g.clock.run_for(65000);a('concluir');W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();ck('obra gravada na sessão',J("!!AnimumCivitas.por[db.sessions.at(-1).obra]&&validateBackup(db)"));go('cidade');a('cvis','rua');ck('obra na rua',g.locator('#view .rua_ .obra2.civ').count()>0)
  # jornada
  go('medalhas');g.locator('.gal button').first.click();ck('medalha',g.locator('#dlg .art').count()==1);a('fechar');a('fam','specs');a('fam','medals');a('maism');ck('mais medalhas',g.locator('.gal button').count()==48)
  go('missoes');a('mis','mission-one');a('pegar','mission-one');ck('missão real',J("db.atlasV3.mission.id==='one'"));go('foco');a('comecar');W('db.timer');g.clock.run_for(65000);a('concluir');W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();go('missoes');a('guardamis');ck('frase da missão','Começar' in dl() or 'frase' in dl(),dl());fechaD();ck('missão guardada',J("db.atlasV3.completed.some(x=>x.id==='one')&&!db.atlasV3.mission"))

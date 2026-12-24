@@ -978,3 +978,12 @@ dialog#dlg:has(.som-g)::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-fil
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
  dialog#dlg,dialog#dlg:has(.som-g){background:#0b0a09}
 }
+
+/* Civitas: obras da rua no tamanho do tempo (mesma escala do motor) e na placa do Foco */
+.rua_{align-items:flex-end;gap:6px}
+.obra2.civ{width:auto;min-width:72px;max-width:150px}
+.obra2.civ img{width:auto;height:calc(var(--ch) * .3px);max-height:124px;max-width:150px}
+.obra2.civ b{font:600 12px/1.2 var(--t,inherit);color:var(--tx,#efe4cc);max-width:140px}
+.obra2.civ small{max-width:140px}
+.plq .obra_.civ{width:62%}
+@media(max-width:600px){.obra2.civ img{height:calc(var(--ch) * .24px)}.obra2.civ{min-width:60px}}
