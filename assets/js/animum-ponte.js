@@ -1,7 +1,7 @@
 /* Animum intendere — ponte entre a interface nova e os registros existentes.
    A chave, o formato e as validações do banco local continuam os mesmos. A interface lê uma cópia
    traduzida (ler) e devolve só o que mudou (escrever), linha por linha, preservando campos que não conhece.
-   Campos novos e opcionais: tarefa.passo, tarefa.quando, sessao.previsto, timer.previsto e db.animum. */
+   Campos novos e opcionais: tarefa.passo, tarefa.quando, sessao.previsto, sessao.obra, timer.previsto, timer.obra e db.animum. */
 'use strict';
 window.AnimumPonte=(()=>{
 if(!window.FocoV5?.animum)return null;
@@ -19,7 +19,7 @@ const id_=v=>v,num0=v=>Number.isSafeInteger(v)&&v>0?v:0,T={
  cursos:['courses',{nome:['name'],banca:['board'],cargo:['role'],prova:['exam'],capa:['capa',v=>v||'',id_,1]},()=>({name:'',board:'',role:'',exam:''})],
  topicos:['topics',{nome:['name'],mat:['subject'],peso:['weight'],dif:['difficulty',dif3,de3],st:['status',v=>ST[v]??0,v=>deSt[v]],curso:['course'],inc:['incidence',v=>v??'',v=>v?+v:null],marcada:['reviewCreated',v=>v===true],parou:['parou',v=>v||'',id_,1],qt:['questoes',num0,id_,1],qa:['acertos',num0,id_,1]},()=>({name:'',subject:'',weight:3,difficulty:3,material:'',status:'new',course:'',reviewCreated:false})],
  tarefas:['tasks',{titulo:['title'],data:['date'],hora:['time'],min:['minutes'],tipo:['type',v=>TIPO[v]||'estudo',v=>deTipo[v]],topico:['topic'],curso:['course'],feita:['done'],prio:['priority'],parou:['parou',v=>v||'',id_,1],guardada:['guardada',v=>v===true,id_,1],passo:['passo',null,id_],quando:['quando',v=>v||'',id_,1],erro:['error',v=>v||'',id_,1],esqueci:['esqueci',v=>v===true,id_,1],anterior:['anterior',v=>v||'',id_,1],uid:['icsUid',v=>v||'',id_,1]},()=>({title:'',date:today(),time:'',course:'',topic:'',type:'study',minutes:25,priority:2,done:false})],
- sessoes:['sessions',{data:['date'],seg:['seconds'],topico:['topic'],curso:['course'],tipo:['studyKind',v=>v==='review'?'revisao':'estudo',v=>deTipo[v]],nota:['label'],prev:['previsto',v=>v||0,id_,1]},()=>({date:today(),created:Date.now(),seconds:60,course:'',topic:'',label:'',manual:true,studyKind:'study'})],
+ sessoes:['sessions',{data:['date'],seg:['seconds'],topico:['topic'],curso:['course'],tipo:['studyKind',v=>v==='review'?'revisao':'estudo',v=>deTipo[v]],nota:['label'],prev:['previsto',v=>v||0,id_,1],obra:['obra',v=>v||'',id_,1]},()=>({date:today(),created:Date.now(),seconds:60,course:'',topic:'',label:'',manual:true,studyKind:'study'})],
  erros:['errors',{texto:['title'],topico:['topic'],curso:['course'],motivo:['reason',v=>MOTIVO[v]||'Outro',v=>deMotivo[v]||'other'],certo:['correction'],ok:['resolved'],data:['date']},()=>({title:'',course:'',topic:'',reason:'content',correction:'',date:today(),resolved:false})],
  notas:['notes',{texto:['text'],data:['date']},()=>({text:'',date:today()})],
  ciclo:['cycle',{mat:['title'],min:['minutes'],curso:['course'],topico:['topic']},()=>({title:'',course:'',topic:'',minutes:25})]};
@@ -113,8 +113,10 @@ function ultimaHoje(){const s=db.sessions.filter(x=>x.date===today()).sort((a,b)
 function atencao(n){const u=ultimaHoje();if(!u)return false;let r=db.routine.ratings.find(x=>x.session===u.id);if(!r){r={session:u.id,date:today(),energy:null,hour:null,quality:null};db.routine.ratings.push(r)}r.quality={1:2,2:3,3:4}[n];save();return true}
 function distracao(){const t=db.timer;if(db.adhd.interruptions.length>=10000)db.adhd.interruptions.shift();db.adhd.interruptions.push({id:id(),date:today(),session:t?.id||'',at:t?currentElapsed():0});save()}
 /* ---------- tempo: usa o motor, as travas e os registros de sempre ---------- */
-function tempo(){const t=db.timer;if(!t)return null;const k=db.tasks.find(x=>x.id===t.task),tp=topic(t.topic),c=db.cycle.find(x=>x.id===t.cycle);return {id:t.id,titulo:t.kind==='break'?'Pausa':k?.title||(c&&tp?c.title+': '+tp.name:tp?.name||c?.title)||'Estudo livre',tarefa:t.task,topico:t.topic,curso:t.course,tipo:t.studyKind==='review'?'revisao':'estudo',dur:t.target/60,livre:t.mode==='free',parou:k?.parou||tp?.parou||'',run:t.running,pausa:t.kind==='break',ciclo:t.cycle||''}}
+function tempo(){const t=db.timer;if(!t)return null;const k=db.tasks.find(x=>x.id===t.task),tp=topic(t.topic),c=db.cycle.find(x=>x.id===t.cycle);return {id:t.id,titulo:t.kind==='break'?'Pausa':k?.title||(c&&tp?c.title+': '+tp.name:tp?.name||c?.title)||'Estudo livre',tarefa:t.task,topico:t.topic,curso:t.course,tipo:t.studyKind==='review'?'revisao':'estudo',dur:t.target/60,livre:t.mode==='free',parou:k?.parou||tp?.parou||'',run:t.running,pausa:t.kind==='break',ciclo:t.cycle||'',obra:t.obra||''}}
 const trava=f=>afWithTimerLock(f);
+/* Civitas: a obra escolhida no início fica no timer e passa para a sessão ao encerrar (campo opcional sessao.obra). */
+if(typeof finishTimer==='function'&&!finishTimer.civ){const fim=finishTimer;finishTimer=function(...a){const t=db.timer,r=fim.apply(this,a);if(t?.obra){const x=db.sessions.find(y=>y.id===t.id);if(x&&!x.obra){x.obra=t.obra;save()}}return r};finishTimer.civ=1}
 const comecar=o=>trava(()=>{if(db.timer){render();return false}focusCourse=o.curso||'';focusTopic=o.topico||'';focusTask=o.tarefa||'';focusCycle=o.ciclo||'';duration=Math.max(1,Math.min(720,Math.round(o.min||25)));mode=o.livre?'free':'countdown';minimal=false;page='focus';startTimer();if(db.timer&&!o.livre){db.timer.previsto=duration;save()}return true});
 const pausa=n=>trava(()=>{if(db.timer)return false;page='focus';startTimer('break',Math.max(1,Math.min(120,n)));return true});
 const alternar=()=>trava(()=>{if(db.timer)toggleTimer()});
@@ -136,7 +138,7 @@ function icsEntra(txt){const p=FocoExchange.parseICS(txt,60),n=FocoExchange.newE
 const cmd=sel=>document.querySelector(sel)?.click();
 return {ler,gravar,rumo,rumoGrava,datas,marcaDatas,recomecar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,
  sessoesDe:k=>db.sessions.filter(s=>s.tarefa===k),giro(){if(db.timer||!db.cycle.length)return false;db.cycleRound++;save();return true},
- minutos:k=>(totalDay(k)+activeDay(k))/60,meta:()=>effectiveGoal(),previsto(k,n){const s=db.sessions.find(x=>x.id===k);if(s&&n){s.previsto=n;save()}},
+ minutos:k=>(totalDay(k)+activeDay(k))/60,meta:()=>effectiveGoal(),obra(v){const t=db.timer;if(t&&t.kind==='study'&&!t.obra&&typeof v==='string'&&v){t.obra=v;save()}},previsto(k,n){const s=db.sessions.find(x=>x.id===k);if(s&&n){s.previsto=n;save()}},
  ocupado:()=>!!db.timer,MOTIVOS:Object.values(MOTIVO),id:()=>id(),atualizar:()=>cmd('.app-update'),versao:()=>document.querySelector('.app-update [data-update-status]')?.textContent||'',
  instalar:()=>window.focoPwa?.instalar?.(),instalavel:()=>!!window.focoPwa?.instalavel,
  get page(){return page},set page(v){page=v},alvo:()=>({tarefa:focusTask,min:duration}),aviso:f=>{const o=toast;toast=t=>f(t)||o(t)},tela(f){const o=render;render=()=>f(o);return ()=>o()},tique(f){const o=tick;tick=()=>{o();f()}},
