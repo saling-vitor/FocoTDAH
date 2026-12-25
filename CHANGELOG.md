@@ -1,3 +1,10 @@
+# V7.5 Intentio · Focu — Ruas no Foco
+
+- Nova aba Ruas no Foco: a rua do dia em destaque, com nome, tempo e assunto de cada obra.
+- Ruas passadas por mês, em faixas ou em calendário. Tocar num dia abre a rua dele.
+- Na Sessão, a rua de hoje aparece embaixo do cronômetro, com a obra em andamento em risco.
+- As ruas saem das sessões já registradas; nada novo é gravado. A vista Rua de hoje saiu da Cidade.
+
 # V7.4.1 Intentio · Focu — encaixe das obras no Foco
 
 - Nenhum desenho mudou. As obras altas agora cabem inteiras na moldura.

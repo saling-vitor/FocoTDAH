@@ -589,8 +589,6 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .big_{display:flex;gap:14px;align-items:flex-end}.big_ img{width:88px;height:100px;object-fit:contain;flex:none}.big_ .vaz{flex:none}.big_ h3{font-size:calc(17px*var(--z))}
 .av_{font-size:14px;color:#ffd7a0}.av_.e{color:#ffb07a}
 .dlgl{position:static}
-.rua_{display:flex;align-items:flex-end;gap:10px;padding:12px 4px 0;border-bottom:2px solid #c9ad8088;overflow-x:auto;margin:8px 0 10px}
-.obra2{flex:none;width:104px;display:grid;justify-items:center;gap:2px;text-align:center;padding-bottom:6px}.obra2 img{height:120px;max-width:100%;object-fit:contain;filter:drop-shadow(0 4px 4px #000a)}.obra2 span{font:500 12px var(--m);color:var(--br)}.obra2 small{font-size:11.5px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* praça */
 .praca{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
 .tip_{position:relative;display:grid;justify-items:center;gap:4px;padding:12px 8px;border-radius:14px;border:1px solid var(--ln);background:var(--pn2);text-align:center;cursor:pointer}
@@ -979,18 +977,11 @@ dialog#dlg:has(.som-g)::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-fil
  dialog#dlg,dialog#dlg:has(.som-g){background:#0b0a09}
 }
 
-/* Civitas: obras da rua no tamanho do tempo (mesma escala do motor) e na placa do Foco */
-.rua_{align-items:flex-end;gap:6px}
-.obra2.civ{width:auto;min-width:72px;max-width:150px}
-.obra2.civ img{width:auto;height:calc(var(--ch) * .3px);max-height:124px;max-width:150px}
-.obra2.civ b{font:600 12px/1.2 var(--t,inherit);color:var(--tx,#efe4cc);max-width:140px}
-.obra2.civ small{max-width:140px}
 /* a caixa tem a medida exata do desenho: progresso, andaime, lona e faísca acompanham a obra, e não o céu em volta */
 .plq .obra_.civ{width:var(--w)}
 .plq .obra_.civ svg.andaime_{left:-2%;right:auto;top:-2%;bottom:auto;width:104%;height:102%}
 .plq .obra_.civ .lona_{left:0;right:0;top:0;border:0}
 .plq .obra_.civ .bu_{bottom:calc(var(--b,0)*100% - 11px)}
-@media(max-width:600px){.obra2.civ img{height:calc(var(--ch) * .24px)}.obra2.civ{min-width:60px}}
 
 /* Foco em telas apertadas */
 @media(min-width:901px) and (max-width:1360px){#foco{grid-template-columns:minmax(0,1.12fr) minmax(240px,330px) minmax(0,.88fr)}#foco .seg.up .b,.en#foco .seg.up .b:not(.p,.g){font-size:calc(12px*var(--z));padding-inline:0}}
@@ -1003,3 +994,29 @@ dialog#dlg:has(.som-g)::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-fil
 .focus-extra[open]{flex:1 1 100%}
 @media(max-width:639px){.focus-extra[open]{text-align:center}.focus-extra>div{justify-content:center;max-width:100%}}
 @media(max-width:379px){#top .brand .lt{display:none}}
+
+/* ================= Ruas: cada dia de foco vira uma rua ================= */
+.t5{--ceu:linear-gradient(#3d190a,#834221);--chao:url("../animum/obra/chao-5.webp")}.t15{--ceu:linear-gradient(#1e280e,#4b5d29);--chao:url("../animum/obra/chao-15.webp")}.t25{--ceu:linear-gradient(#0d303b,#235e6a);--chao:url("../animum/obra/chao-25.webp")}.t50{--ceu:linear-gradient(#251340,#553484);--chao:url("../animum/obra/chao-50.webp")}.t90{--ceu:linear-gradient(#331b0c,#7c4a1a);--chao:url("../animum/obra/chao-90.webp")}
+.chao_{position:absolute;inset:auto 0 0;height:var(--ca);background:var(--chao) 50% 100%/auto 100% repeat-x;-webkit-mask-image:linear-gradient(#0000,#000 42%);mask-image:linear-gradient(#0000,#000 42%)}
+.rsec{overflow:hidden}.rsec .hd h1{font-size:calc(23px*var(--z));line-height:1.25}.rsec .hd{gap:6px 16px;flex-wrap:wrap}.rsec .hd .row{flex-wrap:wrap;gap:6px 12px}.rsec .hd small{color:var(--mu)}
+.rcena{--alt:300px;--ca:150px;--pe:28px;--kM:.6px;--km:.4px;container-type:inline-size;overflow-x:auto;overflow-y:hidden;border-radius:10px;background:#0c0b0a;border:1px solid var(--ln2);scrollbar-width:thin;scrollbar-color:#6b5a3a #0c0b0a}
+#foco+.rsec .rcena{--alt:196px;--ca:112px;--pe:21px;--kM:.42px;--km:.34px}
+/* a rua encolhe por inteiro até caber; se o dia foi muito cheio, ela para num tamanho legível e rola de lado */
+.rlin{position:relative;display:flex;justify-content:space-evenly;gap:10px;min-width:max-content;padding:0 14px;--k:clamp(var(--km),(100cqw - 24px - 14px*var(--n))/var(--sw),var(--kM))}
+.rceu{position:absolute;inset:0 0 auto;height:var(--alt);background:var(--ceu);overflow:hidden}
+.rcol{position:relative;flex:none;display:grid;justify-items:center;align-content:start;text-align:center;line-height:1.35;padding-bottom:12px}
+.rpe{height:var(--alt);padding-bottom:var(--pe);display:flex;align-items:flex-end;margin-bottom:10px}
+.rcol img,.rob img{display:block;flex:none;max-width:none;width:calc(var(--ow)*var(--k));height:auto;filter:drop-shadow(0 3px 3px #0007)}
+.rn,.ra{width:min-content;min-width:104px;max-width:150px;overflow-wrap:anywhere}.rn{font-weight:600}.rcol .num{font:500 13px var(--m);color:var(--br)}.ra{font-size:13px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rlin.vz_{min-width:0;height:var(--alt)}.rvz{position:relative;align-self:center;display:grid;gap:12px;justify-items:center;text-align:center;padding:16px 20px;border-radius:12px;background:#0b0a09d9}
+.rhd,.rmes{flex-wrap:wrap;gap:8px 14px}.rmes{margin:4px 0 12px}.rmes b{min-width:140px;text-align:center;font-weight:600}.rmes small{color:var(--mu)}
+.rlst{display:grid;gap:10px}
+.rdia{display:grid;grid-template-columns:132px minmax(0,1fr);padding:0;border:1px solid var(--ln2);border-radius:12px;overflow:hidden;background:var(--pn2);text-align:left;cursor:pointer;transition:border-color .2s}.rdia:hover{border-color:#8a744a}
+.rdt{display:grid;align-content:center;padding:10px 14px;line-height:1.35}.rdt b{font-weight:600}.rdt .num{font:500 13px var(--m);color:var(--br)}.rdt small{font-size:13px;color:var(--mu)}
+.rfx{--ca:64px;--kM:.29px;position:relative;display:block;height:136px;background:var(--ceu);container-type:inline-size;overflow:hidden}
+.rob{position:absolute;inset:auto 0 11px;display:flex;align-items:flex-end;justify-content:space-evenly;--k:min(var(--kM),(100cqw - 9px*var(--n))/var(--sw))}
+.rcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.rds{font-size:13px;color:var(--mu);padding-left:6px}
+.rcel{position:relative;display:block;height:112px;padding:0;border:1px solid var(--ln2);border-radius:8px;overflow:hidden;background:var(--pn2);cursor:pointer}.rcel .num{position:absolute;left:8px;top:4px;font:500 13px var(--m);color:#f1e9d8}.rmais{position:absolute;right:7px;top:4px;font:500 12px var(--m);color:#f1e9d8}.rcel.vz{border:1px dashed #3a3429;cursor:default}.rcel.vz .num{color:#8f897d}
+.rcel .rfx{height:100%;--ca:42px;--kM:.21px}.rcel .rob{bottom:7px;--k:min(var(--kM),(100cqw - 4px*var(--n))/var(--sw))}
+.rcel[aria-pressed=true]{border-color:#e8cfa0;box-shadow:0 0 0 1px #e8cfa0}button.rcel:hover{border-color:#a98f5c}.rdia:focus-visible,.rcel:focus-visible,.rcena:focus-visible{outline:2px solid #e8cfa0;outline-offset:2px}
+@media(max-width:639px){.rcena{--alt:196px;--ca:108px;--pe:20px;--kM:.4px;--km:.32px}#foco+.rsec .rcena{--alt:160px;--ca:92px;--pe:17px;--kM:.34px;--km:.28px}.rdia{grid-template-columns:104px minmax(0,1fr)}.rdt{padding:8px 10px}.rfx{height:96px;--ca:48px;--kM:.2px}.rob{bottom:8px}.rcal{gap:3px}.rcel{height:64px;border-radius:7px}.rcel .rfx{--ca:26px;--kM:.13px}.rcel .rob{bottom:4px;--k:min(var(--kM),(100cqw - 2px*var(--n))/var(--sw))}.rcel .num{left:5px;top:1px;font-size:12px}.rmais{right:4px;top:1px;font-size:11px}.rds{padding-left:3px;font-size:12px}.rmes b{min-width:120px}}
