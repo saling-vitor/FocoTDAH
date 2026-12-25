@@ -1,3 +1,14 @@
+# V7.4.1 Intentio · Focu — encaixe das obras no Foco
+
+- Nenhum desenho mudou. As obras altas agora cabem inteiras na moldura.
+- Risco, gravura, cor, faísca, andaime e lona seguem a medida real de cada obra.
+- O pedreiro trabalha ao lado da obra.
+- Placa, nome e obra usam a mesma faixa de tempo. Somar minutos não troca a moldura no meio da sessão.
+- Sem limite: a obra fica pronta aos 50 min e continua pronta.
+- Rua de hoje: tempo combinado e cumprido (10, 20 ou 40 min, por exemplo) entra em cor.
+- Onze desenhos com o topo no limite da folha não entram em sessões novas; quem já construiu mantém.
+- Foco ajustado para notebook pequeno, celular em pé e celular deitado.
+
 # V7.4 Intentio · Focu — Civitas no Foco
 
 - Civitas no Foco: 400 obras novas pintadas no motor das medalhas, 80 por tempo, sem nomes escritos nem peças soltas no ar. 5 min: praças e mobiliário. 15 min: casas. 25 min: comércio e serviços. 50 min: edifícios de centro. 90 min: monumentos.

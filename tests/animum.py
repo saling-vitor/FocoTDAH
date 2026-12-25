@@ -74,6 +74,8 @@ with sync_playwright() as p:
  a('cvis','rua');ck('rua de hoje',g.locator('#view .rua_ .obra2, #view .sec .col').count()>0);a('cvis','praca')
  g.locator('#view .tip_[data-a=tipo]').first.click();ck('tipologia explica a medalha',g.locator('#dlg [data-a=med]').count()==1);fechaD()
  go('foco');ck('canteiro na placa',g.locator('#plq.obra .obra_ img').count()==3)
+ # encaixe: toda obra cabe na janela da moldura (620 x 1024), com a caixa na proporção exata do desenho; as de topo no limite não são sorteadas
+ ck('obras cabem na moldura',J("Object.values(AnimumCivitas.por).every(o=>{const m=AnimumCivitas.mede(o),w=m.w*6.2,h=m.h*10.24;return Math.abs(w/h-o.w/o.h)<.01&&w<=385&&h<=541&&h+w*.355<=563})"));ck('faixa acompanha a placa',J("[[5,5],[10,15],[20,25],[35,50],[60,50],[65,90]].every(([d,k])=>AnimumCivitas.proxima([],'x',d).min===k)"));ck('desenho de topo cortado fora do sorteio',J("Array.from({length:800},(_,i)=>AnimumCivitas.proxima([],'x'+i,90).id).every(x=>x!=='90-catedral-gotica'&&x!=='90-torre-de-ferro')"))
  # civitas: a prévia da placa é a obra que sobe; ela fica no timer, passa para a sessão e entra na rua
  pv=g.locator('#plq .obra_.civ .cr').get_attribute('src') or '';ck('obra civitas na placa',g.locator('#plq .obra_.civ img').count()==3 and '/civ/' in pv,pv);a('comecar');W('db.timer&&db.timer.obra');ck('obra presa ao timer',pv.endswith(J('db.timer.obra')+'.webp'),pv);g.clock.run_for(65000);a('concluir');W('!db.timer');g.wait_for_timeout(60);a('fecha','nao');fechaD();ck('obra gravada na sessão',J("!!AnimumCivitas.por[db.sessions.at(-1).obra]&&validateBackup(db)"));go('cidade');a('cvis','rua');ck('obra na rua',g.locator('#view .rua_ .obra2.civ').count()>0)
  # jornada

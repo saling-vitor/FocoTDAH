@@ -15,6 +15,12 @@ function mapa(sessoes){const k=sessoes.length+'|'+(sessoes.at(-1)?.id||'')+'|'+(
  const m=new Map(),ult=[];for(const s of sessoes){if(!(s.seg>0))continue;const o=s.obra&&por[s.obra]||escolhe(s.id,s.seg/60,ult);m.set(s.id,o);ult.push(o.id);if(ult.length>8)ult.shift()}
  return memo={k,m,ult}}
 const daSessao=(sessoes,s)=>mapa(sessoes).m.get(s.id)||escolhe(s.id,(s.seg||60)/60,[]);
-const proxima=(sessoes,id,min)=>escolhe(id,min,mapa(sessoes).ult);
+/* desenhos cujo topo encosta no limite da folha: continuam valendo para quem já os construiu, mas não entram em sessões novas */
+const TOPO=['50-torre-comercial','50-torre-contemporanea','50-torres-gemeas','50-torre-jardim','50-torre-de-tv','90-catedral-gotica','90-torre-campanario','90-torre-do-relogio','90-torre-de-ferro','90-paco-municipal','90-monumento-a-independencia'];
+/* a faixa da próxima obra acompanha a placa: 10 min é casa, 35 é edifício, 65 é monumento */
+const tempo=m=>m<=5?5:m<=15?15:m<=30?25:m<=60?50:90;
+const proxima=(sessoes,id,min)=>escolhe(id,tempo(min),[...mapa(sessoes).ult,...TOPO]);
+/* tamanho na placa (620 x 1024): cabe inteira na janela da moldura, inclusive nos ombros inclinados do hexágono, e a caixa tem a medida exata do desenho */
+const mede=o=>{const k=Math.min(Math.max(1.43,225/o.h),384/o.w,562/(o.h+o.w*.355),540/o.h);return{w:o.w*k/6.2,h:o.h*k/10.24}};
 const src=(o,e)=>DIR+o.id+(e?'-'+e:'')+'.webp';
-return{FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();
+return{mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();
