@@ -4,7 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
-const RELEASE='7.6';let checking=false,applying=false,updateText='',applyTimeout=null;
+const RELEASE='7.6.1';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -100,7 +100,7 @@ function watch(r){
  registration=r;
  function inspect(){cacheState=r.waiting?'Atualização pronta. Encerre o cronômetro antes de aplicar pelo botão Atualizar app.':r.active?'Cache offline instalado.':'Preparando cache offline…';status()}
  r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{baixa=null;if(w.state==='redundant'&&!r.active){cacheState='Falha na instalação offline. Verifique a rede e tente novamente.';status()}else inspect()});inspect()});
- navigator.serviceWorker.addEventListener('controllerchange',()=>{inspect();if(applying){clearTimeout(applyTimeout);if(!db.timer){location.reload();return}applying=false;document.body.inert=false;status()}});inspect();
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{inspect();if(applying||acompanha){clearTimeout(applyTimeout);acompanha=false;if(!db.timer){location.reload();return}applying=false;document.body.inert=false;status()}});inspect();
 }
 async function setup(){
  if(!('serviceWorker' in navigator)||!window.isSecureContext){cacheState='Offline PWA exige HTTPS ou localhost.';status();return}
@@ -113,6 +113,20 @@ async function waitForInstall(worker){
  if(!worker||['installed','activated','redundant'].includes(worker.state))return;
  await new Promise(resolve=>{const done=()=>{if(['installed','activated','redundant'].includes(worker.state)){clearTimeout(timer);worker.removeEventListener('statechange',done);resolve()}};const timer=setTimeout(()=>{worker.removeEventListener('statechange',done);resolve()},180000);worker.addEventListener('statechange',done);done()})
 }
+/* Antes de trocar de versão, o que está na memória precisa estar gravado. Os dados que vêm da nuvem voltam com os
+   campos em outra ordem: isso não é mudança e não impede nada. Mudança de verdade é gravada aqui, e se outra janela
+   gravou primeiro, save() guarda a versão desta janela nas cópias de recuperação antes de adotar a do aparelho. */
+const mesmos=(a,b)=>afSessionSignature(a)===afSessionSignature(b);
+const comoAbre=raw=>{const p=JSON.parse(raw);return{...fresh(),...p,settings:{...fresh().settings,...p.settings}}};
+function garanteGravado(){
+ if(!storageOK||!valid(JSON.stringify(db)))throw Error('Não foi possível validar os dados. Baixe uma cópia em Ajustes antes de atualizar.');
+ const igual=()=>{const s=localStorage.getItem(KEY);return s===null?mesmos(db,fresh()):valid(s)&&mesmos(comoAbre(s),{...db,settings:{...fresh().settings,...db.settings}})};
+ if(!igual())save();
+ if(!storageOK||!igual())throw Error('Não foi possível gravar os dados neste aparelho. Baixe uma cópia em Ajustes antes de atualizar.');
+}
+/* outra janela pediu a troca: esta concorda se não há sessão nem texto sendo escrito, e recarrega junto */
+let acompanha=false;
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type!=='FOCO_PODE_TROCAR'||!e.ports[0])return;let ok=false;try{const a=document.activeElement;if(!timerExists()&&!checking&&!applying&&!document.querySelector('dialog[open]')&&!a?.matches?.('textarea,input:not([type=checkbox],[type=radio],[type=range])')){garanteGravado();ok=true;acompanha=true;setTimeout(()=>acompanha=false,20000)}}catch{}e.ports[0].postMessage({ok})});
 async function requestUpdate(direto=false,aplicar=true){
  const toast=t=>{recado=t;if(!direto)globalThis.toast(t);avisa()};recado='';
  if(checking||applying)return;
@@ -126,20 +140,16 @@ async function requestUpdate(direto=false,aplicar=true){
   if(!aplicar){toast('Nova versão pronta para aplicar.');return}
   if(timerExists()){toast('Atualização pronta. Encerre ou descarte a sessão antes de aplicar.');return}
   if(!direto&&!confirm('Aplicar a nova versão agora? Uma cópia local será criada antes da atualização.'))return;
-  const raw=JSON.stringify(db);
-  if(!storageOK||!valid(raw))throw Error('Não foi possível validar os dados. Exporte um backup antes de atualizar.');
-  // Freeze this document during the handoff. Refuse any active timer or other FOCO window.
+  // Freeze this document during the handoff. Refuse any active timer; other windows must agree first.
   applying=true;document.body.inert=true;status();
-  const stored=localStorage.getItem(KEY);
-  if(stored!==afLastRaw||(stored!==raw&&!(stored===null&&raw===JSON.stringify(fresh()))))throw Error('Os dados locais mudaram ou ainda não foram gravados. Exporte e confira antes de atualizar.');
-  // The already-persisted state is not rewritten during an update.
+  garanteGravado();const raw=JSON.stringify(db),stored=localStorage.getItem(KEY);
   await queue(()=>snapshot(raw));
-  if(localStorage.getItem(KEY)!==stored)throw Error('Os dados locais mudaram durante a atualização. Confira novamente.');
+  if(localStorage.getItem(KEY)!==stored)throw Error('Os dados mudaram durante a atualização. Toque em Atualizar de novo.');
   if(timerExists())throw Error('Uma sessão está aberta. Encerre antes de atualizar.');
   const worker=registration.waiting;if(!worker)throw Error('A atualização mudou de estado. Feche e reabra o app.');
-  const reply=await new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(Error('Sem resposta da nova versão. Feche todas as janelas do FOCO e reabra.'))},8000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};worker.postMessage({type:'FOCO_APPLY_UPDATE'},[channel.port2])});
-  if(!reply?.ok)throw Error(reply?.reason||'Feche as outras janelas do FOCO e tente novamente.');
-  applyTimeout=setTimeout(()=>{applying=false;document.body.inert=false;status();toast('Atualização preparada. Feche e reabra o app se necessário.')},15000);
+  const reply=await new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();reject(Error('Sem resposta da nova versão. Toque em Atualizar de novo.'))},8000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};worker.postMessage({type:'FOCO_APPLY_UPDATE'},[channel.port2])});
+  if(!reply?.ok)throw Error(reply?.reason||'Feche as outras janelas do Intentio e tente de novo.');
+  applyTimeout=setTimeout(()=>{if(!registration?.waiting&&!timerExists()){location.reload();return}applying=false;document.body.inert=false;status();toast('Atualização preparada. Feche e reabra o app se necessário.')},15000);
  }catch(e){applying=false;document.body.inert=false;toast('Atualização não aplicada: '+e.message)}
  finally{checking=false;status()}
 }

@@ -1,3 +1,10 @@
+# V7.6.1 Intentio · Focu — Atualizar sem fechar o app
+
+- O botão Atualizar agora não é mais recusado quando os dados vieram da nuvem: a ordem dos campos não conta como mudança.
+- Alteração ainda não gravada é gravada na hora, antes da troca de versão, em vez de impedir a atualização.
+- Com outra janela aberta, ela recarrega junto, desde que não tenha sessão aberta nem texto sendo escrito.
+- Se a troca demorar, o app recarrega sozinho.
+
 # V7.6 Intentio · Focu — Plano e Jornada com as obras
 
 - Regra única em todo o app: traço é o planejado, cor é o feito. Os desenhos das obras não mudaram.
