@@ -1,3 +1,12 @@
+# V7.6 Intentio · Focu — Plano e Jornada com as obras
+
+- Regra única em todo o app: traço é o planejado, cor é o feito. Os desenhos das obras não mudaram.
+- Agenda com as obras do dia; sugestões da Semana aparecem mais apagadas. A obra em traço de uma tarefa é a mesma que sobe no Foco.
+- Semana em placas: sete dias, e o dia escolhido vira uma rua.
+- Ciclo como quadra, Revisões como restauro de fachadas, Rotina com portal e relógio, passo de amanhã direto na tela.
+- Conquistas com a coleção Obras e o que falta para as três mais próximas; Ofícios e Campanha como prédios que sobem; Missões por energia; Mapa como estrada; Números como horizonte; Perfil com a cidade construída.
+- Hoje com a Rua de hoje; Cidade em duas colunas e lotes em traço; Assuntos com o prédio de cada um; Caminho sem vão; Questões com cores diferentes para acerto e erro; plurais corrigidos.
+
 # V7.5 Intentio · Focu — Ruas no Foco
 
 - Nova aba Ruas no Foco: a rua do dia em destaque, com nome, tempo e assunto de cada obra.

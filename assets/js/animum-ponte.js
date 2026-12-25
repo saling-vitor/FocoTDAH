@@ -137,7 +137,7 @@ const ics=dias=>download('INTENTIO_AGENDA_'+today()+'.ics',FocoExchange.exportIC
 function icsEntra(txt){const p=FocoExchange.parseICS(txt,60),n=FocoExchange.newEvents(p.rows).add;if(n.length)db.tasks.push(...n.map(r=>({id:id(),title:r.title,date:r.date,time:r.time||'',course:'',topic:'',type:'event',minutes:r.minutes||60,priority:2,done:false,icsUid:r.icsUid})));if(n.length)save();return {novos:n.length,fora:p.skipped.length,repetidos:p.rows.length-n.length}}
 const cmd=sel=>document.querySelector(sel)?.click();
 return {ler,gravar,rumo,rumoGrava,datas,marcaDatas,recomecar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,
- sessoesDe:k=>db.sessions.filter(s=>s.tarefa===k),giro(){if(db.timer||!db.cycle.length)return false;db.cycleRound++;save();return true},
+ sessoesDe:k=>db.sessions.filter(s=>s.tarefa===k),giro(){if(db.timer||!db.cycle.length)return false;db.cycleRound++;save();return true},volta:()=>db.cycleRound||1,
  minutos:k=>(totalDay(k)+activeDay(k))/60,meta:()=>effectiveGoal(),obra(v){const t=db.timer;if(t&&t.kind==='study'&&!t.obra&&typeof v==='string'&&v){t.obra=v;save()}},previsto(k,n){const s=db.sessions.find(x=>x.id===k);if(s&&n){s.previsto=n;save()}},
  ocupado:()=>!!db.timer,MOTIVOS:Object.values(MOTIVO),id:()=>id(),atualizar:()=>cmd('.app-update'),versao:()=>document.querySelector('.app-update [data-update-status]')?.textContent||'',
  instalar:()=>window.focoPwa?.instalar?.(),instalavel:()=>!!window.focoPwa?.instalavel,

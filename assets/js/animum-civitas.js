@@ -20,7 +20,9 @@ const TOPO=['50-torre-comercial','50-torre-contemporanea','50-torres-gemeas','50
 /* a faixa da próxima obra acompanha a placa: 10 min é casa, 35 é edifício, 65 é monumento */
 const tempo=m=>m<=5?5:m<=15?15:m<=30?25:m<=60?50:90;
 const proxima=(sessoes,id,min)=>escolhe(id,tempo(min),[...mapa(sessoes).ult,...TOPO]);
+/* obra de algo que ainda não foi feito: sai da semente, então o traço é sempre o mesmo */
+const planejada=(semente,min)=>escolhe(semente,tempo(min),TOPO);
 /* tamanho na placa (620 x 1024): cabe inteira na janela da moldura, inclusive nos ombros inclinados do hexágono, e a caixa tem a medida exata do desenho */
 const mede=o=>{const k=Math.min(Math.max(1.43,225/o.h),384/o.w,562/(o.h+o.w*.355),540/o.h);return{w:o.w*k/6.2,h:o.h*k/10.24}};
 const src=(o,e)=>DIR+o.id+(e?'-'+e:'')+'.webp';
-return{mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();
+return{planejada,tempo,TOPO,mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();

@@ -1020,3 +1020,43 @@ dialog#dlg:has(.som-g)::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-fil
 .rcel .rfx{height:100%;--ca:42px;--kM:.21px}.rcel .rob{bottom:7px;--k:min(var(--kM),(100cqw - 4px*var(--n))/var(--sw))}
 .rcel[aria-pressed=true]{border-color:#e8cfa0;box-shadow:0 0 0 1px #e8cfa0}button.rcel:hover{border-color:#a98f5c}.rdia:focus-visible,.rcel:focus-visible,.rcena:focus-visible{outline:2px solid #e8cfa0;outline-offset:2px}
 @media(max-width:639px){.rcena{--alt:196px;--ca:108px;--pe:20px;--kM:.4px;--km:.32px}#foco+.rsec .rcena{--alt:160px;--ca:92px;--pe:17px;--kM:.34px;--km:.28px}.rdia{grid-template-columns:104px minmax(0,1fr)}.rdt{padding:8px 10px}.rfx{height:96px;--ca:48px;--kM:.2px}.rob{bottom:8px}.rcal{gap:3px}.rcel{height:64px;border-radius:7px}.rcel .rfx{--ca:26px;--kM:.13px}.rcel .rob{bottom:4px;--k:min(var(--kM),(100cqw - 2px*var(--n))/var(--sw))}.rcel .num{left:5px;top:1px;font-size:12px}.rmais{right:4px;top:1px;font-size:11px}.rds{padding-left:3px;font-size:12px}.rmes b{min-width:120px}}
+
+/* ================= Canteiro: Plano e Jornada com as obras =================
+   traço é o planejado, cor é o feito; a cor sobe do chão conforme o avanço */
+.obx{position:relative;display:block;flex:none;width:calc(var(--ow)*var(--k));height:calc(var(--oh)*var(--k));transition:filter .6s}.obx img,.rcena .obx img,.rob .obx img{display:block;width:100%;height:100%;max-width:none}.obx .cor_{position:absolute;inset:0;clip-path:inset(var(--f) 0 0 0);transition:clip-path .8s var(--onda,ease)}.obx.velha{filter:grayscale(.92) sepia(.35) brightness(.62)}
+.obm{display:flex;align-items:flex-end;justify-content:center;flex:none}.obm>img{width:calc(var(--ow)*var(--k));height:auto;display:block}
+button.rcol{border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:8px}button.rcol[aria-pressed=true]{background:#ffffff12}button.rcol:hover{background:#ffffff0d}button.rcol[aria-checked=false]{opacity:.38}
+.ctr{margin-top:2px;--alt:var(--alt0);--ca:calc(var(--alt)*.5);--pe:calc(var(--alt)*.1);--kM:min(.95px,calc((var(--alt)*.9 - 12px)/var(--mh)));--km:min(var(--kM),var(--km0))}.ctr .rceu{pointer-events:none}.rsec>.ctr+*{margin-top:14px}.rcena.nua .rlin{gap:4px;padding:0 8px}.rcena.nua .rcol{padding-bottom:0}.rcena.nua .rpe:last-child{margin-bottom:0}
+.heat.larga{max-width:none;height:auto}.heat.larga i{aspect-ratio:auto;height:18px}.rcena.nua :is(.rn,.ra){min-width:0;width:auto}.pcx{gap:8px 16px;flex-wrap:wrap}
+/* agenda */
+.agw .dy.rcel{height:104px;min-height:0;display:block;opacity:1}.dy.rcel .num{font-weight:500;background:none;color:#f1e9d8}.dy.rcel.vz{cursor:pointer}.dy.rcel.now .num{color:#14100a;background:#e8cfa0;border-radius:4px;padding:0 6px;left:5px}.dy.rcel.sug .rfx{opacity:.5}.mks{position:absolute;right:6px;bottom:5px;display:flex;gap:3px}.mks i{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#0c0b0ae0;color:var(--cc)}.mks .ic{width:14px;height:14px}
+.lgd{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:10px;font-size:calc(14px*var(--z))}
+.lob{display:flex;align-items:center;gap:12px;border-top:1px solid var(--ln)}.lob>.li{flex:1;border-top:0}.lob.sug_ .obm{opacity:.7}aside>.lob:first-of-type{border-top:0}
+/* semana */
+.plcs{display:grid;grid-template-columns:repeat(7,minmax(116px,1fr));gap:6px;overflow-x:auto}.plcd{display:block;padding:10px 2px;border:1px solid transparent;border-radius:12px;text-align:center}.plcd:hover{background:#ffffff0a}.plcd[aria-pressed=true]{border-color:var(--t);background:color-mix(in srgb,var(--t) 16%,#0f0e0d)}.plcd i{position:relative;display:block;width:112px;height:185px;margin:8px auto 4px;background-size:100% 100%}.plcd u{position:absolute;inset:0;background-size:100% 100%}.plcd .obm{position:absolute;left:22px;bottom:66px}.plcd .num{position:absolute;inset:auto 0 32px;color:#f8eed6;font:500 15px var(--m)}
+/* revisões, ofícios */
+.rvp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 28px;align-items:end}.escd{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.escd span{padding:4px 11px;border:1px solid var(--ln2);border-radius:6px;font-size:calc(13px*var(--z));font-weight:600;color:var(--mu)}.escd .on{background:color-mix(in srgb,var(--t) 78%,#f3e2b8);color:#14120f;border-color:transparent}
+/* rotina */
+.r14{gap:4px!important;padding:0 8px!important}.r14 .rcol{min-width:46px;flex:1}.ens{display:flex;gap:3px;height:6px;margin-top:4px}.ens i{width:5px;height:5px;rotate:45deg;background:var(--br)}
+/* conquistas, obras */
+.prs{align-items:flex-start}.prx{width:112px;justify-items:center;text-align:center;gap:5px}.prx .art{width:72px}.prx .bar{width:72px}.prx b{font-size:calc(14px*var(--z));line-height:1.25}.prx small{color:var(--br)}
+.acf{flex-wrap:wrap;gap:8px 16px}.acf select{max-width:260px}.acv{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}.acv article{border:1px solid var(--ln2);border-radius:10px;overflow:hidden;background:var(--pn2)}.acv .rfx{height:138px}.acv p{padding:8px 11px 11px;line-height:1.35}.acv small{display:block;color:var(--mu)}
+/* missões, campanha */
+.msa,.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;align-items:center}.msa>.ctr+*,.cmp>.ctr+*{margin-top:0}.msi{display:flex;gap:18px;align-items:center}.msi>.art{flex:0 0 92px}.msi .col{flex:1}
+.cmp{align-items:stretch}.cmp>.ctr .rlin{height:100%}.cmp[class*=" m"]{border-width:3px}.cmp.m1{border-color:#c9ad80}.cmp.m2{border-color:#b9774b}.cmp.m3{border-color:#c6ccd2}.cmp.m4{border-color:#e8c25f}.cmp.m5{border-color:#ffd86b}
+/* mapa: uma estrada com as placas como marcos */
+.ctr.est_{--alt:300px;--ca:170px;--pe:30px}.est_ .rlin{height:var(--alt);align-items:flex-end;gap:3px;padding:0 12px}.mco{position:relative;display:grid;justify-items:center;width:104px;padding:0 0 var(--pe);border:0;background:none;color:inherit;text-align:center;line-height:1.3;cursor:pointer}.mco b{font-weight:600;font-size:calc(14px*var(--z))}.mco .num{font:500 13px var(--m);color:var(--br)}.mco .art{width:84px;margin:8px 0 0}.pau{width:6px;height:46px;background:linear-gradient(90deg,#7a5a28,#c9a35c 45%,#7a5a28)}.mcob{position:relative;padding-bottom:var(--pe)}
+/* números */
+.sky{display:flex;align-items:flex-end;gap:clamp(4px,1vw,14px);height:210px;margin:8px 0 12px}.sky>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;text-align:center}.sky small{white-space:nowrap}.sky i{flex:0 1 auto;display:block;width:min(56px,88%);min-height:8px;max-height:calc(100% - 52px);border-radius:3px 3px 0 0;background:linear-gradient(#f3e2b8 0 5px,#0000 5px),repeating-linear-gradient(#0000 0 8px,#1a130a88 8px 14px,#0000 14px 18px),var(--k,#5aa6a9);box-shadow:inset 0 0 0 1px #0007}.sky div:nth-child(4n+2) i{--k:#a4b85f}.sky div:nth-child(4n+3) i{--k:#d0875a}.sky div:nth-child(4n) i{--k:#9a7fc9}.sky i.z{background:#332d24;min-height:2px;height:2px!important}
+.calm .rceu,.calm .rfx,.calm .plcd i{background-image:none!important;background-color:#1a1814!important}.calm .chao_{display:none}
+@media(max-width:900px){.rvp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:639px){.ctr:not(.so,.est_){--alt:min(var(--alt0),158px)}.ctr.so{--alt:min(var(--alt0),280px)}.agw .dy.rcel{height:62px}.agw .now .rmais{display:none}.mks{right:2px;bottom:2px}.mks i{width:17px;height:17px}.mks .ic{width:11px;height:11px}.sky{gap:3px}.sky small{font-size:11px}.msi{align-items:flex-start;gap:12px}.msi>.art{flex-basis:64px}.prs{gap:8px}.prx{width:92px}.acv{grid-template-columns:repeat(2,minmax(0,1fr))}.acv .rfx{--kM:.4px}}
+
+/* ================= revisão das outras telas ================= */
+.mlt{float:left;width:42px;height:44px;margin:0 12px 0 0;display:flex;align-items:flex-end;justify-content:center}.mlt img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lote.n0{width:60px;height:72px}.lote.n0 img{opacity:.85}
+@media(min-width:1180px){.cid_ .bairros{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.bairro .bsum{grid-template-columns:auto minmax(0,1fr) auto}.bairro .bsum .mbar{grid-row:2;grid-column:2/4;max-width:none;width:100%}.bairro .bsum>.ic{grid-row:1;grid-column:3}}
+.cmp>.ctr{align-self:center}
+.lab-section .li:not(.lab-line)>div:first-child{flex:1}.lab-section .li:not(.lab-line){grid-template-columns:minmax(0,1fr) auto}
+.cmp>div:last-child{display:grid;gap:5px;align-content:center}.cmp .atos{margin-top:8px}
+.ofo .rcol .num{white-space:nowrap}
