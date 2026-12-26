@@ -1,3 +1,12 @@
+# V8.4 Intentio · Focu — Medalhas clássicas
+
+- As 150 medalhas refeitas: noite na cor da família, a história da arquitetura em linha ao fundo, a obra em cor, o ícone do app no alto e o número na placa.
+- Molduras em friso clássico, gregas e romanas conforme a categoria: bronze nas comuns, prata nas raras e ouro nas lendárias, com frontão de templo ou arco romano.
+- A mesma moldura no Foco, na Semana e na pausa, mais rica quanto maior o bloco.
+- Fundos do Foco refeitos: cada duração mostra uma época, dos menires (5 min) à cidade contemporânea (90 min). Saem a vela, a lanterna e a fogueira; a pausa ganha um jardim com coreto.
+- Registrar prova: até 60 matérias, a lista cresce sozinha, total na hora e Colar tabela.
+- Colar edital: nome da matéria, quantidade e peso não se sobrepõem mais.
+
 # V8.3 Intentio · Focu — Definição, mapa e seleção
 
 - Fundos em 4K: Topografia, Prancheta, Planta da cidade e Horizonte com 3840 px. As paisagens atrás das obras e as capas dos concursos e do perfil também.
