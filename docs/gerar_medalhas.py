@@ -2,7 +2,7 @@
 Uso: python docs/gerar_medalhas.py [ids] ou, para as placas do Foco e da Semana, python docs/gerar_medalhas.py placas   (requer playwright, numpy e Pillow). Fonte: assets/js/animum-pecas.js
 Conquista: ID.webp (cor) e ID-r.webp (esboço). Missão: ID.webp (entregue), ID-r.webp (projeto) e ID-c.webp (projeto em cor).
 A conquista é a Horizonte em traço: noite na cor da família, a história da arquitetura em linha de latão, a obra em cor,
-o ícone do app no alto e o número na placa. A moldura é um friso clássico, grego ou romano conforme a categoria,
+o medalhão com o símbolo pintado no alto e o número na placa. A moldura é um friso clássico, grego ou romano conforme a categoria,
 em bronze (comum), prata (rara) ou ouro (lendária)."""
 import json,io,re,math,random,threading,functools,os,sys
 from pathlib import Path
@@ -33,8 +33,9 @@ def ico(n,x,y,s,cor='#f8e6bd',k='#ffd98a',sw=1.5):return f'<g transform="transla
 _r=random.Random(11);EST=[]
 while len(EST)<60:
  p=(_r.randint(118,502),_r.randint(190,450))
- if math.hypot(p[0]-310,p[1]-232)>92 and all(math.hypot(p[0]-a,p[1]-b)>30 for a,b in EST):EST.append(p)
-def disco(n,x,y,r=64):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff6dc" fill-opacity=".14" stroke="#f6dfaa" stroke-width="3"/><circle cx="{x}" cy="{y}" r="{r-9}" fill="none" stroke="#f6dfaa" stroke-opacity=".45" stroke-width="1.6"/>'+ico(n,x,y,r*1.12)
+ if math.hypot(p[0]-310,p[1]-240)>124 and all(math.hypot(p[0]-a,p[1]-b)>30 for a,b in EST):EST.append(p)
+# o símbolo do alto é o medalhão pintado, desenhado por docs/medalhao.js
+MEDALHAO=lambda *a:g.evaluate('a=>Medalhao.medalhao(...a)',list(a))
 txt=lambda x,y,s,t,c='#2a1a06',a='middle',w=750,e='':f'<text x="{x}" y="{y}" font-family="Archivo" font-size="{s}" font-weight="{w}" fill="{c}" text-anchor="{a}" {e}>{t}</text>'
 def placa(n,y=842,w=0):
  w=w or max(112,len(n)*31+56);x=310;return f'<g filter="url(#so)"><path d="M{x-w/2+16} {y-31}H{x+w/2-16}L{x+w/2} {y}L{x+w/2-16} {y+31}H{x-w/2+16}L{x-w/2} {y}Z" fill="url(#mv)" stroke="#120c06" stroke-width="3"/><path d="M{x-w/2+20} {y-24}H{x+w/2-20}L{x+w/2-8} {y}L{x+w/2-20} {y+24}H{x-w/2+20}L{x-w/2+8} {y}Z" fill="none" stroke="#2a1a06" stroke-opacity=".5" stroke-width="1.6"/></g>'+txt(x,y+16,46,n)
@@ -53,7 +54,7 @@ def cena(h,t,o,ic,n,sem,lk):
  b=f'<ellipse cx="310" cy="690" rx="230" ry="190" fill="#ffd98a" opacity=".2" filter="url(#bl)"/>'
  ch=f'<rect x="40" y="746" width="540" height="280" fill="url(#ag)"/><path d="M40 748H580" stroke="#ffdf9c" stroke-width="5"/>'+''.join(f'<path d="M{120+i*7} {770+i*18}H{500-i*7}" stroke="#ffdf9c" stroke-opacity="{.3-i*.04}" stroke-width="2.4" stroke-dasharray="{90-i*9} {26+i*8} 40 18"/>' for i in range(7))
  st=''.join(f'<circle cx="{EST[i][0]}" cy="{EST[i][1]}" r="{1.6+i%3*.8}" fill="#ffeec4" opacity=".75"/>' for i in range(14+t*9))
- return d,f'<rect width="620" height="1024" fill="url(#c)"/>{st}{fl(330,sem,.62)}{fl(210,sem+7,1)}{b}{ch}{ob}{disco(ic,310,238,66)}{placa(n)}'
+ return d,f'<rect width="620" height="1024" fill="url(#c)"/>{st}{fl(330,sem,.62)}{fl(210,sem+7,1)}{b}{ch}{ob}{placa(n)}'
 I2='M310 81L522 230V795L310 943L98 795V230Z';O2_='M310 27L566 207V818L310 997L54 818V207Z'
 MID=[(310,53.9),(544,218.4),(544,806.5),(310,970.1),(76,806.5),(76,218.4)]
 def tiles(w,fn,mg=34):
@@ -136,7 +137,7 @@ def medalha(id,ca,t,o,n,lk):
  global SAT
  h,SAT,ic,fr=TEMA[ca];h=CORES.get(id,h);ic=ICONE.get(id,ic);rom=True if ROMANA.search(o) else False if GREGA.search(o) else fr=='r'
  d,b=cena(h,t,o,ic,n,sum(map(ord,id))*7,lk)
- return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 1024" width="620" height="1024" style="display:block;{"filter:saturate(.5) brightness(.8)" if lk else ""}"><defs>{DEF}{met(t)}{d}<clipPath id="i"><path d="{I2}"/></clipPath></defs><g clip-path="url(#i)">{b}</g>{moldura(h,t,rom)}</svg>'
+ return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 1024" width="620" height="1024" style="display:block"><defs>{DEF}{met(t)}{d}<clipPath id="i"><path d="{I2}"/></clipPath></defs><g style="{"filter:saturate(.5) brightness(.8)" if lk else ""}"><g clip-path="url(#i)">{b}</g>{moldura(h,t,rom)}</g>{MEDALHAO(ic,h,t,"r" if rom else "g",lk,SAT)}</svg>'
 # placas do Foco e da Semana: a mesma moldura, mais rica quanto maior o bloco. O chão fica em y=657, onde a obra pisa
 PLACA={'5':(17,0,0),'15':(84,0,1),'25':(190,1,0),'50':(264,1,1),'90':(35,2,0),'pausa':(210,0,1)}
 ERA={'5':'05-stonehenge 90-piramide 50-zigurate-de-ur 90-piramide-de-kukulcan 15-oca 90-templo-escalonado 05-obelisco'.split(),
@@ -167,7 +168,7 @@ def selo(k,a):
   return f'{a} min' if a<60 else (f'{a//60}h{a%60}' if a%60 else f'{a//60:,}h'.replace(',','.'))
  return f'{a:,}'.replace(',','.')
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None),args=['--no-sandbox']);g=b.new_page(viewport={'width':1000,'height':1100});g.goto(U);g.wait_for_function('window.Animum')
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None),args=['--no-sandbox']);g=b.new_page(viewport={'width':1000,'height':1100});g.goto(U);g.wait_for_function('window.Animum');g.add_script_tag(path=str(R/'docs/medalhao.js'))
  cat=g.evaluate("(()=>{const c=FocoAtlas.catalog(),o=[];for(const k of ['medals','identities','specs','specials'])for(const x of c[k])o.push([x.id,x.target,x.key,x.category]);for(const x of FocoAtlasCatalog.missions)o.push(['mission-'+x.id,x.target,x.key,x.category,x.intensity]);return o})()")
  rar=g.evaluate("AnimumRaridade");pec=g.evaluate("AnimumPecas");civ=g.evaluate("AnimumCivitas.por");SZ={k:(v['w'],v['h']) for k,v in civ.items()}
  CSS="""@font-face{font-family:Archivo;src:url(/assets/fonts/archivo-latin-wght-normal.woff2);font-weight:200 800}*{box-sizing:border-box}html,body{margin:0;background:transparent!important}@font-face{font-family:A;src:url(/assets/fonts/archivo-latin-wght-normal.woff2);font-weight:100 900}@font-face{font-family:M;src:url(/assets/fonts/ibm-plex-mono-latin-500-normal.woff2)}
