@@ -59,7 +59,7 @@ window.AnimumPecas={
 "medal-54":["90-museu", "Grande museu", "Cem revisões que ninguém apaga."],
 "medal-55":["05-mesa-de-xadrez", "Mesa de xadrez", "Três jogadas, uma por vez."],
 "medal-56":["25-clube-de-xadrez", "Clube de xadrez", "Dez partidas pensadas."],
-"medal-57":["25-casa-de-cha", "Casa de chá", "Vinte e cinco pausas do barulho."],
+"medal-57":["25-casa-de-cha", "Casa de chá", "Vinte e cinco começos servidos quentes."],
 "medal-58":["15-casa-atelier", "Casa ateliê", "Cinco blocos de mão na massa."],
 "medal-59":["25-atelie", "Ateliê", "Vinte blocos, ferramenta afiada."],
 "medal-60":["50-laboratorio", "Laboratório", "Vinte e cinco mergulhos sem distração."],
@@ -79,7 +79,7 @@ window.AnimumPecas={
 "medal-74":["25-grafica", "Gráfica", "Dez planos no papel."],
 "medal-75":["05-estacao-de-bicicletas", "Pedal no chão", "Do plano para a rua."],
 "medal-76":["25-mercearia", "Lista cumprida", "Cinco itens fora da lista."],
-"medal-77":["50-centro-de-distribuicao", "Tudo entregue", "Vinte entregas no prazo."],
+"medal-77":["50-centro-de-distribuicao", "Tudo entregue", "Vinte entregas feitas."],
 "medal-78":["05-rotatoria-com-estatua", "Rotatória", "Dou a volta e sei a próxima saída."],
 "medal-79":["05-portal-de-parque", "Portão aberto", "O portão ficou aberto para mim."],
 "medal-80":["05-parada-de-onibus", "O próximo passou", "Perdi alguns, peguei os seguintes."],
@@ -202,7 +202,7 @@ window.AnimumPecas={
 "mission-ritual2":["25-confeitaria", "Última fornada", "Fechei o dia com gosto doce."],
 "mission-low5":["15-casa-na-arvore", "Subida curta", "Com pouca força, ainda subi."],
 "mission-energy3":["05-parque-de-esculturas", "Três formas", "Observo como estou, sem julgar."],
-"mission-quality3":["50-cine-teatro", "Imagem nítida", "Três sessões com o foco certo."],
+"mission-quality3":["50-cine-teatro", "Imagem nítida", "Três dias de olho no foco."],
 "mission-pause2":["05-deck-urbano", "Duas espreguiçadeiras", "Descansei e voltei melhor."],
 "mission-rest1":["15-casa-flutuante", "Dia à deriva", "Hoje a corrente me leva."]};
 /* a frase de cada peça vale no lugar da antiga; a que já está no perfil continua como foi escolhida */

@@ -1,3 +1,14 @@
+# V8.5 Intentio · Focu — Capas em movimento
+
+- As 13 capas de Hoje ganham vida: facho do farol, barco, aurora, chuva, planetas em órbita, constelações, bandeirinhas e carros.
+- A cena responde ao estudo: quanto mais da meta do dia, mais janelas acesas, mais longe o barco, mais estrelas ligadas. Em Minha rua a obra sobe do traço à cor, com o céu na hora certa; em Próximo concurso conta o edital já visto.
+- Movimento da capa em Vivo, Calmo ou Parado, na galeria e em Ajustes. O motor para quando a capa não está à vista.
+- Cais da manhã redesenhado: píer e barco inteiros.
+- Missões: as 52 obras centralizadas na folha, com o selo sem cobrir o desenho. O verso virou o carimbo da prancha: pedido, ritmo, entrega e folha.
+- Medalhas: o verso diz o que a peça pediu, quando chegou e o seu lugar na coleção.
+- Critérios das 202 peças reescritos em português corrente (horas em vez de milhares de minutos).
+- Guia do motor gráfico em docs/MOTOR_DAS_CAPAS.md.
+
 # V8.4 Intentio · Focu — Medalhas clássicas
 
 - As 150 medalhas refeitas: noite na cor da família, a história da arquitetura em linha ao fundo, a obra em cor, o ícone do app no alto e o número na placa.

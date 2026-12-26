@@ -42,14 +42,18 @@ const matiz=t=>`--hr:${giro(K.corAssunto(t))}deg`;
 const COR_=[0,45,75,100],corDe=t=>COR_[Math.min(3,K.Cid.nivel(t))];
 const RACHA='<svg class="racha" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 0l-4 12 7 8-6 12 5 10-3 18" fill="none" stroke="#1a0d06" stroke-width="2.6"/><path d="M20 0l-4 12 7 8-6 12 5 10-3 18" fill="none" stroke="#ffb07a" stroke-width=".9" opacity=".75"/></svg>';
 /* ---------- capa de Hoje: a rua do dia, no ambiente escolhido ---------- */
-const AMB={sol:[90,0,'dia','05-coreto','c-parque'],barco:[25,0,'manha','05-cais-com-barco','c-agua'],farol:[25,20,'tarde','90-farol-monumental','c-agua'],fogueira:[5,0,'noite','15-cabana-de-troncos','c-campo'],lua:[25,30,'noite','90-aqueduto','c-patrimonio'],lanterna:[15,0,'noite','05-poste-de-iluminacao','c-cidade'],cidade:[25,30,'tarde','50-edificio-de-esquina','c-cidade'],observatorio:[50,0,'noite','50-observatorio','c-serra'],serra:[15,45,'manha','15-casa-alpina','c-serra'],planeta:[50,-20,'noite','50-planetario','c-cidade']};
-const fundo=([t,h,l],x)=>`<i class="fd8" style="--hh:${h}deg"><i class="rceu"><i class="chao_"></i></i></i><i class="lz8 ${l}"></i>${x}`;
 function ruaCapa(q,min){const S=K.S,T=K.T,R=K.Cid.ruas(),h=hoje(),l=(R.get(h)||[]).slice(-3).map(x=>[x.o,x.e===''?100:x.e==='grav'?60:20]);
  if(l.length<2){const v=new Set(l.map(x=>x[0].id));for(const k of [...R.keys()].filter(k=>k<h).sort().reverse()){for(const x of R.get(k).slice().reverse())if(l.length<2&&x.e===''&&!v.has(x.o.id)){v.add(x.o.id);l.unshift([x.o,100])}if(l.length>=2)break}}
  const a=T&&!T.pausa&&T.obra&&OB[T.obra],d=a?[a,clamp((T.livre?(P.decorrido()%3600)/3600:P.decorrido()/(T.dur*60))*100,2,100)]:q?[Cant.planejada({topico:q.x?.id||q.t?.topico||'',id:q.x?.id||q.t?.id,min}),0]:null;return{l,d}}
-function capaHoje(q,min){const k=capaDe(K.S.cfg.capa),a=AMB[k]||AMB.sol;if(K.S.cfg.capa!=='dia')return`<div class="sc hj8 so8 t${a[0]} ${a[4]}" data-capa="${k}" aria-hidden="true">${fundo(a,`<div class="fl8">${ob(OB[a[3]],100,'dia_o')}</div>`)}</div>`;const {l,d}=ruaCapa(q,min),big=d||[OB[a[3]],l.length?100:0];
- return`<div class="sc hj8 t${a[0]} ${a[4]}" data-capa="${k}" aria-hidden="true">${fundo(a,`<div class="fl8">${l.map(x=>ob(x[0],x[1],'viz')).join('')}${ob(big[0],big[1],'dia_o')}</div>`)}</div>`}
-const amostra=k=>{if(k==='dia'){const a=AMB[capaDe('dia')];return`<span class="hj8 am8 rua t${a[0]} ${a[4]}">${fundo(a,`<span class="fl8">${['05-coreto','25-livraria','15-sobrado'].map((o,i)=>ob(OB[o],[100,100,0][i],'viz')).join('')}</span>`)}</span>`}const a=AMB[k];return a?`<span class="hj8 am8 t${a[0]} ${a[4]}">${fundo(a,`<span class="fl8">${ob(OB[a[3]],100,'dia_o')}</span>`)}</span>`:''};
+/* a cena é desenhada pelo motor das capas; aqui só se diz o que ela mostra: a parte da meta já estudada, as obras do dia, a identidade e o próximo concurso */
+let pedido=[null,25];const Capas=window.AnimumCapas,ATUAL=()=>{const S=K.S,T=K.T;return clamp((K.minDia()+(T&&!T.pausa?P.decorrido()/60:0))/Math.max(1,S.cfg.meta),0,1)};
+Capas.liga(k=>{const S=K.S;if(!S)return{p:0};if(k==='mov')return S.cfg.capamov;const p=ATUAL();
+ if(k==='dia'){const {l,d}=ruaCapa(...pedido),a=d||[l.at(-1)?.[0]||OB['05-coreto'],l.length?100:0];return{p,fixo:1,obra:a[0].id,po:d&&K.T&&!K.T.pausa?a[1]/100:a[1]/100,viz:(d?l:l.slice(0,-1)).map(([o,c])=>[o.id,c/100])}}
+ if(k==='identidade')return{p,fixo:1,id:S.perfil.id};
+ if(k==='concurso'){const c=ordem().find(x=>x.prova>=hoje())||S.cursos[0];return{p:c?visto(c).v/100:0,fixo:1,org:!c||orgao(c)==='prefeitura'?'':obraOrg(c).id}}
+ return{p}});
+const capaHoje=(q,min)=>{pedido=[q,min];const k=K.S.cfg.capa==='dia'?'dia':capaDe(K.S.cfg.capa);return`<div class="sc hj8" data-capa="${k}" aria-hidden="true">${Capas.tela(k)}</div>`};
+const amostra=k=>`<span class="hj8 am8">${Capas.tela(k,1)}</span>`;
 /* ---------- avenida dos concursos ---------- */
 const visto=c=>{const t=K.S.topicos.filter(x=>x.curso===c.id),p=sum(t,x=>x.peso)||1;return{t,v:sum(t.filter(x=>x.st),x=>x.peso)/p*100,d:sum(t.filter(x=>x.st>1),x=>x.peso)/p*100}};
 const ordem=()=>K.S.cursos.slice().sort((x,y)=>{const f=c=>!c.prova?'9':c.prova<hoje()?'8'+c.prova:'0'+c.prova;return f(x)<f(y)?-1:1});
@@ -91,4 +95,4 @@ const fundos=()=>`<div class="fds" role="group" aria-label="Fundo do app">${Obje
 const vidro=()=>`${seg('Material',[['todo','Tudo em vidro'],['menus','Só menus e janelas'],['sem','Sem vidro']].map(([k,n])=>b('vmodo',n,{v:k,on:VD.modo===k})))}<div class="aj2">${NV_.map(regua).join('')}</div><div class="row bt"><small>Vale só para este aparelho. No celular, os cartões ficam foscos sem desfoque, para a rolagem não pesar.</small>${b('vpad','Voltar ao padrão',{i:'desfazer',c:'g sm'})}</div>`;
 Object.assign(A,{vmodo(v){VD.modo=v;pinta();gravaV();draw()},vpad(){VD={...PADV};pinta();gravaV();draw()},vfundo(v){if(!FUNDOS[v]||v===VD.fundo)return;VD.fundo=v;pinta();gravaV();draw();if(!raiz.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)try{document.getElementById('corpo').animate([{opacity:0,offset:0}],{duration:520,easing:'ease-out',pseudoElement:'::before'})}catch{}}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset?.c!=='vidro')return;VD[t.dataset.v]=+t.value;const n=document.getElementById('vn-'+t.dataset.v);if(n)n.textContent=t.value+t.dataset.u;pinta();gravaV()});
-return{matiz,ORG,AMB,obraOrg,obraDe,corDe,RACHA,capaHoje,amostra,avenida,visto,ordem,quadras,praca,fatos,vidro,fundos,tipos:{leve:'vmodo vpad vfundo'}}};
+return{matiz,ORG,obraOrg,obraDe,corDe,RACHA,capaHoje,amostra,avenida,visto,ordem,quadras,praca,fatos,vidro,fundos,tipos:{leve:'vmodo vpad vfundo'}}};

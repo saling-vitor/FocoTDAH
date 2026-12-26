@@ -1,0 +1,26 @@
+# Motor das capas
+
+`assets/js/animum-capas.js` desenha as capas de Hoje em canvas, com as obras do app. É a base para qualquer arte animada nova.
+
+## Como funciona
+- Tela lógica: altura 510, largura conforme a tela. `CH` (438) é a linha do horizonte e `BS` (484) o chão das obras. `modo==='c'` é celular ou miniatura (obra no centro).
+- Uma cena é uma linha da lista `C`: `[chave, nome, o que se mexe, o que o estudo muda, (g,W,t,p,h,E)=>{…}]`.
+  `t` é o tempo em segundos, `p` a parte da meta estudada (0 a 1), `h` a hora e `E` os dados (obra do dia, vizinhas, identidade, órgão).
+- `USA` diz quais imagens cada cena carrega. Só a capa em uso baixa as suas.
+- `Capas.liga(fn)`, em `animum-fachada.js`, entrega os dados do estudo ao motor.
+
+## Peças prontas
+`ceu`, `chao` (paisagem com céu recortado), `estrelas`, `nuvens`, `aves`, `sol`, `lua`, `neve`, `fumaca`, `agua`, `ondas`, `reflexo`, `janela` (acende), `glow` (brilho sem desfoque), `pessoa`, `pier`, `barco`, `lugar` e `poe` (posicionam uma obra).
+
+## Regras
+- Traço é o que falta, cor e luz são o que foi feito.
+- O movimento fica no lado da obra; o texto segue sobre fundo escuro e quieto.
+- Nada de `shadowBlur` ou `filter` por quadro: o brilho vem de um desenho pronto.
+- Até 30 quadros por segundo; para com a aba escondida, fora da tela, com janela aberta por cima, em Parado e com "reduzir movimento".
+- Não recortar uma figura para mover só um pedaço: se a peça se mexe sozinha, desenhe-a no motor (foi o defeito do Cais).
+
+## Cena nova
+1. Escreva a função na lista `C` e as imagens em `USA`.
+2. Acrescente a chave em `CAPAS` e `GRUPOS` (`animum.js`) e na lista aceita em `animum-ponte.js`.
+3. Paisagem nova: inclua em `docs/gerar_cenas_capa.py` e rode.
+4. `python docs/selar_manifesto.py`, ajuste a contagem nos testes e rode `tests/animum.py`.

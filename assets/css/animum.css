@@ -1112,3 +1112,13 @@ button.rcol:focus-visible{outline:0}button.rcol:focus-visible .rn{outline:2px so
 .plq .obra_ .rc{opacity:.94}
 @media(max-width:520px){.edm summary{grid-template-columns:minmax(0,1fr) 18px}.edm summary .mini_{grid-area:3/1/4/2;margin-top:4px}.edm summary .mini_ select{width:100%;max-width:none}.edm summary::after{grid-area:1/2/3/3}}
 .rcol .rn{overflow-wrap:normal;word-break:normal;hyphens:auto}
+.hj8>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s}.hj8>canvas[data-ok]{opacity:1}.hj8{position:relative;background:#0f0d0b}.hero>.hj8{position:absolute}
+/* verso da medalha: critério, data e lugar na coleção, dentro do miolo */
+.vs .sl{width:34px;height:34px;margin-bottom:4px}.vs .sl svg{width:18px;height:18px}.vs .pd{font-weight:600;font-size:12px;line-height:1.22;max-width:15ch;text-wrap:balance}.vs .pd.cp{font-size:10.5px;max-width:18ch}.vs hr{margin:4px 0 3px}.vs em{margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:0}.vs b.xg,.vs.fl b.xg{font-size:calc(12.6px*var(--z))}
+/* verso da missão: o carimbo da prancha, na mesma folha quadrada. Tudo em cqw: a folha encolhe por inteiro nas vistas pequenas */
+.vira .vs.fl{-webkit-mask:none;mask:none;inset:2.2%;padding:0;border-radius:6px;container-type:size;display:block;background:radial-gradient(circle at 50% 38%,#3a3020,#15120d);box-shadow:inset 0 0 0 2px #d9bd8a,inset 0 0 0 5px #15120d,inset 0 0 0 6px #d9bd8a77}.vira .vs.fl::before,.vira .vs.fl::after{content:none}
+.fl .mio{position:absolute;inset:7cqw 7.5cqw 6cqw;display:flex;flex-direction:column;text-align:left}.vs.fl :is(b,span,i,em){color:#f3ead2;text-shadow:none;font-style:normal}
+.fl .cz{display:flex;align-items:center;gap:4cqw;min-height:17cqw}.vs.fl .sl{flex:none;width:14.5cqw;height:14.5cqw;margin:0;color:#e3c58a;background:#15120d;box-shadow:0 0 0 1.5px #d9bd8a}.vs.fl .sl svg{width:8cqw;height:8cqw}.vs.fl b{font-size:8.2cqw;line-height:1.08}.vs.fl b.lg{font-size:7.2cqw}.vs.fl b.xg{font-size:6.5cqw}
+.fl .pdd{flex:1;display:grid;align-content:center;font-size:5.7cqw;line-height:1.25;font-weight:500;text-wrap:balance}
+.fl .ln{display:grid;grid-template-columns:22cqw minmax(0,1fr);align-items:center;height:11.6cqw;border-top:1px solid #d9bd8a4d;font-size:5.3cqw;line-height:1.1;white-space:nowrap}.vs.fl .ln>i{color:#c9ae7c}.vs.fl em{margin:0;font-size:5.3cqw}.fl .ln>span{display:flex;align-items:center;gap:4cqw}.fl .rit{display:inline-flex;gap:2.6cqw;padding-left:1cqw}.fl u{width:3.6cqw;height:3.6cqw;rotate:45deg;border:1.3px solid #e3c58a}.fl u.on{background:#e3c58a}
+.vit .vira:has(.fl) .art{width:min(264px,64vw);height:auto;aspect-ratio:1}

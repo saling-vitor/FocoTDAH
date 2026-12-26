@@ -173,8 +173,8 @@ with sync_playwright() as p:
  CSS="""@font-face{font-family:Archivo;src:url(/assets/fonts/archivo-latin-wght-normal.woff2);font-weight:200 800}*{box-sizing:border-box}html,body{margin:0;background:transparent!important}@font-face{font-family:A;src:url(/assets/fonts/archivo-latin-wght-normal.woff2);font-weight:100 900}@font-face{font-family:M;src:url(/assets/fonts/ibm-plex-mono-latin-500-normal.woff2)}
  #x{position:relative;width:620px;height:1024px}#x>*{position:absolute}#x img.t{inset:0;width:100%;height:100%}
  #y{position:relative;width:640px;height:640px}.fo{position:absolute;inset:14px;border-radius:16px;overflow:hidden;background:linear-gradient(#ffffff12 2px,#0000 2px) 0 0/44px 44px,linear-gradient(90deg,#ffffff12 2px,#0000 2px) 0 0/44px 44px,radial-gradient(circle at 35% 25%,#235373,#143347);box-shadow:inset 0 0 0 4px #7ba4bb,inset 0 0 0 12px #143347,inset 0 0 0 14px #7ba4bb66}.fe .fo{background:radial-gradient(circle at 50% 38%,#3a3020,#15120d);box-shadow:inset 0 0 0 5px #d9bd8a,inset 0 0 0 13px #15120d,inset 0 0 0 15px #d9bd8a77}
- #y .ch{position:absolute;left:60px;right:60px;top:452px;border-top:4px solid #e3c58a}#y .ob{position:absolute;bottom:186px}#y .car{position:absolute;left:52px;right:52px;bottom:50px;height:104px;display:grid;grid-template-columns:1fr auto;align-items:center;border-top:2px dashed #ffffff3a;color:#f3ead2;font:34px/1 M;letter-spacing:-1px}.et{display:flex;gap:20px;padding-left:8px}.et i{width:27px;height:27px;rotate:45deg;border:4px solid #e3c58a}.et .on{background:#e3c58a}
- .cb{position:absolute;right:38px;top:38px;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;rotate:12deg;border:6px double #e3c58a;color:#f3dca4;font:800 23px/1 A;background:#15120dcc}"""
+ #y .ch{position:absolute;left:60px;right:60px;top:452px;border-top:4px solid #e3c58a}#y .ob{position:absolute;bottom:184px;left:50%;translate:-50% 0}#y .car{position:absolute;left:52px;right:52px;bottom:50px;height:104px;display:grid;grid-template-columns:1fr auto;align-items:center;border-top:2px dashed #ffffff3a;color:#f3ead2;font:34px/1 M;letter-spacing:-1px}.et{display:flex;gap:20px;padding-left:8px}.et i{width:27px;height:27px;rotate:45deg;border:4px solid #e3c58a}.et .on{background:#e3c58a}
+ .cb{position:absolute;right:36px;top:34px;width:130px;height:130px;border-radius:50%;display:grid;place-items:center;rotate:12deg;border:6px double #e3c58a;color:#f3dca4;font:800 19px/1 A;background:#15120dcc}"""
  h=b.new_page(viewport={'width':700,'height':1100},device_scale_factor=1.5);h.goto(U+'manifest.webmanifest');h.set_content('<style>'+CSS+'</style><div id=z></div>')
  def tira(html,arq,mini):
   h.evaluate("async t=>{z.innerHTML=t;await document.fonts.load('750 40px Archivo');await document.fonts.ready;await Promise.all([...document.querySelectorAll('img,image')].map(e=>{const i=new Image();i.src=e.src||e.href.baseVal;return i.decode().catch(()=>{throw Error(i.src)})}))}",html)
@@ -192,7 +192,7 @@ with sync_playwright() as p:
   if not id.startswith('mission-'):
    for s in('','-r'):tira(medalha(id,ca,['comum','rara','lend'].index(rar[id]),o['id'],selo(k,alvo),bool(s)),id+s,1)
   else:
-   z=min(470/o['w'],330/o['h'],2.1);w,a=o['w']*z,o['h']*z;e={'Leve':1,'Regular':2,'Intenso':3}[c[4]];f=mis.index(c)+1
+   z=min(464/o['w'],284/o['h'],2.0);w,a=o['w']*z,o['h']*z;e={'Leve':1,'Regular':2,'Intenso':3}[c[4]];f=mis.index(c)+1
    for s in('','-r','-c'):
     tira(f'<div id=y class="{"" if s else "fe"}"><div class=fo></div><i class=ch></i><img class=ob style="width:{w:.0f}px;height:{a:.0f}px" src="{miss("-risco" if s=="-r" else "")}"><div class=car><span class=et>{"".join(f"<i class={chr(34)}{"on" if j<e else ""}{chr(34)}></i>" for j in range(3))}</span><span>{f:02d}/52</span></div>{"" if s else "<span class=cb>ENTREGUE</span>"}</div>',id+s,1)
   n+=1
