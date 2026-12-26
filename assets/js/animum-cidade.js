@@ -66,7 +66,7 @@ const maisMes=(k,n)=>{const [y,m]=k.split('-').map(Number),d=new Date(y,m-1+n,1,
 /* todas as ruas, por data; o cenário tem a cor da sessão mais longa do dia */
 function ruas(){const S=K.S,M=new Map();if(!CV)return M;for(const s of S.sessoes){if(!(s.seg>0))continue;const o=CV.daSessao(S.sessoes,s),t=s.topico&&top_(s.topico);(M.get(s.data)||M.set(s.data,[]).get(s.data)).push({o,e:etapa(s,o),m:s.seg/60,n:t?.nome||s.nota||'Estudo livre',c:s.curso,t:s.topico})}return M}
 const tomRua=l=>l.length?l.reduce((a,x)=>x.m>a.m?x:a).o.min:25,totRua=l=>sum(l,x=>x.m),resRua=l=>`${pl(l.length,'obra','obras')}, ${hm(totRua(l))}`;
-const ESTR={risco:'em risco',grav:'em gravura'},obraR=x=>`<img src="${CV.src(x.o,x.e)}" alt="" width="${x.o.w}" height="${x.o.h}" style="--ow:${x.o.w}" loading="lazy" decoding="async">`;
+const ESTR={risco:'em risco',grav:'em gravura'},obraR=x=>`<img src="${CV.src(x.o,x.e)}"${CV.dobro(x.o,x.e)} alt="" width="${x.o.w}" height="${x.o.h}" style="--ow:${x.o.w}" loading="lazy" decoding="async">`;
 /* faixa e miniatura: as obras encolhem juntas até caber, nenhuma fica cortada */
 const mini_=l=>`<span class="rfx t${tomRua(l)} ${CV.cena(l.map(x=>x.o))}" aria-hidden="true"><i class="chao_"></i><span class="rob" style="--sw:${sum(l,x=>x.o.w)};--n:${l.length+1}">${l.map(obraR).join('')}</span></span>`;
 /* no calendário, dia cheio mostra as três obras mais longas e quantas faltam, em vez de onze ilegíveis */
@@ -89,7 +89,7 @@ function obraMes(){const h=new Date(),y=h.getFullYear(),m=h.getMonth(),ok=new Se
 /* ---------- canteiro da placa do Foco ---------- */
 const ALT={casa:.34,sobrado:.42,edificio:.53,marco:.4};
 const APZ=`<svg class="apz" viewBox="0 0 54 84" aria-hidden="true"><g class="cp_"><circle cx="27" cy="14" r="8" fill="#e8cfa0" stroke="#5a4423" stroke-width="2"/><path d="M17 9h20l-3-6H20z" fill="#c9a464" stroke="#5a4423" stroke-width="2"/><path d="M15 26h24l4 30H11z" fill="#4a5a64" stroke="#2a3238" stroke-width="2"/><path d="M17 56l-2 24M37 56l2 24" stroke="#2a3238" stroke-width="5" stroke-linecap="round"/><g class="br_"><path d="M16 34l-12-14" stroke="#e8cfa0" stroke-width="5" stroke-linecap="round"/><path d="M1 14l8-6 4 5-8 6z" fill="#c9a464" stroke="#5a4423" stroke-width="1.5"/></g></g></svg>`;
-const CV=window.AnimumCivitas,civ=(o,e='',c='',ja)=>`<img src="${CV.src(o,e)}" alt="" ${c?`class="${c}"`:''} width="${o.w}" height="${o.h}" style="--ch:${o.h}" ${ja?'':'loading="lazy" '}decoding="async">`;
+const CV=window.AnimumCivitas,civ=(o,e='',c='',ja)=>`<img src="${CV.src(o,e)}"${CV.dobro(o,e)} alt="" ${c?`class="${c}"`:''} width="${o.w}" height="${o.h}" style="--ch:${o.h}" ${ja?'':'loading="lazy" '}decoding="async">`;
 /* na rua, a obra entra no estágio em que a sessão parou: risco, gravura ou cor. Tempo combinado e cumprido é obra pronta, mesmo que ele seja menor que o da faixa */
 const etapa=(s,o)=>{const f=s.seg/60/Math.min(o.min,s.prev||o.min);return f>=.95?'':f>=.6?'grav':'risco'};
 /* obra da sessão em andamento (fica no timer) ou a próxima, para a prévia: a semente é a posição da sessão no dia, então a prévia já mostra a obra que vai subir */

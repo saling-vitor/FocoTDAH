@@ -38,4 +38,6 @@ const AGUA=/cais|pier|lago|farol|ponte-(est|pen|em)|ribeirinha|palafita|flutuant
 const cena=(os,sem='')=>{const v={cidade:0,parque:0,campo:0,patrimonio:0,agua:0,serra:0};for(const o of os||[]){const i=o.id;v[AGUA.test(i)?'agua':SERRA.test(i)?'serra':CAMPO.test(i)?'campo':VERDE.test(i)?'parque':ANTIGO.test(i)?'patrimonio':'cidade']+=1;if(!AGUA.test(i)&&!SERRA.test(i)&&!CAMPO.test(i)&&!VERDE.test(i)&&!ANTIGO.test(i))v.cidade-=.45;if(o.min===15)v.campo+=.4}
  v.agua*=1.6;v.serra*=1.4;/* na dúvida entre paisagens, a semente alterna: ruas vizinhas não saem iguais */
  v[['cidade','parque','campo','patrimonio','agua','serra'][h32(sem+(os||[]).map(o=>o.id).join())%6]]+=.4+(os?.length||0)*.3;return'c-'+Object.entries(v).sort((x,y)=>y[1]-x[1])[0][0]};
-return{cena,HIST,planejada,tempo,TOPO,mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();
+/* desenho em dobro para telas densas; as miniaturas ficam com o simples */
+const dobro=(o,e)=>e==='grav'?'':` srcset="${src(o,e)} 1x, ${src(o,e).replace('.webp','@2.webp')} 1.3x"`;
+return{dobro,cena,HIST,planejada,tempo,TOPO,mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();

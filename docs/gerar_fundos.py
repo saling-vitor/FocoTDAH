@@ -1,4 +1,4 @@
-"""Fundos do app: topografia, prancheta, planta da cidade e horizonte em traço, cada um em tela larga e em pé.
+"""Fundos do app: topografia, prancheta, planta da cidade e horizonte em traço, em 3840x2400 e, em pé, 1650x3000.
 Todos na mesma língua: preto, linha fina de latão, nada em volume.
 Uso: python docs/gerar_fundos.py [nome]   (requer playwright, Pillow, numpy, contourpy e Chrome)"""
 import random,math,io,os,sys,threading,functools
@@ -61,7 +61,7 @@ def horizonte(w,h):
  for y,z,op in((h-150,.55,.10),(h-74,.8,.16),(h+6,1.15,.24)):
   x=-60
   while x<w+60 and N:
-   n=N.pop();iw,ih=Image.open(C/f'{n}-risco.webp').size;k=z*(150/max(ih,150)+.35);o+=f'<image href="URL/assets/animum/civ/{n}-risco.webp" x="{x:.0f}" y="{y-ih*k:.0f}" width="{iw*k:.0f}" height="{ih*k:.0f}" opacity="{op}"/>';x+=iw*k+16*z
+   n=N.pop();iw,ih=Image.open(C/f'{n}-risco.webp').size;k=z*(150/max(ih,150)+.35);o+=f'<image href="URL/assets/animum/civ/{n}-risco@2.webp" x="{x:.0f}" y="{y-ih*k:.0f}" width="{iw*k:.0f}" height="{ih*k:.0f}" opacity="{op}"/>';x+=iw*k+16*z
   o+=f'<path d="M0 {y}H{w}" stroke="#d6b274" stroke-opacity="{op}"/>'
  return o
 def svg(w,h,c):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}">{c}</svg>'
@@ -70,5 +70,5 @@ with sync_playwright() as p:
  for n,f in(('topografia',topografia),('prancheta',linhas),('planta',cidade),('horizonte',horizonte)):
   if len(sys.argv)>1 and n not in sys.argv[1:]:continue
   for s,(w,h) in(('',(2560,1600)),('-m',(1100,2000))):
-   g=b.new_page(viewport={'width':w,'height':h});g.goto(U+'manifest.webmanifest');g.set_content('<style>body{margin:0}</style>'+svg(w,h,f(w,h)).replace('URL/',U),wait_until='load');g.wait_for_timeout(400);Image.open(io.BytesIO(g.screenshot())).convert('RGB').save((R/'assets/ui' if n=='topografia' else D)/f'{n}{s}.webp',quality=48 if n=='topografia' else 84,method=6);g.close()
+   g=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1.5);g.goto(U+'manifest.webmanifest');g.set_content('<style>body{margin:0}</style>'+svg(w,h,f(w,h)).replace('URL/',U),wait_until='load');g.wait_for_timeout(400);Image.open(io.BytesIO(g.screenshot())).convert('RGB').save((R/'assets/ui' if n=='topografia' else D)/f'{n}{s}.webp',quality=88,method=6);g.close()
  b.close()

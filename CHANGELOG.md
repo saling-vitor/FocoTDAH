@@ -1,3 +1,11 @@
+# V8.3 Intentio · Focu — Definição, mapa e seleção
+
+- Fundos em 4K: Topografia, Prancheta, Planta da cidade e Horizonte com 3840 px. As paisagens atrás das obras e as capas dos concursos e do perfil também.
+- As 448 obras em dobro de definição, com o esboço refeito a partir do contorno do próprio desenho.
+- Mapa novo: uma cidade que cresce em cima e, embaixo, as 18 identidades em três linhas. No celular, uma linha por vez.
+- Escolher uma obra: ela acende, o chão fica dourado e as outras recuam, no lugar da caixa cinza.
+- Capas de Hoje: grupo Ilustrações retirado. Quem usava uma passa para a obra do mesmo tema.
+
 # V8.2.1 Intentio · Focu — Vidro fechado
 
 - Ruas, Cidade, Assuntos e Missões: o fundo não atravessa mais o texto nos painéis altos.
