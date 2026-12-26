@@ -1,6 +1,6 @@
 """Esboço e traço das obras em dobro de definição (ID-esb@2.webp e ID-risco@2.webp) e os mesmos em tamanho simples.
 A linha sai do contorno do próprio desenho em dobro de definição, então não sobra serrilhado.
-Uso: python docs/gerar_esbocos.py   (requer numpy, opencv-python e Pillow). Lê assets/animum/civ/ID@2.webp"""
+Uso: python docs/gerar_esbocos.py [ids]   (requer numpy, opencv-python e Pillow). Lê assets/animum/civ/ID@2.webp"""
 import cv2,numpy as np
 from pathlib import Path
 from PIL import Image
@@ -15,8 +15,11 @@ def linhas(d):
  q=cv2.GaussianBlur(g,(0,0),1.6).astype(np.float32);q=cv2.dilate(np.hypot(cv2.Sobel(q,cv2.CV_32F,1,0),cv2.Sobel(q,cv2.CV_32F,0,1)),e(5));b*=np.clip((q-70)/50,0,1)  # sombra suave não é borda
  l=np.clip((t-.34)/.26,0,1);l=np.maximum(l*l*(3-2*l),np.clip(b*1.1,0,1));return cv2.GaussianBlur(l,(0,0),.55)[16:-16,16:-16]
 def grava(c,a,arq,q):Image.fromarray(np.dstack([c,a*255]).clip(0,255).astype(np.uint8)).save(arq,quality=q,method=5,alpha_quality=88)
+import sys;so=set(sys.argv[1:])
 for r in sorted(C.glob('*-risco.webp')):
- i=r.name[:-11];d=cv2.imread(str(C/f'{i}@2.webp'),-1);l=linhas(d);H,W=l.shape
+ i=r.name[:-11]
+ if so and i not in so:continue
+ d=cv2.imread(str(C/f'{i}@2.webp'),-1);l=linhas(d);H,W=l.shape
  cor=np.broadcast_to(LINHA,(H,W,3));grava(cor,l,C/f'{i}-risco@2.webp',70)
  g=cv2.cvtColor(d[...,:3],cv2.COLOR_BGR2GRAY).astype(np.float32)/255;a=d[...,3].astype(np.float32)/255*.78
  corpo=np.stack([g*.45+.1,g*.37+.07,g*.24+.04],2)*255;A=l+a*(1-l);o=(cor*l[...,None]+corpo*(a*(1-l))[...,None])/np.maximum(A,1e-3)[...,None]

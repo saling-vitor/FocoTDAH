@@ -24,3 +24,8 @@
 2. Acrescente a chave em `CAPAS` e `GRUPOS` (`animum.js`) e na lista aceita em `animum-ponte.js`.
 3. Paisagem nova: inclua em `docs/gerar_cenas_capa.py` e rode.
 4. `python docs/selar_manifesto.py`, ajuste a contagem nos testes e rode `tests/animum.py`.
+
+## Órgãos em cena
+`assets/js/animum-cenas.js` traz os 33 órgãos na lista `O` e o canteiro de peças: `grua`, `andaime`, `carro` (carro, van, ônibus, caminhão, trator), `trem`, `navio`, `aviao`, `bandeira`, `turbina`, `torreE`, `fio`, `pipa`, `carta`, `holofote`, `chafariz`, `arvore`, `trigo`, `curvas`, `giroflex` e `rua`.
+- `org:chave` desenha a cena larga; `placa:chave`, a placa na moldura das medalhas.
+- O plano de trás só põe no céu o que é do céu (sol, lua, nuvens, estrelas, aves); o resto entra depois da paisagem.

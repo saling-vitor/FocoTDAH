@@ -7,7 +7,7 @@ window.AnimumFachada=K=>{
 const {P,ui,I,H,b,bar,seg,esc,hoje,add,dif,fd,hm,pl,clamp,sum,A,TODAS,cur,curto,med,tem,metricas,nivel,capaDe,orgao,tomDe,draw,abrir,aviso,Cant}=K;
 const CV=window.AnimumCivitas,OB=CV.por,{ob,mini,rua}=Cant;
 /* ---------- prédio, cenário e matiz de cada órgão: a capa e a avenida usam os mesmos ---------- */
-const ORG=Object.fromEntries('arquitetura:50-instituto-de-artes engenharia:90-ponte-estaiada contas:90-casa-da-moeda bombeiros:25-quartel-de-bombeiros saude:50-hospital plenario:90-palacio-legislativo instituto:50-escola-tecnica universidade:90-universidade-historica correio:50-correio-central saneamento:50-torre-de-agua energia:50-usina petroleo:50-silo-industrial banco:90-banco-central justica:90-palacio-da-justica porto:50-armazem-portuario aviacao:50-terminal-aereo seguranca:50-quartel-central militar:90-fortaleza habitacao:50-conjunto-habitacional trem:90-estacao-ferroviaria estrada:90-ponte-pensil patrimonio:90-palacio-barroco ambiente:90-jardim-botanico agro:15-sede-de-fazenda tecnologia:50-data-center territorio:05-mirante cultura:90-teatro-municipal educacao:50-colegio industria:50-fabrica conselho:90-academia-nacional prefeitura:90-prefeitura estado:90-palacio federal:90-congresso-nacional'.split(' ').map(x=>x.split(':')));
+const ORG=Object.fromEntries(window.AnimumCapas.orgaos.O.map(o=>[o[0],o[5]]));
 const obraOrg=c=>OB[ORG[orgao(c)]]||OB['90-prefeitura'];
 /* ---------- uma obra por assunto: a importância no edital dá o porte, a matéria dá o tema ----------
    Os mais pesados do concurso viram monumentos; os do meio, comércio e edifícios; os leves, casas, praças e mobiliário urbano.
@@ -47,10 +47,11 @@ function ruaCapa(q,min){const S=K.S,T=K.T,R=K.Cid.ruas(),h=hoje(),l=(R.get(h)||[
  const a=T&&!T.pausa&&T.obra&&OB[T.obra],d=a?[a,clamp((T.livre?(P.decorrido()%3600)/3600:P.decorrido()/(T.dur*60))*100,2,100)]:q?[Cant.planejada({topico:q.x?.id||q.t?.topico||'',id:q.x?.id||q.t?.id,min}),0]:null;return{l,d}}
 /* a cena é desenhada pelo motor das capas; aqui só se diz o que ela mostra: a parte da meta já estudada, as obras do dia, a identidade e o próximo concurso */
 let pedido=[null,25];const Capas=window.AnimumCapas,ATUAL=()=>{const S=K.S,T=K.T;return clamp((K.minDia()+(T&&!T.pausa?P.decorrido()/60:0))/Math.max(1,S.cfg.meta),0,1)};
-Capas.liga(k=>{const S=K.S;if(!S)return{p:0};if(k==='mov')return S.cfg.capamov;const p=ATUAL();
+Capas.liga((k,cid)=>{const S=K.S;if(!S)return{p:0};if(k==='mov')return S.cfg.capamov;const p=ATUAL();
  if(k==='dia'){const {l,d}=ruaCapa(...pedido),a=d||[l.at(-1)?.[0]||OB['05-coreto'],l.length?100:0];return{p,fixo:1,obra:a[0].id,po:d&&K.T&&!K.T.pausa?a[1]/100:a[1]/100,viz:(d?l:l.slice(0,-1)).map(([o,c])=>[o.id,c/100])}}
  if(k==='identidade')return{p,fixo:1,id:S.perfil.id};
- if(k==='concurso'){const c=ordem().find(x=>x.prova>=hoje())||S.cursos[0];return{p:c?visto(c).v/100:0,fixo:1,org:!c||orgao(c)==='prefeitura'?'':obraOrg(c).id}}
+ if(k==='concurso'){const c=ordem().find(x=>x.prova>=hoje())||S.cursos[0];return{p:c?visto(c).v/100:0,fixo:1,org:c?orgao(c):'federal'}}
+ if(/^(org|placa):/.test(k)){const c=S.cursos.find(x=>x.id===cid);return{p:c?visto(c).v/100:1,fixo:1}}
  return{p}});
 const capaHoje=(q,min)=>{pedido=[q,min];const k=K.S.cfg.capa==='dia'?'dia':capaDe(K.S.cfg.capa);return`<div class="sc hj8" data-capa="${k}" aria-hidden="true">${Capas.tela(k)}</div>`};
 const amostra=k=>`<span class="hj8 am8">${Capas.tela(k,1)}</span>`;

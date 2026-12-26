@@ -1,3 +1,12 @@
+# V8.6 Intentio · Focu — Órgãos em cena
+
+- Os 33 símbolos de órgão viraram cenas de arquitetura, obra e cidade em movimento: na ficha do concurso, no Caminho, na capa Próximo concurso, em Em comum e na escolha da capa.
+- Placa do órgão com a moldura das medalhas em Próxima prova.
+- O prédio sobe do traço à cor conforme o edital visto, e a Avenida usa o mesmo prédio da cena.
+- 30 obras novas do Brasil, do guia por estado: Elevador Lacerda, Ponte Hercílio Luz, Congonhas, Theatro da Paz, Itaipu, Viaduto 13, Casa Mario Quintana e outras. Entram nas sessões de foco, na Linha do tempo e em Estados do Brasil.
+- Motores de desenho guardados em docs/motores, com guia para criar obras, medalhas, capas e órgãos novos.
+- Saíram 99 imagens antigas; a instalação ficou mais leve.
+
 # V8.5 Intentio · Focu — Capas em movimento
 
 - As 13 capas de Hoje ganham vida: facho do farol, barco, aurora, chuva, planetas em órbita, constelações, bandeirinhas e carros.
