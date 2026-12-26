@@ -1283,3 +1283,8 @@ html[data-vidro]:not([data-vidro=sem]) #av{border-color:rgb(255 248 235/.26)}
 .vira .bk9{position:absolute;left:50%;top:2.5%;bottom:2.5%;width:17px;margin-left:-8.5px;visibility:hidden;transform:rotateY(90deg);border-radius:3px;background:repeating-linear-gradient(0deg,#0000 0 5px,#0000003d 5px 6.5px),linear-gradient(90deg,#7a5a2e,#f3dca6 30%,#c9a05c 58%,#7a5a2e)}.vira.ida .bk9,.vira.volta .bk9{visibility:visible}@media(prefers-reduced-motion:reduce){.vira .bk9{display:none}}
 /* o símbolo vivo cobre só o disco da medalha; nenhum brilho passa por cima dela */
 .mv9{position:absolute;left:32.9%;top:12.7%;width:34.2%;height:20.7%;pointer-events:none}
+/* auditoria 9.9 — nada quebrado no meio da palavra, nada colado, nada sobrando sozinho na linha */
+.sec:has(>.qs9){container-type:inline-size}@container(max-width:520px){.qs9{grid-template-columns:repeat(2,minmax(0,1fr))}.qs9 .art{width:84px}}
+.rcena.nua .rcol .num,.rcena.nua .rcol .ra{white-space:nowrap}.rcena.nua .rcol:has(>.ra){padding-bottom:9px}.leg .vaz{width:46px}.ret .seg .b,.en .ret .seg .b:not(.p,.g){padding-inline:6px}
+@media(min-width:640px) and (max-width:900px){.seg[aria-label="Coleção"]{flex-wrap:nowrap}.seg[aria-label="Coleção"] .b,.en .seg[aria-label="Coleção"] .b:not(.p,.g){padding-inline:4px;gap:6px;font-size:calc(13px*var(--z))}#animum .tab{padding-inline:4px;gap:6px}}
+@media(max-width:900px){.lob .li:not(.er)>div:not(.row){display:contents}.lob .li:not(.er)>div:not(.row)>b{grid-area:1/2;align-self:center}.lob .li:not(.er)>div:not(.row)>small{grid-area:2/2/3/-1}.lob .li:not(.er)>.ck{grid-row:1/3;align-self:center}.lob .li:not(.er)>.row{grid-area:1/3}.lob .li:not(.er){row-gap:2px;align-items:center}}

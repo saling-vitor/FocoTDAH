@@ -3,7 +3,7 @@
 'use strict';
 const C=root.FocoAtlasCatalog, rows=(a)=>Array.isArray(a)?a:[], unique=(a)=>[...new Set(a)], own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
 const txt=(s,n=1000)=>typeof s==='string'&&s.length>0&&s.length<=n, safe=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
-const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+const visto=new Map(),validDate=d=>{if(typeof d!=='string')return false;let r=visto.get(d);if(r===undefined){r=/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;if(visto.size>6000)visto.clear();visto.set(d,r)}return r};
 const validIds=a=>Array.isArray(a)&&a.length<=100000&&a.every(x=>txt(x,2000))&&new Set(a).size===a.length;
 const obj=(x,keys)=>!!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>keys.includes(k));
 const defaults=()=>({v:1,enabled:false,identity:null,medal:null,specialization:null,mission:null,completed:[],campaigns:[],numbers:true,unlocks:[]});

@@ -32,7 +32,10 @@ function cfg(){
  numeros:x.numeros!==false&&E.config(db).numbers!==false,jornada:x.jornada!==false,dur:Number.isInteger(x.dur)&&x.dur>=1&&x.dur<=720?x.dur:25,cap,estrategia:['equilibrado','reta','recuperar','manter','hiper'].includes(x.estrategia)?x.estrategia:'equilibrado',oculto:db.adhd.clockView==='hidden'};
 }
 let memo={db:null,raw:null,v:null};
-function metricas(d=db){const c=FocoAtlas.catalog(d),$={};for(const f of ['medals','identities','specs','specials'])for(const x of c[f])$[x.id]=x.value;return {...c.metrics,xp:c.xp,missionBreadth:new Set(E.config(d).completed.map(x=>x.id)).size,$}}
+/* durante o desenho de uma tela nada muda no banco: a conta das conquistas é feita uma vez só */
+let lote=0,contada=null;
+function metricas(d=db){if(lote&&d===db&&contada)return contada;const r=conta_(d);if(lote&&d===db)contada=r;return r}
+function conta_(d){const c=FocoAtlas.catalog(d),$={};for(const f of ['medals','identities','specs','specials'])for(const x of c[f])$[x.id]=x.value;return {...c.metrics,xp:c.xp,missionBreadth:new Set(E.config(d).completed.map(x=>x.id)).size,$}}
 const sem=k=>metricas({...db,sessions:db.sessions.filter(s=>s.id!==k)});
 function ler(){
  const S={v:1},feitas=new Map();
@@ -136,7 +139,7 @@ const backup=()=>download('INTENTIO_COPIA_'+today()+'.json',JSON.stringify(db,nu
 const ics=dias=>download('INTENTIO_AGENDA_'+today()+'.ics',FocoExchange.exportICS(today(),plusDays(today(),dias),false,true),'text/calendar;charset=utf-8');
 function icsEntra(txt){const p=FocoExchange.parseICS(txt,60),n=FocoExchange.newEvents(p.rows).add;if(n.length)db.tasks.push(...n.map(r=>({id:id(),title:r.title,date:r.date,time:r.time||'',course:'',topic:'',type:'event',minutes:r.minutes||60,priority:2,done:false,icsUid:r.icsUid})));if(n.length)save();return {novos:n.length,fora:p.skipped.length,repetidos:p.rows.length-n.length}}
 const cmd=sel=>document.querySelector(sel)?.click();
-return {ler,gravar,rumo,rumoGrava,datas,marcaDatas,recomecar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,
+return {lote:v=>{lote=v;contada=null},ler,gravar,rumo,rumoGrava,datas,marcaDatas,recomecar,metricas,sem,tempo,decorrido:()=>currentPrecise(),comecar,pausa,alternar,encerrar,estender,ajustar,descartar,recuperar,dataRevisao,foto,voltar,identidade,missao,largar,guardarMissao,perfil,energia,descanso,rito,ritoMais,ritoMenos,amanha,atencao,distracao,conta,preservar:()=>preserveHistory(),backup,restaurar,csv,ics,icsEntra,
  sessoesDe:k=>db.sessions.filter(s=>s.tarefa===k),giro(){if(db.timer||!db.cycle.length)return false;db.cycleRound++;save();return true},volta:()=>db.cycleRound||1,
  minutos:k=>(totalDay(k)+activeDay(k))/60,meta:()=>effectiveGoal(),obra(v){const t=db.timer;if(t&&t.kind==='study'&&!t.obra&&typeof v==='string'&&v){t.obra=v;save()}},previsto(k,n){const s=db.sessions.find(x=>x.id===k);if(s&&n){s.previsto=n;save()}},
  ocupado:()=>!!db.timer,MOTIVOS:Object.values(MOTIVO),id:()=>id(),atualizar:()=>cmd('.app-update'),versao:()=>document.querySelector('.app-update [data-update-status]')?.textContent||'',
