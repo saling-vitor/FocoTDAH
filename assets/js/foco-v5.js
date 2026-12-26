@@ -83,7 +83,7 @@ function insiste(up,n=6){clearTimeout(volta);if(n<1||!alerts().insistir)return;v
 for(const t of ['pointerdown','keydown'])document.addEventListener(t,()=>{if(volta)calaAviso()},{capture:true,passive:true});
 async function notify(title,body){
  if(!alerts().notificar||!('Notification' in window)||Notification.permission!=='granted'||document.visibilityState==='visible')return;
- const opt={body,tag:'foco-sessao',renotify:true,requireInteraction:true,vibrate:[160,90,160],icon:'assets/brand/animum-192.png',badge:'assets/brand/animum-192.png',data:{url:location.href.split('#')[0]+'#foco'}};
+ const opt={body,tag:'foco-sessao',renotify:true,requireInteraction:true,vibrate:[160,90,160],icon:'assets/brand/animum-192.png',badge:'assets/brand/intentio-selo.png',data:{url:location.href.split('#')[0]+'#foco'}};
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.showNotification(title,opt);else new Notification(title,opt)}catch{}
 }
 function alertEnd(title,body,up=true){const a=alerts();if(a.som){calaAviso();chime(up);insiste(up)}if(a.vibrar)try{navigator.vibrate?.([160,90,160])}catch{}notify(title,body)}
@@ -108,7 +108,7 @@ finishTimer=function(auto=false){
  const mode=db.daily21?.finish||'stop',reached=auto&&t.mode==='countdown'&&currentElapsed()>=t.target;
  oldFinish(auto);
  if(t.kind==='break'){if(db.timer?.id===t.id)return;if(reached)alertEnd('Pausa concluída','Seu próximo passo está pronto.',true);breakEnd();return}
- if(reached)alertEnd('Tempo de estudo concluído','Registrado. Escolha continuar, pausar ou concluir.',false);
+ if(reached)alertEnd('Sessão concluída',Math.max(1,Math.round(t.target/60))+' min entraram na obra de hoje. Continue, pause ou conclua.',false);
  if(db.timer)return; // continuar em tempo livre ou pausa automática
  const s=db.sessions.length>before?db.sessions.find(x=>x.id===t.id):null;if(!s)return;
  minimal=false;if(page==='focus')render();

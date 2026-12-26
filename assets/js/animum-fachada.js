@@ -78,6 +78,7 @@ async function desenhaPrancha(cv){const S=K.S,p=S.perfil,m=med(p.id),N=nivel(),W
  const t=(s,x,y,f,c='#eef6fa',w=1200)=>{g.font=f;g.fillStyle=c;g.textBaseline='alphabetic';while(g.measureText(s).width>w&&s.length>4)s=s.slice(0,-2).trimEnd()+'…';g.fillText(s,x,y)},D='Archivo,system-ui,sans-serif',F='"IBM Plex Sans",system-ui,sans-serif';
  t(`${m.nome}${S.cfg.numeros?', nível '+N.n:''}`,90,122,`500 28px ${F}`,'#cfe6f2');t(p.nome||'Minha cidade',90,196,`600 74px ${D}`,'#fff',1120);if(p.lema)t(p.lema,90,250,`italic 400 30px ${F}`,'#eef6fa',1120);
  const pc=await img(K.peca(p.id));g.drawImage(pc,W-270,72,172,284);
+ try{const lg=await window.AnimumMarca.imagem();g.drawImage(lg,W-246,749,34,51);t('Intentio',W-202,784,`600 30px ${D}`,'#fff')}catch{}
  const l=ultimas(6);if(!l.length)l.push(OB['15-chale']);const chao=742,is=await Promise.all(l.map(o=>img(CV.src(o,'')))),alt=370,larg=W-200,k=Math.min(1.25,larg/(sum(l,o=>o.w)+34*(l.length-1)),alt/Math.max(...l.map(o=>o.h)));let x=(W-sum(l,o=>o.w*k)-34*(l.length-1))/2;
  l.forEach((o,i)=>{g.drawImage(is[i],x,chao-o.h*k,o.w*k,o.h*k);x+=o.w*k+34});g.strokeStyle='#e9cd97';g.lineWidth=4;g.beginPath();g.moveTo(80,chao);g.lineTo(W-80,chao);g.stroke();
  t(`Elevação da cidade: ${pl(ultimas(999).length,'obra erguida','obras erguidas')}`,90,chao+34,`400 22px ${F}`,'#cfe6f2');
