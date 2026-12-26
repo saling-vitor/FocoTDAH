@@ -70,7 +70,7 @@ function quadro(x){const e=estado(),alvo=e.tocando?1:0,mexe=e.mexe!==false;if(do
  const R=alvo?Q:OURO;let anda=0;if(mexe){t+=dt;v+=(alvo-v)*Math.min(1,dt*4);if(Math.abs(alvo-v)<.01)v=alvo;else anda=1}else v=alvo;
  for(const c in P)P[c]=P[c].map((a,i)=>{const d=R[c][i]-a;if(!mexe||Math.abs(d)<1)return R[c][i];anda=1;return a+d*Math.min(1,dt*6)});
  if(nova){passo=mexe?Math.min(1,passo+dt*2.2):1;cg.globalAlpha=passo>=1?1:Math.min(1,dt*5);cob(cg,nova,0,0,260,260);cg.globalAlpha=1;if(passo>=1)nova=null;else anda=1}
- const n=pinta();if(n&&mexe&&(alvo||anda)||anda&&n)requestAnimationFrame(quadro);else acordado=0}
+ let n=0;try{n=pinta()}catch(e){console.warn('Cena do player:',e)}if(n&&mexe&&(alvo||anda)||anda&&n)requestAnimationFrame(quadro);else acordado=0}
 const acorda=()=>{if(acordado)return;acordado=1;ult=0;requestAnimationFrame(quadro)};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)acorda()});addEventListener('scroll',()=>{if(estado().tocando)acorda()},{passive:true});addEventListener('resize',acorda);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)acorda()});addEventListener('scroll',acorda,{passive:true,capture:true});addEventListener('resize',acorda);
 return{liga:f=>{estado=f},acorda,limpa,cena:w=>`<span class="cp8${w==='disco'?' d':''}" data-cenap="${w}" data-fixo></span>`,MOD,modelos:Object.fromEntries(Object.entries(MOD).map(([i,x])=>[i,x[0]])),jeitos:m=>Object.entries(MOD[m][1]).map(([i,x])=>[i,x[0]]),TONS:[['toque','Só um toque'],['ambiente','Ambiente'],['mergulho','Mergulho']]}})();

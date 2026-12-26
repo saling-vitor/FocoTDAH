@@ -14,7 +14,7 @@ Tudo o que se mexe ou é pintado no app sai destes arquivos. Nenhum depende de s
 | Órgãos, identidades e capas das telas | `assets/js/animum-cenas.js` | Uma linha em `O` (órgão), `EXTRA` (identidade) ou `TELAS` |
 | Vida nas ruas e canteiro do Foco | `assets/js/animum-vida.js` | Ver abaixo |
 | Player de música | `assets/js/animum-player.js` | Um jeito novo entra em `MOD` |
-| Fotos de perfil | `assets/js/animum-retrato.js` | Um ofício novo entra em `OF` |
+| Fotos de perfil e carteira | `assets/js/animum-retrato.js` | Um ofício novo entra em `OF` (obra, paisagem, céu, chapéu) e em `RO` (roupa) |
 
 ## Regras que valem para todos
 
