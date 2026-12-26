@@ -4,7 +4,7 @@ import hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
 m=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
-assert len(m['distribution_sha256'])==3719
+assert len(m['distribution_sha256'])==3725
 for p,h in m['distribution_sha256'].items(): assert sha(p)==h, p
 for p,h in m['preserved_files'].items(): assert sha(p)==h, p
 for p,h in m['release_controls'].items(): assert sha(p)==h, p

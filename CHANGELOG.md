@@ -1,3 +1,15 @@
+# V8.1 Intentio · Focu — Movimento, fundos e capas
+
+- Transições refeitas: a troca é imediata e só o que mudou se move. Acabaram as telas misturadas, o retângulo borrado ao fechar uma janela e o vidro perdendo o desfoque no meio do caminho.
+- Topo na mesma altura em todas as telas, sem barra de rolagem nas abas.
+- Cores: cada área com a sua. No Foco, a duração escolhida dá a cor da placa, dos botões e do menu.
+- Vidro mais preto, com a cor da área bem de leve. Textura saiu das opções.
+- Fundo à escolha em Ajustes, Interface: Topografia, Prancheta, Planta da cidade ou Horizonte em traço.
+- Capa de Hoje em três grupos: a sua história, com Minha rua, obras em destaque e as ilustrações da primeira leva.
+- Prateleiras e pedestais retirados de conquistas, missões e praça.
+- Cidade: etiqueta Revisar não é mais cortada na rua do bairro.
+- A obra sugerida antes de começar é sempre a que sobe na sessão, mesmo depois de editar o histórico.
+
 # V8.0 Intentio · Focu — A cidade no app inteiro
 
 - Fundo novo: maquete topográfica preta em camadas, com curvas de nível em latão. Uma versão para tela larga e outra para celular em pé.
