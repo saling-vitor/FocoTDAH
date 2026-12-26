@@ -497,7 +497,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .vaz{display:block;width:60px;height:34px;border:1.5px dashed #8a7b5c;border-radius:3px;background:repeating-linear-gradient(45deg,#c9ad8012 0 4px,#0000 4px 9px);margin-bottom:2px}
 .lote.desb img{filter:grayscale(1) sepia(.35) brightness(.7) drop-shadow(0 4px 4px #000a)}
 .racha{position:absolute;left:28%;right:28%;bottom:10%;height:55%;pointer-events:none}
-.lote .tag{position:absolute;top:0;right:0;font-size:10px;line-height:1.5;padding:0 5px;border-radius:5px;background:#000c;color:#ffd7a0;border:1px solid #6b5328}
+.lote .tag{position:absolute;top:0;right:0;font-size:11px;line-height:1.5;padding:0 5px;border-radius:5px;background:#000c;color:#ffd7a0;border:1px solid #6b5328}
 .info_{position:sticky;top:12px;display:grid;gap:10px;align-content:start}
 .lab_{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--br)}
 .leg{display:grid;gap:8px;font-size:13px;color:var(--mu)}.leg>div{display:flex;gap:10px;align-items:center}.leg img{width:30px;height:34px;object-fit:contain}.leg b{color:var(--ink);font-weight:600}.leg .vaz{width:30px;height:18px;flex:none;position:relative}
@@ -588,7 +588,7 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 #animum .lab-section .lab-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 #animum .lab-section .lab-line{gap:12px}
 #animum .lab-score{min-width:48px;color:var(--t);font-size:21px;text-align:center}
-#animum .lab-score small{display:block;font-size:10px}
+#animum .lab-score small{display:block;font-size:11px}
 #animum .lab-section .b{min-height:44px}
 #animum .lab-fig{flex-wrap:wrap}
 @media(max-width:640px){#animum .lab-section .lab-line{display:grid;grid-template-columns:48px minmax(0,1fr)}#animum .lab-section .lab-line>.row{grid-column:2;flex-wrap:wrap}#animum .lab-section .lab-controls{display:block}#animum .lab-section .lab-controls>*{margin-bottom:8px}#animum .lab-section .li>.row{flex-wrap:wrap}#animum .lab-demo{display:block}#animum .lab-demo small{display:block;margin-top:4px}}
@@ -1129,3 +1129,21 @@ button.rcol:focus-visible{outline:0}button.rcol:focus-visible .rn{outline:2px so
 .cofa{height:clamp(170px,19vw,240px);margin:calc(var(--pd,18px)*-1) calc(var(--pd,18px)*-1) 16px;border-radius:var(--r3,14px) var(--r3,14px) 0 0;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
 .pv8 .plo{width:92px}
 .ficha{overflow:hidden}.cofa{margin-bottom:-14px}
+/* fluidez: o que custava caro a cada quadro */
+html:has(#animum){overscroll-behavior-y:none}
+.art.ra-lend:not(.no){animation:none}.vit .art.ra-lend:not(.no){animation:ouro_ 3.2s ease-in-out infinite}
+.qd8,.rcal>*,.bairro .quadra{content-visibility:auto;contain-intrinsic-size:auto 220px}
+@media(max-width:900px){.rcol img,.rob img,.lote img,.lote.desb img{filter:none}.lote.desb img{filter:grayscale(1) sepia(.35) brightness(.7)}.rcol img[src*="-esb"],.rob img[src*="-esb"]{filter:hue-rotate(var(--hr,0deg))}.art.ra-comum:not(.no),.art.ra-rara:not(.no),.art.ra-lend:not(.no){filter:none}.vit .art:not(.no){filter:drop-shadow(0 6px 8px #000a)}}
+@media(max-width:639px){dialog#dlg::backdrop,[data-vidro] dialog#dlg::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:#070605d9}}
+/* harmonia: o que ainda destoava, conferido tela por tela */
+#animum .cm-tabs{background:none;gap:0}#animum .cm-tabs>*{background:#0c0b0ab3;box-shadow:inset -1px -1px 0 var(--ln)}
+.li>.row{column-gap:8px}#bot button{font-size:max(11px,calc(11px*var(--z)))}.tp .st{white-space:nowrap}
+@media(max-width:639px){
+#top .brand{min-width:0}#top .brand>div{min-width:0}#top .brand b{font-size:15px}#ta .b{width:40px;min-width:40px;padding:0}
+.seg:is([aria-label="Coleção"],[aria-label="Estratégia"],[aria-label="Vista"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.seg[aria-label="Coleção"]>.b:last-child{grid-column:1/-1}
+.prs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-items:center}
+.tp .st{gap:6px;white-space:normal}.tp .st .dz{flex:none}
+.ficha>.hd{display:grid;grid-template-columns:minmax(0,1fr)}.ficha>.hd>.row{justify-content:start}
+.msi .col{text-align:center;justify-items:center}
+}
+@media(max-width:379px){#ta .b{width:37px;min-width:37px}#top .brand{gap:7px}#top .brand .logo{width:20px;height:30px}#top .brand b{font-size:14px}}

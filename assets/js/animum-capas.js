@@ -150,7 +150,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)acorda()})
 function quadro(n){if(document.hidden){antes=0;acordado=0;return}if(antes&&acordado===2)mede(Math.min(200,n-antes));antes=acordado===2?n:0;const dt=n-ult;if(dt<passo&&acordado===2)return segue(2);ult=n;let move=0,falta_=0;
  const L=document.querySelectorAll('canvas[data-cena]');if(!L.length){acordado=0;return}const dl=document.querySelector('dialog[open]');
  if(n-lido>900||!lido){lido=n;EST_={}}const mv=mq.matches||document.documentElement.classList.contains('still')?0:{vivo:1,calmo:.45,parado:0}[estado('mov')]??1;tempo+=Math.min(.3,dt/1000)*mv;
- for(const cv of L){const k=cv.dataset.cena,mi='mini'in cv.dataset,r=cv.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||(dl&&!dl.contains(cv)&&cv.dataset.ok))continue;
+ for(const cv of L){const k=cv.dataset.cena,mi='mini'in cv.dataset,r=cv.getBoundingClientRect();if(!r.width||r.bottom<(cv.dataset.ok?0:-600)||r.top>innerHeight+(cv.dataset.ok?0:600)||(dl&&!dl.contains(cv)&&cv.dataset.ok))continue;
   const c=cv.dataset.c||'',E=EST_[k+c]??=estado(k,c),viva=mv&&(!mi||cv.closest('[aria-pressed=true],:hover')),nada0=viva&&(move=1),al=mi&&E.fixo==null?.7:E.p,pr=suave[k+c+mi]=viva&&suave[k+c+mi]!=null?suave[k+c+mi]+(al-suave[k+c+mi])*.12:al;E.vivo=mv;
   const sig=[r.width|0,r.height|0,Math.round(pr*200),E.obra,Math.round((E.po||0)*100),E.org,E.id,new Date().getMinutes()].join();if(!viva&&cv.dataset.sig===sig)continue;
   if(pinta(cv,k,viva?tempo:40,pr,E))cv.dataset.sig=viva?'':sig;else falta_=1}
