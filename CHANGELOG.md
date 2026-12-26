@@ -1,3 +1,10 @@
+# V7.6.2 Intentio · Focu — Agenda no iPad e Marco novo
+
+- Agenda: as obras do mês não apareciam no iPad e no iPhone. O Safari zerava a altura da cena dentro do botão do dia.
+- Tablet em pé: o mês ocupa a largura toda e o dia escolhido vem embaixo. A Semana mostra os sete dias de uma vez.
+- Obra Marco zero redesenhada nos três estados, em todas as telas onde aparece.
+- Teste novo: nenhuma cena pode depender de altura em porcentagem dentro de um botão.
+
 # V7.6.1 Intentio · Focu — Atualizar sem fechar o app
 
 - O botão Atualizar agora não é mais recusado quando os dados vieram da nuvem: a ordem dos campos não conta como mudança.

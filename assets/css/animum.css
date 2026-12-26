@@ -1017,7 +1017,7 @@ dialog#dlg:has(.som-g)::backdrop{background:rgba(0,0,0,.52);-webkit-backdrop-fil
 .rob{position:absolute;inset:auto 0 11px;display:flex;align-items:flex-end;justify-content:space-evenly;--k:min(var(--kM),(100cqw - 9px*var(--n))/var(--sw))}
 .rcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.rds{font-size:13px;color:var(--mu);padding-left:6px}
 .rcel{position:relative;display:block;height:112px;padding:0;border:1px solid var(--ln2);border-radius:8px;overflow:hidden;background:var(--pn2);cursor:pointer}.rcel .num{position:absolute;left:8px;top:4px;font:500 13px var(--m);color:#f1e9d8}.rmais{position:absolute;right:7px;top:4px;font:500 12px var(--m);color:#f1e9d8}.rcel.vz{border:1px dashed #3a3429;cursor:default}.rcel.vz .num{color:#8f897d}
-.rcel .rfx{height:100%;--ca:42px;--kM:.21px}.rcel .rob{bottom:7px;--k:min(var(--kM),(100cqw - 4px*var(--n))/var(--sw))}
+/* preso às bordas: no Safari, altura em % dentro de botão vira zero */.rcel .rfx{position:absolute;inset:0;height:auto;--ca:42px;--kM:.21px}.rcel .rob{bottom:7px;--k:min(var(--kM),(100cqw - 4px*var(--n))/var(--sw))}
 .rcel[aria-pressed=true]{border-color:#e8cfa0;box-shadow:0 0 0 1px #e8cfa0}button.rcel:hover{border-color:#a98f5c}.rdia:focus-visible,.rcel:focus-visible,.rcena:focus-visible{outline:2px solid #e8cfa0;outline-offset:2px}
 @media(max-width:639px){.rcena{--alt:196px;--ca:108px;--pe:20px;--kM:.4px;--km:.32px}#foco+.rsec .rcena{--alt:160px;--ca:92px;--pe:17px;--kM:.34px;--km:.28px}.rdia{grid-template-columns:104px minmax(0,1fr)}.rdt{padding:8px 10px}.rfx{height:96px;--ca:48px;--kM:.2px}.rob{bottom:8px}.rcal{gap:3px}.rcel{height:64px;border-radius:7px}.rcel .rfx{--ca:26px;--kM:.13px}.rcel .rob{bottom:4px;--k:min(var(--kM),(100cqw - 2px*var(--n))/var(--sw))}.rcel .num{left:5px;top:1px;font-size:12px}.rmais{right:4px;top:1px;font-size:11px}.rds{padding-left:3px;font-size:12px}.rmes b{min-width:120px}}
 
@@ -1060,3 +1060,5 @@ button.rcol{border:0;background:none;color:inherit;font:inherit;cursor:pointer;b
 .lab-section .li:not(.lab-line)>div:first-child{flex:1}.lab-section .li:not(.lab-line){grid-template-columns:minmax(0,1fr) auto}
 .cmp>div:last-child{display:grid;gap:5px;align-content:center}.cmp .atos{margin-top:8px}
 .ofo .rcol .num{white-space:nowrap}
+/* tablet em pé: o mês ocupa a largura e o dia vem embaixo, em duas colunas */
+@media(min-width:640px) and (max-width:1023px){.agw{grid-template-columns:minmax(0,1fr)!important}.agw>aside>div:not(.row){display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:22px}.plcs{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.plcd{padding:10px 0}.plcd i{zoom:.82}}
