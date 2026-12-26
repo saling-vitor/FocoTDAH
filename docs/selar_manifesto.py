@@ -17,6 +17,11 @@ for p in ['assets/css/foco-v5.css','assets/js/foco-v5.js',*novos,*(x for a in ar
 for f in sorted((R/'assets/animum').glob('*.webp')):m['distribution_sha256'].setdefault(f.relative_to(R).as_posix(),'')
 # arquivos retirados de propósito (camadas antigas) saem do selo
 m['distribution_sha256']={p:h for p,h in m['distribution_sha256'].items() if (R/p).exists()}
+# desenho que já existia mudou: renova a memória de imagens dos aparelhos, senão eles seguem mostrando o antigo
+ARTE=re.compile(r'^assets/(animum|atlas-[a-z0-9-]+|medals|especializacoes|identidades|som|ui/topogra[\w-]*)[/.]?[\w./@-]*\.(webp|svg|png|mp3)$')
+trocadas=[p for p,h in m['distribution_sha256'].items() if h and ARTE.match(p) and sha(p)!=h]
+if trocadas:
+ sw=(R/'sw.js').read_text(encoding='utf-8');v=int(re.search(r'foco-tdah-artes-v(\d+)',sw).group(1))+1;(R/'sw.js').write_text(re.sub(r'foco-tdah-artes-v\d+',f'foco-tdah-artes-v{v}',sw),encoding='utf-8');print(len(trocadas),'desenhos mudaram; memória de imagens v',v)
 for k in ('distribution_sha256','release_controls'):m[k]={p:sha(p) for p in m[k]}
 for p in ('tests/foco_v5.py','tests/animum.py','tests/animum_dados.js','tests/classica/sitecustomize.py'):m['release_controls'][p]=sha(p)
 mudou=[p for p,h in m['preserved_files'].items() if sha(p)!=h]
