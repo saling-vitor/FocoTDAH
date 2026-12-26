@@ -243,6 +243,10 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
  q.locator('#side [data-a=somd]').first.click();ck('playlists',q.locator('#dlg .pl').count()==5);q.locator('#dlg .pl').nth(2).click();q.wait_for_timeout(300);ck('escolhe a playlist',q.evaluate("AnimumSom.E.contexto==='Lista 2 - TDAH'&&AnimumSom.E.faixas.length===3") and q.locator('#dlg .fxs .fx').count()==3)
  ck('nome escapado',q.locator('#dlg .fxs .fx b').first.inner_text()=='Faixa 0 <b>')
  ck('acesso fora dos registros',q.evaluate("!JSON.stringify(db).includes('Lista 2 - TDAH')"));q.locator('#dlg [data-a=fechar]').click();ck('música sem erros',not X,X[:3]);m.close()
+ # vidro sem desfoque precisa fechar: o fundo não pode atravessar o texto, em nenhuma tela nem tamanho
+ for W_,H_ in((1440,900),(820,1180),(390,844)):
+  m=b.new_context(viewport={'width':W_,'height':H_},locale='pt-BR',service_workers='block');q=m.new_page();q.goto(URL);q.wait_for_function('window.Animum');q.evaluate(DADOS);q.evaluate('save()');q.reload();q.wait_for_function('window.Animum')
+  R_=q.evaluate("""async()=>{const r=[];for(const t of ['hoje','ruas','agenda','concursos','cidade','assuntos','medalhas','missoes','mapa','perfil','ajustes']){Animum.ir(t);await new Promise(o=>setTimeout(o,120));for(const e of document.querySelectorAll('#view :is(.pn,.pg)')){const c=getComputedStyle(e),x=/\\/ ([\\d.]+)\\)$|rgba\\(.*, ([\\d.]+)\\)$/.exec(c.backgroundColor),al=x?+(x[1]||x[2]):1;if(c.backdropFilter==='none'&&al<.9)r.push(t+' '+e.className+' '+al)}}return r}""");ck(f'vidro fechado sem desfoque {W_}',not R_,R_[:3]);m.close()
  # atualização com progresso, a partir de uma versão seguinte fictícia
  import shutil,tempfile
  with tempfile.TemporaryDirectory() as tmp:

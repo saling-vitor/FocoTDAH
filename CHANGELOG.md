@@ -1,3 +1,9 @@
+# V8.2.1 Intentio · Focu — Vidro fechado
+
+- Ruas, Cidade, Assuntos e Missões: o fundo não atravessa mais o texto nos painéis altos.
+- Celular: todos os cartões voltam a ter fundo preto fosco.
+- Faixa de números de Assuntos e Concursos no mesmo tom dos painéis.
+
 # V8.2 Intentio · Focu — Cenários, temas e cor no esboço
 
 - Cenários: além da serra, agora há cidade, parque, campo, patrimônio e água. Cada tela usa o que combina com as obras dela, e as capas dos concursos e do perfil acompanham.

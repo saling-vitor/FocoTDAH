@@ -1060,7 +1060,8 @@ dialog#dlg,dialog#dlg::backdrop{transition:opacity .22s ease-out,translate .32s 
 .lob .li{align-items:start}}
 @media(max-width:400px){#animum .lob .b.i{width:40px}.lob>.obm{zoom:.62}}
 /* V8.2: refinos vistos nos vídeos */
-[data-vidro=todo] .pn.alto{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(142deg,rgb(255 246 230/.05),rgb(255 246 230/.012) 46%),rgb(10 9 9/.92)}
+/* sem desfoque, o vidro fecha: nada do fundo cruza o texto. O #animum no seletor vence a regra geral do vidro */
+#animum[data-vidro=todo] .pn.alto,[data-vidro=todo] #animum .pn.alto{-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(130% 120% at 0 0,color-mix(in srgb,var(--t) 6%,#0000),#0000 58%),linear-gradient(150deg,rgb(255 246 230/.045),rgb(255 246 230/.012) 46%),rgb(11 10 9/.97)}@media(max-width:639px){#animum[data-vidro=todo] :is(.pn,.pg),[data-vidro=todo] #animum :is(.pn,.pg){-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(130% 120% at 0 0,color-mix(in srgb,var(--t) 6%,#0000),#0000 58%),linear-gradient(150deg,rgb(255 246 230/.045),rgb(255 246 230/.012) 46%),rgb(11 10 9/.97)}}
 @media(min-width:640px){.hero.agora>.col>.row,.hero.agora>.tx{max-width:66%}@media(max-width:1300px){.fl8 .viz{display:none!important}.am8.rua .fl8 .viz{display:block!important}.fl8,.so8 .fl8{inset:auto 3% 6% 60%}.fl8 .dia_o,.so8 .fl8 .dia_o{--k:min(1.5px,calc(28cqw/var(--ow)),calc(70cqh/var(--oh)))}.am8 .fl8{inset:auto 0 6% 0}.am8 .fl8 .dia_o{--k:min(calc(56cqw/var(--ow)),calc(84cqh/var(--oh)))}}}
 .bairro.gr8,.bairros:not(.plan8)>.bairro:only-child{grid-column:1/-1}.bairros{grid-auto-flow:row dense}
 @media(min-width:1180px){.cid_ .bairros:not(.plan8){align-items:start}}
@@ -1078,3 +1079,5 @@ dialog#dlg,dialog#dlg::backdrop{transition:opacity .22s ease-out,translate .32s 
 #animum img[src$="-esb.webp"]{filter:hue-rotate(var(--hr,0deg)) brightness(1.08)}
 @media(max-width:639px){.pl1{height:124px}.pl2{height:52px}}
 #animum .bairros:not(.plan8) .lote{border-bottom:0}
+@media(prefers-reduced-transparency:reduce){[data-vidro] #animum :is(.pn,.pg,#side,#tabs,#bot,#mini,#foco){background:#131210}}
+#animum #view .lab-summary{background:#ffffff1a}#animum #view .lab-summary>div{background:#121110}
