@@ -1,4 +1,4 @@
-"""Fundos do app: topografia, prancheta, planta da cidade e horizonte em traço, em 3840x2400 e, em pé, 1650x3000.
+"""Fundos do app: topografia, prancheta e planta da cidade (o Horizonte está em gerar_horizonte.py), em 3840x2400 e, em pé, 1650x3000.
 Todos na mesma língua: preto, linha fina de latão, nada em volume.
 Uso: python docs/gerar_fundos.py [nome]   (requer playwright, Pillow, numpy, contourpy e Chrome)"""
 import random,math,io,os,sys,threading,functools
@@ -56,18 +56,10 @@ def cidade(w,h):
  X,Y=L*.13,-L*.06;pr=f'<circle cx="{X}" cy="{Y}" r="176" fill="#090908"/>'+''.join(f'<circle cx="{X}" cy="{Y}" r="{q}" fill="none" stroke="#d6b274" stroke-opacity="{k}"/>' for q,k in((150,.16),(96,.1),(34,.16)))+''.join(f'<path d="M{X+34*math.cos(i*math.pi/4):.0f} {Y+34*math.sin(i*math.pi/4):.0f}L{X+150*math.cos(i*math.pi/4):.0f} {Y+150*math.sin(i*math.pi/4):.0f}" stroke="#d6b274" stroke-opacity=".08"/>' for i in range(8))
  rio=f'M{w*.02} {-60}C{w*.2} {h*.3} {w*.02} {h*.6} {w*.34} {h*.74}S{w*.6} {h*.92} {w*.56} {h+80}'
  return f'<radialGradient id="l" cx=".8" cy=".12" r=".9"><stop stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><rect width="{w}" height="{h}" fill="#090908"/><g transform="translate({w/2} {h/2}) rotate(-17)">{o}<path d="M{-L} {Y}H{L}" stroke="#090908" stroke-width="58"/><path d="M{-L} {Y}H{L}" stroke="#d6b274" stroke-opacity=".12" stroke-dasharray="22 16"/>{pr}</g><path d="{rio}" fill="none" stroke="#090908" stroke-width="190"/><path d="{rio}" fill="none" stroke="#d6b274" stroke-opacity=".17" stroke-width="142"/><path d="{rio}" fill="none" stroke="#0b0d0d" stroke-width="139.6"/><path d="{rio}" fill="none" stroke="#d6b274" stroke-opacity=".05" stroke-width="80"/><path d="{rio}" fill="none" stroke="#0b0d0d" stroke-width="78"/><rect width="{w}" height="{h}" fill="url(#l)"/>'
-def horizonte(w,h):
- r=random.Random(3);C=R/'assets/animum/civ';N=[p.name[:-11] for p in C.glob('*-risco.webp') if int(p.name[:2])>=25];N.sort();r.shuffle(N);o=f'<linearGradient id="c" x2="0" y2="1"><stop stop-color="#070707"/><stop offset=".62" stop-color="#0b0a09"/><stop offset="1" stop-color="#1a1610"/></linearGradient><rect width="{w}" height="{h}" fill="url(#c)"/>'
- for y,z,op in((h-150,.55,.10),(h-74,.8,.16),(h+6,1.15,.24)):
-  x=-60
-  while x<w+60 and N:
-   n=N.pop();iw,ih=Image.open(C/f'{n}-risco.webp').size;k=z*(150/max(ih,150)+.35);o+=f'<image href="URL/assets/animum/civ/{n}-risco@2.webp" x="{x:.0f}" y="{y-ih*k:.0f}" width="{iw*k:.0f}" height="{ih*k:.0f}" opacity="{op}"/>';x+=iw*k+16*z
-  o+=f'<path d="M0 {y}H{w}" stroke="#d6b274" stroke-opacity="{op}"/>'
- return o
 def svg(w,h,c):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}">{c}</svg>'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None),args=['--no-sandbox'])
- for n,f in(('topografia',topografia),('prancheta',linhas),('planta',cidade),('horizonte',horizonte)):
+ for n,f in(('topografia',topografia),('prancheta',linhas),('planta',cidade)):
   if len(sys.argv)>1 and n not in sys.argv[1:]:continue
   for s,(w,h) in(('',(2560,1600)),('-m',(1100,2000))):
    g=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1.5);g.goto(U+'manifest.webmanifest');g.set_content('<style>body{margin:0}</style>'+svg(w,h,f(w,h)).replace('URL/',U),wait_until='load');g.wait_for_timeout(400);Image.open(io.BytesIO(g.screenshot())).convert('RGB').save((R/'assets/ui' if n=='topografia' else D)/f'{n}{s}.webp',quality=88,method=6);g.close()

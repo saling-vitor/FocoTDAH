@@ -1126,7 +1126,7 @@ button.rcol:focus-visible{outline:0}button.rcol:focus-visible .rn{outline:2px so
 .hero>.cco::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090807f0,#090807b8 38%,#0000 72%)}@media(max-width:639px){.hero>.cco{height:200px;inset:0 0 auto}.hero>.cco::after{background:linear-gradient(0deg,#0b0a08,#0000 34%)}}
 #previa{height:84px;border-radius:var(--r2);overflow:hidden}.org8{position:relative}.org8>.fdo8{position:absolute;inset:0;border-radius:inherit}.org8>span{position:relative}
 .plo{flex:none;display:block;width:58px;aspect-ratio:620/1024;position:relative}.plo canvas{width:100%;height:100%;display:block}
-.cofa{height:clamp(170px,19vw,240px);margin:calc(var(--pd,18px)*-1) calc(var(--pd,18px)*-1) 16px;border-radius:var(--r3,14px) var(--r3,14px) 0 0;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.cofa{height:clamp(170px,19vw,240px);margin:calc(var(--pd,18px)*-1) calc(var(--pd,18px)*-1) 16px;border-radius:var(--r3,14px) var(--r3,14px) 0 0}
 .pv8 .plo{width:92px}
 .ficha{overflow:hidden}.cofa{margin-bottom:-14px}
 /* fluidez: o que custava caro a cada quadro */
@@ -1163,7 +1163,7 @@ html:has(#animum){overscroll-behavior-y:none}
 .vd8{position:absolute;inset:0;pointer-events:none;z-index:auto}.rlin>.vd8{inset:0 0 auto 0;height:var(--alt)}.vd8.afrente{z-index:2}.vd8>canvas{display:block;position:sticky;left:0}.rvz{z-index:3}.rob{z-index:0}
 .ct8{position:absolute;inset:0;pointer-events:none}.ct8:not(.tras){z-index:2}.ct8>canvas{display:block}.calm .vd8{display:none}
 .lotes{position:relative}.lotes>.vd8{z-index:1}#musmini .mpc{grid-template-columns:44px minmax(0,1fr)}
-.vd8>canvas{animation:surge8 .35s ease-out}@keyframes surge8{from{opacity:0}}.still .vd8>canvas{animation:none}@media(prefers-reduced-motion:reduce){.vd8>canvas{animation:none}}
+
 /* cidade em dois níveis: avenida alta com muro de arrimo em arcos e a rua de baixo. Toda obra pisa num chão */
 .pano8>div{height:322px;--tr:92px}.pano8 .rceu{height:calc(100% - var(--tr) + 37px)}.pano8 .pl1{bottom:calc(var(--tr) - 3px);height:auto;max-height:calc(100% - var(--tr));align-content:flex-end;flex-wrap:nowrap;overflow:visible}.pano8 .pl2{bottom:13px;height:72px;align-content:flex-end}.pl1 .obm{filter:none}.pano8 .vd8.atras{z-index:auto}
 .ter8{position:absolute;inset:auto 0 0;height:var(--tr);background:linear-gradient(#f0d79c 0 2px,#0000 2px),linear-gradient(#3b7480 2px,#2c5d68 9px,#17343b 10px,#0000 13px),linear-gradient(0deg,#16323a 0 13px,#e9cf9599 13px 14.5px,#0000 15px),radial-gradient(15px 30px at 50% 100%,#0c2228 94%,#3b7480 95% 99%,#0000) 0 100%/54px calc(100% - 28px) repeat-x,repeating-linear-gradient(#0000 0 11px,#0c222866 11px 12px),#234e58;background-position:0 0,0 0,0 0,0 calc(100% - 14px),0 0,0 0}
@@ -1259,3 +1259,28 @@ html[data-vidro]:not([data-vidro=sem]) #av{border-color:rgb(255 248 235/.26)}
 #animum .plan8 .bairro .lotes{display:grid;background:#0000002e}#animum .plan8 .bairro .lote{height:56px}
 /* a placa da próxima prova não manda na altura da fila ao lado */
 @media(min-width:640px){.par8 .pv8 .plo{width:84px!important;flex:none}}
+
+/* ================= V9.4 ================= */
+/* a capa do concurso mostra a rua inteira, com os carros; o texto vem depois dela */
+.cofa{-webkit-mask:none;mask:none;margin-bottom:14px;border-bottom:1px solid #ffffff1f}
+/* a linha de luz fica no chão: carros e pessoas passam na frente dela, e a obra continua atrás da luz */
+.rcol .rpe>*{z-index:auto}button.rcol .rpe::after{z-index:0}
+/* energia: a bateria aparece também no celular */
+.perg .seg:not(.up) .b .ic{display:block;flex:none;width:17px;height:17px}@media(max-width:639px){.agora .perg .seg .b{gap:5px}}
+/* quadras do edital: nomes compridos não empurram a rua; todas acabam na mesma linha */
+.qd8{grid-template-rows:1fr auto;align-content:stretch}.qdt{align-items:end}.qdt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ruas que cabem sem arrastar */
+.fls9{display:grid;gap:10px;min-width:0}.fil9{overflow:hidden;overflow:clip}.fil9 .rlin{display:grid;grid-template-columns:repeat(var(--c9),minmax(0,1fr));justify-items:stretch;min-width:0;gap:0;padding:0 6px;--k:min(var(--kM),(100cqw - 12px)/var(--b9)*.88/var(--mw9),var(--km0)*2.2)}.fil9 .rlin:has(>:nth-last-child(n+1)){justify-content:center}.fil9 .rcol{min-width:0;padding-inline:3px}.fil9 .rpe{justify-content:center;width:100%}.fil9 .rn,.fil9 .ra{width:auto;min-width:0;max-width:100%;overflow-wrap:break-word}@media(max-width:639px){.fil9 .rn{font-size:calc(14px*var(--z));line-height:1.25}.fil9 button.rcol .rn{padding-inline:5px}}
+.lt9{display:grid;gap:10px;margin-top:14px}.lt9 p{margin:0}.lt9 .rn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:calc(14px*var(--z))}
+.lt9+.li{margin-top:12px}
+/* próxima prova: o lugar do concurso atrás, a contagem na frente */
+.par8 .pv9,.pv9{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;gap:0;flex:1;min-height:250px;padding:0;border-radius:14px;overflow:hidden;background:#0d0c0b;box-shadow:inset 0 0 0 1px #ffffff24;text-align:left}.pv9>.fdo8{position:relative;flex:1 1 150px;min-height:150px;border-radius:0}.pv9>.ct_9{position:absolute;left:14px;top:12px;flex:none;display:flex;align-items:baseline;gap:7px;padding:5px 13px 7px;border-radius:12px;background:#0b0a09e8;box-shadow:inset 0 0 0 1px #ffffff2b}.ct_9 b{font-size:calc(31px*var(--z));line-height:1;color:#fff3d6}.ct_9 small{color:#d9cfba}.pv9>.tx9{flex:none;display:grid;gap:5px;padding:13px 16px 15px;border-top:1px solid #ffffff1f;background:#100e0d}.tx9>b{font-weight:600}.tx9 .bar{margin-top:4px}.pv9:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 70%,#fff3)}
+/* quase prontas */
+.qs9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.qs9>button{display:grid;grid-template-rows:auto auto auto 1fr;justify-items:center;align-content:start;gap:5px;min-width:0;padding:14px 12px 15px;border-radius:14px;color:inherit;text-align:center;background:radial-gradient(90% 62% at 50% 34%,color-mix(in srgb,var(--t) 17%,#0000),#0000 74%),#ffffff08;box-shadow:inset 0 0 0 1px #ffffff1c;transition:box-shadow .2s,translate .2s}.qs9>button:hover{translate:0 -2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 62%,#fff3)}.qs9 .art{width:min(104px,82%);margin-bottom:4px}.qs9 .art.sp3{align-self:center}.qs9 b{font-weight:600;line-height:1.25;overflow-wrap:break-word;max-width:100%}.qs9 small{color:var(--mu)}.qs9 .bar{width:100%;align-self:end;margin-top:5px}
+@media(max-width:639px){.qs9{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.qs9 .art{width:84px}}
+/* a medalha da identidade pendurada na carteira */
+.nm9{display:flex;align-items:center;justify-content:center;gap:12px}.md9{flex:none;padding:0;border:0;background:none;border-radius:10px;transition:translate .2s,filter .2s}.md9 .art{display:block;width:46px}.md9:hover{translate:0 -2px;filter:brightness(1.12)}.nm9>div{min-width:0;text-align:left}@container (min-width:600px){.md9 .art{width:52px}.nm9{padding-top:4px}}
+/* borda da medalha mais grossa: ao girar, a lateral de latão aparece */
+.vira .fr{transform:translateZ(9px)}.vira .vs{transform:rotateY(180deg) translateZ(9px)}
+/* de lado, a borda é uma chapa maciça: a medalha nunca some no meio do giro */
+.vira .bk9{position:absolute;left:50%;top:2.5%;bottom:2.5%;width:17px;margin-left:-8.5px;visibility:hidden;transform:rotateY(90deg);border-radius:3px;background:repeating-linear-gradient(0deg,#0000 0 5px,#0000003d 5px 6.5px),linear-gradient(90deg,#7a5a2e,#f3dca6 30%,#c9a05c 58%,#7a5a2e)}.vira.ida .bk9,.vira.volta .bk9{visibility:visible}@media(prefers-reduced-motion:reduce){.vira .bk9{display:none}}
