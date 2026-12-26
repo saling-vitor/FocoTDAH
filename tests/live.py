@@ -51,21 +51,23 @@ for path,expected in identity_art.items():
 specialization_art={"assets/especializacoes/constancia.webp":"bcb685ab7e8b938d477a18a4dc6adefc301561db6a31a7d8395331f490e872f0","assets/especializacoes/memoria-ativa.webp":"0dfbdf10e5e9d86b2b57a690b18134dd87fa86870be108eb6391a8287d235ffa","assets/especializacoes/multidisciplinar.webp":"238221c30380a414ea6c798efcfd847cd9ba4023d2fd468d5e6a3e2b10fd191a","assets/especializacoes/recomeco.webp":"8472fa0a74004a079291aa15890707ae1100619a653fec1e5169977e30a616eb","assets/especializacoes/foco-profundo.webp":"6a65abbdd021753d230bf08d3eea129d283346dac137bf8c56986180b752deb9","assets/especializacoes/equilibrio.webp":"e1a7fcde32cec7e51ecda11bafd0fecd3b8db28ca37fdbb0dcd89ad6e5eb292e"}
 for path,expected in specialization_art.items():
     assert sha((ROOT/path).read_bytes())==expected, ('Original specialization art mismatch',path)
-last=None
-for attempt in range(12):
+last=None;conferidos=set()  # o que já bateu não é pedido de novo: o servidor limita rajadas (429)
+for attempt in range(16):
     try:
         def verify_path(path):
             req=Request(URL+path+'?verify='+os.environ.get('GITHUB_SHA','local'),headers={'Cache-Control':'no-cache','User-Agent':'FocoTDAH-Release-Check'})
             with urlopen(req,timeout=15) as r:
                 assert r.status==200, (path,r.status)
                 assert sha(r.read())==sha((ROOT/path).read_bytes()), ('Hash divergence',path)
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            list(pool.map(verify_path,paths))
+            conferidos.add(path)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(verify_path,[x for x in paths if x not in conferidos]))
         break
     except Exception as e:
         last=e
-        if attempt==11: raise
-        time.sleep(5)
+        if attempt==15: raise
+        time.sleep(min(60,15*(attempt+1)) if getattr(e,'code',0)==429 else 5)
+assert conferidos==set(paths)
 print(f"{'Local HTTP rehearsal' if LOCAL_REHEARSAL else 'Public HTTPS'} assets: {len(paths)}/{len(paths)} exact SHA-256 matches")
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
