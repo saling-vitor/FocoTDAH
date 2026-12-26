@@ -49,13 +49,13 @@ const busto=(g,p,O,t)=>{const R=Math.sin(t*1.2)*.6,f=(a,b,y0,y1,fn,l=2.6)=>peca(
  if(h==='louros'||h==='mural')for(const s of [-1,1])for(let i=0;i<6;i++){const a=-.15-i*.26,x=50+s*Math.cos(a)*21,y=42+R+Math.sin(a)*19;g.save();g.translate(x,y);g.rotate(s*(1.1+i*.2)+(s<0?Math.PI:0));f('#f3cf7a','#9a6a1c',-3,3,()=>g.ellipse(0,0,5.6,2.5,0,0,TAU),1.3);g.restore()}
  if(h==='mural'){f('#fbe6a6','#9c6c24',8,30,()=>{g.moveTo(34,30+R);g.lineTo(32,15+R);for(let i=0;i<5;i++){const x=32+i*7.4;g.lineTo(x,11+R);g.lineTo(x+4,11+R);g.lineTo(x+4,16+R);if(i<4)g.lineTo(x+7.4,16+R)}g.lineTo(68,15+R);g.lineTo(66,30+R);g.quadraticCurveTo(50,26+R,34,30+R);g.closePath()},2.2);g.fillStyle='#4a2c0c';for(const x of [41,50,59]){g.beginPath();g.roundRect(x-1.8,19+R,3.6,6,[1.8,1.8,0,0]);g.fill()}}};
 /* desenha o perfil p, do ofício o, numa folha de 100 x 100; f = versão pequena, com aro liso */
-const pinta=(g,p,o,t=20,f=0,letra='V')=>{const O=OF[o];g.save();hexR(g,50,50,42);g.clip();
+const pinta=(g,p,o,t=20,f=0,letra='V')=>{const O=OF[o],z=f?.96:.9;/* sobra para as pedras do aro aparecerem inteiras */g.save();g.translate(50,50);g.scale(z,z);g.translate(-50,-50);g.save();hexR(g,50,50,42);g.clip();
  if(p.t==='retrato'){fundo(g,O,t);if(!f){g.globalAlpha=.9;obra(g,O,46,75,92,44);g.globalAlpha=1}g.save();g.translate(f?0:-7,f?-2:2);g.translate(50,50);g.scale(f?1.1:1,f?1.1:1);g.translate(-50,-50);busto(g,p,O,t);g.restore()}
  if(p.t==='obra'){fundo(g,O,t);obra(g,O,f?78:70,50,85);g.fillStyle='#0b0a08';g.fillRect(0,85,100,15);L2(g,'#ffdf9c',2,[6,85.6],[94,85.6])}
  if(p.t==='foto'&&!im[p.img]){const d=g.createLinearGradient(0,0,0,100);d.addColorStop(0,'#3a4a56');d.addColorStop(1,'#141a20');g.fillStyle=d;g.fillRect(0,0,100,100);g.fillStyle='#8fa2ad';g.beginPath();g.arc(50,41,15,0,TAU);g.fill();g.beginPath();g.ellipse(50,88,31,28,0,0,TAU);g.fill()}
  if(p.t==='letra'){const d=g.createRadialGradient(42,34,4,50,50,56);d.addColorStop(0,O[2][1]);d.addColorStop(1,'#0c0a0a');g.fillStyle=d;g.fillRect(0,0,100,100);g.font='800 58px Archivo,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#120c06';g.fillText(letra,50,55.6);g.fillStyle=metal(g,50,50,30);g.fillText(letra,50,53)}
  if(p.t==='foto'&&im[p.img]){g.drawImage(im[p.img],0,0,100,100);g.fillStyle='rgba(120,78,30,.14)';g.fillRect(0,0,100,100);const v=g.createRadialGradient(50,46,24,50,50,58);v.addColorStop(0,'rgba(10,8,6,0)');v.addColorStop(1,'rgba(10,8,6,.55)');g.fillStyle=v;g.fillRect(0,0,100,100)}
- g.restore();aro(g,50,50,41.5,nivel(o),f)};
+ g.restore();aro(g,50,50,41.5,nivel(o),f);g.restore()};
 const inicial=n=>{const c=[...String(n||'').trim()][0];return c?c.toLocaleUpperCase('pt-BR'):'I'};
 /* imagem pronta por combinação; '' enquanto as artes chegam */
 const PRONTA=new Map();

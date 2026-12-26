@@ -26,7 +26,7 @@ Tudo o que se mexe ou é pintado no app sai destes arquivos. Nenhum depende de s
 
 ## Vida nas ruas
 
-Qualquer cena ganha vida com dois panos: `<span class="vd8 a" data-fixo></span>` atrás das obras (céu, aves, pontes) e `<span class="vd8 b" data-fixo></span>` na frente (janelas, gente, veículos, barcos). Numa cena pequena, um só: `vd8 u`. O lugar vem da classe `c-cidade`, `c-parque`, `c-agua`, `c-campo`, `c-serra` ou `c-patrimonio`.
+Qualquer cena ganha vida com dois panos: `<span class="vd8 atras" data-fixo></span>` atrás das obras (céu, aves, pontes) e `<span class="vd8 afrente" data-fixo></span>` na frente (janelas, gente, veículos, barcos). Numa cena pequena, um só: `vd8 u`. O lugar vem da classe `c-cidade`, `c-parque`, `c-agua`, `c-campo`, `c-serra` ou `c-patrimonio`.
 
 ## Canteiro do Foco
 

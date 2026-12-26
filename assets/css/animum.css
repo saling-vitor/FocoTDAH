@@ -1163,12 +1163,12 @@ html:has(#animum){overscroll-behavior-y:none}
 #animum #side .disco.vin .b.p.i,#animum #musmini .b.p.i{background:color-mix(in srgb,var(--music-accent) 82%,#ece6da 18%)!important}
 @media(max-width:639px){.hero.cv .ft8{width:min(176px,52vw);margin-inline:auto}}
 /* vida nas cenas e canteiro do Foco */
-.vd8{position:absolute;inset:0;pointer-events:none;z-index:auto}.rlin>.vd8{inset:0 0 auto 0;height:var(--alt)}.vd8.b{z-index:2}.vd8>canvas{display:block;position:sticky;left:0}.rvz{z-index:3}.rob{z-index:0}
+.vd8{position:absolute;inset:0;pointer-events:none;z-index:auto}.rlin>.vd8{inset:0 0 auto 0;height:var(--alt)}.vd8.afrente{z-index:2}.vd8>canvas{display:block;position:sticky;left:0}.rvz{z-index:3}.rob{z-index:0}
 .ct8{position:absolute;inset:0;pointer-events:none}.ct8:not(.tras){z-index:2}.ct8>canvas{display:block}.calm .vd8{display:none}
 .lotes{position:relative}.lotes>.vd8{z-index:1}#musmini .mpc{grid-template-columns:44px minmax(0,1fr)}
 .vd8>canvas{animation:surge8 .35s ease-out}@keyframes surge8{from{opacity:0}}.still .vd8>canvas{animation:none}@media(prefers-reduced-motion:reduce){.vd8>canvas{animation:none}}
 /* cidade em dois níveis: avenida alta com muro de arrimo em arcos e a rua de baixo. Toda obra pisa num chão */
-.pano8>div{height:322px;--tr:92px}.pano8 .rceu{height:calc(100% - var(--tr) + 37px)}.pano8 .pl1{bottom:calc(var(--tr) - 3px);height:auto;max-height:calc(100% - var(--tr));align-content:flex-end;flex-wrap:nowrap;overflow:visible}.pano8 .pl2{bottom:13px;height:72px;align-content:flex-end}.pl1 .obm{filter:none}.pano8 .vd8.a{z-index:auto}
+.pano8>div{height:322px;--tr:92px}.pano8 .rceu{height:calc(100% - var(--tr) + 37px)}.pano8 .pl1{bottom:calc(var(--tr) - 3px);height:auto;max-height:calc(100% - var(--tr));align-content:flex-end;flex-wrap:nowrap;overflow:visible}.pano8 .pl2{bottom:13px;height:72px;align-content:flex-end}.pl1 .obm{filter:none}.pano8 .vd8.atras{z-index:auto}
 .ter8{position:absolute;inset:auto 0 0;height:var(--tr);background:linear-gradient(#f0d79c 0 2px,#0000 2px),linear-gradient(#3b7480 2px,#2c5d68 9px,#17343b 10px,#0000 13px),linear-gradient(0deg,#16323a 0 13px,#e9cf9599 13px 14.5px,#0000 15px),radial-gradient(15px 30px at 50% 100%,#0c2228 94%,#3b7480 95% 99%,#0000) 0 100%/54px calc(100% - 28px) repeat-x,repeating-linear-gradient(#0000 0 11px,#0c222866 11px 12px),#234e58;background-position:0 0,0 0,0 0,0 calc(100% - 14px),0 0,0 0}
 @media(max-width:639px){.pano8>div{height:262px;--tr:78px}.pano8 .pl2{height:60px}}
 /* fundo em tudo: nada escrito direto sobre a topografia */
