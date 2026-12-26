@@ -994,7 +994,7 @@ button.rcol{border:0;background:none;color:inherit;font:inherit;cursor:pointer;b
 /* ================= V8: vidro =================
    Fundo preto com desenho técnico em linha fina, que aparece de leve por trás do vidro:
    preenchimento escuro com brilho claro no alto, borda de luz em degradê, sombra funda e um grão leve. Obras e cenas ficam nítidas. */
-:root{--vf:.45;--vb:20px;--vl:.4;--vt:.7;
+:root{--vf:.955;--vb:20px;--vl:.4;--vt:.7;
 --v-fill:radial-gradient(130% 120% at 0 0,color-mix(in srgb,var(--t) 7%,#0000),#0000 58%),linear-gradient(150deg,rgb(255 246 230/.05),rgb(255 246 230/.012) 46%),rgb(8 7 7/var(--vf));
 --v-borda:linear-gradient(142deg,rgb(255 248 235/var(--vl)),rgb(255 248 235/calc(var(--vl)*.16)) 36%,rgb(255 248 235/calc(var(--vl)*.08)) 64%,rgb(255 248 235/calc(var(--vl)*.42)));--v-sombra:0 18px 44px #0009,0 2px 6px #0007}
 .pn,.pg,#side,#tabs,#mini,#musmini .mpi,.wk>div,#foco,#av,#animum .cm-cursos button{border-color:#0000}
@@ -1015,7 +1015,7 @@ button.rcol{border:0;background:none;color:inherit;font:inherit;cursor:pointer;b
 @media(max-width:639px){.pg{padding:12px var(--px)}
 .hero.agora .hj8{height:200px}.hero.agora>.hj8::after{background:linear-gradient(0deg,#0b0a08,#0000 34%)}.fl8{inset:auto 3% 21% 3%;justify-content:center;gap:3cqw}.fl8 .obx{--k:min(calc(24cqw/var(--ow)),calc(44cqh/var(--oh)))}.fl8 .dia_o{--k:min(calc(46cqw/var(--ow)),calc(74cqh/var(--oh)))}.par8{grid-template-columns:minmax(0,1fr)}.bairro .lotes{--rh:92px;grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.pano8>div{height:220px;min-width:calc(var(--np)*46px)}.pl1 .obm,.pl2 .obm{zoom:.74}.msi{flex-direction:column;align-items:center;text-align:center}.msi>.art{flex:none;width:210px}.msi .row{justify-content:center}.qd8{flex-basis:100%}
 /* no celular os cartões ficam translúcidos sem desfoque: mesmo visual, sem pesar na rolagem */
-[data-vidro=todo] :is(.pn,.pg){-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(142deg,rgb(255 246 230/.06),rgb(255 246 230/.015) 46%),rgb(10 9 9/.9)}}
+[data-vidro=todo] :is(.pn,.pg){-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(142deg,rgb(255 246 230/.06),rgb(255 246 230/.015) 46%),rgb(10 9 9/.95)}}
 @media(min-width:640px) and (max-width:900px){.par8{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.fl8 .viz{display:none}.fl8 .dia_o{--k:min(calc(32cqw/var(--ow)),calc(66cqh/var(--oh)))}}
 @media(prefers-reduced-transparency:reduce){[data-vidro] :is(.pn,.pg,#side,#tabs,#bot,#mini,#foco),[data-vidro] dialog#dlg{background:#131210;-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* ajustes finos */
@@ -1123,7 +1123,7 @@ button.rcol:focus-visible{outline:0}button.rcol:focus-visible .rn{outline:2px so
 .fl .ln{display:grid;grid-template-columns:22cqw minmax(0,1fr);align-items:center;height:11.6cqw;border-top:1px solid #d9bd8a4d;font-size:5.3cqw;line-height:1.1;white-space:nowrap}.vs.fl .ln>i{color:#c9ae7c}.vs.fl em{margin:0;font-size:5.3cqw}.fl .ln>span{display:flex;align-items:center;gap:4cqw}.fl .rit{display:inline-flex;gap:2.6cqw;padding-left:1cqw}.fl u{width:3.6cqw;height:3.6cqw;rotate:45deg;border:1.3px solid #e3c58a}.fl u.on{background:#e3c58a}
 .vit .vira:has(.fl) .art{width:min(264px,64vw);height:auto;aspect-ratio:1}
 /* órgãos em cena: capa do concurso, prévia, comparação e placa */
-.hero.orgao>.cco::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090807f0,#090807b8 38%,#0000 72%)}@media(max-width:639px){.hero.orgao>.cco{height:200px;inset:0 0 auto}.hero.orgao>.cco::after{background:linear-gradient(0deg,#0b0a08,#0000 34%)}}
+.hero>.cco::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090807f0,#090807b8 38%,#0000 72%)}@media(max-width:639px){.hero>.cco{height:200px;inset:0 0 auto}.hero>.cco::after{background:linear-gradient(0deg,#0b0a08,#0000 34%)}}
 #previa{height:84px;border-radius:var(--r2);overflow:hidden}.org8{position:relative}.org8>.fdo8{position:absolute;inset:0;border-radius:inherit}.org8>span{position:relative}
 .plo{flex:none;display:block;width:58px;aspect-ratio:620/1024;position:relative}.plo canvas{width:100%;height:100%;display:block}
 .cofa{height:clamp(170px,19vw,240px);margin:calc(var(--pd,18px)*-1) calc(var(--pd,18px)*-1) 16px;border-radius:var(--r3,14px) var(--r3,14px) 0 0;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
@@ -1147,3 +1147,46 @@ html:has(#animum){overscroll-behavior-y:none}
 .msi .col{text-align:center;justify-items:center}
 }
 @media(max-width:379px){#ta .b{width:37px;min-width:37px}#top .brand{gap:7px}#top .brand .logo{width:20px;height:30px}#top .brand b{font-size:14px}}
+/* retrato e player */
+.av8{display:block;width:100%;aspect-ratio:1}.av8 img{display:block;width:100%;height:100%}.who2 .av8{width:32px;flex:none}#ta .av8{width:30px}#ta [data-a=perfd]{display:none;padding:0}
+.ft8{position:relative;display:block;width:100%}.ft8>i{position:absolute;right:4%;bottom:8%;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#14110d;box-shadow:inset 0 0 0 1px var(--mineral-latao,#c9a96a)}.ft8>i .ic{width:14px;height:14px}.ft8 [data-avivo]{display:block;position:relative}.ft8 [data-avivo] canvas{position:absolute;inset:0;width:100%;height:100%}.ft8 [data-avivo]:has(canvas) .av8 img{opacity:0}
+.ftg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.ftg button{display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 8px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--ln);text-align:center;font-size:14px;line-height:1.25}.ftg button[aria-pressed=true]{background:color-mix(in srgb,var(--br) 14%,#0000);box-shadow:inset 0 0 0 1.5px var(--br)}.ftg .av8{max-width:112px}.ftg .art{width:62px;height:112px}.ftg b{font-weight:600}
+.ft2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bol8{display:flex;flex-wrap:wrap;gap:6px}.bol8 button{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--c) 0 52%,#0000 54%)}.bol8 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--br)}.arq8{position:relative;cursor:pointer}.arq8 input{position:absolute;inset:0;opacity:0;cursor:pointer}.arq8:focus-within{outline:2px solid var(--br);outline-offset:2px}
+.cp8{display:block;width:100%;aspect-ratio:230/128;border-radius:10px;overflow:hidden;background:#0b0d16}.cp8 canvas{display:block;width:100%;height:100%}.cp8.d{width:44px;aspect-ratio:1;border-radius:50%;background:none;flex:none}
+#animum .disco.vin .vinil{aspect-ratio:230/128;background:none}#animum .disco.vazio{display:grid;text-align:left}#animum .disco.vazio .cp8{margin-bottom:2px}
+.tocd{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:center}.tocd .lin{grid-template-columns:minmax(0,1fr)!important}.tocd .ctl{justify-content:flex-start}
+.per8{border-radius:12px;box-shadow:inset 0 0 0 1px var(--ln)}.per8 summary{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:48px;cursor:pointer;list-style:none;font-weight:600}.per8 summary::-webkit-details-marker{display:none}.per8 summary span{flex:1}#animum .dg .per8>div,.dg .per8>div{max-height:none!important;overflow:visible!important;padding:4px 14px 16px!important;display:grid;gap:14px}.mod8{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mod8 button{display:grid;gap:7px;padding:7px 7px 9px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--ln);text-align:center}.mod8 button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--music-accent)}.mod8 b{font-size:14px;font-weight:600}
+@media(max-width:900px){#ta [data-a=perfd]{display:grid;place-items:center}}
+@media(max-width:639px){.ftg{grid-template-columns:repeat(3,minmax(0,1fr))}.ft2{grid-template-columns:minmax(0,1fr)}.tocd{grid-template-columns:minmax(0,1fr);gap:12px}.tocd .ctl{justify-content:center}.mod8{gap:6px}.mod8 button{padding:5px 5px 8px}.mod8 b{font-size:13px;line-height:1.2}.seg.col8{display:grid;width:100%}.seg.cor8{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}}
+.tocd .faixa img,.tocd .faixa .semcapa{display:none!important}.tocd .faixa{grid-template-columns:minmax(0,1fr)!important}
+.bol8 button{background:radial-gradient(circle,var(--c) 0 50%,#ffffff40 52% 55%,#0000 57%)}
+#animum #side .disco.vin .b.p.i,#animum #musmini .b.p.i{background:color-mix(in srgb,var(--music-accent) 82%,#ece6da 18%)!important}
+@media(max-width:639px){.hero.cv .ft8{width:min(176px,52vw);margin-inline:auto}}
+/* vida nas cenas e canteiro do Foco */
+.vd8{position:absolute;inset:0;pointer-events:none;z-index:auto}.rlin>.vd8{inset:0 0 auto 0;height:var(--alt)}.vd8.b{z-index:2}.vd8>canvas{display:block;position:sticky;left:0}.rvz{z-index:3}.rob{z-index:0}
+.ct8{position:absolute;inset:0;pointer-events:none}.ct8:not(.tras){z-index:2}.ct8>canvas{display:block}.calm .vd8{display:none}
+.lotes{position:relative}.lotes>.vd8{z-index:1}#musmini .mpc{grid-template-columns:44px minmax(0,1fr)}
+.vd8>canvas{animation:surge8 .35s ease-out}@keyframes surge8{from{opacity:0}}.still .vd8>canvas{animation:none}@media(prefers-reduced-motion:reduce){.vd8>canvas{animation:none}}
+/* cidade em dois níveis: avenida alta com muro de arrimo em arcos e a rua de baixo. Toda obra pisa num chão */
+.pano8>div{height:322px;--tr:92px}.pano8 .rceu{height:calc(100% - var(--tr) + 37px)}.pano8 .pl1{bottom:calc(var(--tr) - 3px);height:auto;max-height:calc(100% - var(--tr));align-content:flex-end;flex-wrap:nowrap;overflow:visible}.pano8 .pl2{bottom:13px;height:72px;align-content:flex-end}.pl1 .obm{filter:none}.pano8 .vd8.a{z-index:auto}
+.ter8{position:absolute;inset:auto 0 0;height:var(--tr);background:linear-gradient(#f0d79c 0 2px,#0000 2px),linear-gradient(#3b7480 2px,#2c5d68 9px,#17343b 10px,#0000 13px),linear-gradient(0deg,#16323a 0 13px,#e9cf9599 13px 14.5px,#0000 15px),radial-gradient(15px 30px at 50% 100%,#0c2228 94%,#3b7480 95% 99%,#0000) 0 100%/54px calc(100% - 28px) repeat-x,repeating-linear-gradient(#0000 0 11px,#0c222866 11px 12px),#234e58;background-position:0 0,0 0,0 0,0 calc(100% - 14px),0 0,0 0}
+@media(max-width:639px){.pano8>div{height:262px;--tr:78px}.pano8 .pl2{height:60px}}
+/* fundo em tudo: nada escrito direto sobre a topografia */
+.seg,[data-vidro] .seg,:root[data-vidro]:not([data-vidro=sem]) .seg{background-color:#100f0d}
+:root[data-vidro]:not([data-vidro=sem]) #view>.row:not(.cvis):not(:has(>.seg:only-child)),#view>:is(p,small,.acv):not(:empty),#view>.vis8,#view .aj.det>.b{background:#100f0d;border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff1c;padding:8px 12px}
+#view>.row.meio{background:none!important;box-shadow:none!important;padding:0!important}#view>.row.meio .b,#view .row>.b:not(.p):not(.g):not([aria-pressed]){background-color:#191714}
+#view>.acv{padding:12px}
+@media(max-width:900px){#top{position:relative;isolation:isolate}#top::before{content:"";position:absolute;z-index:-1;inset:max(4px,env(safe-area-inset-top,0px)) 10px auto;height:52px;border-radius:14px;background:linear-gradient(#171513,#0f0e0c);box-shadow:inset 0 0 0 1px #ffffff1a}#top .brand{padding-left:10px}#ta{padding-right:4px}}
+@media(max-width:479px){.pl1>:nth-child(n+4),.pl2>:nth-child(n+5){display:none}}@media(min-width:480px) and (max-width:900px){.pl1>:nth-child(n+6),.pl2>:nth-child(n+8){display:none}}@media(min-width:901px) and (max-width:1300px){.pl1>:nth-child(n+8),.pl2>:nth-child(n+10){display:none}}
+#view .aj.det>.b{background:#100f0d!important}@media(max-width:399px){#ta .b{width:37px;min-width:37px}}
+@media(min-width:1301px){.pl1>:nth-child(n+9),.pl2>:nth-child(n+12){display:none}}
+/* toque: tudo responde no mesmo instante em que o dedo encosta, e volta macio */
+#animum :is(button,summary,label.arq8,a,[role=button]),dialog :is(button,summary,label.arq8,a){touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#animum :is(button,summary):not(:disabled):active,dialog :is(button,summary):not(:disabled):active{scale:.965;filter:brightness(1.18);transition:scale .05s linear,filter .05s linear}
+:is(.nav,.tab,#bot button,.seg .b,.b,.li,.rcol,.st8,.plcd,.pl,.fx,.cp,.ftg button,.mod8 button,.gal>button,.gal button,summary){transition:scale .22s cubic-bezier(.2,.9,.3,1.2),filter .18s ease-out,background-color .14s,color .14s,box-shadow .14s}
+.b:active{transform:none}
+/* enquanto a tela troca, nada mais disputa o processador */
+html[data-troca] :is(.lz,.kb,.po i,.disco,.art){animation-play-state:paused!important}
+@media(max-width:900px){#view>:is(.pn,.sec,.two):nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 420px}}
+/* com fundo fechado, o desfoque dos cartões não aparece mais e custava caro a cada quadro: fica só no que passa por cima do conteúdo */
+:root[data-vidro] :is(.pn,.pg,#side,#tabs,#foco){-webkit-backdrop-filter:none;backdrop-filter:none}
