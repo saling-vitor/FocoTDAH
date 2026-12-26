@@ -19,6 +19,9 @@
 - Até 30 quadros por segundo; para com a aba escondida, fora da tela, com janela aberta por cima, em Parado e com "reduzir movimento".
 - Não recortar uma figura para mover só um pedaço: se a peça se mexe sozinha, desenhe-a no motor (foi o defeito do Cais).
 
+## Capas do Brasil
+Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o motor busca o arquivo quando uma delas aparece (`BR`, `traz` e `mais`). As obras novas (MASP, Pampulha, Catedral, MAC) saem de `docs/gerar_brasil.py`.
+
 ## Cena nova
 1. Escreva a função na lista `C` e as imagens em `USA`.
 2. Acrescente a chave em `CAPAS` e `GRUPOS` (`animum.js`) e na lista aceita em `animum-ponte.js`.
