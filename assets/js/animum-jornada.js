@@ -11,7 +11,7 @@ const v1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDig
 /* ---------- raridade: o esforço que a conquista pede, em horas de estudo ---------- */
 const HORA={xp:1/60,count:.5,days:1,topics:1,newtopics:1,reviews:.5,short:.15,medium:.35,deep:.6,long:1,named:.4,courseStudy:.5,courseMin:1/60,topicDone:1.5,topicPlan:.2,errorLog:.1,errorPlan:.1,errorDone:.3,taskPlan:.05,taskDone:.5,cyclePlan:.2,returns:1,nextPlan:.1,ritualStart:.3,ritualEnd:.3,lowStart:.2,rest:.05,energyDay:.1,quality:.3,restDay:.5,missionBreadth:1,reviewDays:1,reviewMix:.5,active:0,courses:2,campaigns:40,exp:10};
 const RAR={comum:['Comum','Até 10 horas de estudo'],rara:['Rara','Entre 10 e 100 horas de estudo'],lend:['Lendária','Mais de 100 horas de estudo']};
-const raridade=(()=>{const m={};for(const x of TODAS){const h=(HORA[x.k]??.5)*x.alvo;let r=h>100?'lend':h>10?'rara':'comum';if(x.fam==='specials'&&r==='comum'&&x.k!=='active')r='rara';m[x.id]=r}return id=>m[id]||'comum'})();
+const raridade=(()=>{const m={};for(const x of TODAS){const h=(HORA[x.k]??.5)*x.alvo;let r=h>100?'lend':h>10?'rara':'comum';if(x.fam==='specials'&&r==='comum'&&x.k!=='active')r='rara';m[x.id]=r}window.AnimumRaridade=m;return id=>m[id]||'comum'})();
 const chipRar=id=>{const r=raridade(id);return r==='comum'?'':`<span class="rar_ ${r}">${RAR[r][0]}</span>`};
 
 /* ---------- números de base ---------- */

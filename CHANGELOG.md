@@ -1,3 +1,17 @@
+# V8.0 Intentio · Focu — A cidade no app inteiro
+
+- Fundo novo: maquete topográfica preta em camadas, com curvas de nível em latão. Uma versão para tela larga e outra para celular em pé.
+- Vidro fosco em todas as telas: brilho em degradê, borda de luz, sombra e textura leve. Ajustes, Interface, Vidro controla escurecimento, desfoque, borda, textura e topografia, ou desliga.
+- Hoje: a capa é a rua do dia, com a obra da próxima sessão em traço. A cor sobe com o tempo estudado e a luz segue a hora.
+- Concursos: avenida com os prédios dos órgãos na ordem das provas e quadras do edital pela força de cada matéria.
+- Perfil: praça com seis pedestais, cidade erguida, carimbo e prancha para copiar ou baixar.
+- Conquistas em placas, cada uma com a obra do seu tema, e a rua como segunda vista. Missões como folhas de projeto.
+- Cidade em ruas, com panorama no alto e a opção Planta. Cada assunto tem a sua obra, sempre a mesma.
+- Capas com a obra em destaque para os órgãos, as identidades e as telas.
+- 48 obras históricas: 26 do mundo e 22 dos estados brasileiros, com linha do tempo na coleção. Escultura virou a Esfinge de Gizé e Estátua colossal virou a Estátua da Liberdade.
+- Cartões lado a lado começam e terminam na mesma linha. O botão principal é sempre latão.
+- Vocabulário único: canteiro, obra pronta, erguida, praça, rua e quadra.
+
 # V7.6.2 Intentio · Focu — Agenda no iPad e Marco novo
 
 - Agenda: as obras do mês não apareciam no iPad e no iPhone. O Safari zerava a altura da cena dentro do botão do dia.
