@@ -993,7 +993,7 @@ button.rcol{border:0;background:none;color:inherit;font:inherit;cursor:pointer;b
 .leg img,.big_ img{width:100%;height:100%}.leg .obm{align-items:flex-end}.lote .racha{left:34%;right:34%}.um8{grid-template-columns:minmax(0,1fr)}.om_{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mlt{width:auto;height:44px}
 @media(max-width:700px){.om_{grid-template-columns:minmax(0,1fr)}}
 /* ================= V8: vidro =================
-   Fundo preto com a topografia; a maquete em camadas dá relevo ao que passa por trás do vidro:
+   Fundo preto com desenho técnico em linha fina, que aparece de leve por trás do vidro:
    preenchimento escuro com brilho claro no alto, borda de luz em degradê, sombra funda e um grão leve. Obras e cenas ficam nítidas. */
 :root{--vf:.45;--vb:20px;--vl:.4;--vt:.7;
 --v-fill:radial-gradient(130% 120% at 0 0,color-mix(in srgb,var(--t) 7%,#0000),#0000 58%),linear-gradient(150deg,rgb(255 246 230/.05),rgb(255 246 230/.012) 46%),rgb(8 7 7/var(--vf));
@@ -1050,7 +1050,7 @@ dialog#dlg,dialog#dlg::backdrop{transition:opacity .22s ease-out,translate .32s 
 @media(max-width:700px){.fds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gal .art{margin-bottom:8px}
 .vz8{display:grid;align-content:center;justify-items:start;gap:12px;flex:1}
-[data-fundo]:not([data-fundo=topografia]) #corpo::before{opacity:min(1,calc(var(--vt,.7)*1.42))}
+[data-fundo] #corpo::before{opacity:min(1,calc(var(--vt,.7)*1.42))}
 .so8 .fl8{inset:auto 7% 6% 44%;justify-content:flex-end}.so8 .fl8 .dia_o{--k:min(1.9px,calc(32cqw/var(--ow)),calc(78cqh/var(--oh)))}
 .am8.rua .fl8{gap:5px}.am8.rua .fl8 .obx{display:block!important;--k:min(calc(30cqw/var(--ow)),calc(62cqh/var(--oh)))}
 .il8{background-size:cover;background-position:88% 50%}.hero.agora>.il8::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090807f0,#090807b8 38%,#0000 72%)}
@@ -1059,3 +1059,22 @@ dialog#dlg,dialog#dlg::backdrop{transition:opacity .22s ease-out,translate .32s 
 @media(max-width:639px){.so8 .fl8{inset:auto 3% 21% 3%;justify-content:center}.so8 .fl8 .dia_o{--k:min(1.3px,calc(56cqw/var(--ow)),calc(72cqh/var(--oh)))}.il8{background-position:84% 50%}.hero.agora>.il8{height:200px}.hero.agora>.il8::after{background:linear-gradient(0deg,#0b0a08,#0000 34%)}
 .lob .li{align-items:start}}
 @media(max-width:400px){#animum .lob .b.i{width:40px}.lob>.obm{zoom:.62}}
+/* V8.2: refinos vistos nos vídeos */
+[data-vidro=todo] .pn.alto{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(142deg,rgb(255 246 230/.05),rgb(255 246 230/.012) 46%),rgb(10 9 9/.92)}
+@media(min-width:640px){.hero.agora>.col>.row,.hero.agora>.tx{max-width:66%}@media(max-width:1300px){.fl8 .viz{display:none!important}.am8.rua .fl8 .viz{display:block!important}.fl8,.so8 .fl8{inset:auto 3% 6% 60%}.fl8 .dia_o,.so8 .fl8 .dia_o{--k:min(1.5px,calc(28cqw/var(--ow)),calc(70cqh/var(--oh)))}.am8 .fl8{inset:auto 0 6% 0}.am8 .fl8 .dia_o{--k:min(calc(56cqw/var(--ow)),calc(84cqh/var(--oh)))}}}
+.bairro.gr8,.bairros:not(.plan8)>.bairro:only-child{grid-column:1/-1}.bairros{grid-auto-flow:row dense}
+@media(min-width:1180px){.cid_ .bairros:not(.plan8){align-items:start}}
+.pano8{overflow:hidden}.pano8>div,.pano8>div>*{min-width:0!important}.pl1,.pl2{flex-wrap:wrap;align-content:flex-start;overflow:hidden;gap:0 10px}.pl1{height:168px}.pl2{height:70px}.pl1 .obm,.pl2 .obm{margin:0}.pano8 .chao_{opacity:.42}
+.est_{display:flex}.est_ .rlin{flex:1;justify-content:space-around}.mco{width:112px}.mco .art{width:98px}
+@media(min-width:640px) and (max-width:1639px){.est_{flex-direction:column}.est_ .rlin{flex:none;min-width:0}.est_ .rlin+.rlin{border-top:1px solid #ffffff24}}
+@media(max-width:639px){.pl1,.pl2{gap:0 6px}}
+/* cenários: cidade, parque, campo, patrimônio e água, cada um nos cinco tons. A serra é a paisagem de origem */
+.c-cidade.t5{--chao:url("../animum/obra/chao-cidade-5.webp")}.c-cidade.t15{--chao:url("../animum/obra/chao-cidade-15.webp")}.c-cidade.t25{--chao:url("../animum/obra/chao-cidade-25.webp")}.c-cidade.t50{--chao:url("../animum/obra/chao-cidade-50.webp")}.c-cidade.t90{--chao:url("../animum/obra/chao-cidade-90.webp")}
+.c-parque.t5{--chao:url("../animum/obra/chao-parque-5.webp")}.c-parque.t15{--chao:url("../animum/obra/chao-parque-15.webp")}.c-parque.t25{--chao:url("../animum/obra/chao-parque-25.webp")}.c-parque.t50{--chao:url("../animum/obra/chao-parque-50.webp")}.c-parque.t90{--chao:url("../animum/obra/chao-parque-90.webp")}
+.c-campo.t5{--chao:url("../animum/obra/chao-campo-5.webp")}.c-campo.t15{--chao:url("../animum/obra/chao-campo-15.webp")}.c-campo.t25{--chao:url("../animum/obra/chao-campo-25.webp")}.c-campo.t50{--chao:url("../animum/obra/chao-campo-50.webp")}.c-campo.t90{--chao:url("../animum/obra/chao-campo-90.webp")}
+.c-patrimonio.t5{--chao:url("../animum/obra/chao-patrimonio-5.webp")}.c-patrimonio.t15{--chao:url("../animum/obra/chao-patrimonio-15.webp")}.c-patrimonio.t25{--chao:url("../animum/obra/chao-patrimonio-25.webp")}.c-patrimonio.t50{--chao:url("../animum/obra/chao-patrimonio-50.webp")}.c-patrimonio.t90{--chao:url("../animum/obra/chao-patrimonio-90.webp")}
+.c-agua.t5{--chao:url("../animum/obra/chao-agua-5.webp")}.c-agua.t15{--chao:url("../animum/obra/chao-agua-15.webp")}.c-agua.t25{--chao:url("../animum/obra/chao-agua-25.webp")}.c-agua.t50{--chao:url("../animum/obra/chao-agua-50.webp")}.c-agua.t90{--chao:url("../animum/obra/chao-agua-90.webp")}
+.t5{--hr:-14deg}.t15{--hr:38deg}.t25{--hr:148deg}.t50{--hr:-134deg}.t90{--hr:0deg}
+#animum img[src$="-esb.webp"]{filter:hue-rotate(var(--hr,0deg)) brightness(1.08)}
+@media(max-width:639px){.pl1{height:124px}.pl2{height:52px}}
+#animum .bairros:not(.plan8) .lote{border-bottom:0}

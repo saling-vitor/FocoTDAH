@@ -1,6 +1,7 @@
-"""Fundos do app: prancheta, planta da cidade e horizonte em traço, cada um em tela larga e em pé.
-Uso: python docs/gerar_fundos.py   (requer playwright, Pillow e Chrome). A topografia sai de docs/gerar_topografia.py"""
-import random,math,io,os,threading,functools
+"""Fundos do app: topografia, prancheta, planta da cidade e horizonte em traço, cada um em tela larga e em pé.
+Todos na mesma língua: preto, linha fina de latão, nada em volume.
+Uso: python docs/gerar_fundos.py [nome]   (requer playwright, Pillow, numpy, contourpy e Chrome)"""
+import random,math,io,os,sys,threading,functools
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
 from PIL import Image
@@ -9,6 +10,26 @@ R=Path(__file__).resolve().parents[1];D=R/'assets/animum/fundo';D.mkdir(exist_ok
 class Q(SimpleHTTPRequestHandler):
  def log_message(s,*a):pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(R)));threading.Thread(target=srv.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{srv.server_port}/'
+def topografia(w,h):
+ # levantamento topográfico: curvas de nível em linha, mestras com a cota, malha em cruz, marcos e a linha do corte
+ import numpy as np
+ from contourpy import contour_generator
+ r=np.random.default_rng(12);q=10;X,Y=np.meshgrid(np.arange(-40,w+60,q),np.arange(-40,h+60,q));Z=np.zeros(X.shape)
+ for _ in range(int(w*h/210000)):x,y,a,b,t,k=r.uniform(0,w),r.uniform(0,h),r.uniform(200,480),r.uniform(160,340),r.uniform(0,3.14),r.uniform(-.6,1);u=(X-x)*np.cos(t)+(Y-y)*np.sin(t);v=(Y-y)*np.cos(t)-(X-x)*np.sin(t);Z+=k*np.exp(-(u/a)**2-(v/b)**2)
+ Z=(Z-Z.min())/(Z.max()-Z.min())*30;G=contour_generator(x=X,y=Y,z=Z);o='';L='';TX=[]
+ for n in range(1,30):
+  m=n%5==0;d=''
+  for c in G.lines(n+.001):
+   if len(c)<14:continue
+   c=c[::2] if len(c)>30 else c;d+='M'+'L'.join(f'{x:.0f} {y:.0f}' for x,y in c)
+   if m and len(c)>34:
+    i=len(c)//2;a=math.degrees(math.atan2(c[i+1][1]-c[i-1][1],c[i+1][0]-c[i-1][0]));a=a-180 if a>90 else a+180 if a<-90 else a;x,y=c[i]
+    if 60<x<w-60 and 60<y<h-60 and all(math.hypot(x-e,y-f)>260 for e,f in TX):TX.append((x,y));L+=f'<g transform="translate({x:.0f} {y:.0f}) rotate({a:.0f})"><rect x="-26" y="-10" width="52" height="20" fill="#0a0a09"/><text y="5" text-anchor="middle" font-size="15" fill="#d6b274" fill-opacity=".34">{700+n*5}</text></g>'
+  o+=f'<path d="{d}" stroke-opacity="{.25 if m else .115}" stroke-width="{1.4 if m else 1}"/>'
+ cr=''.join(f'M{x-7} {y}h14M{x} {y-7}v14' for x in range(150,w,300) for y in range(100,h,300))
+ mk=''.join(f'<path d="M{x} {y-9}l9 15h-18z"/><circle cx="{x}" cy="{y}" r="1.4"/><text x="{x+15}" y="{y+5}" stroke="none" fill="#d6b274" font-size="14">RN {i+1}</text>' for i,(x,y) in enumerate(((int(w*.3),int(h*.34)),(int(w*.72),int(h*.66)))))
+ y1,y2=h*.78,h*.6;ct=f'<path d="M0 {y1}L{w} {y2}" stroke-dasharray="34 8 5 8" stroke-opacity=".14"/>'
+ return f'<radialGradient id="l" cx=".8" cy=".1" r=".9"><stop stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><rect width="{w}" height="{h}" fill="#0a0a09"/><rect width="{w}" height="{h}" fill="url(#l)"/><g fill="none" stroke="#d6b274" stroke-linejoin="round" font-family="monospace">{o}<path d="{cr}" stroke-opacity=".13"/>{ct}<g opacity=".3">{mk}</g></g><g font-family="monospace">{L}</g>'
 def linhas(w,h):
  # prancheta: malha fina, eixos com bolhas, cotas e um arco de compasso
  u=30;o=[f'<rect width="{w}" height="{h}" fill="#0a0a09"/><radialGradient id="l" cx=".8" cy=".1" r=".9"><stop stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><rect width="{w}" height="{h}" fill="url(#l)"/>']
@@ -46,7 +67,8 @@ def horizonte(w,h):
 def svg(w,h,c):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}">{c}</svg>'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None),args=['--no-sandbox'])
- for n,f in(('prancheta',linhas),('planta',cidade),('horizonte',horizonte)):
+ for n,f in(('topografia',topografia),('prancheta',linhas),('planta',cidade),('horizonte',horizonte)):
+  if len(sys.argv)>1 and n not in sys.argv[1:]:continue
   for s,(w,h) in(('',(2560,1600)),('-m',(1100,2000))):
-   g=b.new_page(viewport={'width':w,'height':h});g.goto(U+'manifest.webmanifest');g.set_content('<style>body{margin:0}</style>'+svg(w,h,f(w,h)).replace('URL/',U),wait_until='load');g.wait_for_timeout(400);Image.open(io.BytesIO(g.screenshot())).convert('RGB').save(D/f'{n}{s}.webp',quality=84,method=6);g.close()
+   g=b.new_page(viewport={'width':w,'height':h});g.goto(U+'manifest.webmanifest');g.set_content('<style>body{margin:0}</style>'+svg(w,h,f(w,h)).replace('URL/',U),wait_until='load');g.wait_for_timeout(400);Image.open(io.BytesIO(g.screenshot())).convert('RGB').save((R/'assets/ui' if n=='topografia' else D)/f'{n}{s}.webp',quality=48 if n=='topografia' else 84,method=6);g.close()
  b.close()

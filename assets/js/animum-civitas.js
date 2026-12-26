@@ -31,5 +31,11 @@ const proxima=(sessoes,id,min)=>doMundo(id,min,mapa(sessoes).ult)||escolhe(id,te
 const planejada=(semente,min)=>doMundo(semente,min,[])||escolhe(semente,tempo(min),TOPO);
 /* tamanho na placa (620 x 1024): cabe inteira na janela da moldura, inclusive nos ombros inclinados do hexágono, e a caixa tem a medida exata do desenho */
 const mede=o=>{const k=Math.min(Math.max(1.43,225/o.h),384/o.w,562/(o.h+o.w*.355),540/o.h);return{w:o.w*k/6.2,h:o.h*k/10.24}};
-const src=(o,e)=>DIR+o.id+(e?'-'+e:'')+'.webp';
-return{HIST,planejada,tempo,TOPO,mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();
+/* 'risco' é o esboço com corpo, que recebe a cor do tema; 'linha' é o traço puro, usado só na placa do Foco */
+const src=(o,e)=>DIR+o.id+(e?'-'+({risco:'esb',linha:'risco'}[e]||e):'')+'.webp';
+/* cenário atrás das obras: sai do que está na cena, para nenhuma tela repetir a mesma paisagem */
+const AGUA=/cais|pier|lago|farol|ponte-(est|pen|em)|ribeirinha|palafita|flutuante|pescador|praia|caicara|porto|ver-o-peso|aquario|aquatico|sao-marcelo|calcadao/,VERDE=/^05-(?!parada|totem|semaforo|poste|cabine|ponto|marco-q|relogio-u|coluna|food|banca|abrigo)|jardim|estufa|floricultura/,ANTIGO=/^(?=90)(?!.*(congresso|contemporaneo|ponte|moderno))|colonial|igrej|matriz|sao-|arcos|forte|torre-de-pisa|rotonda|domo|zigurate|brandemburgo|templo|convento|missoes/,CAMPO=/fazenda|campo|rancho|sertaneja|chale|cabana|moinho|taipa|adobe|oca|maloca|alpina|a-frame|toscana|araucaria|enxaimel|trulli/,SERRA=/mirante|alpina|teleferico|observ|telha/;
+const cena=(os,sem='')=>{const v={cidade:0,parque:0,campo:0,patrimonio:0,agua:0,serra:0};for(const o of os||[]){const i=o.id;v[AGUA.test(i)?'agua':SERRA.test(i)?'serra':CAMPO.test(i)?'campo':VERDE.test(i)?'parque':ANTIGO.test(i)?'patrimonio':'cidade']+=1;if(!AGUA.test(i)&&!SERRA.test(i)&&!CAMPO.test(i)&&!VERDE.test(i)&&!ANTIGO.test(i))v.cidade-=.45;if(o.min===15)v.campo+=.4}
+ v.agua*=1.6;v.serra*=1.4;/* na dúvida entre paisagens, a semente alterna: ruas vizinhas não saem iguais */
+ v[['cidade','parque','campo','patrimonio','agua','serra'][h32(sem+(os||[]).map(o=>o.id).join())%6]]+=.4+(os?.length||0)*.3;return'c-'+Object.entries(v).sort((x,y)=>y[1]-x[1])[0][0]};
+return{cena,HIST,planejada,tempo,TOPO,mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();

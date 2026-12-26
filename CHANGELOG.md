@@ -1,3 +1,16 @@
+# V8.2 Intentio · Focu — Cenários, temas e cor no esboço
+
+- Cenários: além da serra, agora há cidade, parque, campo, patrimônio e água. Cada tela usa o que combina com as obras dela, e as capas dos concursos e do perfil acompanham.
+- Fundo Topografia refeito em linha fina, com cotas e marcos, na mesma língua da Prancheta, da Planta e do Horizonte.
+- Esboço com corpo e cor: a obra que ainda não começou usa a cor da matéria, em vez de tudo em latão.
+- Obras do edital pela importância: o que pesa mais vira monumento; o meio, comércio e edifícios; o leve, casas, praças e mobiliário urbano. O desenho acompanha o tema do assunto e cada matéria maior tem a sua praça.
+- Cidade: bairros grandes ocupam a largura toda e o panorama cabe na tela, sem arrastar.
+- Mapa: etapas O bairro, A cidade e A metrópole; no computador e no tablet as seis placas cabem inteiras.
+- Hoje no iPad: a obra da capa não fica mais por cima dos botões.
+- Computador: o clique no perfil abre o mesmo resumo do celular e do tablet.
+- Assuntos: lista longa não some mais ao rolar rápido.
+- Ofícios: menos de uma hora aparece em minutos.
+
 # V8.1 Intentio · Focu — Movimento, fundos e capas
 
 - Transições refeitas: a troca é imediata e só o que mudou se move. Acabaram as telas misturadas, o retângulo borrado ao fechar uma janela e o vidro perdendo o desfoque no meio do caminho.
