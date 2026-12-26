@@ -4,6 +4,11 @@ from pathlib import Path
 import hashlib,json,re
 from PIL import Image
 R=Path(__file__).resolve().parents[1];F=R/'docs/ATLAS_INTEGRATED_MANIFEST.json';m=json.loads(F.read_text(encoding='utf-8'))
+def inteira(f):
+ try:Image.open(f).load();return True
+ except Exception:return False
+ruins=[f.relative_to(R).as_posix() for f in (R/'assets').rglob('*') if f.is_file() and (f.stat().st_size==0 or f.suffix in('.webp','.png') and not inteira(f))]
+if ruins:raise SystemExit('Imagem vazia ou quebrada, gere de novo: '+', '.join(ruins))
 sha=lambda p:hashlib.sha256((R/p).read_bytes()).hexdigest()
 art={}
 for f in sorted((R/'assets/atlas-v5').glob('*.webp')):
@@ -21,7 +26,10 @@ m['distribution_sha256']={p:h for p,h in m['distribution_sha256'].items() if (R/
 ARTE=re.compile(r'^assets/(animum|atlas-[a-z0-9-]+|medals|especializacoes|identidades|som|ui/topogra[\w-]*)[/.]?[\w./@-]*\.(webp|svg|png|mp3|js)$')
 trocadas=[p for p,h in m['distribution_sha256'].items() if h and ARTE.match(p) and sha(p)!=h]
 if trocadas:
- sw=(R/'sw.js').read_text(encoding='utf-8');v=int(re.search(r'foco-tdah-artes-v(\d+)',sw).group(1))+1;(R/'sw.js').write_text(re.sub(r'foco-tdah-artes-v\d+',f'foco-tdah-artes-v{v}',sw),encoding='utf-8');print(len(trocadas),'desenhos mudaram; memória de imagens v',v)
+ # poucos: entram na lista RENOVA, e o aparelho baixa só eles. Muitos: a memória inteira é trocada
+ sw=(R/'sw.js').read_text(encoding='utf-8');lista=sorted(set(json.loads(re.search(r'const RENOVA=(\[.*?\]);',sw,re.S).group(1)))|set(trocadas));v=int(re.search(r'foco-tdah-artes-v(\d+)',sw).group(1))
+ if len(lista)>120:v+=1;lista=[]
+ sw=re.sub(r'foco-tdah-artes-v\d+',f'foco-tdah-artes-v{v}',sw);sw=re.sub(r'const RENOVA=\[.*?\];',lambda _:'const RENOVA='+json.dumps(lista)+';',sw,flags=re.S);(R/'sw.js').write_text(sw,encoding='utf-8');print(len(trocadas),'desenhos mudaram; memória de imagens v',v,'com',len(lista),'para renovar')
 for k in ('distribution_sha256','release_controls'):m[k]={p:sha(p) for p in m[k]}
 for p in ('tests/foco_v5.py','tests/animum.py','tests/animum_dados.js','tests/classica/sitecustomize.py'):m['release_controls'][p]=sha(p)
 mudou=[p for p,h in m['preserved_files'].items() if sha(p)!=h]
