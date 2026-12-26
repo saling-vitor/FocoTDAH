@@ -52,6 +52,8 @@ Capas.liga((k,cid)=>{const S=K.S;if(!S)return{p:0};if(k==='mov')return S.cfg.cap
  if(k==='dia'){const {l,d}=ruaCapa(...pedido),a=d||[l.at(-1)?.[0]||OB['05-coreto'],l.length?100:0];return{p,fixo:1,obra:a[0].id,po:d&&K.T&&!K.T.pausa?a[1]/100:a[1]/100,viz:(d?l:l.slice(0,-1)).map(([o,c])=>[o.id,c/100])}}
  if(k==='identidade')return{p,fixo:1,id:S.perfil.id};
  if(k==='concurso'){const c=ordem().find(x=>x.prova>=hoje())||S.cursos[0];return{p:c?visto(c).v/100:0,fixo:1,org:c?orgao(c):'federal'}}
+ if(k==='org:x-questoes')return{p:1,fixo:1,resp:(K.ui.pls||[]).slice(-6).map(x=>x.ok===false||x.c===0||x.a===0||x.v==='errei'?0:1)};
+ if(k==='org:x-erros')return{p:1,fixo:1,abertos:S.erros.length?S.erros.filter(e=>!e.ok).length:null};
  if(/^(org|placa):/.test(k)){const c=S.cursos.find(x=>x.id===cid);return{p:c?visto(c).v/100:1,fixo:1}}
  return{p}});
 const capaHoje=(q,min)=>{pedido=[q,min];const k=K.S.cfg.capa==='dia'?'dia':capaDe(K.S.cfg.capa);return`<div class="sc hj8" data-capa="${k}" aria-hidden="true">${Capas.tela(k)}</div>`};

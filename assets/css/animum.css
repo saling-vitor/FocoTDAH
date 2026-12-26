@@ -1190,3 +1190,7 @@ html[data-troca] :is(.lz,.kb,.po i,.disco,.art){animation-play-state:paused!impo
 @media(max-width:900px){#view>:is(.pn,.sec,.two):nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 420px}}
 /* com fundo fechado, o desfoque dos cartões não aparece mais e custava caro a cada quadro: fica só no que passa por cima do conteúdo */
 :root[data-vidro] :is(.pn,.pg,#side,#tabs,#foco){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* telas com capa: título à esquerda, cena à direita; no celular a cena fica no alto */
+.tl8{min-height:216px}.tl8 .row .b:not(.p){background-color:#12100ed9}@media(max-width:639px){.tl8{min-height:0;padding-top:172px!important}}
+.hero.cv .ft8{max-width:200px}@media(min-width:640px) and (max-width:900px){.hero.cv .card{grid-template-columns:158px minmax(0,1fr);gap:20px;max-width:64%}.hero.cv .ft8{width:158px}}
+#animum .aj .vt{background:#100f0d;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff1c;margin-bottom:8px}
