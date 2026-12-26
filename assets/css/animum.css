@@ -330,9 +330,6 @@ dialog#dlg,dialog#dlg.largo{--sobe:40%;width:100%;max-width:100%;margin:auto 0 0
 .art.ra-rara:not(.no){filter:drop-shadow(0 0 6px #b9d4ff66) drop-shadow(0 6px 8px #000a)}
 .art.ra-lend:not(.no){filter:drop-shadow(0 0 7px #ffcf7a99) drop-shadow(0 0 20px #e0a64555) drop-shadow(0 6px 8px #000a);animation:ouro_ 3.2s ease-in-out infinite}
 @keyframes ouro_{50%{filter:drop-shadow(0 0 12px #ffd88acc) drop-shadow(0 0 34px #e0a64588) drop-shadow(0 6px 8px #000a)}}
-.art.ra-rara:not(.no)::after,.art.ra-lend:not(.no)::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--a) 50%/100% 100% no-repeat;mask:var(--a) 50%/100% 100% no-repeat;background:linear-gradient(110deg,#0000 36%,#ffffffa0 48%,#0000 60%) -120% 0/250% 100% no-repeat;mix-blend-mode:overlay;animation:passa_ 4.4s ease-in-out infinite}
-.art.ra-lend:not(.no)::after{background-image:linear-gradient(110deg,#0000 36%,#ffeab8d0 48%,#0000 60%);animation-duration:3s}
-@keyframes passa_{0%,45%{background-position:-120% 0}85%,100%{background-position:220% 0}}
 /* a que falta: gravura escura, a cor sobe conforme o progresso */
 .art.no{background-size:0 0!important;filter:none}
 .art.no::before,.art.no::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:inherit;background-size:100% 100%;background-repeat:no-repeat;background-position:50%}
@@ -1284,3 +1281,5 @@ html[data-vidro]:not([data-vidro=sem]) #av{border-color:rgb(255 248 235/.26)}
 .vira .fr{transform:translateZ(9px)}.vira .vs{transform:rotateY(180deg) translateZ(9px)}
 /* de lado, a borda é uma chapa maciça: a medalha nunca some no meio do giro */
 .vira .bk9{position:absolute;left:50%;top:2.5%;bottom:2.5%;width:17px;margin-left:-8.5px;visibility:hidden;transform:rotateY(90deg);border-radius:3px;background:repeating-linear-gradient(0deg,#0000 0 5px,#0000003d 5px 6.5px),linear-gradient(90deg,#7a5a2e,#f3dca6 30%,#c9a05c 58%,#7a5a2e)}.vira.ida .bk9,.vira.volta .bk9{visibility:visible}@media(prefers-reduced-motion:reduce){.vira .bk9{display:none}}
+/* o símbolo vivo cobre só o disco da medalha; nenhum brilho passa por cima dela */
+.mv9{position:absolute;left:32.9%;top:12.7%;width:34.2%;height:20.7%;pointer-events:none}

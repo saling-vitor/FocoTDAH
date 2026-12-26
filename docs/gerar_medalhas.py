@@ -186,6 +186,13 @@ with sync_playwright() as p:
    h.evaluate("t=>{z.innerHTML=t}",'');tira(placaFoco(k,'moldura'),'../animum/moldura-'+k,0);k=='pausa' or tira(placaFoco(k,'fundo'),'../animum/obra/placa-'+k,0);tira(placaFoco(k,'luz'),'../animum/luz-'+k,0)
   b.close();sys.exit(print('placas prontas'))
  n=0;mis=[c for c in cat if c[0].startswith('mission-')]
+ # motor dos símbolos no app: o mesmo desenho, com o mapa de cada medalha
+ mapa={}
+ for c in cat:
+  if c[0].startswith('mission-'):continue
+  id,ca=c[0],c[3];h_,sa,ic,fr=TEMA[ca];o_=civ[pec[id][0]]['id'];rom=True if ROMANA.search(o_) else False if GREGA.search(o_) else fr=='r';mapa[id]=[ICONE.get(id,ic),CORES.get(id,h_),['comum','rara','lend'].index(rar[id]),'r' if rom else 'g',sa]
+ (R/'assets/animum/medalhao.js').write_text((R/'docs/medalhao.js').read_text(encoding='utf-8')+'Medalhao.mapa('+json.dumps(mapa,ensure_ascii=False,separators=(',',':'))+');\n',encoding='utf-8')
+ if 'mapa' in so:b.close();sys.exit(print('mapa pronto'))
  for i,c in enumerate(cat):
   id,alvo,k,ca=c[:4]
   if so and id not in so:continue
