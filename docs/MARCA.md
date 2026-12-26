@@ -4,17 +4,18 @@
 
 | Peça | Onde usar | Arquivo |
 |---|---|---|
-| Marca inteira | Abertura, ícone, prancha de compartilhar | `assets/brand/intentio.svg` |
+| Chama | Só onde a marca fica pequena: topo, menu, carteira, avisos, meta do dia, aba do navegador | `assets/brand/intentio-chama.svg` |
+| Marca inteira | Todo o resto: ícone do app, abertura, atualização, Ajustes, prancha de compartilhar | `assets/brand/intentio.svg` |
 | Só no traço | Conteúdo por fazer, fundos | `assets/brand/intentio-traco.svg` |
 | Uma cor | Papel, carimbo, fotocópia | `assets/brand/intentio-uma-cor.svg` |
 | Selo | Aviso do sistema (Android pede uma forma branca) | `assets/brand/intentio-selo.png` |
 | Compartilhar | Prévia do link | `assets/brand/intentio-compartilhar.png` |
 
-No código, tudo sai de `assets/js/animum-marca.js` (`desenho`, `medio`, `sinal`, `viva`, `traco`, `umaCor`). `viva(q,id)` enche a marca com o andamento de 0 a 1.
+No código, tudo sai de `assets/js/animum-marca.js` (`desenho`, `sinal`, `enche`, `viva`, `traco`, `umaCor`). `enche(q,id)` enche a chama com o andamento de 0 a 1; `viva(q,id)` faz o mesmo com a marca inteira.
 
-- Abaixo de 32 px, use só a chama (`sinal`). Entre 20 e 40 px de largura, use `medio`.
+- A chama sozinha (`sinal`) é a versão reduzida: vale até uns 60 px de largura. Acima disso, sempre a marca inteira.
 - Cores: latão `#D4AD70`, brasa `#C4643F`, mel `#D99A56`, marfim `#F3E4C2`, tinta `#161F26`, preto `#0E0C0A`, céu `#241534` a `#A8604E`.
-- Cores de estado da chama: brasa no dia a dia, ardósia (`#4B6D88` e `#8FABC4`) no Foco, sálvia (`#5F7F64` e `#9DB58F`) quando a meta foi concluída.
+- Cores de estado da chama: brasa no dia a dia, ardósia (`#6F9AB8`) no Foco, sálvia (`#86A884`) quando a meta foi concluída.
 - Letras: Archivo 600 no nome; IBM Plex Sans espaçada em "Focu" e nos textos.
 - Sem brilho de metal, sem girar, sem inverter os lados e sem mudar a proporção 64 × 96.
 

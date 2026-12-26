@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
         url=f'http://127.0.0.1:{srv.server_port}/FocoTDAH/'
         page.goto(url);page.wait_for_function('!!navigator.serviceWorker.controller')
         check('desktop update visible',page.locator('.app-update').is_visible())
-        check('version shown','V9.1' in page.locator('.app-update').inner_text())
+        check('version shown','V9.2' in page.locator('.app-update').inner_text())
         page.locator('.app-update').click()
         page.wait_for_function("!document.querySelector('.app-update').disabled")
         check('no update no reload',page.locator('#toast').is_visible())

@@ -83,7 +83,7 @@ function insiste(up,n=6){clearTimeout(volta);if(n<1||!alerts().insistir)return;v
 for(const t of ['pointerdown','keydown'])document.addEventListener(t,()=>{if(volta)calaAviso()},{capture:true,passive:true});
 async function notify(title,body){
  if(!alerts().notificar||!('Notification' in window)||Notification.permission!=='granted'||document.visibilityState==='visible')return;
- const opt={body,tag:'foco-sessao',renotify:true,requireInteraction:true,vibrate:[160,90,160],icon:'assets/brand/animum-192.png',badge:'assets/brand/intentio-selo.png',data:{url:location.href.split('#')[0]+'#foco'}};
+ const opt={body,tag:'foco-sessao',renotify:true,requireInteraction:true,vibrate:[160,90,160],icon:'assets/brand/intentio-aviso.png',badge:'assets/brand/intentio-selo.png',data:{url:location.href.split('#')[0]+'#foco'}};
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.showNotification(title,opt);else new Notification(title,opt)}catch{}
 }
 function alertEnd(title,body,up=true){const a=alerts();if(a.som){calaAviso();chime(up);insiste(up)}if(a.vibrar)try{navigator.vibrate?.([160,90,160])}catch{}notify(title,body)}

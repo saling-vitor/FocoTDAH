@@ -1,6 +1,6 @@
 /* Intentio — marca: "Do traço à cor". O mesmo hexágono e a mesma chama; à esquerda a linha, à direita a pintura fosca.
-   Folha de 64 x 96. desenho(id) é a marca inteira; medio(id) é a do topo, com menos linhas; sinal(cor) é só a chama, para tamanhos pequenos e uma cor;
-   viva(q,id,tom) enche de baixo para cima com o andamento de 0 a 1. O id precisa ser diferente em cada lugar da tela, porque os recortes são por nome.
+   Folha de 64 x 96. desenho(id) é a marca inteira; sinal(id) é só a chama, só onde a marca fica pequena;
+   enche(q,id,tom) é a chama que enche e viva(q,id,tom) é a marca inteira enchendo de baixo para cima com o andamento de 0 a 1. O id precisa ser diferente em cada lugar da tela, porque os recortes são por nome.
    Cores e regras de uso: docs/MARCA.md */
 'use strict';
 window.AnimumMarca=(()=>{
@@ -25,10 +25,11 @@ const desenho=(id,g=1)=>svg(metades(id,DIR,g));
 const traco=()=>svg(recorta('mtr',HX,ch('M0 0H64V96H0z',COR.preto))+linha()+duplo);
 /* uma cor só, sobre papel, carimbo ou bordado: c é a tinta, n é o fundo */
 const umaCor=(c,n)=>svg(ln(HX,3,c)+`<g transform="translate(5.800 9.300) scale(.82)">${ln(F1,3.400,c)}${recorta('muc',DIR,ch(F1,c))}${ch(GO,c)}${recorta('mud',DIR,ln(GO,2.200,n)+ch(GO,n))}</g>`);
-/* topo e listas: mesma leitura com linhas mais fortes */
-const medio=(id,t='brasa')=>svg(ch(HX,COR.preto)+ln(F1,3.600)+ch(GO,COR.linha)+recorta(id+'d',DIR,ch(HX,'#4a2c42')+ch(F1,TONS[t][0])+ch(F2,TONS[t][1])+ch(GO,COR.marfim)+ln(HX,4.400))+ln(HX,2.600),' data-m');
-/* só a chama: c vazio usa as cores da marca */
-const sinal=(id,c='')=>`<svg class="mrc s" viewBox="4 21 56 56" aria-hidden="true"><g transform="translate(3.200 8) scale(.9 .84)">${ln(F1,4,c||COR.marfim)}${recorta(id,DIR,ch(F1,c||COR.brasa))}${ch(GO,COR.marfim)}</g></svg>`;
+/* a chama sozinha: a versão reduzida, só para lugares pequenos (topo, menu, carteira, avisos). q de 0 a 1 enche de baixo para cima; sem q, vale a metade pintada. c fixa uma cor só */
+const VIVO={brasa:'#c4643f',foco:'#6f9ab8',feito:'#86a884'};
+const sinal=(id,t='brasa',c='',q)=>{q=q==null?null:Math.max(0,Math.min(1,q));const y=81-(q||0)*64,d=q==null?DIR:`M0 ${y.toFixed(1)}C12 ${(y-2.500).toFixed(1)} 20 ${(y+2.500).toFixed(1)} 32 ${y.toFixed(1)}C44 ${(y-2.500).toFixed(1)} 52 ${(y+2.500).toFixed(1)} 64 ${y.toFixed(1)}V96H0z`;return`<svg class="mrc s" viewBox="4 21 56 56" aria-hidden="true"${q==null?'':` data-q="${Math.round(q*100)}"`}><g transform="translate(3.200 8) scale(.9 .84)">${ln(F1,4,c||COR.marfim)}${recorta(id,q>.985?'M0 0H64V96H0z':d,ch(F1,c||VIVO[t]))}${ch(GO,c||COR.marfim)}</g></svg>`};
+const enche=(q,id,t)=>sinal(id,t,'',q||0);
+/* a marca inteira enchendo, para lugares grandes */
 const viva=(q,id,t)=>{q=Math.max(0,Math.min(1,q||0));const y=93-q*90,d=q>.985?'M0 0H64V96H0z':`M0 ${y.toFixed(1)}C12 ${(y-3).toFixed(1)} 20 ${(y+3).toFixed(1)} 32 ${y.toFixed(1)}C44 ${(y-3).toFixed(1)} 52 ${(y+3).toFixed(1)} 64 ${y.toFixed(1)}V96H0z`;return svg(metades(id,d,0,t),' data-q="'+Math.round(q*100)+'"')};
 /* abertura: o traço se desenha, a cor entra na metade dela e o app aparece. Só na primeira vez de cada sessão */
 let tela=null,t0=0;
@@ -38,4 +39,4 @@ function fecha(){if(!tela)return;const e=tela;tela=null;setTimeout(()=>{e.classL
 /* a marca como imagem, para a prancha de compartilhar */
 const imagem=()=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(desenho('img',0).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="256" height="384" '))});
 abre();
-return{umaCor,desenho,traco,medio,sinal,viva,imagem,fecha,COR}})();
+return{umaCor,desenho,traco,sinal,enche,viva,imagem,fecha,COR}})();
