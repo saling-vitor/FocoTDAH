@@ -81,7 +81,7 @@ const pv0=V.provas;V.provas=()=>{const h=pv0(),l=R().provas.slice().sort((x,y)=>
 
 /* ---------- encaixes: raridade na galeria e no diálogo, grau no perfil, estandarte no caminho ---------- */
 const med0=V.medalhas;V.medalhas=()=>{let h=med0();if(ui.fam==='obras')return h;h=h.replace(/<button data-a="med" data-v="([\w-]+)" style="([^"]*)">([\s\S]*?)<b>/g,(s,id,st,a)=>`<button data-a="med" data-v="${id}" class="r-${raridade(id)}" style="${st}">${a}${chipRar(id)}<b>`);
- const sel=`<select data-c="rar" aria-label="Raridade">${ops([['','Todas as raridades'],['comum','Comuns'],['rara','Raras'],['lend','Lendárias']],ui.rar||'')}</select>`;h=h.replace('<div class="gr2 lim2">','<div class="gr3 lim2">').replace(/(<select data-c="est"[\s\S]*?<\/select>)/,'$1'+sel);
+ const sel=`<select data-c="rar" aria-label="Raridade">${ops([['','Raridades'],['comum','Comuns'],['rara','Raras'],['lend','Lendárias']],ui.rar||'')}</select>`;h=h.replace('<div class="gr2 lim2">','<div class="gr3 lim2">').replace(/(<select data-c="est"[\s\S]*?<\/select>)/,'$1'+sel);
  if(ui.rar)h=h.replace(/<button data-a="med" data-v="[\w-]+" class="r-(\w+)"[\s\S]*?<\/button>/g,(s,r)=>r===ui.rar?s:'');return h};
 const perf0=V.perfil;V.perfil=()=>{const h=perf0(),l=Object.keys(OF).map(oficio).sort((x,y)=>y.n-x.n||y.p-x.p),o=l[0],cs=K.S.cursos.filter(c=>feitos(c)>=5);
  return h.replace(/(<div class="row dois">)/,`<p class="ofc">${o.g} ${TRI[o.k]} · nível ${o.n}</p>${cs.length?`<div class="row selos">${cs.map(c=>`<span class="selo" style="--t:${tomDe(c)}" title="Campanha completa">${I('bandeira')}${esc(curto(c))}</span>`).join('')}</div>`:''}$1`)};

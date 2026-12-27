@@ -47,3 +47,4 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 - **Rua:** gente na calçada (junto dos prédios), veículos no asfalto (na frente). Nas páginas: `PE(i)` e `FX`.
 - **Nada some dentro da tela.** Quem cruza a cena inteira usa `passa(W,…)` com folga maior que o próprio tamanho. Quem anda num trecho curto (cais, vão, andaime) usa `volta(t,v,q,L)` e dá meia-volta.
 - **Tudo tem dono:** pipa tem criança segurando a linha, fumaça sai de chaminé, andaime encosta em obra.
+- **Rua que rola mostra só obras inteiras (V10.2).** `centra()` aumenta a folga entre as obras até a próxima cair fora da borda, e uma seta discreta avisa que a rua continua.
