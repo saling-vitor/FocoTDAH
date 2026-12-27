@@ -1,5 +1,5 @@
 /* Intentio — fachada: o que junta as obras do Civitas com cada tela.
-   A capa de Hoje é a rua do dia; Concursos é uma avenida na ordem das provas; o edital são quadras; o Perfil tem praça e prancha.
+   A capa de Hoje é a rua do dia; Concursos é uma avenida na ordem das provas (assets/animum/paginas.js); o edital são quadras; o Perfil tem praça e prancha.
    Cada assunto do edital tem a sua obra, sempre a mesma. Aqui também moram os ajustes do vidro, guardados só neste aparelho.
    Regra de todas as telas: traço é o que falta, cor é o que foi feito. */
 'use strict';
@@ -52,17 +52,13 @@ Capas.liga((k,cid)=>{const S=K.S;if(!S)return{p:0};if(k==='mov')return S.cfg.cap
  if(k==='dia'){const {l,d}=ruaCapa(...pedido),a=d||[l.at(-1)?.[0]||OB['05-coreto'],l.length?100:0];return{p,fixo:1,obra:a[0].id,po:d&&K.T&&!K.T.pausa?a[1]/100:a[1]/100,viz:(d?l:l.slice(0,-1)).map(([o,c])=>[o.id,c/100])}}
  if(k==='identidade')return{p,fixo:1,id:S.perfil.id};
  if(k==='concurso'){const c=ordem().find(x=>x.prova>=hoje())||S.cursos[0];return{p:c?visto(c).v/100:0,fixo:1,org:c?orgao(c):'federal'}}
- if(k==='org:x-questoes')return{p:1,fixo:1,resp:(K.ui.pls||[]).slice(-6).map(x=>x.ok===false||x.c===0||x.a===0||x.v==='errei'?0:1)};
- if(k==='org:x-erros')return{p:1,fixo:1,abertos:S.erros.length?S.erros.filter(e=>!e.ok).length:null};
  if(/^(org|placa):/.test(k)){const c=S.cursos.find(x=>x.id===cid);return{p:c?visto(c).v/100:1,fixo:1}}
  return{p}});
 const capaHoje=(q,min)=>{pedido=[q,min];const k=K.S.cfg.capa==='dia'?'dia':capaDe(K.S.cfg.capa);return`<div class="sc hj8" data-capa="${k}" aria-hidden="true">${Capas.tela(k)}</div>`};
 const amostra=k=>`<span class="hj8 am8">${Capas.tela(k,1)}</span>`;
-/* ---------- avenida dos concursos ---------- */
+/* ---------- concursos, na ordem das provas ---------- */
 const visto=c=>{const t=K.S.topicos.filter(x=>x.curso===c.id),p=sum(t,x=>x.peso)||1;return{t,v:sum(t.filter(x=>x.st),x=>x.peso)/p*100,d:sum(t.filter(x=>x.st>1),x=>x.peso)/p*100}};
 const ordem=()=>K.S.cursos.slice().sort((x,y)=>{const f=c=>!c.prova?'9':c.prova<hoje()?'8'+c.prova:'0'+c.prova;return f(x)<f(y)?-1:1});
-function avenida(c){const L=ordem(),R=K.Cid.ruas(),ult=[...R.keys()].sort().reverse().flatMap(k=>R.get(k)).find(x=>x.e==='')?.o||OB['15-chale'],os=[ult,...L.map(obraOrg)];
- return`<section class="sec rsec ave"><div class="hd"><h2>${H('edital','Avenida dos concursos')}</h2><div class="row nw">${b('curso','Novo concurso',{i:'mais',c:'g sm'})}</div></div>${K.Cant.filas(25,250,os,[`<div class="rcol eu8" role="img" aria-label="Hoje, ${fd(hoje(),{day:'numeric',month:'long'})}"><span class="rpe">${ob(ult,100)}</span><span class="rn">Você, hoje</span><span class="ra">${fd(hoje(),{day:'numeric',month:'long'})}</span></div>`,...L.map(x=>{const v=visto(x),d=x.prova?dif(x.prova,hoje()):null;return`<button class="rcol" data-a="cid" data-v="${x.id}" aria-pressed="${x.id===c.id}" aria-label="${esc(x.nome)}: ${d==null?'sem data':d<0?'prova feita':pl(d,'dia','dias')}, ${Math.round(v.v)}% do edital visto"><span class="rpe">${ob(obraOrg(x),v.v)}</span><span class="rn">${esc(curto(x))}</span><span class="num">${d==null?'sem data':d<0?'prova feita':d===0?'é hoje':pl(d,'dia','dias')}</span><span class="ra">${x.prova?fd(x.prova,{day:'numeric',month:'long'}):'defina a prova'}</span></button>`})],{min:140,l:'Seus concursos, na ordem das provas. A cor de cada prédio é a parte do edital já vista',km:.34})}</section>`}
 /* ---------- quadras do edital: a largura é o peso da matéria ---------- */
 function quadras(c,M){const S=K.S,T=S.topicos.filter(t=>t.curso===c.id),fx=[5,15,25,50,90];
  return`<section class="sec rsec"><div class="hd"><h2>${H('mapa','Quadras do edital')}</h2><small>A largura é o peso da matéria; o número, as obras já com cor. Toque para ver os assuntos.</small></div><div class="qds">${M.map((m,i)=>{const l=T.filter(t=>t.mat===m.n).sort((x,y)=>corDe(y)-corDe(x)||y.peso-x.peso),n=l.filter(t=>corDe(t)).length,os=l.slice(0,Math.max(4,Math.min(12,Math.round(m.p/sum(M,x=>x.p)*22))));return`<button class="qd8" data-a="relm" data-v="${esc(m.n)}" style="--gr:${m.p}" aria-label="${esc(m.n)}: ${n} de ${pl(l.length,'assunto','assuntos')} com obra, domínio de ${m.d}%"><span class="qdt"><b>${esc(m.n)}</b><span class="num">${n} de ${l.length}</span></span><span class="rfx t${fx[i%5]} c-${["cidade","parque","patrimonio","campo","agua"][i%5]}" aria-hidden="true"><i class="chao_"></i><span class="rob" style="--sw:${sum(os,t=>obraDe(t).w)};--n:${os.length+1}">${os.map(t=>ob(obraDe(t),corDe(t))).join('')}</span></span></button>`}).join('')}</div></section>`}
@@ -103,4 +99,4 @@ const fundos=()=>`<div class="fds" role="group" aria-label="Fundo do app">${Obje
 const vidro=()=>`${seg('Material',[['todo','Tudo em vidro'],['menus','Só menus e janelas'],['sem','Sem vidro']].map(([k,n])=>b('vmodo',n,{v:k,on:VD.modo===k})))}<div class="aj2">${NV_.map(regua).join('')}</div><div class="row bt"><small>Vale só para este aparelho. No celular, os cartões ficam foscos sem desfoque, para a rolagem não pesar.</small>${b('vpad','Voltar ao padrão',{i:'desfazer',c:'g sm'})}</div>`;
 Object.assign(A,{vmodo(v){VD.modo=v;pinta();gravaV();draw()},vpad(){VD={...PADV};pinta();gravaV();mandaFundo();draw()},vfundo(v){if(!FUNDOS[v]||v===VD.fundo)return;VD.fundo=v;pinta();gravaV();mandaFundo();draw();if(!raiz.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)try{document.getElementById('corpo').animate([{opacity:0,offset:0}],{duration:520,easing:'ease-out',pseudoElement:'::before'})}catch{}}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset?.c!=='vidro')return;VD[t.dataset.v]=+t.value;const n=document.getElementById('vn-'+t.dataset.v);if(n)n.textContent=t.value+t.dataset.u;pinta();gravaV();if(t.dataset.v==='tp'){clearTimeout(fT);fT=setTimeout(mandaFundo,500)}});
-return{fundoConta,matiz,ORG,obraOrg,obraDe,corDe,RACHA,capaHoje,amostra,avenida,visto,ordem,quadras,praca,fatos,vidro,fundos,tipos:{leve:'vmodo vpad vfundo'}}};
+return{fundoConta,matiz,ORG,obraOrg,obraDe,corDe,RACHA,capaHoje,amostra,visto,ordem,quadras,praca,fatos,vidro,fundos,tipos:{leve:'vmodo vpad vfundo'}}};

@@ -32,3 +32,12 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 `assets/js/animum-cenas.js` traz os 33 órgãos na lista `O` e o canteiro de peças: `grua`, `andaime`, `carro` (carro, van, ônibus, caminhão, trator), `trem`, `navio`, `aviao`, `bandeira`, `turbina`, `torreE`, `fio`, `pipa`, `carta`, `holofote`, `chafariz`, `arvore`, `trigo`, `curvas`, `giroflex` e `rua`.
 - `org:chave` desenha a cena larga; `placa:chave`, a placa na moldura das medalhas.
 - O plano de trás só põe no céu o que é do céu (sol, lua, nuvens, estrelas, aves); o resto entra depois da paisagem.
+
+## Cenas das páginas (V10.0)
+
+`assets/animum/paginas.js` desenha o alto de Números, Caminho, Raio-X, Erros, Questões, Em comum, Concursos e Ajustes com as mesmas peças deste motor. Chega sob demanda, fora da instalação essencial.
+
+- A página escreve o estado em `<div class="pc9" data-pg="nome" data-e='{...}'>` (função `cen9`, em `animum.js`). O arquivo lê, cria o canvas e anima a passagem de um estado para o outro.
+- Traço é o que falta, cor é o que já foi feito. A tira de botões (`tira9`) fica embaixo da cena, e o toque no prédio vale o mesmo que o toque no botão.
+- Nas telas que já tinham uma rua, `casa9` leva o título para o céu dessa cena. Tela nova com cena não precisa de cabeçalho próprio.
+- Com o movimento parado, só redesenha quando o estado muda.
