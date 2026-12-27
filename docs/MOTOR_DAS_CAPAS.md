@@ -41,3 +41,9 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 - Traço é o que falta, cor é o que já foi feito. A tira de botões (`tira9`) fica embaixo da cena, e o toque no prédio vale o mesmo que o toque no botão.
 - Nas telas que já tinham uma rua, `casa9` leva o título para o céu dessa cena. Tela nova com cena não precisa de cabeçalho próprio.
 - Com o movimento parado, só redesenha quando o estado muda.
+
+## Frente e fundo, e quem entra e sai (V10.1)
+- **Quem tem o pé mais embaixo está mais perto e passa na frente.** Toda figura solta (gente, carro, barco, trem, bandeira, árvore) é criada com `figura((g,x,y,…)=>{…})`. Figuras desenhadas em seguida esperam numa fila e saem na ordem do chão; qualquer outro traço solta a fila antes. Se houver figura por último, chame `solta()`.
+- **Rua:** gente na calçada (junto dos prédios), veículos no asfalto (na frente). Nas páginas: `PE(i)` e `FX`.
+- **Nada some dentro da tela.** Quem cruza a cena inteira usa `passa(W,…)` com folga maior que o próprio tamanho. Quem anda num trecho curto (cais, vão, andaime) usa `volta(t,v,q,L)` e dá meia-volta.
+- **Tudo tem dono:** pipa tem criança segurando a linha, fumaça sai de chaminé, andaime encosta em obra.
