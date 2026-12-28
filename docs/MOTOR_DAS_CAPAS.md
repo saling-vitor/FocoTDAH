@@ -68,7 +68,7 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 
 - `bonde` (Ruas): cada parada é um dia. O bonde para antes das obras do dia, nunca na frente delas. Arrastar a cena (`.arr10`) dispara `CustomEvent('cena',{detail:['ruad',dia]})`.
 - `museu` (Conquistas): cinco peças por sala, cada filtro é uma ala. As obras entram em quadros (`quadroO`), as medalhas inteiras (`quadroM`). Traço = falta.
-- `metro` (Mapa): em cima a cidade que cresceu, embaixo a linha até o ofício atual.
+- `metro` (Mapa, V12.2): uma estação para cada linha (bairro de tijolo, cidade de pedra, metrópole de aço). A parede fica em `casca122`, desenhada uma vez; as obras ficam lá fora, atrás do vidro; o trem encosta no ofício atual.
 - `festa` (fim da sessão): só quando a obra ficou pronta. A fita é opcional e nada bloqueia as perguntas.
 - `postal` (Números): a rua do mês num cartão; `foto(e,w,h)` devolve a imagem para guardar.
 
@@ -124,3 +124,5 @@ As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo tít
 - Postes, fios e árvores são desenhados antes das obras. Na frente delas só passam gente, veículos e o bonde.
 - `assets/animum/perfil.js` cuida de Minha praça, Minha cidade e Meus meses. Os selos são pintados a partir das sessões; só a lembrança e o céu ficam guardados, em `perfil.meses`.
 - Troca de página (V12.1): `entraTela()` em `animum.js`. A página antiga apaga em 190 ms e a nova acende por partes, só com opacidade. Nada desliza, cresce ou gira: a avenida que havia antes dava tontura e foi retirada.
+
+- Hoje (V12.2): `partida` em `NV`, os cinco tempos com a obra de cada um (`partida9()` em `animum-rumo.js`). O topo ficou só com o assunto, Começar e a barra do dia; recados em `recados9()`.
