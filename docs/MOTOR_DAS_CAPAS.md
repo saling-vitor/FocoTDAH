@@ -126,3 +126,12 @@ Cenas novas em `assets/animum/paginas.js`:
 | `racha` | cada erro anotado | `{o obra, ok, k}` |
 
 As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo título. "Tirar da cabeça", Buscar e Música ficam simples, para abrir rápido. A fonte Anton e a logo antiga saíram da instalação essencial: só a interface clássica usa.
+
+## V12: fundo em planos, tamanho real e o Perfil vivo
+
+- `fundo12(L,W,k,nt,via)` em `assets/animum/paginas.js` pinta uma vez só o fundo de qualquer cena: morros e silhueta, vizinhança com prédios inteiros e o chão de cada trecho. `L` são os trechos `{t,a,b}`, com `t` entre campo, parque, bairro, rua, centro, hist e cais. No encontro de dois trechos entra algo que existe (arvoredo, guia de pedra, escada do cais), nunca um corte.
+- `ALT` guarda a altura de cada obra em metros. `alp(h,k)` usa uma escala só até 9 m e comprime daí para cima. `terra12(o)` diz o terreno da obra. Obra nova precisa entrar em `ALT`.
+- Cenas na régua nova estão em `NV`. `CF12` diz quais usam o fundo em planos; nelas, `fundo_` e `piso_` substituem `chao` e `chaoR`.
+- Postes, fios e árvores são desenhados antes das obras. Na frente delas só passam gente, veículos e o bonde.
+- `assets/animum/perfil.js` cuida de Minha praça, Minha cidade e Meus meses. Os selos são pintados a partir das sessões; só a lembrança e o céu ficam guardados, em `perfil.meses`.
+- A avenida entre as áreas está desligada (`podeAv`), porque dava tontura.
