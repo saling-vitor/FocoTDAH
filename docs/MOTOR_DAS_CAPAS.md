@@ -42,6 +42,21 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 - Nas telas que já tinham uma rua, `casa9` leva o título para o céu dessa cena. Tela nova com cena não precisa de cabeçalho próprio.
 - Com o movimento parado, só redesenha quando o estado muda.
 
+### Seis páginas da V10.3
+| Página | Cena | Estado `data-e` |
+|---|---|---|
+| Missões | três lotes na praça, um por esforço | `{sel, l:[{o obra, v 0 a 1}]}` |
+| Assuntos | biblioteca, uma estante por matéria | `{m:[{c cor, l:[[id, peso, v]]}], sel, liv}` |
+| Revisões | morro em degraus de 1 a 60 dias | `{l:[{id, o, p degrau, v}], sel, d}` |
+| Ciclo | roda-gigante, uma cabine por bloco | `{p:[{id, c, v}], at}` |
+| Rotina | oficina que abre e fecha | `{m, a, f}` |
+| Semana | pátio de cargas, um bloco por sessão | `{d:[[{id, m min, c, f}]], cap, sel}` |
+
+- `MV` guarda o movimento próprio de cada uma (roda que gira, bloco no guindaste, casa que sobe o degrau).
+- Assuntos mostra seis estantes por vez (`QT9`). Sem edital, as estantes e as cabines da roda aparecem em traço.
+- No degrau cabem três casas lado a lado (duas no celular), sempre com a escolhida entre elas. O resto fica na lista.
+- `viv()` dá corpo à cor da matéria na cena; na interface vale a cor original.
+
 ## Frente e fundo, e quem entra e sai (V10.1)
 - **Quem tem o pé mais embaixo está mais perto e passa na frente.** Toda figura solta (gente, carro, barco, trem, bandeira, árvore) é criada com `figura((g,x,y,…)=>{…})`. Figuras desenhadas em seguida esperam numa fila e saem na ordem do chão; qualquer outro traço solta a fila antes. Se houver figura por último, chame `solta()`.
 - **Rua:** gente na calçada (junto dos prédios), veículos no asfalto (na frente). Nas páginas: `PE(i)` e `FX`.
