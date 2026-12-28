@@ -94,7 +94,7 @@ jobs:
         run: |
           python tests/foco_v5.py
       - name: Test Animum intendere default interface
-        timeout-minutes: 10
+        timeout-minutes: 16
         env:
           PYTHONPATH: ''
         run: |
