@@ -25,6 +25,7 @@ class O:
     s.tex=np.asarray(Image.fromarray(np.clip(t*128,0,255).astype('uint8')).resize((W*S,H*S),Image.BICUBIC)).astype(np.float32)/128;s.im=Image.new('RGBA',(W*S,H*S));s.yy,s.xx=np.mgrid[0:H*S,0:W*S].astype(np.float32)
   def p(s,pts,cor,bev=3,lw=2.4):
     P=[(x*S,y*S) for x,y in pts];mx=max(0,int(min(a for a,_ in P))-24),max(0,int(min(b for _,b in P))-24),min(s.W*S,int(max(a for a,_ in P))+24),min(s.H*S,int(max(b for _,b in P))+24);x0,y0,x1,y1=mx
+    if x1-x0<3 or y1-y0<3:return   # fora da folha
     m=Image.new('L',(x1-x0,y1-y0));ImageDraw.Draw(m).polygon([(a-x0,b-y0) for a,b in P],fill=255);m=m.filter(ImageFilter.GaussianBlur(S*.6)).point(lambda v:255 if v>127 else 0)
     bl=np.asarray(m.filter(ImageFilter.GaussianBlur(bev*S*.6))).astype(np.float32)/255;gy,gx=np.gradient(bl);li=(gx*.7+gy)*bev*S*1.5
     X=(s.xx[y0:y1,x0:x1]-x0-24)/(x1-x0-47);Y=(s.yy[y0:y1,x0:x1]-y0-24)/(y1-y0-47)

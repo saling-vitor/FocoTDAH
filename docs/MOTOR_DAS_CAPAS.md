@@ -126,3 +126,6 @@ As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo tít
 - Troca de página (V12.1): `entraTela()` em `animum.js`. A página antiga apaga em 190 ms e a nova acende por partes, só com opacidade. Nada desliza, cresce ou gira: a avenida que havia antes dava tontura e foi retirada.
 
 - Hoje (V12.2): `partida` em `NV`, os cinco tempos com a obra de cada um (`partida9()` em `animum-rumo.js`). O topo ficou só com o assunto, Começar e a barra do dia; recados em `recados9()`.
+- V13.0. Marca de seleção: `marca18` (luz baixa no chão); não usar cone nem retângulo de luz. Ruas: `dia18` pinta um dia inteiro no lugar que combina com as obras e a troca funde um dia no outro. Foco: `SK18` e `cid18` mudam céu e cidade conforme a obra. Mapa: cada obra enche a janela dela (`fila122` + `terraco18`). Ajustes: `SEC18` (parede e pranchas) e `BC18` (bancada) dão uma capa a cada seção.
+- Retrato: `assets/js/animum-retrato.js` guarda o básico; cortes, óculos, roupas, fundos, letras e o editor ficam em `assets/animum/retrato-mais.js`, que só chega quando é preciso.
+- Obras repintadas: `docs/motores/obras_refeitas.py` (87 obras, com a Aleia das Palmeiras nova). Depois de gerar: copiar para `assets/animum/civ/`, `gerar_esbocos.py`, `achar_janelas.py` e `gerar_medalhas.py` com os ids que usam a obra.
