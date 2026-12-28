@@ -90,3 +90,8 @@ Toque sobre a cena: `HIT(E,x,y,w,h,acao,valor,rotulo)` cria botões `.al10` alin
 4. Só duas imagens se cruzam por vez. A página que sai mantém a cor da área dela.
 5. Tocou em outra área no meio: a câmera segue de onde está.
 6. Não entra: com sessão aberta indo ao Foco, com movimento calmo, parado ou reduzido, com janela aberta, desligada nos Ajustes ou antes de a faixa ficar pronta.
+
+## V10.6: Minha praça e os selos no Perfil
+
+- `praca` (Perfil): seis conquistas em obra. O terreno (`CTX`: parque, rua, centro, cais) sai de `lugar()` em `animum-fachada.js`, pela maioria do que está exposto; água vale um pouco mais. Lugar vazio é lote tracejado.
+- Os selos do ofício (`selo8` com `r`) ficam embaixo da rua e levam até a casa; sem `r`, abrem a medalha (diálogo do perfil).
