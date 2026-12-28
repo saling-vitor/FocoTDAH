@@ -1,7 +1,7 @@
 /* V5: instala primeiro o essencial, de forma atômica. As artes ficam em cache próprio, preenchido sob demanda.
    Nunca guarda registros pessoais nem requisições externas. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'13.0-atelie';
+const CACHE=PREFIX+'13.1-salas';
 /* o número sobe sozinho em docs/selar_manifesto.py quando um desenho que já existia muda */
 const ART_CACHE='foco-tdah-artes-v19';
 /* desenhos que mudaram desde então: só eles são baixados de novo */
