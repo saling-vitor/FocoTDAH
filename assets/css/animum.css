@@ -1373,3 +1373,14 @@ html[data-vidro]:not([data-vidro=sem]) #av{border-color:rgb(255 248 235/.26)}
 .hd>.row.nw:has([data-a=mes]){gap:0}
 .hd:has([data-a=mes]) .cap{white-space:nowrap}
 @media(min-width:901px) and (max-width:1279px){#view aside .lob{grid-template-columns:minmax(0,1fr)}#view aside .lob>.obm{display:none}}
+/* ---------- 10.4: bonde, museu, metrô, inauguração, avenida entre as áreas e cartão-postal ---------- */
+.al10{position:absolute;inset:0;z-index:1}.al10>button{position:absolute;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}@media(hover:hover){.al10>button:hover{box-shadow:0 0 0 2px #ffe6b077}}
+.ap10 .al9 button::after{display:none}
+.arr10>.pc9{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.arr10>.pc9:active{cursor:grabbing}
+.fic10{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.fic10 p{margin:2px 0}.fic10>.row{flex-wrap:nowrap}.fic10 .num{min-width:64px;text-align:center}
+.fes10{display:grid;gap:12px;justify-items:center}.fes10>.pc9{position:relative;width:100%;height:min(290px,34vh);border-radius:12px;overflow:hidden;background:linear-gradient(#141a44,#5a3f72 60%,#1c1418)}
+.pst10>.pc9{height:clamp(320px,31vw,440px)}.pim10{display:block;width:100%;border-radius:10px}a.b{text-decoration:none}
+.nms10{display:flex;flex-wrap:wrap;gap:8px 30px;margin:10px 0}.nms10 span{display:grid;color:var(--mu)}.nms10 b{font:600 calc(23px*var(--z))/1.2 Archivo,sans-serif;color:#f3ead6}
+.av10{position:fixed;z-index:2;overflow:hidden;pointer-events:none;background:#23464f;contain:strict;will-change:opacity}.av10>div{position:absolute;inset:0}.av10 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:639px){.fic10{grid-template-columns:minmax(0,1fr)}.pst10>.pc9{height:300px}}
+@media(min-width:901px){.mu10>.tx>*{max-width:25%}}

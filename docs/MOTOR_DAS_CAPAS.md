@@ -63,3 +63,23 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 - **Nada some dentro da tela.** Quem cruza a cena inteira usa `passa(W,…)` com folga maior que o próprio tamanho. Quem anda num trecho curto (cais, vão, andaime) usa `volta(t,v,q,L)` e dá meia-volta.
 - **Tudo tem dono:** pipa tem criança segurando a linha, fumaça sai de chaminé, andaime encosta em obra.
 - **Rua que rola mostra só obras inteiras (V10.2).** `centra()` aumenta a folga entre as obras até a próxima cair fora da borda, e uma seta discreta avisa que a rua continua.
+
+## V10.4: seis cenas novas em `assets/animum/paginas.js`
+
+- `bonde` (Ruas): cada parada é um dia. O bonde para antes das obras do dia, nunca na frente delas. Arrastar a cena (`.arr10`) dispara `CustomEvent('cena',{detail:['ruad',dia]})`.
+- `museu` (Conquistas): cinco peças por sala, cada filtro é uma ala. As obras entram em quadros (`quadroO`), as medalhas inteiras (`quadroM`). Traço = falta.
+- `metro` (Mapa): em cima a cidade que cresceu, embaixo a linha até o ofício atual.
+- `festa` (fim da sessão): só quando a obra ficou pronta. A fita é opcional e nada bloqueia as perguntas.
+- `postal` (Números): a rua do mês num cartão; `foto(e,w,h)` devolve a imagem para guardar.
+- `avenida` (troca de área): `Paginas.avenida.pronta(a,z)` e `.pinta(e,r,x,vel,d)`.
+
+Toque sobre a cena: `HIT(E,x,y,w,h,acao,valor,rotulo)` cria botões `.al10` alinhados ao desenho.
+
+### Regras da avenida
+
+1. A página nova fica pronta embaixo antes de a câmera sair do lugar, e aceita toque durante a passagem.
+2. Cobre o primeiro cartão inteiro, nunca uma faixa dele. Assim o Foco não aparece cortado.
+3. Só duas imagens se cruzam por vez: a página de antes e a avenida, depois a avenida e a página nova.
+4. Tocou em outra área no meio: segue de onde está, uma avenida só.
+5. Não entra: com sessão aberta indo ao Foco, com movimento calmo, parado ou reduzido, com janela aberta, desligada nos Ajustes ou antes de as obras do caminho chegarem.
+6. O céu segue a hora: à noite a passagem é escura, para não clarear o app de repente.
