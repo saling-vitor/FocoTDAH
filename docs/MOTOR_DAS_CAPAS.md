@@ -105,3 +105,24 @@ Cenas novas em `assets/animum/paginas.js`: `dia` (linha do dia), `espera` (ficou
 ## V10.8: troca de páginas
 
 Entre as áreas do menu entra a avenida (`avenida()` em `animum.js`, faixas em `Paginas.avenida.faixas(W,h)`). A janela tem uma medida só (`caixaAv()`), do topo da página ao pé da tela, e dura 1,4 s (`TAV`). A cidade é pintada em quatro peças com o app parado. Um toque na cidade pula para a página. Entre as abas de uma área, e quando a avenida não pode entrar, vale a troca calma (`entraTela()`).
+
+## V11.0: a mesma régua em todas as páginas
+
+Toda página segue esta ordem: cena com o título, tira de escolhas, **barra de comandos** (`cm11`) e cartões com cena (`c11`). `arruma11()`, em `animum.js`, recebe a página já montada e põe as peças no lugar (`N11`, uma função por página). O concurso se escolhe sempre no alto, à direita (`alto11` e `cur11`).
+
+Cenas novas em `assets/animum/paginas.js`:
+
+| Cena | Onde | Estado `data-e` |
+|---|---|---|
+| `oficios` | Ofícios | `{o:[obras], p:[0 a 1], n:[nível], sel, k9:[chaves], nm:[nomes]}` |
+| `janelas` | Números, doze semanas | `{v:[84 dias, 0 a 1], h: índice de hoje}` |
+| `mala` | Caminho, mala da posse | `{v:[0 ou 1 por documento]}` |
+| `regua` | Caminho e Números, dois tempos na mesma régua | `{a, b minutos, la, lb rótulos}` |
+| `reta` | Caminho, reta final | `{m: 7 semana, 1 véspera, 0 dia}` |
+| `premios` | Campanha, as cinco molduras | `{a:[0 a 1], sel, o obra}` |
+| `gabarito` | Questões e Raio-X | `{v:[1 acerto, 0 erro], até dez}` |
+| `podio` | Concursos, próximos estudos | `{o:[obras], p:[cor], s:[pontos]}` |
+| `prancha` | Missões, folha de cada tamanho | `{o:[obras], v:[0 a 1], l rótulo}` |
+| `racha` | cada erro anotado | `{o obra, ok, k}` |
+
+As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo título. "Tirar da cabeça", Buscar e Música ficam simples, para abrir rápido. A fonte Anton e a logo antiga saíram da instalação essencial: só a interface clássica usa.
