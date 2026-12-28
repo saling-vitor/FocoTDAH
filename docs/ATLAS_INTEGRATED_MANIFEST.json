@@ -5721,7 +5721,7 @@
   "assets/animum/capa/trem.webp": "5f5872ca8ad098d8a6dbc0f2d2e7aa497df552c385b84c869e9955b1de0d6a55",
   "assets/animum/capa/veropeso.webp": "14243e0f59dd77495088a6a22555645743d6645691720ac43dd7655317ece136",
   "assets/animum/capa/xingu.webp": "6c5bd47e193822034be1570b847ffe668a28bb22db0236c7267f4a4fc838f0c9",
-  "assets/animum/paginas.js": "0c1173bd2342c77217c0bb89d5ae03606098dbc5e788f856b2b7cec5ad1a04c7",
+  "assets/animum/paginas.js": "133122a4b230a699894df8b35e254caba8960a2b325c2d90c84f9220a86be12c",
   "assets/animum/perfil.js": "4d2f7607c217036cbaa1d209077fef66c046d0e5b0b7254e9632ea43e2498125"
  },
  "preserved_files": {
@@ -7561,7 +7561,7 @@
   "tests/v31_visual.py": "13afc9ef4bad0c73f2203211069dbaa22354bab01f6bf0053f24eace5c062d07",
   "tests/focus_priority.py": "dec29b428bd2bfa3c6b5a8bff4f0a8dac87a568d990b11dd414e5882b7625747",
   "tests/atlas_integration_manifest.py": "71280c4b3bf9cbb2363535e6e49fdb5c7df4fc3333427f334149f9965f0e71df",
-  "tests/live.py": "297d355f4d9209f805501e5ad6e14ce8fcb1f4d65d2e63e9fb56d753fc1a775d",
+  "tests/live.py": "a3d81531fec78a4f760f6bb74f40d5318d867b56e72b28ad645bc03cc776ac34",
   "tests/atlas_visual_fidelity.py": "eca5b39b233ca8e31d68451e49aec2df070bc76425757f654a4ca9aa34daf0dd",
   "README.md": "cb1c6df3074aeb194e0624ff3b8e52b7594eca56c92eb08d9374bd24a0ce3efc",
   "CHANGELOG.md": "123bcffee0acfa8d433d10f66c9de005466ce1b77098af9b7fa8cff97f54efb8",
