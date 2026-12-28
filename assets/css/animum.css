@@ -1366,8 +1366,7 @@ html[data-vidro]:not([data-vidro=sem]) #av{border-color:rgb(255 248 235/.26)}
 .fes10{display:grid;gap:12px;justify-items:center}.fes10>.pc9{position:relative;width:100%;height:min(290px,34vh);border-radius:12px;overflow:hidden;background:linear-gradient(#141a44,#5a3f72 60%,#1c1418)}
 .pst10>.pc9{height:clamp(320px,31vw,440px)}.pim10{display:block;width:100%;border-radius:10px}a.b{text-decoration:none}
 .nms10{display:flex;flex-wrap:wrap;gap:8px 30px;margin:10px 0}.nms10 span{display:grid;color:var(--mu)}.nms10 b{font:600 calc(23px*var(--z))/1.2 Archivo,sans-serif;color:#f3ead6}
-.av10{position:fixed;z-index:2;overflow:hidden;pointer-events:none;background:linear-gradient(var(--c0),color-mix(in srgb,var(--c0) 45%,var(--c1)) 58%,var(--c1));contain:strict;will-change:opacity,clip-path}.av10 .cam,.av10 .cam>div{position:absolute;inset:0;will-change:transform}.av10 canvas{position:absolute;left:0;bottom:0;display:block}.av10 .cam>.on{inset:auto auto 0 calc(50% - 126px);width:300px;height:var(--hc);transform-origin:42% 50%}
-.av10 .ast{position:absolute;right:16%;top:max(22px,calc(100% - var(--hc)*1.42));width:46px;height:46px;border-radius:50%;background:#ffe2a4;box-shadow:0 0 70px 26px #ffdc9a77}.av10.no .ast{background:#f4ecd2;box-shadow:0 0 60px 14px #e8e4ff33}
+.av10{position:fixed;z-index:2;overflow:hidden;contain:strict;border-radius:var(--r2,14px) var(--r2,14px) 0 0;cursor:pointer;touch-action:pan-y;will-change:opacity}.av10>i{position:absolute;inset:0}.av10>div{position:absolute;left:0;bottom:0;will-change:transform}.av10 .cu{top:0}.av10 canvas{display:block}.av10 .cu canvas{height:100%!important}
 @media(max-width:639px){.fic10{grid-template-columns:minmax(0,1fr)}.pst10>.pc9{height:300px}}
 @media(min-width:901px){.mu10>.tx>*{max-width:25%}}
 /* ---------- 10.5: travessia, bairros, Rua do ofício e fachada da agenda ---------- */

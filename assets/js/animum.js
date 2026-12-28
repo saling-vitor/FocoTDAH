@@ -250,7 +250,7 @@ const mb=n=>(n/1048576).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumF
 const baixando=e=>`<div class="baixa cviva"><span class="viva9">${Marca.enche(e.parte||0,'mb'+(baixando.n=(baixando.n||0)+1))}</span><div class="col"><div class="row bt"><b>Baixando a versão nova</b><span class="num">${Math.round((e.parte||0)*100)}%</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((e.parte||0)*100)}"><i style="width:${((e.parte||0)*100).toFixed(1)}%"></i></div><div class="row bt"><small class="num">${mb(e.feito||0)} de ${mb(e.total||0)} MB</small><small>${e.resta?`Falta cerca de ${e.resta} s`:'Calculando o tempo'}</small></div></div></div>`;
 /* tela de atualização: a marca grande enche com o download e fica inteira quando a versão está pronta */
 const encheu=(q,t,s)=>`<div class="atu9"><span>${Marca.viva(q,'matu'+(atz.n=(atz.n||0)+1))}</span><b>${t}</b>${s?`<small>${s}</small>`:''}</div>`;
-const atz=()=>{const e=Pwa()?.estado?.()||{versao:'10.7',fase:'parada'};return`<div class="col"><p id="ver">Você está na V${esc(e.versao)}${e.fase==='pronta'?'. A versão nova já está no aparelho.':e.fase==='aplicando'?'. Aplicando a versão nova…':'.'}</p>${e.fase==='baixando'?encheu(e.parte||0,Math.round((e.parte||0)*100)+'%',`${mb(e.feito||0)} de ${mb(e.total||0)} MB${e.resta?`, falta cerca de ${e.resta} s`:''}`):e.fase==='pronta'?encheu(1,'Versão nova pronta','Leva um instante e seus dados ficam como estão.'):e.fase==='aplicando'?encheu(1,'Aplicando',''):''}${e.fase==='verificando'?'<div class="baixa"><b>Procurando versão nova</b><div class="bar vai"><i></i></div></div>':''}${e.recado&&e.fase!=='baixando'?`<p class="mu">${esc(e.recado)}</p>`:''}<div class="row">${e.fase==='pronta'?b('aplicar','Atualizar agora',{i:'atualizar',c:'p'}):b('atualizar','Procurar atualização',{i:'atualizar',c:'sm',x:e.fase==='parada'?'':'disabled'})}</div></div>`};
+const atz=()=>{const e=Pwa()?.estado?.()||{versao:'10.8',fase:'parada'};return`<div class="col"><p id="ver">Você está na V${esc(e.versao)}${e.fase==='pronta'?'. A versão nova já está no aparelho.':e.fase==='aplicando'?'. Aplicando a versão nova…':'.'}</p>${e.fase==='baixando'?encheu(e.parte||0,Math.round((e.parte||0)*100)+'%',`${mb(e.feito||0)} de ${mb(e.total||0)} MB${e.resta?`, falta cerca de ${e.resta} s`:''}`):e.fase==='pronta'?encheu(1,'Versão nova pronta','Leva um instante e seus dados ficam como estão.'):e.fase==='aplicando'?encheu(1,'Aplicando',''):''}${e.fase==='verificando'?'<div class="baixa"><b>Procurando versão nova</b><div class="bar vai"><i></i></div></div>':''}${e.recado&&e.fase!=='baixando'?`<p class="mu">${esc(e.recado)}</p>`:''}<div class="row">${e.fase==='pronta'?b('aplicar','Atualizar agora',{i:'atualizar',c:'p'}):b('atualizar','Procurar atualização',{i:'atualizar',c:'sm',x:e.fase==='parada'?'':'disabled'})}</div></div>`};
 function pintaNova(){const e=Pwa()?.estado?.(),n=$('#nova');if(!e)return;const mostra=e.fase==='baixando'||e.fase==='aplicando'||e.fase==='pronta'&&!ui.depois&&!T;const era=n.hidden,pc=$('.num',n)?.textContent;n.hidden=!mostra||ui.imm;if(mostra)morfa(n,e.fase==='pronta'?`<span class="viva9">${Marca.enche(1,'mnova')}</span><span><b>Versão nova pronta.</b> Leva um instante e guarda uma cópia antes.</span><div class="row nw">${b('aplicar','Atualizar agora',{c:'sm p'})}${b('depois','',{i:'x',c:'i g',l:'Depois'})}</div>`:e.fase==='aplicando'?`<span class="viva9">${Marca.enche(1,'mnova')}</span><span>Aplicando a versão nova…</span>`:baixando(e));n.classList.toggle('bx',e.fase==='baixando');if(era&&!n.hidden&&!dentro)mexe(n,{height:['0px',n.offsetHeight+'px'],opacity:[0,1],overflow:['clip','clip']},{duration:560});for(const x of $$('[data-atz]'))morfa(x,atz());if(pc&&pc!==$('.num',n)?.textContent)for(const q of $$('.baixa .num:first-of-type'))if(q.parentElement.matches('.bt')&&/%/.test(q.textContent))mexe(q,{transform:['translateY(70%)','none'],opacity:[0,1]},{duration:300})}
 /* ---------- música ---------- */
 const semcapa=()=>`<span class="semcapa">${I('musica')}</span>`;
@@ -351,17 +351,19 @@ function chega(e,de='0 8px',o={}){const pl=e.matches('.pn,.en')?[e]:$$('.pn,.en'
 /* a tela nova entra inteira, numa camada só e já meio visível: nada pisca, nada chega depois do resto */
 /* barras e gráficos se montam ao entrar: só o que está à vista, uma vez, sem mexer no resto */
 function monta(v){let n=0;for(const e of $$('.bar:not([role=progressbar])>i,.sky i,.lb8>i,.hb .bar i',v)){if(n>23)break;const r=e.getBoundingClientRect();if(!r.width||!noQuadro(r))continue;const s=e.closest('.sky');e.style.transformOrigin=s?'50% 100%':'0 50%';mexe(e,{scale:s?['1 .04','1 1']:['.02 1','1 1']},{duration:s?620:560,delay:60+n*(s?55:22),fill:'backwards',easing:'cubic-bezier(.2,.75,.25,1)'});n++}}
-function entraTela(){const vx=+HTML.style.getPropertyValue('--vx')||0,vy=+HTML.style.getPropertyValue('--vy')||0,v=$('#view'),de=`${vx*18}px ${vy*12||(vx?0:8)}px`,k={duration:360,easing:'cubic-bezier(.22,.8,.3,1)'};for(const a of v.getAnimations())a.cancel();monta(v);
- mexe(v,{translate:[de,'0 0']},k);mexe(v,{opacity:[velha?0:.3,1]},{duration:260,easing:'cubic-bezier(.4,0,.3,1)'});somePagina()}
+/* troca calma: entre as abas de uma área, e em todo lugar onde a avenida não entra. A de antes se dissolve e a nova chega por cima */
+function entraTela(){const v=$('#view');for(const a of v.getAnimations())a.cancel();monta(v);/* com a avenida, a página nova espera embaixo dela */if(av10&&velha){v.style.opacity=0;return}
+ mexe(v,{opacity:[0,1]},{duration:460,delay:velha?120:0,easing:'cubic-bezier(.3,0,.3,1)',fill:'backwards'});mexe(v,{translate:['0 12px','0 0']},{duration:600,delay:velha?120:0,easing:'cubic-bezier(.2,.6,.2,1)',fill:'backwards'});somePagina()}
+const soltaPagina=()=>{$('#view').style.opacity='';velha?.remove();velha=null};
 /* a tela que sai fica por baixo, parada, enquanto a nova aparece por cima: uma se dissolve na outra, sem quadro escuro no meio.
    Os nós são levados, não copiados, então os desenhos dela continuam prontos */
 let velha=null,leva=false,tomSai='';
 function guardaPagina(v){velha?.remove();velha=null;const r=v.getBoundingClientRect(),g=document.createElement('main');g.id='view';g.className='sai9';g.inert=true;g.setAttribute('aria-hidden','true');g.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;/* a página que sai mantém a cor da área dela */if(tomSai)g.style.setProperty('--t',tomSai);g.append(...v.childNodes);v.after(g);velha=g}
-function somePagina(){const g=velha;if(!g)return;const fim=()=>{g.remove();if(velha===g)velha=null},a=mexe(g,{opacity:[1,.7,0],offset:[0,.35,1]},{duration:240,easing:'linear',fill:'forwards'});a?a.finished.then(fim,fim):fim();setTimeout(fim,340)}
+function somePagina(){const g=velha;if(!g)return;const fim=()=>{g.remove();if(velha===g)velha=null},a=mexe(g,{opacity:[1,0]},{duration:420,easing:'ease-in-out',fill:'forwards'});a?a.finished.then(fim,fim):fim();setTimeout(fim,560)}
 function entraCartoes(antes){for(const e of $$('#view .pn,#view .en')){if(!noQuadro(e.getBoundingClientRect()))continue;const v=antes.get(e);if(!v){chega(e);continue}const n=toques(e);let c=0;for(const k of n)if(v.has(k))c++;if(c<Math.max(v.size,n.size)*.55)for(const f of e.children)if(!f.matches('.mk'))mexe(f,{opacity:[.55,1]},{duration:260})}}
 /* os motores de desenho calam enquanto a tela troca: o aparelho fica inteiro para a transição */
 let calaT=0;const cala=ms=>{window.AnimumCala=performance.now()+ms;HTML.dataset.troca='';clearTimeout(calaT);calaT=setTimeout(()=>{delete HTML.dataset.troca;Player?.acorda();Vida?.acorda()},ms+20)};
-function muda(tipo,f,{nova}={}){if(anima())cala(tipo==='pagina'?340:200);
+function muda(tipo,f,{nova}={}){if(anima())cala(tipo==='pagina'?620:200);
  if(dentro||!anima()){quita();return f()}
  if(nova){const d=Math.sign(ORDEM.indexOf(nova)-ORDEM.indexOf(tela))||1,lado=innerWidth<=900||areaDe(nova)===areaDe(tela);HTML.style.setProperty('--vx',lado?d:0);HTML.style.setProperty('--vy',lado?0:d)}
  const vx=+HTML.style.getPropertyValue('--vx')||1,mks=gruposMk(),t0=tela,its=tipo==='lista'?itens():null,cs=tipo==='opcao'?cartoes():null,hj=tipo==='capa'?(e=>{const c=e?.cloneNode(true);window.AnimumCapas.copia(e,c);return c})($('.hero>.sc')):null,pq=tipo==='imersa'?$('.plq')?.getBoundingClientRect():null,j0=dlg.open?dlg.offsetHeight:0,jt=j0?$('#dialogTitle',dlg)?.textContent:'';
@@ -418,35 +420,33 @@ function centra(v,nova_){const M=[...v.querySelectorAll('.rcena')].map(e=>{const
 const resta=e=>{const s=e.scrollWidth-e.clientWidth,x=e.scrollLeft,v=(x>6?'e':'')+(x<s-6?'d':'');if((e.dataset.mais||'')!==v)e.dataset.mais=v};
 document.addEventListener('scroll',e=>{const t=e.target;if(t.classList?.contains('rcena')&&t.dataset.mais!=null)resta(t)},{capture:true,passive:true});
 const desenhaJa=()=>{window.AnimumCapas.ja();window.Paginas?.ja();Vida?.ja();Player?.ja()};
-function ir(t,foc){if(!V[t])t='hoje';const mudou=t!==tela,de=tela,r0=mudou?$('#view').firstElementChild?.getBoundingClientRect():null;if(mudou)tomSai=getComputedStyle($('#view')).getPropertyValue('--t').trim();tela=t;P.page=t==='foco'?'focus':'home';if(t!=='foco')ui.imm=false;ui.copias=null;draw();if(mudou){scrollTo({top:0,behavior:'instant'});desenhaJa();try{history.replaceState(null,'','#'+t)}catch{}if(foc!==0)$('#view').focus({preventScroll:true});avenida(de,t,r0)}}
-/* ---------- troca de área: uma avenida só ----------
-   A página nova já está pronta embaixo e aceita toque. O cartão de antes vira a janela por onde a câmera corre até a área nova, muda de tamanho junto e se dissolve antes de a câmera parar, então o movimento termina dentro da página.
-   A cidade é uma faixa pintada antes, que só desliza: quem anima é o compositor do aparelho.
-   Não entra em cena com sessão aberta indo ao Foco, com movimento calmo ou parado, nem enquanto as obras não chegaram.
-   Tocou em outra área no meio: a câmera segue de onde está, sem voltar. */
-const AVA=['hoje','foco','plano','edital','assuntos','jornada'],CURVA='cubic-bezier(.3,.12,.12,1)';let av10=null;
+function ir(t,foc){if(!V[t])t='hoje';const mudou=t!==tela,de=tela;if(mudou)tomSai=getComputedStyle($('#view')).getPropertyValue('--t').trim();tela=t;P.page=t==='foco'?'focus':'home';if(t!=='foco')ui.imm=false;ui.copias=null;draw();if(mudou){scrollTo({top:0,behavior:'instant'});desenhaJa();try{history.replaceState(null,'','#'+t)}catch{}if(foc!==0)$('#view').focus({preventScroll:true});avenida(de,t)}}
+/* ---------- troca de área: a avenida ----------
+   A página nova já está pronta embaixo. A janela tem sempre o mesmo tamanho, do topo da página ao pé da tela, e nunca copia o cartão de nenhuma das duas páginas.
+   A câmera sai devagar, corre e estaciona na área nova; longe no menu, anda no máximo dois quarteirões e meio, então a velocidade é sempre a mesma.
+   Quem anima é o compositor do aparelho. Não entra com sessão aberta indo ao Foco, com movimento calmo ou parado, nem enquanto a cidade não está pintada: nesses casos vale a troca calma.
+   Tocou na cidade: pula para a página. Tocou em outra área no meio: a câmera segue de onde está. */
+const AVA=['hoje','foco','plano','edital','assuntos','jornada'],CURVA='cubic-bezier(.5,.02,.16,1)',TAV=1400;let av10=null;
 const CEUS=[[['#14173a','#6a4a62'],['#0e2436','#3c6472'],['#15193c','#5a4a7a'],['#24162e','#8a5248'],['#1d1538','#6e4870'],['#10262c','#5c6a58']],[['#255473','#d9b98a'],['#173f49','#7fae9c'],['#22305c','#c98a6e'],['#44302f','#cf9166'],['#2f2545','#a8749a'],['#1b3a36','#b3a274']]];
 const podeAv=()=>anima()&&S.cfg.capamov==='vivo'&&S.cfg.avenida!==false;
-/* a faixa fica pronta com o app parado, antes do primeiro toque */
-function preparaAv(n=0){if(!S||n>24)return;const w=$('#view')?.clientWidth,ok=podeAv()?window.Paginas?.avenida.faixas(w):1;if(!ok)setTimeout(()=>preparaAv(n+1),1500)}
-function avenida(de,pra,r0){const a=AVA.indexOf(areaDe(de)),z=AVA.indexOf(areaDe(pra)),M=window.Paginas?.avenida,v=av10;
+/* a medida única da janela: no aparelho pequeno ela cobre também a fileira de abas, que existe em umas páginas e em outras não */
+const caixaAv=()=>{const r=$('#view')?.firstElementChild?.getBoundingClientRect(),n=$('#bot').getBoundingClientRect(),a=innerWidth<=900?$('#tabs').offsetHeight:0;if(!r?.width)return null;const top=r.top+(document.scrollingElement.scrollTop||0)-(a?a+4:0);return{l:r.left,w:r.width,top,h:(n.height?n.top:innerHeight)-top}};
+/* a cidade é pintada em peças com o app parado, antes do primeiro toque */
+function preparaAv(n=0){if(!S||n>40)return;const M=window.Paginas?.avenida,b=caixaAv();if(!podeAv()||av10||document.hidden)return void setTimeout(()=>preparaAv(n+1),2500);if(!b||!M?.faixas(b.w,b.h))setTimeout(()=>preparaAv(n+1),M?.pronta(0,5)?90:900)}
+function avenida(de,pra){const a=AVA.indexOf(areaDe(de)),z=AVA.indexOf(areaDe(pra)),M=window.Paginas?.avenida,v=av10;
  if(a<0||z<0||a===z||!M||!podeAv()||T&&pra==='foco'||dlg.open){v?.fim();return}
- const vw=$('#view'),F=M.faixas(vw.clientWidth),c=vw.firstElementChild,r=c?.getBoundingClientRect(),nav=$('#bot').getBoundingClientRect(),base=nav.height?nav.top:innerHeight,b1=r?Math.min(r.bottom,base):0;if(!F||b1-r.top<120||r.width<200){v?.fim();return}
- /* de onde a janela parte: o cartão de antes, se ele estava à vista */
- const p0=v?.caixa||(r0&&r0.top>-4&&Math.min(r0.bottom,base)-r0.top>90?{top:r0.top,bottom:Math.min(r0.bottom,base)}:null)||{top:r.top,bottom:b1},topo=Math.min(r.top,p0.top),fundo=Math.max(b1,p0.bottom),rd=parseFloat(getComputedStyle(c).borderTopLeftRadius)||18,corta=(t,b)=>`inset(${(t-topo).toFixed(1)}px 0 ${(fundo-b).toFixed(1)}px 0 round ${rd}px ${rd}px ${b>=base-1?'0 0':rd+'px '+rd+'px'})`;
- const x0=v?v.onde():a,L=Math.abs(z-x0),dir=Math.sign(z-x0)||1,du=560+Math.min(3,Math.max(0,L-1))*55,op0=v?+getComputedStyle(v.w).opacity:0,C=CEUS[F.no?0:1],meio=F.W/2-r.width/2,pf=x=>`translate3d(${-(x*F.seg+meio).toFixed(1)}px,0,0)`,pb=x=>`translate3d(${-(x*F.seg*.34+meio).toFixed(1)}px,0,0)`;
- const w=document.createElement('div');w.className='av10'+(F.no?' no':'');w.setAttribute('aria-hidden','true');w.style.cssText=`left:${r.left}px;top:${topo}px;width:${r.width}px;height:${fundo-topo}px;--c0:${C[z][0]};--c1:${C[z][1]};--hc:${F.hc}px`;
- /* a cidade fica presa ao pé da janela, que sobe ou desce junto com ela */
- w.innerHTML='<i class="ast"></i><div class="cam"><div class="bk"></div><div class="fr"></div><div class="on"></div></div>';const[cam,bk,fr,on]=['.cam','.bk','.fr','.on'].map(q=>$(q,w));bk.append(F.fundo);fr.append(F.frente);on.append(F.bus);
- const o={w,vivo:1,caixa:{top:r.top,bottom:b1},onde:()=>-(new DOMMatrixReadOnly(getComputedStyle(fr).transform).m41+meio)/F.seg,fim(){if(!o.vivo)return;o.vivo=0;w.remove();c.style.opacity='';if(av10===o)av10=null}};
- if(v)v.vivo=0;vw.after(w);v?.w.remove();av10=o;cala(du+40);
- const k={duration:du,easing:CURVA,fill:'both'},A_=(e,f,q=k)=>e.animate(f,q);
- A_(fr,{transform:[pf(x0),pf(z)]});A_(bk,{transform:[pb(x0),pb(z)]});A_(on,{transform:[`translate3d(${-dir*26}px,0,0) scaleX(${dir})`,`translate3d(${dir*20}px,0,0) scaleX(${dir})`]});
- const m={duration:Math.min(420,du*.7),easing:CURVA,fill:'both'};A_(w,{clipPath:[corta(p0.top,p0.bottom),corta(r.top,b1)]},m);A_(cam,{transform:[`translate3d(0,${(p0.bottom-fundo).toFixed(1)}px,0)`,`translate3d(0,${(b1-fundo).toFixed(1)}px,0)`]},m);
- const e1=v?0:110/du,e2=1-250/du,q=A_(w,{opacity:[op0,1,1,0],offset:[0,Math.max(.02,e1),e2,1]},{duration:du,easing:'linear',fill:'both'});
- /* só duas imagens se cruzam: o cartão novo espera embaixo até a janela fechar o quadro */
- c.style.opacity=0;setTimeout(()=>{if(o.vivo||!av10)c.style.opacity=''},150);
- q.finished.then(o.fim,()=>{});setTimeout(o.fim,du+500)}
+ const b=caixaAv(),F=b&&M.faixas(b.w,b.h,1);if(!F){v?.fim();clearTimeout(preparaAv.t);preparaAv.t=setTimeout(preparaAv,1600);return}
+ const L=Math.abs(z-a),dir=Math.sign(z-a)||1,x0=v?v.onde():z-dir*Math.min(2.4,L),op0=v?+getComputedStyle(v.w).opacity:0,C=CEUS[F.no?0:1],cor=i=>`linear-gradient(${C[i][0]},color-mix(in srgb,${C[i][0]} 45%,${C[i][1]}) 55%,${C[i][1]})`,meio=(F.W-b.w)/2,T3=x=>`translate3d(${x.toFixed(1)}px,0,0)`,pf=(x,k=1)=>T3(-(x*F.seg*k+meio)),D=TAV;
+ const w=document.createElement('div');w.className='av10';w.setAttribute('aria-hidden','true');w.style.cssText=`left:${b.l}px;top:${b.top}px;width:${b.w}px;height:${b.h}px`;w.innerHTML='<i></i><i></i><div class="cu"></div><div class="bk"></div><div class="fr"></div><div class="on"></div>';const[c0,c1]=w.querySelectorAll('i'),[cu,bk,fr,on]=['.cu','.bk','.fr','.on'].map(q=>$(q,w));c0.style.background=cor(a);c1.style.background=cor(z);cu.append(F.ceu);bk.append(F.fundo);fr.append(F.frente);on.append(F.bus);
+ const o={w,vivo:1,onde:()=>-(new DOMMatrixReadOnly(getComputedStyle(fr).transform).m41+meio)/F.seg,fim(){if(!o.vivo)return;o.vivo=0;w.remove();if(av10===o){av10=null;soltaPagina()}}};
+ if(v)v.vivo=0;$('#view').after(w);v?.w.remove();av10=o;cala(D+40);
+ const A_=(e,f,q)=>e.animate(f,{duration:D,easing:'linear',fill:'both',...q}),E={easing:CURVA},mv=b.w*.2,bw=parseFloat(F.bus.style.width),y=dir>0?1:0;
+ A_(fr,{transform:[pf(x0),pf(z)]},E);A_(bk,{transform:[pf(x0,.4),pf(z,.4)]},E);A_(cu,{transform:[T3(y?0:-b.w*.2),T3(y?-b.w*.2:0)]},E);A_(c1,{opacity:[0,1]});
+ on.style.left=(b.w-bw)/2+'px';const q9=x=>`${T3(dir*mv*x)} scaleX(${dir})`;A_(on,{transform:[q9(-1),q9(.35),q9(.5)],offset:[0,.55,1]},{easing:'ease-in-out'});
+ /* a página de antes fica à vista até a cidade cobrir tudo; a nova só aparece quando a câmera estaciona */
+ const q=A_(w,{opacity:[op0,1,1,0],offset:[0,.2,.72,1]});setTimeout(()=>{if(av10===o)soltaPagina()},D*.2+20);
+ w.addEventListener('pointerdown',()=>{if(!o.vivo)return;const u=+getComputedStyle(w).opacity;soltaPagina();q.cancel();w.style.opacity=0;A_(w,{opacity:[u,0]},{duration:180}).finished.then(o.fim,()=>{})});
+ q.finished.then(o.fim,()=>{});setTimeout(o.fim,D+600)}
 addEventListener('scroll',()=>{if(av10&&scrollY>6)av10.fim()},{passive:true});addEventListener('resize',()=>{av10?.fim();clearTimeout(preparaAv.t);preparaAv.t=setTimeout(preparaAv,900)});
 /* tela ligada durante a sessão, se a pessoa pedir */
 let trava=null,pedindo=false;

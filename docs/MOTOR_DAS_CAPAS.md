@@ -101,3 +101,7 @@ Toque sobre a cena: `HIT(E,x,y,w,h,acao,valor,rotulo)` cria botões `.al10` alin
 Cenas novas em `assets/animum/paginas.js`: `dia` (linha do dia), `espera` (ficou de outros dias), `alvo` (próxima prova, o prédio do órgão com a cor do edital visto), `quase` (placas perto de fechar) e `foco10` (Sessão).
 
 `foco10` recebe de `eFoco()` em `animum.js`: `i` tempo escolhido, `f` andamento de 0 a 1, `on` tempo correndo, `z` 0 escolhendo e 1 em sessão, `ps` pausa, `fim` sessão encerrada, `mo` moldura, `os` as cinco obras e `ft` as obras prontas do dia. A rua corre por trás da placa e a placa é a janela da obra. `passa()` atualiza só o tempo e o andamento, sem refazer a tela. Com a opção de obra desligada, vale a tela antiga (`#foco`).
+
+## V10.8: troca de páginas
+
+Entre as áreas do menu entra a avenida (`avenida()` em `animum.js`, faixas em `Paginas.avenida.faixas(W,h)`). A janela tem uma medida só (`caixaAv()`), do topo da página ao pé da tela, e dura 1,4 s (`TAV`). A cidade é pintada em quatro peças com o app parado. Um toque na cidade pula para a página. Entre as abas de uma área, e quando a avenida não pode entrar, vale a troca calma (`entraTela()`).
