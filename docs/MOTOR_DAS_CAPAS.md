@@ -71,7 +71,6 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 - `metro` (Mapa): em cima a cidade que cresceu, embaixo a linha até o ofício atual.
 - `festa` (fim da sessão): só quando a obra ficou pronta. A fita é opcional e nada bloqueia as perguntas.
 - `postal` (Números): a rua do mês num cartão; `foto(e,w,h)` devolve a imagem para guardar.
-- `avenida` (troca de área): ver abaixo.
 
 Toque sobre a cena: `HIT(E,x,y,w,h,acao,valor,rotulo)` cria botões `.al10` alinhados ao desenho.
 
@@ -81,15 +80,6 @@ Toque sobre a cena: `HIT(E,x,y,w,h,acao,valor,rotulo)` cria botões `.al10` alin
 - `bairros` (Cidade): a página manda só o bairro escolhido e os vizinhos. Os arcos acesos são revisões vencidas. Arrastar troca de bairro.
 - `oficio` (Perfil): o retrato é da página, por cima; a cena é a rua. A barra do próximo nível continua sendo a grega (`grega8`), nunca uma barra lisa.
 - `fachada` (Agenda): a grade de botões (`.fag10`) é HTML e fica por cima do prédio. As medidas de `.fac10` (`--x`, `--w`, `--p`, 78 px no alto, 84 px embaixo) são as mesmas da cena. Mudou um lado, muda o outro.
-
-### Regras da avenida
-
-1. A cidade é pintada uma vez (`Paginas.avenida.faixas(largura)`): fundo, frente e ônibus. A troca só desliza essas faixas com `transform`; não há desenho por quadro.
-2. A janela parte do cartão de antes e chega no tamanho do cartão novo (`clip-path`), sempre com o cartão inteiro.
-3. Ela começa a se dissolver 250 ms antes de a câmera parar: o movimento termina dentro da página.
-4. Só duas imagens se cruzam por vez. A página que sai mantém a cor da área dela.
-5. Tocou em outra área no meio: a câmera segue de onde está.
-6. Não entra: com sessão aberta indo ao Foco, com movimento calmo, parado ou reduzido, com janela aberta, desligada nos Ajustes ou antes de a faixa ficar pronta.
 
 ## V10.6: Minha praça e os selos no Perfil
 
@@ -104,7 +94,6 @@ Cenas novas em `assets/animum/paginas.js`: `dia` (linha do dia), `espera` (ficou
 
 ## V10.8: troca de páginas
 
-Entre as áreas do menu entra a avenida (`avenida()` em `animum.js`, faixas em `Paginas.avenida.faixas(W,h)`). A janela tem uma medida só (`caixaAv()`), do topo da página ao pé da tela, e dura 1,4 s (`TAV`). A cidade é pintada em quatro peças com o app parado. Um toque na cidade pula para a página. Entre as abas de uma área, e quando a avenida não pode entrar, vale a troca calma (`entraTela()`).
 
 ## V11.0: a mesma régua em todas as páginas
 
@@ -134,4 +123,4 @@ As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo tít
 - Cenas na régua nova estão em `NV`. `CF12` diz quais usam o fundo em planos; nelas, `fundo_` e `piso_` substituem `chao` e `chaoR`.
 - Postes, fios e árvores são desenhados antes das obras. Na frente delas só passam gente, veículos e o bonde.
 - `assets/animum/perfil.js` cuida de Minha praça, Minha cidade e Meus meses. Os selos são pintados a partir das sessões; só a lembrança e o céu ficam guardados, em `perfil.meses`.
-- A avenida entre as áreas está desligada (`podeAv`), porque dava tontura.
+- Troca de página (V12.1): `entraTela()` em `animum.js`. A página antiga apaga em 190 ms e a nova acende por partes, só com opacidade. Nada desliza, cresce ou gira: a avenida que havia antes dava tontura e foi retirada.
