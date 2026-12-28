@@ -95,3 +95,9 @@ Toque sobre a cena: `HIT(E,x,y,w,h,acao,valor,rotulo)` cria botões `.al10` alin
 
 - `praca` (Perfil): seis conquistas em obra. O terreno (`CTX`: parque, rua, centro, cais) sai de `lugar()` em `animum-fachada.js`, pela maioria do que está exposto; água vale um pouco mais. Lugar vazio é lote tracejado.
 - Os selos do ofício (`selo8` com `r`) ficam embaixo da rua e levam até a casa; sem `r`, abrem a medalha (diálogo do perfil).
+
+## V10.7: painel do Hoje e Foco com cena
+
+Cenas novas em `assets/animum/paginas.js`: `dia` (linha do dia), `espera` (ficou de outros dias), `alvo` (próxima prova, o prédio do órgão com a cor do edital visto), `quase` (placas perto de fechar) e `foco10` (Sessão).
+
+`foco10` recebe de `eFoco()` em `animum.js`: `i` tempo escolhido, `f` andamento de 0 a 1, `on` tempo correndo, `z` 0 escolhendo e 1 em sessão, `ps` pausa, `fim` sessão encerrada, `mo` moldura, `os` as cinco obras e `ft` as obras prontas do dia. A rua corre por trás da placa e a placa é a janela da obra. `passa()` atualiza só o tempo e o andamento, sem refazer a tela. Com a opção de obra desligada, vale a tela antiga (`#foco`).
