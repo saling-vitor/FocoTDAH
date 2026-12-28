@@ -71,15 +71,22 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 - `metro` (Mapa): em cima a cidade que cresceu, embaixo a linha até o ofício atual.
 - `festa` (fim da sessão): só quando a obra ficou pronta. A fita é opcional e nada bloqueia as perguntas.
 - `postal` (Números): a rua do mês num cartão; `foto(e,w,h)` devolve a imagem para guardar.
-- `avenida` (troca de área): `Paginas.avenida.pronta(a,z)` e `.pinta(e,r,x,vel,d)`.
+- `avenida` (troca de área): ver abaixo.
 
 Toque sobre a cena: `HIT(E,x,y,w,h,acao,valor,rotulo)` cria botões `.al10` alinhados ao desenho.
 
+## V10.5: travessia, bairros, Rua do ofício, fachada e a avenida refeita
+
+- `travessia` (Campanha): cada ato é um vão com o próprio avanço (`a`), o monumento espera na outra margem (`m`). O ônibus só anda pelos vãos prontos em sequência.
+- `bairros` (Cidade): a página manda só o bairro escolhido e os vizinhos. Os arcos acesos são revisões vencidas. Arrastar troca de bairro.
+- `oficio` (Perfil): o retrato é da página, por cima; a cena é a rua. A barra do próximo nível continua sendo a grega (`grega8`), nunca uma barra lisa.
+- `fachada` (Agenda): a grade de botões (`.fag10`) é HTML e fica por cima do prédio. As medidas de `.fac10` (`--x`, `--w`, `--p`, 78 px no alto, 84 px embaixo) são as mesmas da cena. Mudou um lado, muda o outro.
+
 ### Regras da avenida
 
-1. A página nova fica pronta embaixo antes de a câmera sair do lugar, e aceita toque durante a passagem.
-2. Cobre o primeiro cartão inteiro, nunca uma faixa dele. Assim o Foco não aparece cortado.
-3. Só duas imagens se cruzam por vez: a página de antes e a avenida, depois a avenida e a página nova.
-4. Tocou em outra área no meio: segue de onde está, uma avenida só.
-5. Não entra: com sessão aberta indo ao Foco, com movimento calmo, parado ou reduzido, com janela aberta, desligada nos Ajustes ou antes de as obras do caminho chegarem.
-6. O céu segue a hora: à noite a passagem é escura, para não clarear o app de repente.
+1. A cidade é pintada uma vez (`Paginas.avenida.faixas(largura)`): fundo, frente e ônibus. A troca só desliza essas faixas com `transform`; não há desenho por quadro.
+2. A janela parte do cartão de antes e chega no tamanho do cartão novo (`clip-path`), sempre com o cartão inteiro.
+3. Ela começa a se dissolver 250 ms antes de a câmera parar: o movimento termina dentro da página.
+4. Só duas imagens se cruzam por vez. A página que sai mantém a cor da área dela.
+5. Tocou em outra área no meio: a câmera segue de onde está.
+6. Não entra: com sessão aberta indo ao Foco, com movimento calmo, parado ou reduzido, com janela aberta, desligada nos Ajustes ou antes de a faixa ficar pronta.
