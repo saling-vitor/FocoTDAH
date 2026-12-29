@@ -174,5 +174,5 @@ const conectar=()=>{try{window.Animum?.ir?.('ajustes')}catch{}};
 const sair=()=>{pausar();E.listas=null;muda()};
 const aparelhos=async()=>[],mover=()=>{},liga=async()=>null,volta=()=>{};
 const pronto=Promise.resolve().then(()=>{if(E.ligado)setTimeout(listas,1200)});
-return {get audio(){return au},pratos:PRATOS,E,pref,setPref,conectar,sair,tocar,pausar,alterna,pula,vai,volume,mover,aparelhos,listas,liga,foco,volta,pronto,capa,ouvir:f=>{ouvir=f;muda()}};
+return {/* pula para um ponto da faixa, de 0 a 1 */em(k){try{if(isFinite(au.duration)&&au.duration){au.currentTime=k*au.duration;E.pos=au.currentTime}}catch{}},get audio(){return au},pratos:PRATOS,E,pref,setPref,conectar,sair,tocar,pausar,alterna,pula,vai,volume,mover,aparelhos,listas,liga,foco,volta,pronto,capa,ouvir:f=>{ouvir=f;muda()}};
 })();
