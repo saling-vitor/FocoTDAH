@@ -79,9 +79,25 @@ def fro(o,x,y,w,h,c=CR,ci=None,rel=None):                               # front�
   elif rel=='gente':[o.gen(x+w/2+k*w*.09,y-9,esc(c,.96),(h*.62-abs(k)*h*.15)/25) for k in range(-3,4)]
   elif rel:rel(x+w/2,y-h*.36-6)
 @M
-def gen(o,x,b,c=AZ,s=1,pele=PL,calca=PR,cab=(66,44,36)):                # gente do dia a dia
+def gen_(o,x,b,c=AZ,s=1,pele=PL,calca=PR,cab=(66,44,36)):               # a figura, sem regra de lugar
   for d in(-1,1):o.r(x+d*1.9*s-1.3*s,b-9*s,2.6*s,9*s,calca,.5,.9)
   o.p([(x-4.2*s,b-8*s),(x-3.8*s,b-17*s),(x-1.5*s,b-18.6*s),(x+1.5*s,b-18.6*s),(x+3.8*s,b-17*s),(x+4.2*s,b-8*s)],c,1.2,1.1);o.e(x,b-22*s,3.3*s,3.6*s,pele,.9,1);o.p([(x-3.6*s,b-22*s),(x-3*s,b-26*s),(x,b-27*s),(x+3*s,b-26*s),(x+3.6*s,b-22*s),(x+1.5*s,b-24*s),(x-2*s,b-24*s)],cab,.6,.7)
+@M
+def meia(o,x,pe,c,n,*a,**k):                                             # da cintura para cima, atrás do peitoril em y=pe
+  y=int(round(pe*S));bx=o.im.crop((0,y,o.im.width,o.im.height));o.gen_(x,pe+8.4*n,c,n,*a,**k);o.im.paste(bx,(0,y))
+@M
+def gen(o,x,b,c=AZ,s=1,pele=PL,calca=PR,cab=(66,44,36)):                # gente do dia a dia, na proporção da porta da obra
+  K=getattr(o,'kg',1);bs=getattr(o,'bs',0)
+  if s<.62 or not bs or pele!=PL and max(pele)-min(pele)<60 or max(c)-min(c)<34 and min(c)>120:return o.gen_(x,b,c,s,pele,calca,cab)   # relevo, estátua e gente ao longe
+  L=[q for q in o.__dict__.get('jw',[]) if q[0]-1<=x<=q[0]+q[2]+1 and q[1]<b-12 and -3<=q[1]+q[3]-b<=12]
+  if L and bs-(L[-1][1]+L[-1][3])>=9:                                    # dentro de janela com peitoril: só o busto
+    q=min(L,key=lambda q:q[2]*q[3]);n=min(K*max(.8,min(1,s)),q[3]*.72/18.6);o.__dict__['meios']=o.__dict__.get('meios',0)+1;return o.meia(x,q[1]+q[3]-.4,c,n,pele,calca,cab)
+  n=K*(s if s<.92 else 1)
+  if L:n=min(n,(L[-1][3]-3)/27.4);b=min(b,L[-1][1]+L[-1][3]-.6)
+  o.gen_(x,b,c,n,pele,calca,cab)
+  for g in o.__dict__.get('gr',[]):                                      # quem está no terraço fica atrás do guarda-corpo
+    if g[0]-3<=x<=g[0]+g[2]+3 and -3<=g[1]+g[3]-b<=6 and bs-b>12:
+      h=o.gr[:];grade(o,*g);o.gr=h;break
 @M
 def jl(o,x,y,w,h,m=CR,v=VI,arco=0,ven=None,flor=0,luz=0,sob=1):          # janela com moldura, peitoril, venezianas e flores
   v=IN if luz else v
@@ -103,7 +119,7 @@ def bal(o,x,y,w,h=9,c=FE,l=CR):                                          # sacad
   o.r(x-2,y,w+4,4,l,1.2,1.5);grade(o,x,y-h,w,h,c,4.6);[o.p([(q,y+4),(q+4,y+4),(q+(4 if q<x+w/2 else 0),y+10)],l,.8,1.1) for q in(x+2,x+w-6)]
 @M
 def prt(o,x,b,w,h,c=MD2,arco=0,m=CR,vid_=0,dup=0):                       # porta com almofadas, bandeira e soleira
-  porta(o,x,b,w,h,c,arco,m);n=2 if dup or w>17 else 1;q=w/n
+  o.__dict__.setdefault('pt',[]).append((x,b,w,h));porta(o,x,b,w,h,c,arco,m);n=2 if dup or w>17 else 1;q=w/n
   for i in range(n):
     if vid_:o.r(x+i*q+2.4,b-h+(h*.24 if arco else 4),q-4.8,h*(.5 if arco else .62),VZ,.8,1)
     else:[o.r(x+i*q+2.4,b-h*(.42+j*.36)+(0),q-4.8,h*.26,esc(c,1.16),.9,.8) for j in(0,1)]
@@ -116,9 +132,28 @@ def tol(o,x,y,w,h=13,a=VM,b=CR):toldo(o,x,y,w,h,a,b,max(4,int(w//11)))
 @M
 def dis(o,x,y,r,c=CR,b=MD2):o.e(x,y,r,r,b,2,2);o.e(x,y,r-3,r-3,c,1.4,1.2)
 @M
-def cha(o,x,b,w=12,h=30,c=TJ,fum=0):
-  o.r(x,b-h,w,h,c,2.2,1.9);o.r(x-3,b-h-5,w+6,6,cla(c,.3),1.4,1.6)
+def cha(o,x,b,w=12,h=30,c=TJ,fum=0):                                     # chaminé: a base sempre entra no telhado (ver fecha_)
+  if hasattr(o,'chs'):o.chs.append((x,b,w,h,c,fum));return
+  _cha(o,x,b,w,h,c,fum)
+def _cha(o,x,b,w,h,c,fum):
+  o.r(x,b-h,w,h,c,2.2,1.9);d=esc(c,.7)
+  for k in range(1,int(h//7)):o.l([(x+1.5,b-h+k*7),(x+w-1.5,b-h+k*7)],.8,d+(130,))
+  o.r(x-3,b-h-5,w+6,6,cla(c,.3),1.4,1.6)
   if fum:[o.e(x+w/2+d,b-h-k,q,q*.86,(236,236,238),1.6,1.3) for d,k,q in((1,11,4),(5,18,5.4),(1,27,6.4))]
+def fecha_(o):                                                           # cada chaminé nasce de trás da água do telhado, na altura certa
+  D=getattr(o,'ox',0);L=o.__dict__.pop('chs',[]);al=np.asarray(o.im)[...,3]>150
+  def topo(x):
+    X=int((x+D)*S);
+    if not 0<=X<al.shape[1]:return None
+    y=np.where(al[:,X])[0];return y[0]/S if len(y) else None
+  for x,b,w,h,c,fum in L:
+    T=[t for t in(topo(x+w*q) for q in(.08,.35,.65,.92)) if t is not None]
+    if not T:_cha(o,x,b,w,h,c,fum);continue
+    alto,baixo=min(T),max(T)
+    if b>=baixo+3 and alto<b-h*.2 and al[int((b-2)*S),int((x+w/2+D)*S)] and baixo-alto<w*.8 and b-h<alto-8 and baixo-alto<3:
+      _cha(o,x,b,w,h,c,fum);continue                                     # já assenta na água de frente
+    vis=max(15,min(h*.8,26));ty=min(b-h,alto-vis*.62,baixo-vis);ty=max(ty,baixo-max(34,vis+baixo-alto));pe=baixo+5
+    f=o.im;o.im=Image.new('RGBA',f.size);_cha(o,x,pe,w,pe-ty,c,fum);o.im.alpha_composite(f)
 @M
 def ban(o,x,b,h=30,c=VM,s=1):o.r(x-1.1,b-h,2.2,h,FE,.6,1.2);o.p([(x+s,b-h+1),(x+s*17,b-h+3),(x+s*13,b-h+7),(x+s*17,b-h+12),(x+s,b-h+11)],c,1.2,1.4);o.e(x,b-h-1.6,2,2,LT,.5,.9)
 @M
@@ -237,13 +272,30 @@ def vit(o,x,y,w,h,L,m=MD2,s=1,pr=0,fu=IN,gente_=None,vz=1):              # vitri
       o.it(L[(i+k*2)%len(L)],x+w*(i+.5)/n,yb,s)
   if vz:[o.l([(x+w*a,y+h*.55),(x+w*(a+.13),y+h*.08)],1.5,(255,255,255,90)) for a in(.08,.56)]
 @M
-def sal(o,x,y,w,h,m=CR,fu=IN,c=(AZ,VM,OC),n=2,mob='mesa'):                # sala vista pela janela, com gente
-  o.r(x-3,y-3,w+6,h+6,m,1.8,1.9);o.r(x,y,w,h,fu,.6,1);o.r(x+1,y+h*.72,w-2,h*.28-1,esc(fu,.8),.2,0)
+def sal(o,x,y,w,h,m=CR,fu=IN,c=(AZ,VM,OC),n=2,mob='mesa'):                # sala vista pela janela
+  bs=getattr(o,'bs',y+h);chao=bs-(y+h)<13;r=random.Random(int(x*3+y*7+w))
+  o.r(x-3,y-3,w+6,h+6,m,1.8,1.9);o.r(x,y,w,h,fu,.6,1);J=o.__dict__.pop('jw',None);K=getattr(o,'kg',1)
+  if h>20:                                                               # parede do fundo: quadros entre as pessoas
+    for i in range(max(1,n-1)):
+      q=x+w*(i+1)/n if n>1 else x+w*.24;a=min(8,w/n*.3);o.r(q-a/2,y+h*.26,a,a*.8,(CE,RS,MT,AM)[(i+int(x))%4],.5,.9)
+  if chao:o.r(x+1,y+h-h*.13,w-2,h*.13-1,esc(fu,.72),.2,0)
   for i in range(n):
-    X=x+w*(i+.5)/n;s=min(1.2,(h-5)/29);o.gen(X-(5 if mob=='mesa' else 0),y+h-1.6,c[i%len(c)],s)
-    if mob=='mesa':o.r(X,y+h-11,13,2.4,MD,.6,1);o.r(X+5.6,y+h-9,2,8,MD2,.4,.8)
-  [o.l([(x+w*q,y),(x+w*q,y+h*.12)],1,PR) or o.p([(x+w*q-5,y+h*.24),(x+w*q-2,y+h*.12),(x+w*q+2,y+h*.12),(x+w*q+5,y+h*.24)],AM,.8,1) for q in(.27,.73)] if h>24 else 0
+    X=x+w*(i+.5)/n;k=c[i%len(c)]
+    if chao:
+      s=min(K,(h-5)/28);o.gen_(X-(6 if mob=='mesa' else 0),y+h-1.4,k,s)
+      if mob=='mesa':q=X+1;o.r(q,y+h-11.5*s,13,2.4,MD,.6,1);[o.r(q+e,y+h-9.4*s,1.8,8.2*s,MD2,.4,.7) for e in(1.4,9.8)];o.it(('flor','cafe','livro','fruta')[(i+int(x))%4],q+6.5,y+h-11.5*s,.62)
+    else:                                                                # janela com peitoril: gente da cintura para cima, móvel atrás do vidro
+      s=min(K,h*.74/18.6);o.meia(X-(5 if mob=='mesa' else 0),y+h-.4,k,s)
+      if mob=='mesa' and w/n>20:o.it(('flor','cafe','livro','fruta')[(i+int(x))%4],X+9,y+h-.8,min(.8,h/42))
+  [o.l([(x+w*q,y),(x+w*q,y+h*.1)],1,PR) or o.p([(x+w*q-4.6,y+h*.2),(x+w*q-1.8,y+h*.1),(x+w*q+1.8,y+h*.1),(x+w*q+4.6,y+h*.2)],AM,.8,1) for q in(.5,) for _ in(0,)] if h>30 else 0
   [o.l([(x+w*a,y+h*.5),(x+w*(a+.12),y+h*.1)],1.4,(255,255,255,80)) for a in(.1,.6)]
+  if J is not None:o.jw=J
+@M
+def sol(o,x,y,n,dx=30,w=26,inc=0,q=11):                                  # placas solares com pés sobre o telhado; inc = subida por unidade
+  for i in range(n):
+    a=x+i*dx;f=lambda e:y-(a+e-x)*inc
+    for e in(5,w-3):o.l([(a+e,f(e)+1),(a+e+(3 if e>9 else 0),f(e)-(q if e>9 else 3))],3,OUT+(255,));o.l([(a+e,f(e)+1),(a+e+(3 if e>9 else 0),f(e)-(q if e>9 else 3))],1.5,CO+(255,))
+    P=[(a,f(0)-1.6),(a+w,f(w)-1.6),(a+w+4,f(w)-q-1),(a+4,f(0)-q-1)];o.p(P,(58,86,140),1.4,1.7);o.l([((P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2),((P[2][0]+P[3][0])/2,(P[2][1]+P[3][1])/2)],1,CE+(220,));o.l([((P[0][0]+P[3][0])/2,(P[0][1]+P[3][1])/2),((P[1][0]+P[2][0])/2,(P[1][1]+P[2][1])/2)],1,CE+(220,))
 @M
 def pis(o,x,y,w,h,nx,ny,c=VZ,m=CR,la=None,luz=.12,gap=2.6):              # torre: andares com laje, vidros e algumas luzes
   r=random.Random(int(w*7+h));o.r(x,y,w,h,m,3.6,2.2);ah=h/ny;aw=w/nx
@@ -253,12 +305,23 @@ def pis(o,x,y,w,h,nx,ny,c=VZ,m=CR,la=None,luz=.12,gap=2.6):              # torre
     if la:o.r(x-2,y+(k+1)*ah-1.6,w+4,3,la,.8,1.2)
   o.l([(x+w*.12,y+h*.3),(x+w*.4,y+h*.06)],1.8,(255,255,255,80))
 _p0=O.p;_l0=O.l
-O.p=lambda s,pts,cor,bev=3,lw=2.4:_p0(s,[(x+getattr(s,'ox',0),y) for x,y in pts],cor,bev,lw)
+JAN={tuple(IN),tuple(VZ),tuple(VI),(232,166,60)}
+def vidro(c):c=tuple(c)[:3];return c in JAN or (min(c)>150 and c[2]>=c[0] and max(c)-min(c)<90) or (c[0]>235 and c[1]>215 and c[2]<205)
+def _pj(s,pts,cor,bev=3,lw=2.4):
+  _p0(s,[(x+getattr(s,'ox',0),y) for x,y in pts],cor,bev,lw)
+  if hasattr(s,'jw') and (len(pts)<8 or len(pts)==49) and vidro(cor):
+    X=[a for a,_ in pts];Y=[b for _,b in pts];w,h=max(X)-min(X),max(Y)-min(Y)
+    if w>9 and h>14:s.jw.append((min(X),min(Y),w,h))
+O.p=_pj
 O.l=lambda s,pts,w=1.4,c=OUT+(210,):_l0(s,[(x+getattr(s,'ox',0),y) for x,y in pts],w,c)
 def faz(n,pasta='novas'):                          # desenha com folga e encaixa na medida da obra, sem cortar nada
-  W,H=TAM[n];f,piso=F[n];K,D=(0,0) if piso=='K0' else (90,36);piso=None if piso=='K0' else piso;o=O(W+2*D,H+K);o.ox=D;Y=H+K
+  W,H=TAM[n];f,piso=F[n];K,D=(0,0) if piso=='K0' else (90,70);piso=None if piso=='K0' else piso;o=O(W+2*D,H+K);o.ox=D;Y=H+K
   if piso:o.r(3,Y-15,W-6,13,piso);[o.l([(12+i*19,Y-14),(12+i*19,Y-3)],.8,esc(piso,.72)+(150,)) for i in range(int((W-14)//19)+1)]
-  f(o,Y-15,W/2,W);bb=o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
+  a=O(8,8);a.r=a.p=a.l=a.e=lambda *q,**k:None;a.pt=[];a.bs=Y-15        # ensaio sem desenhar: mede as portas
+  try:f(a,Y-15,W/2,W)
+  except Exception:pass
+  P=[h for x,b,w,h in a.pt if abs(b-(Y-15))<16 and h>18];o.kg=max(1,min(1.5,.74*sorted(P)[len(P)//2]/27)) if P else 1.12
+  o.bs=Y-15;o.jw=[];o.gr=[];o.chs=[];f(o,Y-15,W/2,W);fecha_(o);bb=o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
   if e<.995:q=im.resize((int(im.width*e),int(im.height*e)),Image.LANCZOS);im=Image.new('RGBA',im.size);im.alpha_composite(q,((im.width-q.width)//2,im.height-q.height))
   o.im=im.crop((D*S,K*S,(D+W)*S,Y*S));o.W=W;salva(o,n,W,H,pasta);return n,round(alto/H,2)
 import json

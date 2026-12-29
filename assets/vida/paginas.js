@@ -978,7 +978,7 @@ oficio:{img:['c-cidade-25'],f:(...a)=>NV.oficio(...a)},
 /* Agenda: a fachada. A grade de botões é da página; aqui fica o prédio atrás dela, na mesma medida (E.k são as unidades de um ponto da tela) */
 fachada:{img:['c-cidade-50'],f:(g,W,t,E)=>{const u=E.k,cel=E.cel,nt=E.hr;nt?ceu(g,W,'#101a3a','#4a4070','#e88f66'):ceu(g,W,'#24506e','#8a7a8c','#ffc890');if(nt)estrelas(g,W,t,.6,60);if(!cel)nt?lua(g,W*.25,150*u,20*u):sol(g,W*.25,150*u,24*u,t,'255,218,150',.6);nuvens(g,W,t,'rgba(255,214,200,.13)');const G=H-26*u;fundo_(g,W,'cidade-50',nt?.5:.34);faixa(g,W,G,H-G,'#5d5250','#1c1820');L2(g,'#e8cf9c',2*u,0,G,W,G);
  const bw=cel?W-12*u:W*.62,x=cel?6*u:W*.36,top=54*u,gy=78*u,pad=cel?4*u:14*u,cw=(bw-pad*2)/7,base=G-58*u,lh=(base-gy)/E.l;
- if(!cel){const V=E.v,iw=(x-20*u)/Math.max(1,V.length);V.forEach((o,i)=>obra(g,o,10*u+iw*(i+.5),iw*.94,Math.min(H*.5,250*u),1,G));if(!V.length)for(const q of[.2,.5,.8])arvore(g,x*q,G,1.6*u,t+q)}
+ /* ao lado do prédio fica só o céu e a cidade ao longe, sem obra na frente */
  peca(g,()=>g.rect(x-(cel?3:9)*u,top-7*u,bw+(cel?6:18)*u,14*u),'#f5dcae','#b98a56',top-7*u,top+7*u,2.6*u);peca(g,()=>g.rect(x,top+5*u,bw,G-top-5*u),'#b9694f','#6a332a',top,G,3*u);
  for(let r=1;r<E.l;r++){g.fillStyle='rgba(60,24,18,.28)';g.fillRect(x+2*u,gy+r*lh-1*u,bw-4*u,3*u)}
  const TE={5:['#5a2a20','#d88a5a'],15:['#26401f','#8fae5a'],25:['#0f4a5a','#4f9a9c'],50:['#2f1f58','#8a5aa8'],90:['#4a2c14','#c98a4a']};

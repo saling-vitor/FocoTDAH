@@ -36,9 +36,13 @@ def agua(o,x,y,w,h=12):
   o.r(x,y,w,h,AG,2,2)
   for i in range(int(w//34)):o.l([(x+10+i*34,y+h*.42+(i%2)*3),(x+22+i*34,y+h*.42+(i%2)*3)],1.3,(222,242,250,200))
 def poste(o,x,b,h=54):o.r(x-4,b-5,8,5,FE,1,1.4);o.r(x-1.4,b-h,2.8,h-4,FE,.8,1.4);o.p([(x-5,b-h),(x-3.4,b-h-10),(x+3.4,b-h-10),(x+5,b-h)],(255,232,160),1,1.4);o.p([(x-6,b-h-9),(x,b-h-15),(x+6,b-h-9)],FE,1,1.3)
-def grade(o,x,y,w,h=9,c=FE,p=6):
-  o.l([(x,y),(x+w,y)],2,c+(255,))
-  for i in range(int(w//p)+1):o.l([(x+i*p,y),(x+i*p,y+h)],1,c+(255,))
+def grade(o,x,y,w,h=9,c=FE,p=6):  # guarda-corpo: corrimão, travessa de baixo, montantes nas pontas e barras
+  if w<6:return
+  m=max(1,round(w/max(4.6,p)))
+  for i in range(1,m):o.l([(x+w*i/m,y),(x+w*i/m,y+h)],1.15,c+(255,))
+  for yy,e in((y+h-1.6,1.3),(y,2.2)):o.l([(x,yy),(x+w,yy)],e+1.5,OUT+(255,));o.l([(x,yy),(x+w,yy)],e,c+(255,))
+  for q in(x,x+w):o.l([(q,y-.6),(q,y+h)],3.4,OUT+(255,));o.l([(q,y-.6),(q,y+h)],1.9,c+(255,))
+  o.__dict__.setdefault('gr',[]).append((x,y,w,h,c,p))
 def tij(o,x,y,w,h,c=(120,52,40)):
   for r in range(int(h//7)):
     yy=y+r*7;o.l([(x+1,yy),(x+w-1,yy)],.7,c+(90,))
