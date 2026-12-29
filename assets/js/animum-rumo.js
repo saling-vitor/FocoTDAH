@@ -131,7 +131,7 @@ const semC=(t,s)=>cab(t,s)+nada('Cadastre um concurso para começar.',b('curso',
 const PT9={insc:['Inscrição','Guarde o comprovante junto dos documentos.'],hom:['Homologação','Confira se o seu nome saiu na lista de homologados.'],prova:['Prova','No dia, primeiro o que você sabe. O que tem dúvida fica para depois.'],gab:['Gabarito','Na semana da prova, reserve um dia para o recurso.'],tit:['Títulos','Separe os certificados agora. O prazo de envio costuma ser curto.'],res:['Resultado','Quando sair, marque aqui se ficou classificado.'],posse:['Posse','É para onde a rua inteira leva. Não conta como etapa.']};
 V.caminho=()=>{const S=K.S,c=cur(ui.cid)||provaPerto()||S.cursos[0];if(!c)return semC('Caminho','Do edital à posse, numa rua só.');const z=cam(R(),c.id),E=etapas(c),ag=E.find(e=>e.st==='ag'),d=c.prova?dif(c.prova,hoje()):null,f=ui.fase??(d>=0&&d<=7&&d!=null?faseDe(d):7),fa=z.docs.filter(x=>!x[1]).length,L=[...E,{k:'posse',n:'Nomeação e posse',ok:0}],em=ag?E.indexOf(ag):E.length,si=Math.max(0,L.findIndex(e=>e.k===ui.cet)>=0?L.findIndex(e=>e.k===ui.cet):em),e=L[si],curta=x=>x.k==='posse'?'o destino':x.d?fd(x.d,{day:'numeric',month:'short'}).replace('.',''):'sem data';
  return cab(d==null?'Sem data de prova':d>1?`Prova em ${d} dias`:d===1?'A prova é amanhã':d===0?'A prova é hoje':'Prova feita',ag?`Próxima etapa: ${ag.n.toLowerCase()}${ag.d?', '+quando(ag.d):', sem data ainda'}.`:'Todas as etapas cumpridas.','',{pt:L.map(x=>x.k),ok:L.map(x=>+!!x.ok),em,sel:si},{m:esc(curto(c)),t:tomDe(c),f:tira9('cet',L.map((x,i)=>[x.k,i===si,PT9[x.k][0],curta(x),`${x.n}: ${x.k==='posse'?'o destino':(x.ok?'cumprida':'pendente')+', '+curta(x)}`,i+1]),'Etapas do edital à posse','cm9')})+`${troca(c)?`<div class="row">${troca(c)}</div>`:''}
- <div class="two" style="--t:${tomDe(c)}"><div><section class="sec"><div class="hd"><h2>${H('bandeira',e.n)}</h2><small>${e.k==='posse'?'':e.d?quando(e.d):'sem data'}${e.k==='res'&&e.man?', classificado':''}</small></div><p>${e.k==='prova'&&d>0?`Faltam ${pl(d,'dia','dias')}. `:''}${PT9[e.k][1]}</p><div class="row">${e.k==='posse'?'':b('etok',e.ok?'Reabrir etapa':'Marcar como cumprida',{i:e.ok?'volta':'ok',c:e.ok?'':'p',v:c.id+'|'+e.k})}${b('etapas','Mudar datas',{i:'plano',v:c.id})}${e.k==='gab'&&(e.d||d!=null&&d<0)?b('rec',z.rec?'Recurso enviado':'Enviei um recurso',{i:z.rec?'ok':'nota',v:c.id,on:!!z.rec}):''}</div></section></div>
+ <div class="two" style="--t:${tomDe(c)}"><div><section class="sec"><div class="hd"><h2>${H('bandeira',e.n)}</h2><small>${e.k==='posse'?'':e.d?quando(e.d):'sem data'}${e.k==='res'&&e.man?', classificado':''}</small></div><p>${e.k==='prova'&&d>0?`Faltam ${pl(d,'dia','dias')}. `:''}${PT9[e.k][1]}</p><div class="row">${e.k==='posse'?'':b('etok',e.ok?'Reabrir etapa':'Marcar como cumprida',{i:e.ok?'volta':'ok',c:e.ok?'':'p',v:c.id+'|'+e.k})}${b('etapas','Mudar datas',{i:'plano',v:c.id})}${b('imp','Importar do edital',{i:'baixar',v:'edital'})}${e.k==='gab'&&(e.d||d!=null&&d<0)?b('rec',z.rec?'Recurso enviado':'Enviei um recurso',{i:z.rec?'ok':'nota',v:c.id,on:!!z.rec}):''}</div></section></div>
  <aside><section class="sec"><div class="hd"><h2>${H('guardar','Mala da posse')}</h2>${b('docn','',{i:'mais',c:'i g',v:c.id,l:'Novo documento'})}</div><p class="mu">${fa?`${pl(fa,'Falta','Faltam').replace(/^(\d+) (\w+)$/,'$2 $1')}. Melhor juntar agora do que no prazo curto da chamada.`:'Tudo pronto para a chamada.'}</p><div>${z.docs.map((x,i)=>`<div class="li"><button class="ck" role="checkbox" aria-checked="${!!x[1]}" data-a="doc" data-v="${c.id}|${i}" aria-label="${esc(x[0])}"><i>${I('ok')}</i></button><div><b>${esc(x[0])}</b></div>${b('docx','',{i:'x',c:'i g',v:c.id+'|'+i,l:'Remover '+x[0]})}</div>`).join('')}</div></section>
  <section class="sec"><h2>${H('prova','Reta final')}</h2>${seg('Momento',[[7,'Semana'],[1,'Véspera'],[0,'Dia']].map(([k,n])=>b('fase',n,{v:k,on:f===k})))}<p class="mu">${VES[f][1]}</p>${lista(c,f)}</section></aside></div>`};
 /* ---------- raio-x da prova ---------- */
@@ -146,7 +146,7 @@ document.addEventListener('paste',e=>{const t=e.target,x=e.clipboardData?.getDat
 const nota=p=>{const t=sum(p.l,x=>x[1]*x[3]);return t?sum(p.l,x=>x[2]*x[3])/t*100:0},v1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
 /* a prova em corte: até sete andares; as matérias que sobram viram um andar só. Prova grande: cada sala vale mais de uma questão */
 const corte9=l=>{let a=l.map((x,i)=>({n:x[0],q:x[1],a:x[2],i:[i]}));if(a.length>7){a.sort((x,y)=>y.q-x.q);const r=a.splice(6);a.push({n:'Outras',q:sum(r,x=>x.q),a:sum(r,x=>x.a),i:r.flatMap(x=>x.i)})}const m=Math.max(...a.map(x=>x.q)),d=Math.max(1,Math.ceil(m/20));return{d,a:a.map(x=>({n:x.n,q:Math.max(1,Math.round(x.q/d)),a:Math.min(Math.max(1,Math.round(x.q/d)),x.a===x.q?1e3:Math.floor(x.a/d+.5)),i:x.i}))}};
-V.provas=()=>{const l=R().provas.slice().sort((x,y)=>x.data<y.data?1:-1),p=l.find(x=>x.id===ui.prv)||l[0],bt=b('rx','Registrar prova',{i:'mais',c:'p'});if(!p)return cab('Raio-X da prova','Depois da prova, cada questão vira uma sala: acesa se você acertou.',bt)+`<section class="sec"><h2>${H('resumo','Comece por uma prova que você já fez')}</h2><p>Informe quantas questões e quantos acertos em cada matéria. Se só souber o total, uma linha já serve.</p></section>`;
+V.provas=()=>{const l=R().provas.slice().sort((x,y)=>x.data<y.data?1:-1),p=l.find(x=>x.id===ui.prv)||l[0],bt=b('imp','Importar da IA',{i:'baixar',v:'prova'})+b('rx','Registrar prova',{i:'mais',c:'p'});if(!p)return cab('Raio-X da prova','Depois da prova, cada questão vira uma sala: acesa se você acertou.',bt)+`<section class="sec"><h2>${H('resumo','Comece por uma prova que você já fez')}</h2><p>Informe quantas questões e quantos acertos em cada matéria. Se só souber o total, uma linha já serve.</p></section>`;
  const tot=sum(p.l,x=>x[1]*x[3]),n=nota(p),per=p.l.map((x,i)=>[x[0],(x[1]-x[2])*x[3],x,i]).sort((x,y)=>y[1]-x[1]),q=sum(p.l,x=>x[1]),a=sum(p.l,x=>x[2]),pi=per[0],ps=p.l.some(x=>x[3]!==1),C=corte9(p.l),si=p.l[ui.rxs]?ui.rxs:pi[3],s=per.find(x=>x[3]===si),er=s[2][1]-s[2][2],df=n-p.min;
  return cab(ps?`Nota ${v1(n)}`:`${Math.round(n)}% da prova`,`${a} de ${q} questões, ${Math.abs(df)<.05?'na nota mínima':Math.abs(df).toLocaleString('pt-BR',{maximumFractionDigits:1})+' pontos '+(df>0?'acima':'abaixo')+' da mínima'}.`,bt,{id:p.id,mat:C.a.map(x=>({n:x.n,q:x.q,a:x.a})),nota:+(n/100).toFixed(4),corte:p.min/100,sel:C.a.findIndex(x=>x.i.includes(si))},{m:`${esc(p.nome)}, ${fd(p.data,{day:'numeric',month:'long',year:'numeric'})}`,f:`<div class="fx9 lg9"><span>Sala acesa: acerto</span><span>Sala escura: erro</span>${C.d>1?`<span>Cada sala: cerca de ${C.d} questões</span>`:''}<span>Elevador: sua nota</span><span class="ct">Tracejado: nota mínima, ${p.min}</span></div>`})+(l.length>1?`<div class="row">${l.length>4?`<label class="sel"><select data-c="prv" aria-label="Prova">${ops(l.map(x=>[x.id,x.nome]),p.id)}</select></label>`:seg('Prova',l.map(x=>b('prv',esc(x.nome.slice(0,24)),{v:x.id,on:x.id===p.id})))}</div>`:'')+`<div class="two ig"><section class="sec"><h2>${H('padrao','Onde os pontos ficaram')}</h2><p class="mu">Do andar que mais perdeu para o que menos perdeu.</p><div class="ad9">${per.map(([m,v,x,i])=>`<button data-a="rxs" data-v="${i}" aria-pressed="${i===si}"><span>${esc(m)}</span><b class="num">${x[2]} de ${x[1]}</b>${bar(x[2],x[1]||1)}</button>`).join('')}</div></section>
  <section class="sec"><h2>${H('resumo',esc(s[0]))}</h2><p>${!er?'Matéria gabaritada. Uma revisão curta basta para manter.':p.l.length===1?`Faltaram ${pl(er,'questão','questões')}. Com os acertos por matéria, dá para ver onde.`:`${pl(er,'questão perdida','questões perdidas')}${ps?`, ${v1(s[1])} pontos com o peso`:''}. Recuperar metade levaria a nota para ${v1(n+s[1]/2/tot*100)}.`}${pi[1]&&s===pi&&p.l.length>1?' Foi o que mais custou.':''}</p><div class="row">${pi[1]?b('rxrev',p.env?'Revisões marcadas':'Marcar revisões',{i:p.env?'ok':'revisao',c:p.env?'':'p',v:p.id,x:p.env?'disabled':''}):''}${b('erro','Anotar um erro',{i:'erro'})}</div>${pi[1]&&!p.env&&p.l.length>1?`<small>As revisões entram em ${esc(pi[0])}, a que mais custou.</small>`:''}<div class="row">${b('rx','Editar prova',{i:'lapis',c:'g sm',v:p.id})}${b('rxx','Apagar',{i:'lixo',c:'g sm',v:p.id})}</div></section></div>${l.length>1?`<section class="sec"><h2>${H('retorno','Sua evolução')}</h2><div class="sky">${l.slice(0,10).reverse().map(x=>`<div><small class="num">${v1(nota(x))}</small><i style="height:${nota(x)}%"></i><small>${fd(x.data)}</small></div>`).join('')}</div></section>`:''}`};
@@ -207,5 +207,97 @@ Object.assign(F,{
 docn(d,v){const n=d.n.trim();if(!n)return;undo();grava(r=>{const z=cam(r,v).docs;if(z.length<30)z.push([n,0])});return'Documento adicionado.'},
 etapas(d,v){undo();const c=cur(v);c.prova=d.prova;save();grava(r=>{const z=cam(r,v);for(const [k] of ETP)if(k!=='prova'&&k!=='pag'){if(d[k]&&!(k==='tit'&&d.semtit))z.d[k]=d[k];else delete z.d[k]}if(d.semtit){z.semtit=1;delete z.f.tit}else delete z.semtit});return'Datas guardadas.'},
 rx(d,v){const l=[];for(let i=0;i<MAXL;i++){const q=Math.round(+d['q'+i]||0);if(q>0)l.push([(d['m'+i]||'').trim()||'Prova inteira',q,clamp(Math.round(+d['a'+i]||0),0,q),clamp(+d['p'+i]||1,.01,20)])}if(!l.length)return'Informe ao menos uma linha com questões.';undo();const id=v||uid();grava(r=>{const a=r.provas.find(x=>x.id===v),o={id,nome:d.nome.trim()||'Prova',data:d.data,min:clamp(+d.min||0,0,100),curso:a?.curso??(cur(ui.cid)?.id||''),l};a?Object.assign(a,o,{env:0}):r.provas.push(o)});ui.prv=id;return'Prova guardada. Nota '+v1(nota({l}))+'.'}});
+/* ---------- importar da IA: um .txt só, com as partes que a pessoa tiver ---------- */
+const MOTI=P.MOTIVOS,IMP={erros:['Importar erros','erro','Anexe na IA o seu arquivo de erros ou a prova corrigida.'],prova:['Importar prova','resumo','Anexe na IA a prova, o gabarito e as suas respostas.'],edital:['Importar do edital','edital','Anexe na IA o edital em PDF.']};
+const MOD={concurso:`[CONCURSO]
+nome: Prefeitura de Exemplo
+cargo: Arquiteto e Urbanista
+banca: FUNDATEC`,datas:`[DATAS]
+inscrição: 10/01/2027
+homologação: 20/01/2027
+prova: 24/02/2027
+gabarito: 26/02/2027
+títulos: não tem
+resultado: 30/03/2027`,docs:`[DOCUMENTOS]
+- Documento com foto
+- Registro no CAU ativo
+- Diploma de graduação`,cont:`[CONTEÚDO]
+Urbanismo: Plano diretor · peso 5 · difícil; Estatuto da Cidade · peso 4
+Projeto: NBR 9050 · peso 5; Conforto térmico · peso 3`,prova:`[PROVA]
+nome: Prefeitura de Exemplo 2027
+data: 24/02/2027
+nota mínima: 50
+Língua Portuguesa | 10 | 7 | 1
+Conhecimentos Específicos | 20 | 14 | 2`,ass:`[ASSUNTOS]
+NBR 9050 | 4 | 2
+Plano diretor | 3 | 3`,erros:`[ERROS]
+errei: Confundi inclinação de rampa com a de calçada
+certo: Rampa até 8,33 por cento. Calçada segue a inclinação da rua
+motivo: Interpretei errado
+matéria: Projeto
+assunto: NBR 9050
+
+errei: Troquei o prazo de revisão do plano diretor
+certo: O plano diretor é revisto a cada dez anos
+motivo: Esqueci
+matéria: Urbanismo
+assunto: Plano diretor`},PARTES={erros:['erros'],prova:['prova','ass','erros'],edital:['concurso','datas','docs','cont']};
+const modelo=k=>`INTENTIO\n\n`+PARTES[k].map(x=>MOD[x]).join('\n\n')+'\n';
+const REG={erros:`- Um bloco para cada questão errada, com uma linha em branco entre eles.
+- "errei" resume o meu engano em uma frase de até 160 letras, sem copiar o enunciado.
+- "certo" traz a regra correta, curta, para eu revisar.
+- "motivo" é só um destes: ${MOTI.join(', ')}.`,prova:`- Em [PROVA], uma linha por matéria: matéria | questões | acertos | peso. Se o peso não aparecer, use 1.
+- Em [ASSUNTOS], uma linha por assunto cobrado: assunto | questões | acertos.
+- Em [ERROS], um bloco para cada questão que eu errei. "motivo" é só um destes: ${MOTI.join(', ')}.`,edital:`- Datas em dia/mês/ano. O que ainda não saiu fica em branco. Sem prova de títulos, escreva: títulos: não tem.
+- Em [DOCUMENTOS], liste o que o edital pede para a posse e para levar na prova, um por linha.
+- Em [CONTEÚDO], uma linha por matéria: Matéria: assunto · peso 1 a 5; assunto · peso 1 a 5. O peso vem da pontuação e de quanto o tema costuma cair.`};
+const pedido=(k,c)=>{const l=k!=='edital'&&c?K.S.topicos.filter(t=>t.curso===c.id):[];return`Leia o arquivo que anexei e gere um arquivo .txt para eu importar no aplicativo Intentio.
+
+Regras:
+- Responda só com o conteúdo do .txt, sem comentário e sem formatação.
+- Use exatamente as partes entre colchetes do modelo, em português.
+- Não invente. O que não estiver no arquivo fica de fora.
+${REG[k]}
+
+Modelo:
+
+${modelo(k)}${l.length?`\nUse estes nomes de assunto, iguais aos daqui, quando forem o mesmo tema:\n${[...new Set(l.map(t=>t.mat))].map(m=>`${m}: ${l.filter(t=>t.mat===m).map(t=>t.nome).join('; ')}`).join('\n').slice(0,14000)}\n`:''}`};
+const SEC=[['concurso',/^concurso$/],['datas',/^(datas|cronograma|prazos)$/],['docs',/^documentos?$/],['cont',/^conteudos?( programatico)?$/],['prova',/^prova$/],['ass',/^assuntos$/],['erros',/^erros?$/]];
+const motDe=x=>{const n=nrm(x||'');return MOTI.find(m=>nrm(m)===n)||(/esquec/.test(n)?'Esqueci':/rapido|desaten|pressa/.test(n)?'Li rápido demais':/interpret|confund|enunciado/.test(n)?'Interpretei errado':/tempo/.test(n)?'Faltou tempo':/sabia|conteudo|desconhec/.test(n)?'Não sabia':MOTI.at(-1))};
+const dataL=x=>{let m=/(\d{4})-(\d{2})-(\d{2})/.exec(x);if(m)return m[0];const l=String(x).match(/\b\d{1,2}\/\d{1,2}\/\d{4}\b/g);if(!l)return'';const[a,b_,y]=l.at(-1).split('/');return dataIso(a.padStart(2,'0')+'/'+b_.padStart(2,'0')+'/'+y)};
+function leIA(txt){const o={},L=String(txt).replace(/\r/g,'').replace(/```\w*/g,'').split('\n');let at='',er=null;const campo=l=>{const m=/^\s*(?:[-*•]\s*)?\**([^:|]{2,24}?)\**\s*:\s*\**\s*(.*)$/.exec(l);return m?[nrm(m[1]).trim(),m[2].replace(/\*\*/g,'').trim()]:null};
+ for(let l of L){const h=/^\s*(?:#+\s*)?\**\[?\s*([^\]\[|:]{3,26}?)\s*\]?\**\s*:?\s*$/.exec(l),t=h&&(/\[|#/.test(l)||l.trim()===l.trim().toUpperCase())&&SEC.find(x=>x[1].test(nrm(h[1])));if(t){at=t[0];o[at]??=at==='concurso'||at==='datas'||at==='prova'?{l:[]}:[];er=null;continue}
+  if(!at)continue;if(!l.trim()){if(at==='erros'&&er?.certo)er=null;continue}
+  if(at==='cont'){o.cont.push(l.trim());continue}
+  if(at==='docs'){const d=l.replace(/^\s*[-*•\d.)]+\s*/,'').trim();if(d)o.docs.push(d.slice(0,80));continue}
+  if(at==='ass'){const m=/^\s*(?:[-*•]\s*)?(.+?)\s*[|;]\s*(\d{1,3})\s*[|;]\s*(\d{1,3})\s*$/.exec(l.replace(/\|\s*$/,''));if(m&&+m[2]>0)o.ass.push([m[1].trim(),+m[2],Math.min(+m[2],+m[3])]);continue}
+  const c=campo(l);
+  if(at==='erros'){if(c&&/^(errei|erro|questao|o que errei)$/.test(c[0])){er={texto:c[1]};o.erros.push(er);er.u='texto'}else if(er&&c&&/^(certo|o certo( e)?|correcao|resposta|motivo|por que|porque|materia|disciplina|assunto|tema)$/.test(c[0])){const k=/^mot|^por/.test(c[0])?'motivo':/^mat|^disc/.test(c[0])?'mat':/^ass|^tema/.test(c[0])?'assunto':'certo';er[k]=c[1];er.u=k}else if(er)er[er.u]=((er[er.u]||'')+' '+l.trim()).trim();continue}
+  if(at==='prova'){if(c&&/^(nome|prova)$/.test(c[0]))o.prova.nome=c[1];else if(c&&/^(data|dia)$/.test(c[0]))o.prova.data=dataL(c[1]);else if(c&&/minim|corte/.test(c[0]))o.prova.min=parseFloat(c[1].replace(',','.'));else o.prova.l.push(l);continue}
+  if(at==='concurso'&&c){const k={nome:'nome',concurso:'nome',cargo:'cargo',banca:'banca',prova:'prova'}[c[0]];if(k)o.concurso[k]=k==='prova'?dataL(c[1]):c[1];continue}
+  if(at==='datas'&&c){const k=c[0]==='prova'?'prova':/titulo/.test(c[0])?'tit':tipoEt(c[0]);if(k==='tit'&&/nao/.test(nrm(c[1])))o.datas.semtit=1;else if(k&&dataL(c[1]))o.datas[k]=dataL(c[1])}}
+ if(o.prova)o.prova.l=leTabela(o.prova.l.join('\n'));if(o.erros)o.erros=o.erros.filter(e=>e.texto);if(o.prova&&!o.prova.l.length)delete o.prova;for(const k of['erros','docs','cont','ass'])if(o[k]&&!o[k].length)delete o[k];if(o.concurso&&!o.concurso.nome)delete o.concurso;if(o.datas&&Object.keys(o.datas).length<2)delete o.datas;return o}
+/* o assunto do arquivo casa com o do edital pelo mesmo nome; sem igual, por um conter o outro dentro da mesma matéria */
+const casa=(n,mat,c)=>{if(!n)return null;const T_=window.IntentioTemas,l=K.S.topicos.filter(t=>!c||t.curso===c),k=T_.canon(n),i=l.filter(t=>T_.canon(t.nome)===k);if(i.length)return i.find(t=>mat&&nrm(t.mat)===nrm(mat))||i[0];const x=nrm(n),y=l.filter(t=>{const z=nrm(t.nome);return Math.min(z.length,x.length)>=5&&(z.includes(x)||x.includes(z))});return y.find(t=>mat&&nrm(t.mat)===nrm(mat))||(y.length===1?y[0]:null)};
+const mesmoC=n=>n&&K.S.cursos.find(c=>nrm(c.nome)===nrm(n)||nrm(curto(c))===nrm(n));
+const prevIA=()=>{const e=$('#impp',K.dlg),t=$('[name=txt]',K.dlg);if(!e||!t)return;const v=t.value;if(!v.trim()){e.innerHTML='';return}const o=leIA(v),c=$('[name=curso]',K.dlg).value||mesmoC(o.concurso?.nome)?.id||'',l=[];
+ if(o.concurso)l.push(['Concurso',esc(o.concurso.nome)]);if(o.datas){const n=Object.keys(o.datas).filter(k=>k!=='l'&&k!=='semtit').length;l.push(['Datas',n+(o.datas.semtit?', sem prova de títulos':'')])}if(o.docs)l.push(['Documentos',o.docs.length]);if(o.cont){const r=leEdital(o.cont.join('\n'));l.push(['Assuntos do edital',sum(r.mat,x=>x[1].length)])}
+ if(o.prova)l.push(['Prova',`${esc(o.prova.nome||'Prova')}, ${sum(o.prova.l,x=>x[2])} de ${sum(o.prova.l,x=>x[1])} questões, nota ${v1(nota(o.prova))}`]);if(o.ass)l.push(['Acertos por assunto',o.ass.length+', '+o.ass.filter(x=>casa(x[0],'',c)).length+' do seu edital']);if(o.erros){const a=o.erros.filter(x=>casa(x.assunto,x.mat,c)).length;l.push(['Erros',`${o.erros.length}, ${a} com assunto do edital`])}
+ e.innerHTML=l.length?`<h3>O que vai entrar</h3>${l.map(([n,x])=>`<div class="li"><div><b>${n}</b><small>${x}</small></div></div>`).join('')}`:'<p class="mu">Não achei nenhuma parte do modelo neste texto. Confira se ele tem [ERROS], [PROVA] ou [DATAS].</p>'};
+Object.assign(A,{
+imp(k){k=IMP[k]?k:'erros';ui.impk=k;const c=cur(ui.cid)||K.S.cursos[0];abrir(IMP[k][0],`<div class="imp17"><ol><li><b>Peça para a IA</b><p>${IMP[k][2]} O pedido já leva o modelo${k==='edital'?'':' e os seus assuntos'}.</p><div class="row">${b('impp','Copiar o pedido',{i:'copiar',c:'p'})}${b('impm','Baixar modelo .txt',{i:'baixar'})}</div></li><li><b>Traga a resposta</b><p>Abra o .txt que ela gerou ou cole o texto aqui.</p><label class="b"><input type="file" id="impf" accept=".txt,text/plain" hidden>${I('edital')}Abrir .txt</label><textarea name="txt" rows="7" aria-label="Texto gerado pela IA" placeholder="[ERROS]&#10;errei: …"></textarea></li></ol>${fi('Guardar em',`<select name="curso">${k==='edital'?'<option value="">O concurso que está no arquivo</option>':''}${ops(K.S.cursos.map(x=>[x.id,x.nome]),k==='edital'?'':c?.id)}${k!=='edital'&&!K.S.cursos.length?'<option value="">Sem concurso</option>':''}</select>`)}<div id="impp" aria-live="polite"></div></div>`+envia('Importar'),{f:'imp',v:k,largo:1})},
+async impp(){const k=ui.impk,t=pedido(k,cur($('[name=curso]',K.dlg)?.value));try{await navigator.clipboard.writeText(t);aviso('Pedido copiado. Cole na IA junto com o seu arquivo.')}catch{const x=$('[name=txt]',K.dlg);x.value=t;x.select();aviso('Copie o texto selecionado.')}},
+impm(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+modelo(ui.impk)],{type:'text/plain;charset=utf-8'}));a.download=`intentio-modelo-${ui.impk}.txt`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);aviso('Modelo baixado.')}});
+document.addEventListener('change',async e=>{if(e.target.id==='impf'&&K.dlg?.contains(e.target)){const f=e.target.files[0];if(!f)return;if(f.size>2e6)return aviso('Este arquivo é grande demais para um .txt do modelo.');let t=await f.text();if(t.includes('\ufffd'))t=new TextDecoder('windows-1252').decode(await f.arrayBuffer());$('[name=txt]',K.dlg).value=t.replace(/^\ufeff/,'');prevIA()}else if(e.target.name==='curso'&&K.dlg?.contains(e.target))prevIA()});
+document.addEventListener('input',e=>{if(e.target.name==='txt'&&K.dlg?.contains(e.target))prevIA()});
+F.imp=(d,k)=>{const o=leIA(d.txt||'');if(!Object.keys(o).length)return'Nenhuma parte do modelo encontrada. Nada mudou.';const S=K.S,R0=[];undo();let c=cur(d.curso)||mesmoC(o.concurso?.nome);
+ if(!c&&(o.concurso||o.datas||o.docs||o.cont)){c={id:uid(),nome:(o.concurso?.nome||'Novo concurso').slice(0,160),banca:'',cargo:'',prova:'',capa:''};S.cursos.push(c);R0.push('concurso criado')}
+ if(c&&o.concurso)for(const x of['banca','cargo','prova'])if(o.concurso[x])c[x]=o.concurso[x].slice(0,120);const cid=c?.id||'';if(o.datas?.prova)c.prova=o.datas.prova;save();
+ if(o.cont){const r=edital(o.cont.join('\n'),cid,false);save();if(r.n)R0.push(pl(r.n,'assunto novo','assuntos novos'))}
+ if(o.datas||o.docs){let n=0;grava(r=>{const z=cam(r,cid);if(o.datas){for(const x of['insc','hom','gab','tit','res'])if(o.datas[x]){z.d[x]=o.datas[x];n++}if(o.datas.semtit){z.semtit=1;delete z.d.tit;delete z.f.tit}else if(o.datas.tit)delete z.semtit}for(const x of o.docs||[])if(z.docs.length<30&&!z.docs.some(y=>nrm(y[0])===nrm(x))){z.docs.push([x,0]);n++}});if(o.datas?.prova)n++;if(n)R0.push(pl(n,'data ou documento','datas e documentos'))}
+ let nova=1;if(o.prova){const p=o.prova,nm=(p.nome||'Prova').slice(0,80),dt=p.data||c?.prova||hoje(),mo={};for(const e of o.erros||[]){const m=motDe(e.motivo);mo[m]=(mo[m]||0)+1}grava(r=>{const a=r.provas.find(x=>nrm(x.nome)===nrm(nm)&&x.data===dt),q={nome:nm,data:dt,min:clamp(isFinite(p.min)?p.min:a?.min??50,0,100),curso:cid,l:p.l,...(o.erros?{mot:mo}:{})};if(a){Object.assign(a,q,{env:0});ui.prv=a.id;nova=0}else{q.id=uid();r.provas.push(q);ui.prv=q.id}});R0.push('prova com nota '+v1(nota(p)))}
+ if(o.ass&&nova){let n=0;for(const[x,q,a]of o.ass){const t=casa(x,'',cid);if(t){t.qt=(t.qt||0)+q;t.qa=(t.qa||0)+a;n++}}if(n)R0.push('acertos em '+pl(n,'assunto','assuntos'))}
+ if(o.erros){let n=0,rep=0;for(const e of o.erros){const tx=e.texto.slice(0,180);if(S.erros.some(x=>nrm(x.texto)===nrm(tx))){rep++;continue}const t=casa(e.assunto,e.mat,cid),ce=[e.certo||'',!t&&e.assunto?`Assunto: ${e.assunto}`:''].filter(Boolean).join('\n');S.erros.unshift({id:uid(),texto:tx,motivo:motDe(e.motivo),certo:ce.slice(0,4000),topico:t?.id||'',curso:t?.curso||cid,ok:false,data:o.prova?.data&&o.prova.data<=hoje()?o.prova.data:hoje()});n++}if(n)R0.push(pl(n,'erro novo','erros novos'));if(rep)R0.push(rep===1?'1 erro já estava no caderno':rep+' erros já estavam no caderno')}
+ save();if(cid)ui.cid=cid;K.zeraPlano();return'Importado: '+R0.join(', ')+'.'};
 return{mudaEd,depois(){},edital,fraseEd,previaEd,melhores,espelha,tipos:{opcao:'pq hmin outra parada lote9 pl plz cfora fase prv relm mesa pag',leve:'clim vck doc rec ret cab_ cmais crep',lista:'etok docx rxx rxrev retap zerar3'}}};
 
