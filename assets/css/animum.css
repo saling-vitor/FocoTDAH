@@ -1445,11 +1445,11 @@ html[data-vidro]:not([data-vidro=sem]) #av{border-color:rgb(255 248 235/.26)}
 @media(max-width:1100px){.pt12{--pi:14px}}@media(max-width:639px){.pt12{order:-1}.pt12>.cd10{flex-basis:136px;height:136px!important}.pt12 .seg .ic,.rm12 .ic{display:none}.rm12 .b{min-height:44px}}
 @media(min-width:640px) and (max-width:1100px){.en12 .seg .ic,.rm12 .ic{display:none}.en12 .seg .b{padding-inline:3px}.ob12 b{font-size:calc(14px*var(--z))}}
 .es12>.pc9{height:clamp(350px,32vw,450px)}@media(max-width:639px){.pg9.es12>.pc9{height:330px}}@media(min-width:901px){.es12>.tx{width:52%;background:linear-gradient(90deg,#0b0a09cc,#0b0a0900);-webkit-mask-image:linear-gradient(#000 60%,#0000);mask-image:linear-gradient(#000 60%,#0000)}.es12>.tx>*{max-width:88%!important}}
-@media(min-width:640px) and (max-width:759px){.par8:has(>.pt12){grid-template-columns:minmax(0,1fr)}}@media(max-width:374px){#animum .pt12 .b{padding-inline:2px;font-size:calc(13px*var(--z))}}
+@media(min-width:640px) and (max-width:699px){.par8:has(>.pt12){grid-template-columns:minmax(0,1fr)}}@media(max-width:374px){#animum .pt12 .b{padding-inline:2px;font-size:calc(13px*var(--z))}}
 
 .two>.cl18{display:contents}.qp107 .qs107{gap:0;margin-inline:calc(var(--pd,20px)*-1)}
 .tr107>.cd107{display:flex;flex-direction:column}.tr107>.cd107>.cd10{flex:1 0 190px;height:auto;max-height:340px}
-@media(min-width:760px){.two>.cl18{display:flex;flex-direction:column;gap:inherit;min-width:0}.par8.hj18{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.hj18 .pt12>.cd10{flex:1 0 128px;height:128px;max-height:190px}.hj18 .rm12{margin-top:0}.cl18>.sec{display:flex;flex-direction:column}.cl18>.pr107>.cd10{flex:1 0 150px;height:auto;max-height:230px}.hj18>.sec>.cd10:first-child{flex:1 0 210px;height:auto;max-height:420px}}
+@media(min-width:700px){.two>.cl18{display:flex;flex-direction:column;gap:inherit;min-width:0}.par8.hj18{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.hj18 .pt12>.cd10{flex:1 0 128px;height:128px;max-height:190px}.hj18 .rm12{margin-top:0}.cl18>.sec{display:flex;flex-direction:column}.cl18>.pr107>.cd10{flex:1 0 150px;height:auto;max-height:230px}.hj18>.sec>.cd10:first-child{flex:1 0 210px;height:auto;max-height:420px}}
 .ros8{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.tp18{grid-template-columns:repeat(3,minmax(0,150px))}.bol8 .auto{background:radial-gradient(circle,#0000 0 0),conic-gradient(#c4643f,#d9a441,#3f8f8a,#4a5a9a,#c4643f);background-clip:content-box;padding:9px}.ab18{flex-wrap:wrap}.ab18 .b{flex:1 1 auto}
 @media(max-width:699px){.ros8{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}.tp18{grid-template-columns:repeat(3,minmax(0,1fr))}.ab18{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ab18 .b[aria-pressed=true]{background:#ffffff1c!important;color:#fff3d6}.ab18 .mk{display:none}
@@ -1551,3 +1551,55 @@ html[data-vidro]:not([data-vidro=sem]) :is(#animum,.dg) .b.p{box-shadow:inset 0 
 
 /* carteira no celular: o nome fica na faixa da rua, nunca em cima da obra */
 @media(max-width:640px){#animum .ruv10 .nm9{top:auto;bottom:0;padding-top:10px;height:72px;background:linear-gradient(180deg,rgba(14,15,18,0),rgba(14,15,18,.9) 26%)}}
+
+/* ===================== V14.2: nome comprido cabe em qualquer tela =====================
+   Regra: nome de matéria, concurso, projeto ou medalha quebra a linha, com hífen em português; nunca some nem fica por baixo de outra peça.
+   Reticências só onde existe o texto inteiro ao lado ou ao tocar. */
+#animum :is(b,h1,h2,h3,p,small,span),.dg :is(b,h1,h2,h3,p,small,span){overflow-wrap:break-word}
+#animum :is(.fx9.es9 button b,.qdt b,.rcol b,.pj17 b,.cm-tab small){hyphens:auto;-webkit-hyphens:auto}
+/* quadras do edital */
+.qds .qd8{grid-template-columns:minmax(0,1fr)}.qdt{min-width:0;gap:4px 10px}.qdt b{flex:1 1 auto;min-width:0;display:block;-webkit-line-clamp:none;overflow:visible}.qdt .num{flex:none}
+/* faixas de escolha: a altura acompanha o maior nome, e o número fica sempre embaixo dele */
+#animum .fx9.al9>button{min-width:0;overflow:visible;height:auto;align-content:center;padding-block:7px}#animum .fx9.al9>button>:is(b,small,span){min-width:0;max-width:100%}
+#animum .fx9.al9.es9>button b{display:block;-webkit-line-clamp:none;overflow:visible;overflow-wrap:break-word;line-height:1.2;text-wrap:balance}
+.ra{-webkit-line-clamp:none;overflow:visible}.agora h1,.agora h1.t2,.agora h1.t3{-webkit-line-clamp:4}.agora .ementa{-webkit-line-clamp:4}
+/* carteira: nome e nível numa plaquinha própria, que o trânsito da rua não atrapalha */
+@media(min-width:641px){#animum .ruv10>.nm9{width:auto;max-width:min(58%,440px);left:14px;bottom:12px;padding:8px 16px 8px 8px;border-radius:var(--r2);background:linear-gradient(158deg,rgb(40 38 36/.86),rgb(13 13 15/.9));box-shadow:inset 0 0 0 1px rgb(255 250 240/.14),inset 0 1px 0 rgb(255 250 240/.14),0 8px 20px -8px rgb(0 0 0/.7)}}
+@media(max-width:640px){#animum .ruv10 .nm9{height:auto;min-height:72px;padding-bottom:8px}#animum .ruv10 .nm9 h1{font-size:clamp(20px,6vw,25px)}}
+#animum .slr10{padding:var(--dentro);gap:2px}
+/* carteira: trocar de selo não muda a altura de nada, e os cinco botões ficam numa linha só */
+.ofd10 p{min-height:2.7em}.ofd10 .row{flex-wrap:nowrap}.ofd10 .row [data-a=usaid]{min-width:calc(166px*var(--z));justify-content:center}
+@media(max-width:639px){.ofd10 .row{flex-wrap:wrap}.ofd10 .row>.b:not(.i){flex:1 1 40%;justify-content:center;min-width:0}}
+@media(min-width:640px){#animum .cv11 .ct9>.cm11{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(calc(126px*var(--z)),1fr));gap:8px;padding:14px}#animum .cv11 .ct9>.cm11>.b{width:100%;justify-content:center;padding-inline:8px;gap:7px}}
+/* editor do retrato: a janela mantém a altura ao trocar de aba, e as amostras fecham as linhas */
+@media(min-width:700px){dialog:has(.ed18){height:min(94dvh,1120px)}#animum .ros8:not(.tp18),.dg .ros8:not(.tp18){grid-template-columns:repeat(auto-fill,minmax(max(84px,(100% - 64px)/9),1fr))}}
+@media(max-width:639px){#animum .ofd10 .row{display:grid;grid-template-columns:44px 44px minmax(0,1fr) minmax(0,1.15fr);gap:8px}#animum .ofd10 .row>.b:not(.i){padding-inline:4px;font-size:calc(14px*var(--z));line-height:1.15;white-space:normal}#animum .ofd10 .row>.b:not(.i) svg{display:none}}
+/* escolha de concurso ou projeto: o nome inteiro, em duas linhas se precisar */
+#animum .ac9 .seg .b{white-space:normal;line-height:1.2;text-wrap:balance;min-width:0}
+/* campanha e afins: a frase cabe sempre em duas linhas, e o resto da página não desce ao trocar de ato */
+@media(min-width:640px){.trv10 .cm11 .t11{flex:2 1 330px}.trv10 .cm11 .t11 p{min-height:4.2em}}
+/* editor do retrato: o título e o X ficam à mão enquanto a lista rola */
+@media(min-width:700px){dialog#dlg:has(.ed18) .dg{padding-top:0}dialog#dlg:has(.ed18) .hd{position:sticky;top:0;z-index:4;margin-inline:-22px;padding:12px 22px;background:#1d1b1c;border-bottom:1px solid var(--ln)}}@media(max-width:699px){#animum .tp18 b,.dg .tp18 b{font-size:calc(13px*var(--z));letter-spacing:-.02em;padding:0 1px;hyphens:none}}@media(min-width:700px){.pre9{top:78px}}@media(min-width:700px) and (max-width:899px){.ed8{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px}}
+
+/* setas embaixo, na água e no asfalto: nunca em cima de uma obra */
+#animum .fc10>:is(.se,.sd){align-self:end;margin:0 18px 30px}#animum .b.st11{align-self:end;margin:0 16px 16px}@media(max-width:639px){#animum .fc10>:is(.se,.sd){margin:0 8px 20px}#animum .b.st11{margin:0 8px 10px}}
+/* tempos do Foco: ícone e minutos em cima, o nome da obra embaixo com a largura toda */
+@media(min-width:640px) and (max-width:1300px){.tp10 button{gap:0!important;padding:8px 4px!important;text-align:center}.tp10 button>span{display:block;width:100%}.tp10 button>.ic{position:static;width:20px;height:20px;margin:0 0 3px}.tp10 button{flex-direction:column}.tp10 button small{line-height:1.2}}
+/* música: o nome inteiro, em até duas linhas */
+#animum .disco.vin .dtx :is(b,small){white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25}
+/* mapa: o nome ocupa o vão entre uma parada e outra */
+@media(min-width:640px){.st8 .sn8{width:calc(100% + 34px);max-width:none;margin-inline:-17px}}
+/* abas de cima: em telas intermediárias o texto manda na largura, e o que não couber rola */
+@media(min-width:640px) and (max-width:1100px){#animum .tab{flex:1 0 auto;padding-inline:7px;gap:5px}#animum .tab .ic{width:15px;height:15px}}
+.rm12 .b{white-space:normal;line-height:1.15;padding-inline:4px;min-width:0;letter-spacing:-.01em}
+@media(max-width:359px){#animum .ct9>.cm11>.b{padding-inline:4px;gap:5px;font-size:calc(13px*var(--z))}#animum .ct9>.cm11>.b .ic{width:15px}#animum .ob12 b{font-size:calc(13px*var(--z));letter-spacing:-.03em}.fcl10 .rmais{font-size:11px}}
+@media(max-width:900px){#animum .b.st11{align-self:start;margin:14px 12px 0}}
+@media(max-width:359px){#animum .ros8.tp18,.dg .ros8.tp18{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:639px){#animum .ct9>.cm11>.b{white-space:normal;line-height:1.15;min-width:0}}
+.en12 .seg .b,.pt12 .seg .b{flex:1 1 auto;min-width:0;padding-inline:4px}
+@media(min-width:640px) and (max-width:1100px){#animum .ob12 b{font-size:min(calc(14px*var(--z)),15px);letter-spacing:-.02em}}@media(max-width:359px){#animum .fcl10 .num{font-size:12px;left:3px}}
+/* de 640 a 800: escolha de concurso lado a lado, com o nome em duas linhas em vez de botões empilhados */
+@media(min-width:640px) and (max-width:900px){#animum .pg9>.ac9 .seg{flex-wrap:nowrap}#animum .pg9>.ac9 .seg .b{flex:0 1 auto;padding-inline:9px}#animum .pg9:has(>.ac9 .seg):not(.fa10)>.tx>*{max-width:46%}.hj18 .hd{gap:8px}.hj18 .hd :is(h2,.num,.b){white-space:nowrap}}
+@media(min-width:700px) and (max-width:800px){.par8.hj18{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.hj18 .hd .num{font-size:calc(13px*var(--z))}}
+@media(min-width:640px) and (max-width:900px){#animum .pg9>.ac9 .seg .b,#animum .pg9>.ac9 .seg .b>span{white-space:normal;flex-shrink:1;min-width:min-content}}
+@media(min-width:640px) and (max-width:800px){#animum .hero.agora .tx>:is(p,h1){max-width:44vw}}
