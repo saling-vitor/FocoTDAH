@@ -1,13 +1,13 @@
 /* V5: instala primeiro o essencial, de forma atômica. As artes ficam em cache próprio, preenchido sob demanda.
    Nunca guarda registros pessoais nem requisições externas. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'14.6-musica-em-mistura';
+const CACHE=PREFIX+'14.7-canteiro-na-placa';
 /* o número sobe sozinho em docs/selar_manifesto.py quando um desenho que já existia muda */
-const ART_CACHE='foco-tdah-artes-v20';
+const ART_CACHE='foco-tdah-artes-v21';
 /* desenhos que mudaram desde então: só eles são baixados de novo */
-const RENOVA=["assets/animum/paginas.js", "assets/animum/retrato-mais.js"];
+const RENOVA=["assets/animum/civ/50-teatro-amazonas-esb.webp", "assets/animum/civ/50-teatro-amazonas-esb@2.webp", "assets/animum/civ/50-teatro-amazonas-grav.webp", "assets/animum/civ/50-teatro-amazonas-risco.webp", "assets/animum/civ/50-teatro-amazonas-risco@2.webp", "assets/animum/civ/50-teatro-amazonas.webp", "assets/animum/civ/50-teatro-amazonas@2.webp"];
 /* soma em bytes dos arquivos essenciais; calculada por docs/selar_manifesto.py */
-const PESO=3532476;
+const PESO=3558661;
 const ART=/^assets\/(fonts\/ibm-plex-sans-latin-wght-italic\.woff2|(animum|atlas-[a-z0-9-]+|medals|especializacoes|identidades|som|ui\/topogra[\w-]*)[\/.]?[\w./@-]*\.(webp|svg|png|mp3|js))$/;
 const SCOPE=self.registration.scope;
 /* o modo Vida: a página dele e os arquivos que são só dele. Entram no mesmo pacote, para abrir sem internet */

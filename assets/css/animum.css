@@ -1610,3 +1610,28 @@ html[data-vidro]:not([data-vidro=sem]) :is(#animum,.dg) .b.p{box-shadow:inset 0 
 .pg9.pst10>.pc9::after{display:none!important}
 /* V14.5: sessão aberta em tela larga. O título fica sobre o relógio, ao lado da placa */
 @media(min-width:1000px) and (min-aspect-ratio:11/10){#animum .fc10.ld10>.tx{align-self:stretch;justify-self:start;margin:0 0 0 53%;width:39%;max-width:none;padding:0;background:none;-webkit-mask-image:none;mask-image:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;text-align:center}#animum .fc10.ld10>.tx::after{content:"";flex:0 0 60%}#animum .fc10.ld10>.tx>*{max-width:100%!important;margin-inline:auto}#animum .fc10.ld10>.tx h1{font-size:clamp(22px,2vw,36px);line-height:1.15;text-wrap:balance}}
+/* V14.7: a música junto do relógio, com o volume, também na tela cheia */
+.mu10{display:none}.imm .fc10 .mu10:not(:empty){display:grid;align-items:center;gap:10px;grid-template-columns:52px minmax(0,1fr) auto minmax(150px,.9fr);padding:8px 14px 8px 9px;border-radius:20px;background:#0c0a14e0;box-shadow:inset 0 0 0 1px #ffffff1f;z-index:3}
+.mu10 .cp{width:52px;height:52px;border-radius:12px;object-fit:cover;display:grid;place-items:center;background:#ffffff14}.mu10 .nm{display:block;min-height:44px;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:2px 4px;min-width:0}.mu10 .nm b,.mu10 .nm small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu10 .nm b{font-size:calc(15.5px*var(--z));font-weight:600}.mu10 .nm small{color:var(--mu,#cfc4ae);font-size:calc(14px*var(--z))}
+.mu10 .vo{display:grid;grid-template-columns:44px minmax(0,1fr) 4ch;gap:4px;align-items:center}.mu10 .vo input{width:100%;height:44px;accent-color:var(--music-accent,#a48fd0)}.mu10 output{font-size:14px;text-align:right}
+.imm .fc10>.mu10{margin:0 12px 10px}
+@media(min-width:1000px) and (min-aspect-ratio:11/10){.imm .fc10.ld10>.mu10{grid-area:1/1;align-self:end;justify-self:start;width:43%;margin:0 0 min(2.4vh,22px) 51%}}
+@media(max-width:699px){.imm .fc10 .mu10:not(:empty){grid-template-columns:52px minmax(0,1fr) auto}.mu10 .vo{grid-column:1/-1}}
+.imm #musmini{display:none!important}
+
+/* V14.7: em rua, a obra não traz a própria laje; assenta direto no chão da cena, por trás da calçada */
+.rcena .obx,.lotes .obx,.rfx .obx,.rfx .rob>img{clip-path:inset(-60% -60% calc(var(--lj,0)*100%));margin-bottom:calc(var(--oh)*var(--k)*var(--lj,0)*-1)}
+/* Planta da cidade: quadras com lotes do mesmo tamanho, cada um com a obra e o nome do assunto. Sem rua, carro nem estrela por cima */
+#animum .cid_ .bairros.plan8{display:block!important;columns:3 300px;column-gap:14px}
+#animum .plan8 .bairro{break-inside:avoid;margin:0 0 14px;height:auto;min-height:0;align-self:start}
+#animum .plan8 .bairro.gr8{column-span:none;grid-column:auto}
+#animum .plan8 .bairro .lotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));grid-auto-rows:auto;justify-content:start;gap:8px;padding:10px;min-height:0;height:auto;border-radius:12px;background:linear-gradient(#ffffff0a 1px,#0000 1px) 0 0/100% 18px,linear-gradient(90deg,#ffffff0a 1px,#0000 1px) 0 0/18px 100%,#0000002e}
+#animum .plan8 .bairro .lote,#animum .plan8 .bairro .lote:is(.n0,.n1,.n2,.n3,.n4){display:grid;grid-template-rows:54px auto;justify-items:center;align-items:end;gap:5px;width:auto;height:auto;min-width:0;margin:0;padding:8px 5px 7px;border:1px solid #ffffff1f;border-radius:10px;background:#0003;position:relative;overflow:hidden}
+#animum .plan8 .bairro .lote:not(.n0){border-color:color-mix(in srgb,var(--bt) 55%,#fff2);background:color-mix(in srgb,var(--bt) 16%,#0003)}
+#animum .plan8 .bairro .lote .obm{width:64px!important;height:50px!important;display:flex;align-items:flex-end;justify-content:center;margin:0}
+#animum .plan8 .bairro .lote .obx img{height:100%;width:100%}
+.ln17{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:2.5em;font-size:11px;line-height:1.25;text-align:center;color:#d8cdb8;overflow-wrap:anywhere}
+#animum .plan8 .bairro .lote .tag{top:4px;right:4px;width:10px;height:10px;padding:0;border-radius:50%;font-size:0;background:#ffb765;border:2px solid #17110c}
+#animum .plan8 .bairro .lote .racha{left:30%;right:30%}
+@media(max-width:639px){#animum .cid_ .bairros.plan8{columns:1}#animum .plan8 .bairro .lotes{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px;padding:8px}}
+#animum .plan8 .bairro .lote .racha{top:8px;bottom:auto;height:54px}

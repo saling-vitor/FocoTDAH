@@ -48,9 +48,11 @@ function ruaCapa(q,min){const S=K.S,T=K.T,R=K.Cid.ruas(),h=hoje(),l=(R.get(h)||[
  const a=T&&!T.pausa&&T.obra&&OB[T.obra],d=a?[a,clamp((T.livre?(P.decorrido()%3600)/3600:P.decorrido()/(T.dur*60))*100,2,100)]:q?[Cant.planejada({topico:q.x?.id||q.t?.topico||'',id:q.x?.id||q.t?.id,min}),0]:null;return{l,d}}
 /* a cena é desenhada pelo motor das capas; aqui só se diz o que ela mostra: a parte da meta já estudada, as obras do dia, a identidade e o próximo concurso */
 let pedido=[null,25];const Capas=window.AnimumCapas,ATUAL=()=>{const S=K.S,T=K.T;return clamp((K.minDia()+(T&&!T.pausa?P.decorrido()/60:0))/Math.max(1,S.cfg.meta),0,1)};
+/* Minha identidade: a obra do ofício em uso no perfil (ou a escolhida no retrato), sempre já conquistada, com o lugar e a luz dela */
+let eu_=0,eut=0;const euCapa=()=>{if(eu_&&performance.now()-eut<1500)return eu_;const R=window.AnimumRetrato,S=K.S,L=K.TODAS.filter(q=>q.fam==='ids'),x=K.metricas(),q=K.tem(K.med(S.perfil.id),x)?K.med(S.perfil.id):L.findLast(z=>K.tem(z,x))||L[0],i=R.indice(q.id),o=R.OF[i],f=R.pad(S.perfil.foto).obra;eut=performance.now();return eu_={ob:f&&f!=='oficio'?f:o[0],ix:i,lug:o[1],cs:o[2],nm:q.nome}};
 Capas.liga((k,cid)=>{const S=K.S;if(!S)return{p:0};if(k==='mov')return S.cfg.capamov;const p=ATUAL();
  if(k==='dia'){const {l,d}=ruaCapa(...pedido),a=d||[l.at(-1)?.[0]||OB['05-coreto'],l.length?100:0];return{p,fixo:1,obra:a[0].id,po:d&&K.T&&!K.T.pausa?a[1]/100:a[1]/100,viz:(d?l:l.slice(0,-1)).map(([o,c])=>[o.id,c/100])}}
- if(k==='identidade')return{p,fixo:1,id:S.perfil.id};
+ if(k==='identidade')return{p,fixo:1,...euCapa()};
  if(k==='concurso'){const c=ordem().find(x=>x.prova>=hoje())||S.cursos[0];return{p:c?visto(c).v/100:0,fixo:1,org:c?orgao(c):'federal'}}
  if(/^(org|placa):/.test(k)){const c=S.cursos.find(x=>x.id===cid);return{p:c?visto(c).v/100:1,fixo:1}}
  return{p}});

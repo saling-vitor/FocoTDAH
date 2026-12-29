@@ -87,40 +87,61 @@ async function listas(){
 const vencido=()=>!expira||Date.now()>expira-10*60e3;
 
 /* ---------- o tocador ---------- */
-/* mesa de som: três pratos. Na troca de faixa, a que sai abaixa enquanto a que entra sobe, uma por cima da outra.
-   No iPhone e no iPad o sistema não deixa a página mexer no volume; lá toca um prato só, sem sobrepor. */
+/* mesa de som: três pratos. Na troca de faixa, a que sai escurece e se afasta enquanto a que entra clareia e chega,
+   uma por cima da outra, com um sopro de ar que cresce e some no meio da passagem.
+   No iPhone e no iPad o sistema não deixa a página mexer no volume; lá toca um prato só e o sopro cobre a troca. */
 const PRATOS=Array.from({length:3},()=>{const a=new Audio();a.preload='auto';return a});let au=PRATOS[0];
-const MIX=6,mesa=(()=>{if(apple)return false;const a=PRATOS[2];a.volume=.5;const ok=Math.abs(a.volume-.5)<.01;a.volume=1;return ok})();
-let inicio=0,vez=0;
+const MIX=9,PASSA=4600,mesa=(()=>{if(apple)return false;const a=PRATOS[2];a.volume=.5;const ok=Math.abs(a.volume-.5)<.01;a.volume=1;return ok})();
+let inicio=0,vez=0,inicioFaixa=0;
+/* o estúdio: cada prato passa por um filtro e um ganho próprios. Com ele a rampa é contínua até com o app em segundo plano */
+let ctx=null,semCors=false,ruido=null;const LIMPO=20000,fino=mesa&&!movel;
+async function estudio(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ctx=ctx||new C({latencyHint:'playback'});if(ctx.state!=='running')await Promise.race([ctx.resume(),new Promise(k=>setTimeout(k,250))])}catch{}return ctx?.state==='running'?ctx:null}
+function capta(d){if(!fino||semCors||d.g||!d.crossOrigin||ctx?.state!=='running')return;try{const n=ctx.createMediaElementSource(d),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='lowpass';f.Q.value=.5;f.frequency.value=LIMPO;g.gain.value=d.volume;n.connect(f).connect(g).connect(ctx.destination);d.f=f;d.g=g;d._n=d.volume;d.volume=1}catch(e){console.error('Som',e)}}
+const quanto=(r,k)=>r.de+(r.para-r.de)*(r.para>r.de?Math.sin(k*Math.PI/2):1-Math.cos(k*Math.PI/2));
+const nv=d=>!d.g?d.volume:d._r?quanto(d._r,Math.min(1,(performance.now()-d._r.t0)/d._r.ms)):d._n;
 /* sobe em seno e desce em cosseno: a soma das duas fica constante, sem buraco no meio */
-function rampa(d,v,ms=600){clearInterval(d._f);d._f=0;const de=d.volume,para=Math.max(0,Math.min(1,v)),t0=performance.now();if(ms<=0){d.volume=para;return Promise.resolve(1)}d._ok?.(0);return new Promise(ok=>{d._ok=ok;d._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms),c=para>de?Math.sin(k*Math.PI/2):1-Math.cos(k*Math.PI/2);d.volume=Math.max(0,Math.min(1,de+(para-de)*c));if(k>=1){clearInterval(d._f);d._f=0;d._ok=null;ok(1)}},40)})}
+function rampa(d,v,ms=600){clearInterval(d._f);clearTimeout(d._f);d._f=0;const de=nv(d),para=Math.max(0,Math.min(1,v)),t0=performance.now(),r={de,para,t0,ms};d._ok?.(0);d._ok=null;
+ if(d.g){const a=d.g.gain,n=ctx.currentTime;a.cancelScheduledValues(0);a.setValueAtTime(de,n);d._n=para;d._r=null;if(ms<=0){a.setTargetAtTime(para,n,.012);return Promise.resolve(1)}d._r=r;
+  for(let i=1;i<=48;i++)a.linearRampToValueAtTime(quanto(r,i/48),n+ms/1000*i/48);
+  return new Promise(ok=>{d._ok=ok;d._f=setTimeout(()=>{d._f=0;d._ok=null;d._r=null;ok(1)},ms)})}
+ if(ms<=0){d.volume=para;return Promise.resolve(1)}
+ return new Promise(ok=>{d._ok=ok;d._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);d.volume=Math.max(0,Math.min(1,quanto(r,k)));if(k>=1){clearInterval(d._f);d._f=0;d._ok=null;ok(1)}},40)})}
+/* abre ou fecha o timbre do prato: quem sai fica abafado, como atrás de uma porta; quem entra vai clareando */
+function timbre(d,de,para,ms){if(!d.f)return;const a=d.f.frequency,n=ctx.currentTime;a.cancelScheduledValues(0);a.setValueAtTime(de,n);a.exponentialRampToValueAtTime(para,n+ms/1000)}
+/* o sopro: ruído rosa que sobe do grave ao agudo, abre para os lados e se desfaz antes de a nova faixa ficar cheia */
+function sopro(ms){if(pref().ar===false||ctx?.state!=='running'||volUser()<=0)return;try{const R=ctx.sampleRate;
+ if(!ruido){ruido=ctx.createBuffer(2,R*4,R);for(let c=0;c<2;c++){const o=ruido.getChannelData(c);let a=0,b=0,e=0;for(let i=0;i<o.length;i++){const w=Math.random()*2-1;a=.99765*a+w*.099;b=.963*b+w*.2965;e=.57*e+w*1.0527;o[i]=(a+b+e+w*.1848)*.12}}}
+ const n=ctx.currentTime+.02,T=ms/1000,cume=n+T*.46,fim=n+T,src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ha=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=ruido;src.loop=true;bp.type='bandpass';bp.Q.value=.6;ha.type='highpass';ha.frequency.value=220;
+ bp.frequency.setValueAtTime(380,n);bp.frequency.exponentialRampToValueAtTime(5200,cume);bp.frequency.exponentialRampToValueAtTime(1500,fim);
+ const L=1.15*volUser();g.gain.setValueAtTime(0,n);for(let i=1;i<=40;i++){const k=i/40,x=k<.46?Math.pow(k/.46,2.2):Math.pow(1-(k-.46)/.54,1.8);g.gain.linearRampToValueAtTime(L*x,n+T*k)}
+ src.connect(bp).connect(ha).connect(g).connect(ctx.destination);src.start(n,Math.random()*3);src.stop(fim+.05);E.sopros=(E.sopros||0)+1}catch(e){console.error('Som',e)}}
 const nivel=(v,ms)=>rampa(au,v,ms);
-/* o prato que sai: abaixa e só então para */
-const solta=(d,ms)=>rampa(d,0,ms).then(ok=>{if(ok&&d!==au)d.pause()});
-const livre=url=>{const L=PRATOS.filter(d=>d!==au);return L.find(d=>d.paused&&d._url===url)||L.find(d=>d.paused)||L.sort((a,b)=>a.volume-b.volume)[0]};
-const poe=(d,url)=>{if(d._url!==url||d.error){d._url=url;d.src=url}d._saiu=0};
+/* o prato que sai: escurece, abaixa e só então para */
+const solta=(d,ms)=>{if(ms>1500)timbre(d,LIMPO,420,ms);return rampa(d,0,ms).then(ok=>{if(ok&&d!==au)d.pause()})};
+const livre=url=>{const L=PRATOS.filter(d=>d!==au);return L.find(d=>d.paused&&d._url===url)||L.find(d=>d.paused)||L.sort((a,b)=>nv(a)-nv(b))[0]};
+const poe=(d,url)=>{if(d._url!==url||d.error){if(fino&&!semCors)d.crossOrigin='anonymous';d._url=url;d.src=url}d._saiu=0};
 const volUser=()=>(pref().vol??70)/100;
 function info(){const l=E.listas?.find(x=>x.uri===E.contexto),f=E.faixas[E.idx],fc=f&&CAPAS.get(f.key);E.faixa=f?{nome:f.nome,quem:l?.nome||'',img:fc||l?.img||'',url:''}:null;temaDaCapa(E.faixa?.img||'');
  if('mediaSession' in navigator&&f){try{navigator.mediaSession.metadata=new MediaMetadata({title:f.nome,artist:l?.nome||'Intentio',album:'Intentio · Foco',artwork:E.faixa?.img&&!E.faixa.img.startsWith('data:')?[{src:E.faixa.img,sizes:'512x512'}]:[]})}catch{}}}
-async function carrega(i,seguir=true,ms=2200){const eu=++vez;
+async function carrega(i,seguir=true,ms=PASSA){const eu=++vez;if(seguir)estudio();
  if(!E.faixas.length)return;E.idx=(i+E.faixas.length)%E.faixas.length;info();
  if(vencido())await listas();if(eu!==vez)return;
  const f=E.faixas[E.idx];if(!f)return;inicio=Date.now();if(!CAPAS.has(f.key))capaDe(f).then(u=>{if(u&&E.faixas[E.idx]===f){info();muda()}});
  const mix=mesa&&seguir&&au._url&&!au.paused,de=au,d=mix?livre(f.url):au;
  if(!mix)for(const p of PRATOS)if(p!==au&&!p.paused)solta(p,500);
- clearInterval(d._f);d._f=0;poe(d,f.url);d.loop=E.faixas.length===1&&!mesa;try{if(mix&&d.currentTime>.05)d.currentTime=0}catch{}au=d;
+ rampa(d,mesa?0:1,0);poe(d,f.url);d.loop=E.faixas.length===1&&!mesa;try{if(mix&&d.currentTime>.05)d.currentTime=0}catch{}au=d;
  if(!seguir)return;
- E.carregando=true;muda();try{if(mesa)d.volume=0;await d.play();if(eu!==vez||au!==d){if(d!==au)solta(d,400);return}E.tocando=true;for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,p===de?ms:Math.min(ms,900));if(mesa)rampa(d,volUser(),mix?ms:1200)}
+ E.carregando=true;muda();const troca=!!inicioFaixa;inicioFaixa=1;if(!mesa&&troca)sopro(3200);try{await estudio();if(eu!==vez)return;await d.play();capta(d);if(eu!==vez||au!==d){if(d!==au)solta(d,400);return}E.tocando=true;if(mix){sopro(ms);timbre(d,520,LIMPO,ms*.8)}else timbre(d,900,LIMPO,900);for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,p===de?ms:Math.min(ms,900));if(mesa)rampa(d,volUser(),mix?ms*.86:1400)}
  catch(e){if(eu!==vez)return;for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,500);E.tocando=false;if(e.name!=='AbortError')diz(e.name==='NotAllowedError'?'Toque em tocar para começar a música.':'Não foi possível tocar esta faixa.')}finally{if(eu===vez){E.carregando=false;muda()}}
 }
 async function tocar(uri){
  if(!E.ligado){diz('Entre na nuvem do Intentio para ouvir.');return}
  if(!E.listas)await listas();if(!E.listas?.length){if(!E.aviso)diz('Nenhuma música no seu acervo ainda.');return}
  const id=uri||E.contexto||pref().lista||E.listas[0].uri,l=E.listas.find(x=>x.uri===id)||E.listas[0];
- if(uri||l.uri!==E.contexto||!au._url){E.contexto=l.uri;E.faixas=l.faixas;setPref({lista:l.uri});await carrega(0,true,3000);return}
+ if(uri||l.uri!==E.contexto||!au._url){E.contexto=l.uri;E.faixas=l.faixas;setPref({lista:l.uri});await carrega(0,true,5200);return}
  if(vencido()){const t=au.currentTime;await listas();await carrega(E.idx,false);try{au.currentTime=t}catch{}}
- try{const d=au;if(mesa)d.volume=0;await d.play();E.tocando=true;if(mesa&&d===au)nivel(volUser(),1200)}catch{diz('Toque em tocar para começar a música.')}muda()}
-async function pausar(){if(!E.tocando)return;const d=au,eu=++vez;E.tocando=false;E.carregando=false;muda();for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,500);if(mesa)await rampa(d,0,700);if(eu!==vez||E.tocando)return;d.pause()}
+ try{const d=au;if(mesa)rampa(d,0,0);await estudio();await d.play();capta(d);E.tocando=true;timbre(d,700,LIMPO,1100);if(mesa&&d===au)nivel(volUser(),1400)}catch{diz('Toque em tocar para começar a música.')}muda()}
+async function pausar(){if(!E.tocando)return;const d=au,eu=++vez;E.tocando=false;E.carregando=false;muda();for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,500);if(mesa){timbre(d,LIMPO,600,900);await rampa(d,0,900)};if(eu!==vez||E.tocando)return;d.pause()}
 const alterna=()=>E.tocando?pausar():tocar();
 const pula=s=>E.faixas.length?carrega(E.idx+s,true):tocar();
 const vai=i=>carrega(i,true);
@@ -129,14 +150,14 @@ function volume(v){E.volume=+v;setPref({vol:+v});if(E.tocando)nivel(v/100,120)}
 function prepara(){if(vencido()||!E.faixas.length)return;const f=E.faixas[(E.idx+1)%E.faixas.length],d=PRATOS.find(p=>p!==au&&p.paused);if(f&&d&&d._url!==f.url){poe(d,f.url);d.load()}}
 for(const d of PRATOS){
 d.addEventListener('timeupdate',()=>{if(d!==au)return;const t=d.currentTime||0,D=isFinite(d.duration)?d.duration:0,falta=D-t;E.pos=t;E.dur=D;
- if(!mesa||!E.tocando||D<30||d._saiu)return;if(falta<28&&!d._pre){d._pre=1;prepara()}if(falta<=MIX&&Date.now()-inicio>4000){d._saiu=1;d._pre=0;carrega(E.idx+1,true,Math.max(1200,falta*1000-250))}});
+ if(!mesa||!E.tocando||D<30||d._saiu)return;if(falta<34&&!d._pre){d._pre=1;prepara()}if(falta<=MIX&&Date.now()-inicio>4000){d._saiu=1;d._pre=0;carrega(E.idx+1,true,Math.max(1200,falta*1000-250))}});
 /* só passa para a próxima quando a faixa chegou mesmo ao fim. No Safari (iPhone/iPad) a troca de faixa pode
    disparar um "ended" falso logo no começo; nesse caso a faixa escolhida continua. */
 d.addEventListener('ended',()=>{if(d!==au||d.loop)return;const D=d.duration,t=d.currentTime,cedo=Date.now()-inicio<4000;
  if(cedo||!(isFinite(D)&&D>0&&t>=D-2)){if(E.tocando)d.play().catch(()=>{});return}carrega(E.idx+1,true)});
 d.addEventListener('pause',()=>{if(d===au&&E.tocando&&!d.ended){E.tocando=false;muda()}});
 d.addEventListener('play',()=>{if(d===au&&!E.tocando&&!E.carregando){E.tocando=true;muda()}});
-d.addEventListener('error',()=>{if(d!==au){d._url='';return}if(!d._url)return;/* link vencido ou rede: renova uma vez e tenta de novo */if(!d.__tentou){d.__tentou=1;expira=0;const c=E.tocando||E.carregando;d._url='';carrega(E.idx,c).finally(()=>{d.__tentou=0})}else{E.tocando=false;diz('A música parou: sem conexão com o acervo.');d.__tentou=0}})}
+d.addEventListener('error',()=>{if(d!==au){d._url='';return}if(!d._url)return;/* o acervo não deixou passar pelo estúdio: toca direto, só com a mistura de volume */if(d.crossOrigin&&!PRATOS.some(x=>x.g)&&!semCors){semCors=true;for(const x of PRATOS)x.removeAttribute('crossorigin')}/* link vencido ou rede: renova uma vez e tenta de novo */if(!d.__tentou){d.__tentou=1;expira=0;const c=E.tocando||E.carregando;d._url='';carrega(E.idx,c).finally(()=>{d.__tentou=0})}else{E.tocando=false;diz('A música parou: sem conexão com o acervo.');d.__tentou=0}})}
 if('mediaSession' in navigator){const ms=navigator.mediaSession;try{ms.setActionHandler('play',()=>tocar());ms.setActionHandler('pause',()=>pausar());ms.setActionHandler('nexttrack',()=>pula(1));ms.setActionHandler('previoustrack',()=>pula(-1))}catch{}}
 
 /* acompanha o foco: começa com o estudo, para na pausa e no fim (se ligado nos Ajustes) */

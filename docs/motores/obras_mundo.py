@@ -116,13 +116,16 @@ def amazonas(o):
   for i in range(4):
     for x in(40+i*24,W-54-i*24):
       if abs(x+7-C)>50:o.arco(x,164,14,34,BC,1,1.4);o.arco(x+2.6,167,9,30,VI,1,0);o.arco(x,b-62,14,46,BC,1,1.4);o.arco(x+2.6,b-59,9,42,VI,1,0)
-  o.r(C-52,138,104,b-152,BC,4);o.p([(C-58,140),(C,108),(C+58,140)],BC,3);o.p([(C-38,136),(C,115),(C+38,136)],RS,2,1.6)
+  o.r(C-52,138,104,b-152,BC,4)
   for i in range(5):
     x=C-46+i*20;o.r(x,150,9,62,(250,238,212),2,1.6);o.r(x,b-70,9,56,(250,238,212),2,1.6)
   for i in range(4):x=C-36+i*20;o.arco(x,b-58,9.6,44,PT,1,1.2);o.arco(x,160,9.6,48,VI,1,1.2)
-  o.r(C-46,86,92,24,BC,2.6);o.e(C,88,46,56,VD,5,2.6,180,360);
-  for k,cc in((-30,LT),(-10,AZ),(10,LT),(30,AZ)):o.p([(C+k-5,86),(C+k*.72-4,58),(C+k*.3,34),(C+k*.72+4,58),(C+k+5,86)],cc,1.6,1.4)
-  o.r(C-8,20,16,14,BC,1.6);o.p([(C-9,21),(C,6),(C+9,21)],LT,1.8)
+  # a cúpula assenta no corpo central: tambor com janelas, cornija e a calota de telhas nas cores da bandeira
+  o.r(C-48,104,96,34,BC,3);
+  for i in range(5):o.arco(C-41+i*18,110,10,22,VI,1,1.3)
+  o.r(C-58,132,116,10,BC,2.4);o.r(C-54,100,108,8,BC,2);o.e(C,101,50,70,VD,5,2.6,180,360)
+  for k,cc in((-34,LT),(-12,AZ),(12,LT),(34,AZ)):o.p([(C+k-6,99),(C+k*.8-5,66),(C+k*.34,36),(C+k*.8+5,66),(C+k+6,99)],cc,1.6,1.4)
+  o.r(C-8,22,16,13,BC,1.6);o.p([(C-9,23),(C,6),(C+9,23)],LT,1.8)
 def eiffel(o):
   o.chao();b=o.H-15;C=o.W/2;F=(176,122,74);f2=(150,98,58)
   def lado(y):return 8+ (max(0,(y-40)/(b-40)))**2.15*104
