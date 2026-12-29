@@ -87,38 +87,56 @@ async function listas(){
 const vencido=()=>!expira||Date.now()>expira-10*60e3;
 
 /* ---------- o tocador ---------- */
-const au=new Audio();au.preload='auto';
-let fade=null,alvo=1,inicio=0;
-function nivel(v,ms=600){clearInterval(fade);const de=au.volume,para=Math.max(0,Math.min(1,v)),t0=performance.now();if(ms<=0){au.volume=para;return Promise.resolve()}return new Promise(ok=>{fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=de+(para-de)*k;if(k>=1){clearInterval(fade);ok()}},40)})}
+/* mesa de som: três pratos. Na troca de faixa, a que sai abaixa enquanto a que entra sobe, uma por cima da outra.
+   No iPhone e no iPad o sistema não deixa a página mexer no volume; lá toca um prato só, sem sobrepor. */
+const PRATOS=Array.from({length:3},()=>{const a=new Audio();a.preload='auto';return a});let au=PRATOS[0];
+const MIX=6,mesa=(()=>{if(apple)return false;const a=PRATOS[2];a.volume=.5;const ok=Math.abs(a.volume-.5)<.01;a.volume=1;return ok})();
+let inicio=0,vez=0;
+/* sobe em seno e desce em cosseno: a soma das duas fica constante, sem buraco no meio */
+function rampa(d,v,ms=600){clearInterval(d._f);d._f=0;const de=d.volume,para=Math.max(0,Math.min(1,v)),t0=performance.now();if(ms<=0){d.volume=para;return Promise.resolve(1)}d._ok?.(0);return new Promise(ok=>{d._ok=ok;d._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms),c=para>de?Math.sin(k*Math.PI/2):1-Math.cos(k*Math.PI/2);d.volume=Math.max(0,Math.min(1,de+(para-de)*c));if(k>=1){clearInterval(d._f);d._f=0;d._ok=null;ok(1)}},40)})}
+const nivel=(v,ms)=>rampa(au,v,ms);
+/* o prato que sai: abaixa e só então para */
+const solta=(d,ms)=>rampa(d,0,ms).then(ok=>{if(ok&&d!==au)d.pause()});
+const livre=url=>{const L=PRATOS.filter(d=>d!==au);return L.find(d=>d.paused&&d._url===url)||L.find(d=>d.paused)||L.sort((a,b)=>a.volume-b.volume)[0]};
+const poe=(d,url)=>{if(d._url!==url||d.error){d._url=url;d.src=url}d._saiu=0};
 const volUser=()=>(pref().vol??70)/100;
 function info(){const l=E.listas?.find(x=>x.uri===E.contexto),f=E.faixas[E.idx],fc=f&&CAPAS.get(f.key);E.faixa=f?{nome:f.nome,quem:l?.nome||'',img:fc||l?.img||'',url:''}:null;temaDaCapa(E.faixa?.img||'');
  if('mediaSession' in navigator&&f){try{navigator.mediaSession.metadata=new MediaMetadata({title:f.nome,artist:l?.nome||'Intentio',album:'Intentio · Foco',artwork:E.faixa?.img&&!E.faixa.img.startsWith('data:')?[{src:E.faixa.img,sizes:'512x512'}]:[]})}catch{}}}
-async function carrega(i,seguir=true){
+async function carrega(i,seguir=true,ms=2200){const eu=++vez;
  if(!E.faixas.length)return;E.idx=(i+E.faixas.length)%E.faixas.length;info();
- if(vencido())await listas();
- const f=E.faixas[E.idx];if(!f)return;inicio=Date.now();if(!CAPAS.has(f.key))capaDe(f).then(u=>{if(u&&E.faixas[E.idx]===f){info();muda()}});au.src=f.url;au.loop=E.faixas.length===1;
- if(seguir){E.carregando=true;muda();try{au.volume=0;await au.play();E.tocando=true;nivel(volUser(),900)}catch(e){E.tocando=false;if(e.name!=='AbortError')diz(e.name==='NotAllowedError'?'Toque em tocar para começar a música.':'Não foi possível tocar esta faixa.')}finally{E.carregando=false;muda()}}
+ if(vencido())await listas();if(eu!==vez)return;
+ const f=E.faixas[E.idx];if(!f)return;inicio=Date.now();if(!CAPAS.has(f.key))capaDe(f).then(u=>{if(u&&E.faixas[E.idx]===f){info();muda()}});
+ const mix=mesa&&seguir&&au._url&&!au.paused,de=au,d=mix?livre(f.url):au;
+ if(!mix)for(const p of PRATOS)if(p!==au&&!p.paused)solta(p,500);
+ clearInterval(d._f);d._f=0;poe(d,f.url);d.loop=E.faixas.length===1&&!mesa;try{if(mix&&d.currentTime>.05)d.currentTime=0}catch{}au=d;
+ if(!seguir)return;
+ E.carregando=true;muda();try{if(mesa)d.volume=0;await d.play();if(eu!==vez||au!==d){if(d!==au)solta(d,400);return}E.tocando=true;for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,p===de?ms:Math.min(ms,900));if(mesa)rampa(d,volUser(),mix?ms:1200)}
+ catch(e){if(eu!==vez)return;for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,500);E.tocando=false;if(e.name!=='AbortError')diz(e.name==='NotAllowedError'?'Toque em tocar para começar a música.':'Não foi possível tocar esta faixa.')}finally{if(eu===vez){E.carregando=false;muda()}}
 }
 async function tocar(uri){
  if(!E.ligado){diz('Entre na nuvem do Intentio para ouvir.');return}
  if(!E.listas)await listas();if(!E.listas?.length){if(!E.aviso)diz('Nenhuma música no seu acervo ainda.');return}
  const id=uri||E.contexto||pref().lista||E.listas[0].uri,l=E.listas.find(x=>x.uri===id)||E.listas[0];
- if(uri||l.uri!==E.contexto||!au.src){E.contexto=l.uri;E.faixas=l.faixas;setPref({lista:l.uri});await carrega(0);return}
+ if(uri||l.uri!==E.contexto||!au._url){E.contexto=l.uri;E.faixas=l.faixas;setPref({lista:l.uri});await carrega(0,true,3000);return}
  if(vencido()){const t=au.currentTime;await listas();await carrega(E.idx,false);try{au.currentTime=t}catch{}}
- try{au.volume=0;await au.play();E.tocando=true;nivel(volUser(),600)}catch{diz('Toque em tocar para começar a música.')}muda()}
-async function pausar(){if(!E.tocando)return;E.tocando=false;muda();await nivel(0,350);au.pause();nivel(volUser(),0)}
+ try{const d=au;if(mesa)d.volume=0;await d.play();E.tocando=true;if(mesa&&d===au)nivel(volUser(),1200)}catch{diz('Toque em tocar para começar a música.')}muda()}
+async function pausar(){if(!E.tocando)return;const d=au,eu=++vez;E.tocando=false;E.carregando=false;muda();for(const p of PRATOS)if(p!==d&&!p.paused)solta(p,500);if(mesa)await rampa(d,0,700);if(eu!==vez||E.tocando)return;d.pause()}
 const alterna=()=>E.tocando?pausar():tocar();
 const pula=s=>E.faixas.length?carrega(E.idx+s,true):tocar();
 const vai=i=>carrega(i,true);
-function volume(v){E.volume=+v;setPref({vol:+v});if(!fade||E.tocando)nivel(v/100,120)}
-au.addEventListener('timeupdate',()=>{E.pos=au.currentTime||0;E.dur=isFinite(au.duration)?au.duration:0});
+function volume(v){E.volume=+v;setPref({vol:+v});if(E.tocando)nivel(v/100,120)}
+/* a próxima faixa já vem carregada, para a mistura começar sem espera */
+function prepara(){if(vencido()||!E.faixas.length)return;const f=E.faixas[(E.idx+1)%E.faixas.length],d=PRATOS.find(p=>p!==au&&p.paused);if(f&&d&&d._url!==f.url){poe(d,f.url);d.load()}}
+for(const d of PRATOS){
+d.addEventListener('timeupdate',()=>{if(d!==au)return;const t=d.currentTime||0,D=isFinite(d.duration)?d.duration:0,falta=D-t;E.pos=t;E.dur=D;
+ if(!mesa||!E.tocando||D<30||d._saiu)return;if(falta<28&&!d._pre){d._pre=1;prepara()}if(falta<=MIX&&Date.now()-inicio>4000){d._saiu=1;d._pre=0;carrega(E.idx+1,true,Math.max(1200,falta*1000-250))}});
 /* só passa para a próxima quando a faixa chegou mesmo ao fim. No Safari (iPhone/iPad) a troca de faixa pode
    disparar um "ended" falso logo no começo; nesse caso a faixa escolhida continua. */
-au.addEventListener('ended',()=>{if(au.loop)return;const d=au.duration,t=au.currentTime,cedo=Date.now()-inicio<4000;
- if(cedo||!(isFinite(d)&&d>0&&t>=d-2)){if(E.tocando)au.play().catch(()=>{});return}carrega(E.idx+1,true)});
-au.addEventListener('pause',()=>{if(E.tocando&&!au.ended){E.tocando=false;muda()}});
-au.addEventListener('play',()=>{if(!E.tocando){E.tocando=true;muda()}});
-au.addEventListener('error',()=>{if(!au.src)return;/* link vencido ou rede: renova uma vez e tenta de novo */if(!au.__tentou){au.__tentou=1;expira=0;carrega(E.idx,E.tocando).finally(()=>{au.__tentou=0})}else{E.tocando=false;diz('A música parou: sem conexão com o acervo.');au.__tentou=0}});
+d.addEventListener('ended',()=>{if(d!==au||d.loop)return;const D=d.duration,t=d.currentTime,cedo=Date.now()-inicio<4000;
+ if(cedo||!(isFinite(D)&&D>0&&t>=D-2)){if(E.tocando)d.play().catch(()=>{});return}carrega(E.idx+1,true)});
+d.addEventListener('pause',()=>{if(d===au&&E.tocando&&!d.ended){E.tocando=false;muda()}});
+d.addEventListener('play',()=>{if(d===au&&!E.tocando&&!E.carregando){E.tocando=true;muda()}});
+d.addEventListener('error',()=>{if(d!==au){d._url='';return}if(!d._url)return;/* link vencido ou rede: renova uma vez e tenta de novo */if(!d.__tentou){d.__tentou=1;expira=0;const c=E.tocando||E.carregando;d._url='';carrega(E.idx,c).finally(()=>{d.__tentou=0})}else{E.tocando=false;diz('A música parou: sem conexão com o acervo.');d.__tentou=0}})}
 if('mediaSession' in navigator){const ms=navigator.mediaSession;try{ms.setActionHandler('play',()=>tocar());ms.setActionHandler('pause',()=>pausar());ms.setActionHandler('nexttrack',()=>pula(1));ms.setActionHandler('previoustrack',()=>pula(-1))}catch{}}
 
 /* acompanha o foco: começa com o estudo, para na pausa e no fim (se ligado nos Ajustes) */
@@ -135,5 +153,5 @@ const conectar=()=>{try{window.Animum?.ir?.('ajustes')}catch{}};
 const sair=()=>{pausar();E.listas=null;muda()};
 const aparelhos=async()=>[],mover=()=>{},liga=async()=>null,volta=()=>{};
 const pronto=Promise.resolve().then(()=>{if(E.ligado)setTimeout(listas,1200)});
-return {audio:au,E,pref,setPref,conectar,sair,tocar,pausar,alterna,pula,vai,volume,mover,aparelhos,listas,liga,foco,volta,pronto,capa,ouvir:f=>{ouvir=f;muda()}};
+return {get audio(){return au},pratos:PRATOS,E,pref,setPref,conectar,sair,tocar,pausar,alterna,pula,vai,volume,mover,aparelhos,listas,liga,foco,volta,pronto,capa,ouvir:f=>{ouvir=f;muda()}};
 })();
