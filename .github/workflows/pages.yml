@@ -99,6 +99,8 @@ jobs:
           PYTHONPATH: ''
         run: |
           python tests/animum.py
+          python tests/modos.py
+          python tests/modos_nuvem.py
       - name: Test smoke
         timeout-minutes: 8
         run: |

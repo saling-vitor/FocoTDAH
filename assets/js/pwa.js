@@ -4,7 +4,7 @@
 'use strict';
 const DB='focotdah-backups-v2', STORE='snapshots', MAX=20*1024*1024, KEEP=7;
 let connection=null, pending=Promise.resolve(), registration=null, promptEvent=null;
-const RELEASE='14.0';let checking=false,applying=false,updateText='',applyTimeout=null;
+const RELEASE='14.1';let checking=false,applying=false,updateText='',applyTimeout=null;
 let backupState='Nenhuma cópia verificada ainda.', installState='Verificando disponibilidade…', cacheState='Verificando cache offline…', persistState='Verificando armazenamento…';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const valid=raw=>{try{return typeof raw==='string'&&raw.length<=MAX&&validateBackup(JSON.parse(raw))}catch{return false}};
@@ -99,7 +99,7 @@ async function trocaPelaCopia(row){
 function watch(r){
  registration=r;
  function inspect(){cacheState=r.waiting?'Atualização pronta. Encerre o cronômetro antes de aplicar pelo botão Atualizar app.':r.active?'Cache offline instalado.':'Preparando cache offline…';status()}
- r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{baixa=null;if(w.state==='redundant'&&!r.active){cacheState='Falha na instalação offline. Verifique a rede e tente novamente.';status()}else inspect()});inspect()});
+ r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{baixa=null;if(w.state==='redundant'&&r.active&&!r.waiting&&!applying)recado='A versão nova não terminou de baixar. Nada mudou aqui; o app tenta de novo na próxima abertura.';avisa();if(w.state==='redundant'&&!r.active){cacheState='Falha na instalação offline. Verifique a rede e tente novamente.';status()}else inspect()});inspect()});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{inspect();if(applying||acompanha){clearTimeout(applyTimeout);acompanha=false;if(!db.timer){try{sessionStorage.removeItem('intentio.abriu')}catch{}location.reload();return}applying=false;document.body.inert=false;status()}});inspect();
 }
 async function setup(){

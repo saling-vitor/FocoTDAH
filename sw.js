@@ -1,13 +1,13 @@
 /* V5: instala primeiro o essencial, de forma atômica. As artes ficam em cache próprio, preenchido sob demanda.
    Nunca guarda registros pessoais nem requisições externas. */
 const PREFIX='foco-tdah-shell-';
-const CACHE=PREFIX+'14.0-dois-modos';
+const CACHE=PREFIX+'14.1-nuvem-do-vida';
 /* o número sobe sozinho em docs/selar_manifesto.py quando um desenho que já existia muda */
 const ART_CACHE='foco-tdah-artes-v20';
 /* desenhos que mudaram desde então: só eles são baixados de novo */
 const RENOVA=[];
 /* soma em bytes dos arquivos essenciais; calculada por docs/selar_manifesto.py */
-const PESO=3506755;
+const PESO=3507332;
 const ART=/^assets\/(fonts\/ibm-plex-sans-latin-wght-italic\.woff2|(animum|atlas-[a-z0-9-]+|medals|especializacoes|identidades|som|ui\/topogra[\w-]*)[\/.]?[\w./@-]*\.(webp|svg|png|mp3|js))$/;
 const SCOPE=self.registration.scope;
 /* o modo Vida: a página dele e os arquivos que são só dele. Entram no mesmo pacote, para abrir sem internet */
@@ -17,7 +17,7 @@ const INDEX=SHELL[0],INDEX_VIDA=new URL('vida.html',SCOPE).href;
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const c=await caches.open(CACHE);try{let feito=0,ultimo=0;const fila=SHELL.slice();
   const conta=async(fim=false)=>{const agora=Date.now();if(!fim&&agora-ultimo<90)return;ultimo=agora;for(const w of await self.clients.matchAll({type:'window',includeUncontrolled:true}))if(w.url.startsWith(SCOPE))w.postMessage({type:'FOCO_DOWNLOAD',feito,total:Math.max(PESO,feito),fim})};
-  const baixa=async()=>{for(let url;url=fila.shift();){const r=await fetch(new Request(url,{cache:'reload'}));if(!r.ok)throw Error(url+' '+r.status);const b=await r.clone().arrayBuffer();await c.put(url,r);feito+=b.byteLength;await conta()}};
+  const baixa=async()=>{for(let url;url=fila.shift();){/* rede que engasga: cada arquivo tem três chances, com prazo */let r,b;for(let v=1;;v++)try{r=await fetch(new Request(url,{cache:'reload',signal:AbortSignal.timeout?.(45000)}));if(!r.ok)throw Error(url+' '+r.status);b=await r.clone().arrayBuffer();break}catch(e){if(v>2)throw e;await new Promise(o=>setTimeout(o,900*v))}await c.put(url,r);feito+=b.byteLength;await conta()}};
   await Promise.all(Array.from({length:6},baixa));await conta(true);
  }catch(e){await caches.delete(CACHE);throw e}})());
  // No skipWaiting: running sessions and open tabs retain the old shell until closed.

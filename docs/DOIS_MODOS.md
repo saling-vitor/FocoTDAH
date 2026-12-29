@@ -11,7 +11,7 @@ Tudo o que o Vida grava no aparelho leva o prefixo `vida:` (memória, cópias de
 Uma cópia de segurança de um modo não abre no outro (`db.animum.modo`).
 
 ## Nuvem do Vida
-Usa a tabela `foco_vida_revisions`. Para criar, rodar `docs/nuvem-do-vida.sql` uma vez no SQL Editor do Supabase. Sem ela, o Vida guarda tudo no aparelho.
+Usa a tabela `foco_vida_revisions`. Já existe no projeto do Supabase (registro em `docs/nuvem-do-vida.sql`). Ela só aceita cópias marcadas como Vida.
 
 ## Quando mudar algo
 O que vale para os dois modos e está em `assets/vida` precisa ser mudado nos dois lugares. `python tests/modos.py` confere a separação.

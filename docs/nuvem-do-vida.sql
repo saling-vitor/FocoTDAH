@@ -1,4 +1,4 @@
--- Liga a nuvem do modo Vida. Rodar uma vez em Supabase > SQL Editor, no mesmo projeto do Concurso.
+-- Nuvem do modo Vida. Já aplicada no projeto em 29/12/2026 (migração foco_vida_revisions); fica aqui como registro.
 -- Cria uma tabela só do Vida. Não lê, não muda e não apaga nada do Concurso nem do painelestudos.
 begin;
 create table public.foco_vida_revisions (
@@ -6,7 +6,7 @@ create table public.foco_vida_revisions (
  user_id uuid not null,
  parent_revision bigint,
  device_id uuid not null,
- payload jsonb not null check(jsonb_typeof(payload)='object' and payload @> '{"version":1}'::jsonb and payload ? 'timer' and payload->'timer' = 'null'::jsonb and octet_length(payload::text)<=10485760),
+ payload jsonb not null check(jsonb_typeof(payload)='object' and payload @> '{"version":1,"animum":{"modo":"vida"}}'::jsonb and payload ? 'timer' and payload->'timer' = 'null'::jsonb and octet_length(payload::text)<=10485760),
  payload_hash text not null check(payload_hash ~ '^[a-f0-9]{64}$'),
  created_at timestamptz not null default clock_timestamp(),
  unique(user_id,revision),
