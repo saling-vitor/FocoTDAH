@@ -9294,7 +9294,7 @@
  "release_controls": {
   "tests/rewards.py": "f110c0470d6abddca92d0a4f28740c3c9b3b7c622abec01c4160a2db1c579155",
   "tests/editorial.py": "a8665a439890388642d7d65358f347332a60ea89260c7a503fa4b20b061a1a83",
-  ".github/workflows/pages.yml": "3e7e41a45b04d01bb2b3e5fec9e0d2f2e1c99e14ad380bef88926bd50dc710c0",
+  ".github/workflows/pages.yml": "5f5a487254cda52c527adffa78c6063ef14dded7c9f4b3e32548be55c94f75c0",
   "tests/visual.py": "eeeeef4fb85c842d9fab8618c26adb826588ca44a5d06f7bafd2395484cb3279",
   "tests/pwa.py": "7d90e6001abbfa69cfc2d9c86110d5923e85e5251fcefb183015f8872e758655",
   "tests/update.py": "aee4d2819c4b83bdbf4c42fd64971dd81fe5bf2c7d5e8e2b786ee4b4295380eb",
