@@ -69,6 +69,9 @@ for attempt in range(16):
         if attempt==15: raise
         time.sleep(min(60,15*(attempt+1)) if getattr(e,'code',0)==429 else 5)
 assert conferidos==set(paths)
+for pagina in ('index.html','vida.html','sw.js'):
+    with urlopen(Request(URL+pagina+'?verify='+os.environ.get('GITHUB_SHA','local'),headers={'Cache-Control':'no-cache','User-Agent':'FocoTDAH-Release-Check'}),timeout=15) as r:
+        assert r.status==200 and sha(r.read())==sha((ROOT/pagina).read_bytes()), ('Página fora do site',pagina)
 print(f"{'Local HTTP rehearsal' if LOCAL_REHEARSAL else 'Public HTTPS'} assets: {len(paths)}/{len(paths)} exact SHA-256 matches")
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])

@@ -383,7 +383,7 @@ jobs:
       - name: Assemble exact distribution
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest sw.js _site/
+          cp index.html vida.html manifest.webmanifest sw.js _site/
           cp -r assets _site/
       - uses: actions/upload-pages-artifact@v3
         timeout-minutes: 5
