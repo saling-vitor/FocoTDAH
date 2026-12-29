@@ -160,7 +160,7 @@ def placaFoco(k,parte):
  st=''.join(f'<circle cx="{a}" cy="{b}" r="{1.6+i%3*.8}" fill="#ffeec4" opacity=".72"/>' for i,(a,b) in enumerate(EST[:24]))
  ceu=lg('c',(0,'#08080a'),(.36,hs(h,42,9)),(.58,hs(h,48,22)),(.65,hs(h+10,54,36)))+lg('ag',(0,hs(h,48,15)),(1,'#070707'))
  so2=re.sub(r'<linearGradient id="(c|ag)".*?</linearGradient>','',so_).replace('<clipPath id="i">',ceu+'<clipPath id="i">')
- return so2+f'<g clip-path="url(#i)"><rect width="620" height="1024" fill="url(#c)"/>{st}{fila(300,.34,h+3)}{fila(185,.62,h+11)}<ellipse cx="310" cy="620" rx="230" ry="150" fill="#ffd98a" opacity=".15" filter="url(#bl)"/><rect x="40" y="{y}" width="540" height="380" fill="url(#ag)"/><path d="M40 {y+1}H580" stroke="#ffdf9c" stroke-width="5"/>'+''.join(f'<path d="M{104+i*5} {y+20+i*11}H{516-i*5}" stroke="#ffdf9c" stroke-opacity="{.26-i*.06:.2f}" stroke-width="2.2" stroke-dasharray="{84-i*12} {30+i*8} 36 20"/>' for i in range(3))+(disco('pausa' if k=='pausa' else 'o'+k,310,330,84) if parte=='luz' else '')+'</g></svg>'
+ return so2+f'<g clip-path="url(#i)"><rect width="620" height="1024" fill="url(#c)"/>{st}{fila(300,.34,h+3)}{fila(185,.62,h+11)}<ellipse cx="310" cy="620" rx="230" ry="150" fill="#ffd98a" opacity=".15" filter="url(#bl)"/><rect x="40" y="{y}" width="540" height="380" fill="url(#ag)"/><path d="M40 {y+1}H580" stroke="#ffdf9c" stroke-width="5"/>'+''.join(f'<path d="M{104+i*5} {y+20+i*11}H{516-i*5}" stroke="#ffdf9c" stroke-opacity="{.26-i*.06:.2f}" stroke-width="2.2" stroke-dasharray="{84-i*12} {30+i*8} 36 20"/>' for i in range(3))+'</g></svg>'
 def selo(k,a):
  if not a:return'início'
  if k in('xp','courseMin','reviewMin','foco'):
@@ -183,7 +183,7 @@ with sync_playwright() as p:
   if mini:im.resize((384,634) if im.height>im.width*1.4 else (384,384),Image.LANCZOS).save(S/f'mini/{arq}.webp',quality=84,method=6)
  if 'placas' in so:
   for k in PLACA:
-   h.evaluate("t=>{z.innerHTML=t}",'');tira(placaFoco(k,'moldura'),'../animum/moldura-'+k,0);k=='pausa' or tira(placaFoco(k,'fundo'),'../animum/obra/placa-'+k,0);tira(placaFoco(k,'luz'),'../animum/luz-'+k,0)
+   h.evaluate("t=>{z.innerHTML=t}",'');k=='pausa' or tira(placaFoco(k,'fundo'),'../animum/obra/placa-'+k,0);None
   b.close();sys.exit(print('placas prontas'))
  n=0;mis=[c for c in cat if c[0].startswith('mission-')]
  # motor dos símbolos no app: o mesmo desenho, com o mapa de cada medalha

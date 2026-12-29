@@ -28,7 +28,7 @@ def check(name,ok):
     checks.append(name)
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)/'FocoTDAH';root.mkdir()
-    for name in ['index.html','sw.js','manifest.webmanifest']:shutil.copy(ROOT/name,root/name)
+    for name in ['index.html','vida.html','sw.js','manifest.webmanifest']:shutil.copy(ROOT/name,root/name)
     shutil.copytree(ROOT/'assets',root/'assets')
     srv=ThreadingHTTPServer(('127.0.0.1',0),partial(UpdateHandler,directory=tmp))
     Thread(target=srv.serve_forever,daemon=True).start()
@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
         url=f'http://127.0.0.1:{srv.server_port}/FocoTDAH/'
         page.goto(url);page.wait_for_function('!!navigator.serviceWorker.controller')
         check('desktop update visible',page.locator('.app-update').is_visible())
-        check('version shown','V13.1' in page.locator('.app-update').inner_text())
+        check('version shown','V14.0' in page.locator('.app-update').inner_text())
         page.locator('.app-update').click()
         page.wait_for_function("!document.querySelector('.app-update').disabled")
         check('no update no reload',page.locator('#toast').is_visible())

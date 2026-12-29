@@ -207,3 +207,5 @@ window.AnimumPecas={
 "mission-rest1":["15-casa-flutuante", "Dia à deriva", "Hoje a corrente me leva."]};
 /* a frase de cada peça vale no lugar da antiga; a que já está no perfil continua como foi escolhida */
 window.AnimumFrases=Object.freeze({...window.AnimumFrases,...Object.fromEntries(Object.entries(window.AnimumPecas).map(([k,v])=>[k,v[2]]))});
+
+Object.assign(window.AnimumPecas,window.__CC17.pecas);window.AnimumFrases=Object.freeze({...window.AnimumFrases,...Object.fromEntries(Object.entries(window.__CC17.pecas).map(([k,v])=>[k,v[2]]))});

@@ -9,7 +9,7 @@ for f in sorted(C.glob('*.webp')):
     if any(i.endswith(x) for x in('-esb','-risco','-grav')) or '@' in i:continue
     g2=C/f'{i}@2.webp';d=cv2.imread(str(g2 if g2.exists() else f),-1)
     if d is None or d.ndim<3 or d.shape[2]<4:continue
-    H,W=d.shape[:2];a=d[...,3]>200;h=cv2.cvtColor(d[...,:3],cv2.COLOR_BGR2HSV);v=h[...,2];azul=(h[...,0]>92)&(h[...,0]<126)&(h[...,1]>70)&(v>105)&a;esc=(v<62)&a
+    H,W=d.shape[:2];a=d[...,3]>200;h=cv2.cvtColor(d[...,:3],cv2.COLOR_BGR2HSV);v=h[...,2];azul=(h[...,0]>92)&(h[...,0]<126)&(h[...,1]>70)&(v>78)&a;esc=(v<62)&a
     dentro=cv2.erode(a.astype(np.uint8),np.ones((9,9)))>0;q=[]
     for m,tipo in((azul,0),(esc,1)):
         m=cv2.morphologyEx((m&dentro).astype(np.uint8),cv2.MORPH_OPEN,np.ones((6,6)));m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((13,13)));n,_,st,_=cv2.connectedComponentsWithStats(m,connectivity=4)

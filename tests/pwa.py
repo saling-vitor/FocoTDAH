@@ -11,7 +11,7 @@ CACHE='foco-tdah-shell-'+VERSION
 with tempfile.TemporaryDirectory() as tmp:
     target=Path(tmp)/'FocoTDAH'
     target.mkdir()
-    for name in ['index.html','sw.js','manifest.webmanifest']:
+    for name in ['index.html','vida.html','sw.js','manifest.webmanifest']:
         shutil.copy(ROOT/name,target/name)
     shutil.copytree(ROOT/'assets',target/'assets')
     srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp))

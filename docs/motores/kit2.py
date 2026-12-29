@@ -1,0 +1,265 @@
+"""Peças para repintar as obras antigas no traço novo: paredes com matéria, telhas, cornijas, colunas, vitrines com coisas dentro, gente."""
+import sys,random;sys.path.insert(0,__import__('os').path.dirname(__file__))
+from obras_refeitas import *
+TQ=(72,150,152);SL=(92,108,128);CE=(158,200,218);RS=(228,152,160);AM=(240,196,92);MT=(170,206,182);MA=(150,100,72);NO=(44,52,84);LJ=(226,134,70);PL=(232,184,140);PQ=(96,70,58);IN=(252,222,160)
+esc=lambda c,k=.8:tuple(max(0,min(255,int(v*k))) for v in c)
+cla=lambda c,k=.35:tuple(int(v+(255-v)*k) for v in c)
+F={}
+def ob(n,piso=BG):
+  def d(f):F[n]=(f,piso);return f
+  return d
+def M(f):setattr(O,f.__name__,f);return f
+def _l(s,pts,w=1.4,c=OUT+(210,)):
+  if len(c)==3:c=c+(255,)
+  P=[(x*S,y*S) for x,y in pts];m=int(w*S)+4;x0,y0=max(0,int(min(a for a,_ in P))-m),max(0,int(min(b for _,b in P))-m);x1,y1=min(s.W*S,int(max(a for a,_ in P))+m),min(s.H*S,int(max(b for _,b in P))+m)
+  if x1<=x0 or y1<=y0:return
+  q=Image.new('RGBA',(x1-x0,y1-y0));ImageDraw.Draw(q).line([(a-x0,b-y0) for a,b in P],fill=c,width=max(1,int(w*S)),joint='curve');s.im.alpha_composite(q,(x0,y0))
+O.l=_l
+@M
+def ll(o,pts,w,c,k=1.6):o.l(pts,w+k,OUT+(255,));o.l(pts,w,c)          # traço com contorno
+@M
+def par(o,x,y,w,h,c,tx='',b=3.6,soco=None):                             # parede com matéria
+  o.r(x,y,w,h,c,b,2.3);r=random.Random(int(x*7+y*3+w));d=esc(c,.62)
+  if tx=='tij':
+    for k in range(int(h//6)):
+      yy=y+3+k*6;o.l([(x+2,yy),(x+w-2,yy)],.7,d+(110,))
+      for i in range(int(w//12)):
+        xx=x+4+i*12+(k%2)*6
+        if xx<x+w-3:o.l([(xx,yy),(xx,yy+6)],.7,d+(100,))
+  elif tx=='pedra':
+    for k in range(int(h//11)):
+      xx=x+4+r.random()*8;yy=y+5+k*11
+      while xx<x+w-13:
+        q=9+r.random()*8;o.r(xx,yy,q,7,cla(c,.16) if r.random()<.5 else esc(c,.9),1.6,.9);xx+=q+3+r.random()*5
+  elif tx=='ripa':[o.l([(x+4+i*7,y+3),(x+4+i*7,y+h-2)],.8,d+(130,)) for i in range(int((w-4)//7)+1)]
+  elif tx=='tabua':[o.l([(x+2,y+6+i*7),(x+w-2,y+6+i*7)],.9,d+(130,)) for i in range(int((h-4)//7))]
+  elif tx=='bloco':
+    for k in range(1,int(h//15)+1):
+      yy=y+k*15
+      if yy<y+h-3:o.l([(x+2,yy),(x+w-2,yy)],.8,d+(90,))
+      for i in range(int(w//26)):
+        xx=x+13+i*26+(k%2)*13
+        if xx<x+w-3 and yy<y+h:o.l([(xx,yy-15+1),(xx,yy)],.8,d+(80,))
+  elif tx=='az':[o.e(x+7+i*10,y+7+k*10,2.6,2.6,AZ if (i+k)%2 else CE,.4,.5) for k in range(int((h-6)//10)) for i in range(int((w-6)//10))]
+  elif tx=='painel':
+    for i in range(1,int(w//34)+1):o.l([(x+i*34,y+3),(x+i*34,y+h-2)],.9,d+(110,)) if x+i*34<x+w-4 else 0
+    for k in range(1,int(h//24)+1):o.l([(x+3,y+k*24),(x+w-3,y+k*24)],.9,d+(110,)) if y+k*24<y+h-4 else 0
+  if soco:o.r(x-3,y+h-9,w+6,9,soco,1.8,1.9)
+@M
+def tel(o,x0,x1,y,h,q=18,c=TE,n=0,ab=5):                                # telhado visto de frente, com telhas
+  A=[(x0-ab,y),(x0+q,y-h),(x1-q,y-h),(x1+ab,y)];o.p(A,c,4.2,2.3);n=n or max(5,int((x1-x0)//11));d=esc(c,.58)
+  for k in range(1,max(2,int(h//9))):
+    u=k/max(2,int(h//9));o.l([(x0-ab+(q+ab)*u+2,y-h*u),(x1+ab-(q+ab)*u-2,y-h*u)],.8,d+(110,))
+  for i in range(1,n):u=i/n;o.l([(x0-ab+(x1-x0+2*ab)*u,y-1),(x0+q+(x1-x0-2*q)*u,y-h+1)],1,d+(150,))
+  if x1-x0-2*q>4:o.r(x0+q-3,y-h-3,x1-x0-2*q+6,5,esc(c,.86),1.6,1.7)
+  o.r(x0-ab-1,y-2,x1-x0+2*ab+2,5,cla(c,.4),1.4,1.7)
+@M
+def agu(o,x0,x1,y,h,c=TE,m=CR,ab=6,oit=None,tx=1):                      # telhado de duas águas de frente: tímpano e beiral
+  C=(x0+x1)/2
+  if oit:o.p([(x0,y),(C,y-h),(x1,y)],oit,3,2.1)
+  for s in(-1,1):
+    e=x0-ab if s<0 else x1+ab;o.p([(e,y+4),(C,y-h-7),(C,y-h+3),(e+s*-9,y+7)],c,2.2,2.1)
+    if tx:[o.l([(e+(C-e)*u,y+4-(h+11)*u),(e+(C-e)*u+s*-3,y+11-(h+11)*u)],.8,esc(c,.6)+(150,)) for u in[i/9 for i in range(1,9)]]
+@M
+def cor(o,x,y,w,c=CR,d=0,h=7):                                          # cornija em dois ressaltos, com dentículos
+  o.r(x-4,y-h,w+8,h,c,1.8,1.9);o.r(x-1.5,y,w+3,3.4,esc(c,.9),1,1.4)
+  if d:[o.r(x+3+i*8,y+3.6,4,3.6,cla(c,.2),.6,.9) for i in range(int((w-4)//8))]
+@M
+def col(o,x,b,h,w=9,c=CR,jon=0):                                        # coluna com base, caneluras e capitel
+  o.r(x-w*.78,b-4.5,w*1.56,4.5,c,1.2,1.5);o.p([(x-w/2,b-4.5),(x-w*.42,b-h+6),(x+w*.42,b-h+6),(x+w/2,b-4.5)],c,2.6,1.8)
+  for d in(-.2,.12):o.l([(x+w*d,b-6),(x+w*d*.9,b-h+7)],.9,esc(c,.6)+(130,))
+  o.r(x-w*.8,b-h,w*1.6,3.6,c,1,1.4);o.r(x-w*.6,b-h+3.6,w*1.2,3.4,c,1,1.3)
+  if jon:[o.e(x+s*w*.72,b-h+5,2.8,2.8,c,.8,1.2) for s in(-1,1)]
+@M
+def cols(o,x0,x1,n,b,h,w=9,c=CR,jon=0):[o.col(x0+(x1-x0)*i/(n-1),b,h,w,c,jon) for i in range(n)]
+@M
+def fro(o,x,y,w,h,c=CR,ci=None,rel=None):                               # frontão com tímpano e relevo
+  o.r(x-3,y-6,w+6,7,c,1.8,1.9);o.p([(x-6,y-6),(x+w/2,y-h-6),(x+w+6,y-6)],c,2.8,2.2);o.p([(x+10,y-9),(x+w/2,y-h+1),(x+w-10,y-9)],ci or esc(c,.82),1.6,1.4)
+  if rel=='sol':o.e(x+w/2,y-h*.42-5,h*.2,h*.2,LT,1.4,1.4)
+  elif rel=='gente':[o.gen(x+w/2+k*w*.09,y-9,esc(c,.96),(h*.62-abs(k)*h*.15)/25) for k in range(-3,4)]
+  elif rel:rel(x+w/2,y-h*.36-6)
+@M
+def gen(o,x,b,c=AZ,s=1,pele=PL,calca=PR,cab=(66,44,36)):                # gente do dia a dia
+  for d in(-1,1):o.r(x+d*1.9*s-1.3*s,b-9*s,2.6*s,9*s,calca,.5,.9)
+  o.p([(x-4.2*s,b-8*s),(x-3.8*s,b-17*s),(x-1.5*s,b-18.6*s),(x+1.5*s,b-18.6*s),(x+3.8*s,b-17*s),(x+4.2*s,b-8*s)],c,1.2,1.1);o.e(x,b-22*s,3.3*s,3.6*s,pele,.9,1);o.p([(x-3.6*s,b-22*s),(x-3*s,b-26*s),(x,b-27*s),(x+3*s,b-26*s),(x+3.6*s,b-22*s),(x+1.5*s,b-24*s),(x-2*s,b-24*s)],cab,.6,.7)
+@M
+def jl(o,x,y,w,h,m=CR,v=VI,arco=0,ven=None,flor=0,luz=0,sob=1):          # janela com moldura, peitoril, venezianas e flores
+  v=IN if luz else v
+  if ven:
+    for q in(x-w*.55-2,x+w+2):
+      o.r(q,y-1,w*.55,h+2,ven,1,1.4);[o.l([(q+1.4,y+3+k*3.6),(q+w*.55-1.4,y+3+k*3.6)],.7,esc(ven,.6)+(200,)) for k in range(int((h-3)//3.6))]
+  jan(o,x,y,w,h,m,v,arco)
+  if w>9 and h>12:o.l([(x+w*.12,y+h*.44),(x+w*.38,y+h*.12)],1.1,(236,248,252,150))
+  if sob and arco:o.r(x-4,y+h+1,w+8,3,m,.8,1.2)
+  if sob and not arco:o.r(x-4,y-5,w+8,3,m,.8,1.2)
+  if flor:
+    o.r(x-3,y+h+2,w+6,5,MD2,1,1.3);[o.e(x-1+k*(w+2)/4,y+h+1,2.6,2.4,VD2,.6,.8) for k in range(5)];[o.e(x+k*(w)/3,y+h-1,1.7,1.7,(RO,AM,BR,LL)[k%4],.4,.6) for k in range(4)]
+@M
+def fil(o,x0,x1,n,y,w,h,luz=.2,**k):                                     # fileira de janelas; algumas acesas
+  r=random.Random(int(x0*3+y*5+n))
+  for i in range(n):o.jl((x0+x1)/2-w/2 if n==1 else x0+(x1-x0-w)*i/(n-1),y,w,h,luz=r.random()<luz,**k)
+@M
+def bal(o,x,y,w,h=9,c=FE,l=CR):                                          # sacada: laje, guarda-corpo e mãos-francesas
+  o.r(x-2,y,w+4,4,l,1.2,1.5);grade(o,x,y-h,w,h,c,4.6);[o.p([(q,y+4),(q+4,y+4),(q+(4 if q<x+w/2 else 0),y+10)],l,.8,1.1) for q in(x+2,x+w-6)]
+@M
+def prt(o,x,b,w,h,c=MD2,arco=0,m=CR,vid_=0,dup=0):                       # porta com almofadas, bandeira e soleira
+  porta(o,x,b,w,h,c,arco,m);n=2 if dup or w>17 else 1;q=w/n
+  for i in range(n):
+    if vid_:o.r(x+i*q+2.4,b-h+(h*.24 if arco else 4),q-4.8,h*(.5 if arco else .62),VZ,.8,1)
+    else:[o.r(x+i*q+2.4,b-h*(.42+j*.36)+(0),q-4.8,h*.26,esc(c,1.16),.9,.8) for j in(0,1)]
+  o.r(x-5,b-2.6,w+10,3,CO,.8,1.2)
+@M
+def sig(o,x,y,w,c=CR,t=MD2,h=14,n=1):                                    # letreiro
+  o.r(x,y,w,h,c,2,1.9);o.r(x+2.6,y+2.6,w-5.2,h-5.2,esc(c,.94),.6,.7);o.l([(x+w*.2,y+h*.5),(x+w*.8,y+h*.5)],2.2,t)
+@M
+def tol(o,x,y,w,h=13,a=VM,b=CR):toldo(o,x,y,w,h,a,b,max(4,int(w//11)))
+@M
+def dis(o,x,y,r,c=CR,b=MD2):o.e(x,y,r,r,b,2,2);o.e(x,y,r-3,r-3,c,1.4,1.2)
+@M
+def cha(o,x,b,w=12,h=30,c=TJ,fum=0):
+  o.r(x,b-h,w,h,c,2.2,1.9);o.r(x-3,b-h-5,w+6,6,cla(c,.3),1.4,1.6)
+  if fum:[o.e(x+w/2+d,b-h-k,q,q*.86,(236,236,238),1.6,1.3) for d,k,q in((1,11,4),(5,18,5.4),(1,27,6.4))]
+@M
+def ban(o,x,b,h=30,c=VM,s=1):o.r(x-1.1,b-h,2.2,h,FE,.6,1.2);o.p([(x+s,b-h+1),(x+s*17,b-h+3),(x+s*13,b-h+7),(x+s*17,b-h+12),(x+s,b-h+11)],c,1.2,1.4);o.e(x,b-h-1.6,2,2,LT,.5,.9)
+@M
+def cup(o,cx,b,rx,ry,c=AZ,n=5,lan=1,cr=None):                            # cúpula com nervuras e lanternim
+  o.e(cx,b,rx,ry,c,5,2.3,180,360)
+  for i in range(1,n+1):
+    u=-1+2*i/(n+1);o.l([(cx+u*rx*math.cos(t*math.pi/16),b-ry*math.sin(t*math.pi/16)) for t in range(0,9)],1.1,(cr or cla(c,.45))+(190,))
+  o.r(cx-rx-2,b-2.6,2*rx+4,5,CR,1.4,1.7)
+  if lan:o.r(cx-rx*.13-2,b-ry-7,rx*.26+4,9,CR,1.2,1.5);o.e(cx,b-ry-6,rx*.13+2.6,rx*.13+3,c,1.2,1.5,180,360);o.e(cx,b-ry-12-rx*.1,2.2,2.2,LT,.6,1)
+@M
+def rel(o,x,y,r=11,m=CR):
+  o.e(x,y,r,r,m,2,1.9);o.e(x,y,r-2.8,r-2.8,(250,246,232),1,1.1)
+  for i in range(12):a=i*math.pi/6;o.l([(x+math.cos(a)*(r-4),y+math.sin(a)*(r-4)),(x+math.cos(a)*(r-5.6),y+math.sin(a)*(r-5.6))],.9,PR)
+  o.l([(x,y),(x,y-r*.5)],1.5,PR);o.l([(x,y),(x+r*.36,y+r*.18)],1.5,PR)
+@M
+def esa(o,cx,b,w,n=4,h=4,c=CO,d=6):[o.r(cx-w/2+i*d,b-(i+1)*h,w-i*2*d,h+.6,c,.9,1.3) for i in range(n)]
+@M
+def mes(o,x,b,c=VM,g=1):                                                 # mesinha com guarda-sol e gente
+  o.r(x-1,b-40,2.2,40,CR,.5,1.1);[o.p([(x,b-50),(x-20+i*8,b-37+abs(i-2)*1.4),(x-12+i*8,b-37+abs(i-1.6)*1.4)],c if i%2==0 else CR,1.1,1.2) for i in range(5)];o.r(x-9,b-14,18,3,MD,1,1.3)
+  if g:o.gen(x-13,b,AZ,.8);o.gen(x+13,b,OC,.8)
+@M
+def car(o,x,b,s=1,c=VM):
+  o.p([(x-25*s,b-5*s),(x-25*s,b-13*s),(x-16*s,b-15*s),(x-9*s,b-24*s),(x+9*s,b-24*s),(x+17*s,b-15*s),(x+25*s,b-12*s),(x+25*s,b-5*s)],c,2.4,1.8);o.p([(x-12*s,b-15*s),(x-7*s,b-21.5*s),(x-.8*s,b-21.5*s),(x-.8*s,b-15*s)],VZ,.8,1.1);o.p([(x+1.4*s,b-15*s),(x+1.4*s,b-21.5*s),(x+8*s,b-21.5*s),(x+13*s,b-15*s)],VZ,.8,1.1)
+  for d in(-14,14):o.e(x+d*s,b-5*s,5*s,5*s,PR,1,1.3);o.e(x+d*s,b-5*s,2*s,2*s,CO,.5,.7)
+@M
+def bic(o,x,b,s=1,c=VM):
+  for d in(-10,10):o.l([(x+d*s+7*s*math.cos(a*.3142),b-7*s+7*s*math.sin(a*.3142)) for a in range(21)],2.6*s,OUT);o.l([(x+d*s+7*s*math.cos(a*.3142),b-7*s+7*s*math.sin(a*.3142)) for a in range(21)],1.1*s,CO)
+  o.ll([(x-10*s,b-7*s),(x-4*s,b-17*s),(x+6*s,b-17*s),(x+10*s,b-7*s),(x+6*s,b-19*s),(x+10*s,b-20*s)],1.6*s,c,1.3);o.ll([(x-4*s,b-17*s),(x,b-7*s),(x+6*s,b-17*s)],1.4*s,c,1.2);o.ll([(x-10*s,b-7*s),(x,b-7*s)],1.2*s,c,1.1);o.ll([(x-7*s,b-20*s),(x-1*s,b-20*s)],2.2*s,PR,.6)
+@M
+def bar(o,x,b,s=1,c=VM,vela=1):
+  o.p([(x-22*s,b-9*s),(x+24*s,b-9*s),(x+16*s,b),(x-16*s,b)],c,2,1.8);o.l([(x-19*s,b-6*s),(x+20*s,b-6*s)],1.4,CR)
+  if vela:o.r(x-1.2,b-52*s,2.4,44*s,MD2,.6,1.2);o.p([(x+3*s,b-50*s),(x+20*s,b-14*s),(x+3*s,b-14*s)],BR,1.6,1.6);o.p([(x-4*s,b-44*s),(x-15*s,b-14*s),(x-4*s,b-14*s)],CE,1.4,1.4)
+@M
+def cip(o,x,b,h=60,w=11,c=VE):                                           # cipreste
+  o.r(x-1.6,b-9,3.2,9,MD2,.6,1.2);P=[(-.5,.1),(-.46,.3),(-.3,.6),(0,1),(.3,.6),(.46,.3),(.5,.1)];o.p([(x+a*w*2*.55,b-h*q-2) for a,q in P],c,3,1.8);[o.l([(x+d*w,b-h*.14),(x+d*w*.4,b-h*.66)],1,cla(c,.3)+(150,)) for d in(-.28,.1)]
+@M
+def pin(o,x,b,h=60,w=30,c=VE):
+  o.r(x-2.4,b-10,4.8,10,MD2,.8,1.4)
+  for k in range(3):q=1-k*.26;y=b-8-h*.27*k;o.p([(x-w/2*q,y),(x-w*.2*q,y-h*.2),(x,y-h*.44),(x+w*.2*q,y-h*.2),(x+w/2*q,y)],c if k%2 else VD2,2.4,1.7)
+@M
+def flo(o,x0,x1,y,n=8):
+  for i in range(n):x=x0+(x1-x0)*i/max(1,n-1);h=5+(i*7%5);o.l([(x,y),(x,y-h)],1.2,VE);o.e(x,y-h-1,2.4,2.4,(RO,AM,LL,BR,LJ)[i%5],.6,.8);o.e(x,y-h-1,.9,.9,LT,.2,.3)
+@M
+def cer(o,x0,x1,b,h=16,c=BR):                                            # cerquinha
+  for y in(b-h*.35,b-h*.75):o.r(x0,y,x1-x0,2.4,c,.6,1.1)
+  for i in range(int((x1-x0)//7)+1):x=x0+i*7;o.p([(x-1.9,b),(x-1.9,b-h),(x,b-h-3),(x+1.9,b-h),(x+1.9,b)],c,.7,1.1)
+@M
+def vas(o,x,b,s=1,c=TE,f=RO):o.p([(x-5*s,b),(x-7*s,b-10*s),(x+7*s,b-10*s),(x+5*s,b)],c,1.6,1.5);o.e(x-4*s,b-14*s,5*s,5*s,VE,1.4,1.3);o.e(x+4*s,b-14*s,5*s,5*s,VD2,1.4,1.3);o.e(x,b-18*s,6*s,5.4*s,VD2,1.4,1.3);[o.e(x+d*s,b-e*s,1.7*s,1.7*s,f,.4,.6) for d,e in((-5,15),(1,20),(5,14))]
+@M
+def cxs(o,x,b,L=((0,0),(14,0),(7,13)),c=MD,s=12):
+  for d,e in L:o.r(x+d,b-e-s,s,s,c,1.6,1.6);o.l([(x+d+2,b-e-2),(x+d+s-2,b-e-s+2)],1,esc(c,.6))
+@M
+def ban_(o,x,b,w=34):o.r(x,b-13,w,3,MD,1,1.3);o.r(x,b-22,w,2.6,MD,.8,1.2);o.r(x,b-27,w,2.6,MD,.8,1.2);[o.r(q,b-28,2.6,28,FE,.6,1.2) for q in(x+3,x+w-6)]
+# ---- coisas de vitrine: x é o centro, b a base
+def _it(o,k,x,b,s=1):
+  E=lambda dx,dy,rx,ry,c,l=.9:o.e(x+dx*s,b-dy*s,rx*s,ry*s,c,1,l);R=lambda dx,dy,w,h,c,l=.9:o.r(x+dx*s,b-dy*s,w*s,h*s,c,.8,l);P=lambda q,c,l=.9:o.p([(x+a*s,b-e*s) for a,e in q],c,1,l);L=lambda q,w,c:o.l([(x+a*s,b-e*s) for a,e in q],w*s,c)
+  if k=='pao':E(0,3.4,6,3.4,(214,146,72));[L([(d,2),(d+1.4,5.4)],.9,CR) for d in(-3,0,3)]
+  elif k=='bague':E(0,2.4,9,2.4,(222,160,84));[L([(d,1.4),(d+1.4,3.6)],.8,CR) for d in(-6,-2,2,6)]
+  elif k=='bolo':R(-6,4,12,4,BR);R(-6,8,12,4,RS);R(-4,12,8,4,BR);E(0,13.4,1.6,1.6,VM)
+  elif k=='livro':[R(-6+i*2.6,9+i%3,2.4,9+i%3,(VM,AZ,OC,VD,RX)[i],.7) for i in range(5)]
+  elif k=='cafe':R(-4,7,8,7,CR);E(5,4,2,2.4,CR);L([(-1.6,8.6),(-.6,11),(-1.6,13)],.9,BR);L([(1.4,8.6),(2.4,11),(1.4,13)],.9,BR)
+  elif k=='fruta':[E(dx,dy,2.6,2.6,c) for dx,dy,c in((-5,2.4,VM),(0,2.4,LJ),(5,2.4,AM),(-2.6,6.4,VD2),(2.6,6.4,VM))]
+  elif k=='verde':E(-4,3,3.6,3,VD2);E(3,3,4,3.4,VD);E(0,6.6,3,2.6,LJ)
+  elif k=='frasco':[R(-6+i*4.4,8-i%2*2,3.6,8-i%2*2,(BR,VD2,AZ)[i]) for i in range(3)];[R(-5.4+i*4.4,9.6-i%2*2,2.4,1.8,VM) for i in range(3)]
+  elif k=='flor':P([(-3.4,0),(-4.4,6),(4.4,6),(3.4,0)],TE);[E(dx,dy,2.4,2.4,c) for dx,dy,c in((-3.6,9,RO),(0,11.4,AM),(3.6,9,LL))]
+  elif k=='sapato':P([(-6,0),(-6,6),(-2.6,6),(1,3.2),(6,2.6),(6.6,0)],VM);R(-6,1.2,12.6,1.4,PR)
+  elif k=='bota':P([(-4,0),(-4,11),(1.4,11),(1.4,4.4),(6,3.4),(6.4,0)],MD);R(-4,1.4,10.4,1.6,PR)
+  elif k=='oculos':E(-4,4,3.4,3.4,PR);E(4,4,3.4,3.4,PR);E(-4,4,2.1,2.1,VZ,.4);E(4,4,2.1,2.1,VZ,.4);L([(-1,4.6),(1,4.6)],1,PR)
+  elif k=='anel':E(0,3.4,3.6,3.6,LT);E(0,3.4,2,2,NO,.5);P([(-2.4,8.6),(0,6.2),(2.4,8.6),(1.4,10.4),(-1.4,10.4)],CE)
+  elif k=='colar':P([(-5,0),(-4,9),(-1.6,12),(1.6,12),(4,9),(5,0)],(92,60,96));L([(-3,9),(0,3.6),(3,9)],1,LT);E(0,3,1.5,1.7,CE,.6)
+  elif k=='relogio':E(0,5,5,5,LT);E(0,5,3.6,3.6,BR,.5);L([(0,5),(0,8)],.8,PR);L([(0,5),(2,4)],.8,PR)
+  elif k=='disco':E(0,5,5.4,5.4,PR);E(0,5,1.9,1.9,VM,.5)
+  elif k=='urso':E(-2.6,10.6,1.6,1.6,MD);E(2.6,10.6,1.6,1.6,MD);E(0,3.4,4,3.8,MD);E(0,8.6,3.4,3.2,MD);E(0,8,1.4,1.1,CR,.4)
+  elif k=='cubo':R(-6,6,6,6,AZ);R(1,6,6,6,VM);R(-2.4,12,6,6,AM)
+  elif k=='robo':R(-4,8,8,7,CE);R(-3,13,6,5,CO);E(-1.3,11,.9,.9,VM,.3);E(1.3,11,.9,.9,VM,.3)
+  elif k=='peixe':E(0,3.4,5.4,2.8,CE);P([(4,3.4),(8,6),(8,.8)],CE);E(-3,4,.7,.7,PR,.2)
+  elif k=='carne':P([(-5,1),(-6,6),(-1,9),(5,7),(6,2),(1,0)],(206,82,80));E(1,4.6,1.7,1.5,BR,.6)
+  elif k=='linguica':[E(-5+i*5,4+(i%2)*1.4,3,1.8,(186,70,62)) for i in range(3)]
+  elif k=='sorvete':P([(-3,6),(0,-0),(3,6)],OC);E(0,8,3.6,3.2,RS);E(0,11.6,2.8,2.6,MT)
+  elif k=='pizza':P([(-6,9),(6,9),(0,0)],AM);R(-6.4,10.6,12.8,2.4,OC);[E(a,e,1.2,1.2,VM,.4) for a,e in((-2,7),(2,6.4),(0,3.6))]
+  elif k=='roupa':P([(-3,0),(-3.4,7),(-6,5.6),(-4,10.6),(4,10.6),(6,5.6),(3.4,7),(3,0)],(AZ,VM,VD,OC,RX)[int(x)%5]);L([(-1.6,10.6),(0,12.6),(1.6,10.6)],.9,FE)
+  elif k=='vestido':P([(-6,0),(-2.4,8),(-3,12.6),(3,12.6),(2.4,8),(6,0)],(RS,LL,MT,VM)[int(x)%4])
+  elif k=='violao':E(0,3.4,3.8,3.4,MD);E(0,7.6,2.8,2.6,MD);E(0,5,1.3,1.3,PR,.3);R(-.9,16,1.8,8,MD2,.7)
+  elif k=='violino':E(0,3,3,3,(166,72,40));E(0,7,2.4,2.2,(166,72,40));R(-.7,14,1.4,8,PR,.6)
+  elif k=='camera':R(-6,7.6,12,7.6,PR);R(-3,9.6,5,2.4,PR);E(0,3.8,3,3,CE);E(0,3.8,1.4,1.4,NO,.3)
+  elif k=='foto':R(-4.6,12,9.2,12,BR);R(-3.2,10.6,6.4,7,CE,.6)
+  elif k=='vaso':P([(-2.4,0),(-5,5),(-2,9),(-2.8,11.6),(2.8,11.6),(2,9),(5,5),(2.4,0)],(TE,AZ,OC)[int(x)%3])
+  elif k=='ferro':L([(0,0),(0,10)],2,MD2);R(-4,13,8,4,FE)
+  elif k=='chave':L([(-3,1),(2,8)],2.4,CO);E(3,9.4,2.8,2.8,CO);E(3.8,10.4,1.3,1.3,NO,.3)
+  elif k=='lata':[R(-6+i*6,5.4,5,5.4,(VM,AZ,AM)[i]) for i in range(2)];R(-3,11,5,5.4,VD)
+  elif k=='osso':R(-4,4.4,8,2.4,BR);[E(a,e,1.7,1.7,BR,.6) for a in(-4.4,4.4) for e in(2,4.6)]
+  elif k=='ca':E(0,3.4,4.6,3.2,MD);E(4.4,7,2.8,2.6,MD);P([(2.4,8.6),(1.6,5),(3.4,6.4)],MD2,.6);E(5.4,7.4,.6,.6,PR,.2);L([(-4,4.6),(-6.6,8)],1.4,MD)
+  elif k=='gato':E(0,3.4,3.4,3.6,(110,110,118));E(0,8.4,2.7,2.5,(110,110,118));P([(-2.6,9),(-2.4,12.4),(-.4,10.6)],(110,110,118),.6);P([(2.6,9),(2.4,12.4),(.4,10.6)],(110,110,118),.6)
+  elif k=='suco':P([(-3,0),(-4,9),(4,9),(3,0)],(LJ,VM,VD2)[int(x)%3]);L([(1,9),(3.6,13.4)],1,BR)
+  elif k=='bala':P([(-4,0),(-4.4,8),(4.4,8),(4,0)],CE);[E(a,e,1.2,1.2,c,.3) for a,e,c in((-2,2,VM),(1.4,2.4,AM),(-.4,4.6,VD),(2.2,5.4,RX),(-2.4,6,LJ))];R(-3.6,10,7.2,2,VM)
+  elif k=='carretel':[ (R(-6+i*6,8,5,1.6,MD),R(-5.4+i*6,6.6,3.8,5,(VM,AZ,AM)[i]),R(-6+i*6,1.6,5,1.6,MD)) for i in range(3)]
+  elif k=='caderno':R(-5,10,8,10,AZ);R(-1,8,7,8,OC);L([(4.4,1),(6.6,13)],1.6,AM)
+  elif k=='pacote':R(-6,8,12,8,MD);L([(0,0),(0,8)],1.4,VM);L([(-6,4),(6,4)],1.4,VM)
+  elif k=='carta':R(-6,8,12,8,BR);L([(-6,8),(0,3.4),(6,8)],1,MD2)
+  elif k=='taca':P([(-3.4,11),(3.4,11),(2,6),(.6,5),(.6,1.6),(-.6,1.6),(-.6,5),(-2,6)],LT);R(-2.4,1.6,4.8,1.6,LT)
+  elif k=='quadro':R(-6,12,12,12,LT);R(-4.4,10.4,8.8,8.8,(CE,RS,MT)[int(x)%3],.6)
+  elif k=='maq':R(-6,13,12,13,BR);E(0,6,4,4,CE);E(0,6,2.4,2.4,AZ,.5);R(-4.4,12,3,1.4,AZ,.4)
+  elif k=='tv':R(-6,10,12,8,PR);R(-4.8,9,9.6,6,CE,.4)
+  elif k=='halter':R(-5,4,10,1.6,CO);[R(a,6.6,2.6,6.6,PR) for a in(-6.6,4)]
+  elif k=='garrafa':[ (R(-5+i*5,7,3.6,7,(VE,VM,AM)[i]),R(-4+i*5,11,1.6,4,(VE,VM,AM)[i],.7)) for i in range(3)]
+  elif k=='prato':E(0,1.6,6,1.6,BR);E(0,3.4,3.6,2.2,LJ)
+O.it=lambda o,k,x,b,s=1:_it(o,k,x,b,s)
+@M
+def vit(o,x,y,w,h,L,m=MD2,s=1,pr=0,fu=IN,gente_=None,vz=1):              # vitrine: interior aceso, prateleiras cheias, vidro e reflexo
+  o.r(x-3,y-3,w+6,h+6,m,1.8,1.9);o.r(x,y,w,h,fu,.6,1);n=max(1,int(w//(15*s)));alt=h/(pr+1)
+  o.r(x+1,y+1,w-2,h*.2,esc(fu,.86),.2,0)
+  for k in range(pr+1):
+    yb=y+alt*(k+1)-2;o.r(x+1,yb,w-2,2.4,MD,.4,.8)
+    for i in range(n):
+      if gente_ is not None and k==pr and i==n//2:o.gen(x+w*(i+.5)/n,yb,gente_,min(1,(h-4)/28));continue
+      o.it(L[(i+k*2)%len(L)],x+w*(i+.5)/n,yb,s)
+  if vz:[o.l([(x+w*a,y+h*.55),(x+w*(a+.13),y+h*.08)],1.5,(255,255,255,90)) for a in(.08,.56)]
+@M
+def sal(o,x,y,w,h,m=CR,fu=IN,c=(AZ,VM,OC),n=2,mob='mesa'):                # sala vista pela janela, com gente
+  o.r(x-3,y-3,w+6,h+6,m,1.8,1.9);o.r(x,y,w,h,fu,.6,1);o.r(x+1,y+h*.72,w-2,h*.28-1,esc(fu,.8),.2,0)
+  for i in range(n):
+    X=x+w*(i+.5)/n;s=min(1.2,(h-5)/29);o.gen(X-(5 if mob=='mesa' else 0),y+h-1.6,c[i%len(c)],s)
+    if mob=='mesa':o.r(X,y+h-11,13,2.4,MD,.6,1);o.r(X+5.6,y+h-9,2,8,MD2,.4,.8)
+  [o.l([(x+w*q,y),(x+w*q,y+h*.12)],1,PR) or o.p([(x+w*q-5,y+h*.24),(x+w*q-2,y+h*.12),(x+w*q+2,y+h*.12),(x+w*q+5,y+h*.24)],AM,.8,1) for q in(.27,.73)] if h>24 else 0
+  [o.l([(x+w*a,y+h*.5),(x+w*(a+.12),y+h*.1)],1.4,(255,255,255,80)) for a in(.1,.6)]
+@M
+def pis(o,x,y,w,h,nx,ny,c=VZ,m=CR,la=None,luz=.12,gap=2.6):              # torre: andares com laje, vidros e algumas luzes
+  r=random.Random(int(w*7+h));o.r(x,y,w,h,m,3.6,2.2);ah=h/ny;aw=w/nx
+  for k in range(ny):
+    for i in range(nx):
+      l=r.random()<luz;o.r(x+i*aw+gap/2,y+k*ah+gap,aw-gap,ah-gap-1.6,AM if l else (c if (i+k)%4 else cla(c,.22)),.7,.8)
+    if la:o.r(x-2,y+(k+1)*ah-1.6,w+4,3,la,.8,1.2)
+  o.l([(x+w*.12,y+h*.3),(x+w*.4,y+h*.06)],1.8,(255,255,255,80))
+_p0=O.p;_l0=O.l
+O.p=lambda s,pts,cor,bev=3,lw=2.4:_p0(s,[(x+getattr(s,'ox',0),y) for x,y in pts],cor,bev,lw)
+O.l=lambda s,pts,w=1.4,c=OUT+(210,):_l0(s,[(x+getattr(s,'ox',0),y) for x,y in pts],w,c)
+def faz(n,pasta='novas'):                          # desenha com folga e encaixa na medida da obra, sem cortar nada
+  W,H=TAM[n];f,piso=F[n];K,D=(0,0) if piso=='K0' else (90,36);piso=None if piso=='K0' else piso;o=O(W+2*D,H+K);o.ox=D;Y=H+K
+  if piso:o.r(3,Y-15,W-6,13,piso);[o.l([(12+i*19,Y-14),(12+i*19,Y-3)],.8,esc(piso,.72)+(150,)) for i in range(int((W-14)//19)+1)]
+  f(o,Y-15,W/2,W);bb=o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
+  if e<.995:q=im.resize((int(im.width*e),int(im.height*e)),Image.LANCZOS);im=Image.new('RGBA',im.size);im.alpha_composite(q,((im.width-q.width)//2,im.height-q.height))
+  o.im=im.crop((D*S,K*S,(D+W)*S,Y*S));o.W=W;salva(o,n,W,H,pasta);return n,round(alto/H,2)
+import json
+TAM={x[0]:(int(x[2]),int(x[3])) for x in json.load(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'obras.json')))}

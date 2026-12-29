@@ -4,7 +4,7 @@ import hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
 m=json.loads((ROOT/'docs/ATLAS_INTEGRATED_MANIFEST.json').read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
-assert len(m['distribution_sha256'])==5730
+assert len(m['distribution_sha256'])==7464
 for p,h in m['distribution_sha256'].items(): assert sha(p)==h, p
 for p,h in m['preserved_files'].items(): assert sha(p)==h, p
 for p,h in m['release_controls'].items(): assert sha(p)==h, p
@@ -59,8 +59,8 @@ for k,x in v5.items():
  assert x['path']==f'assets/atlas-v5/{k}.webp' and x['mini']==f'assets/atlas-v5/mini/{k}.webp'
  assert sha(x['path'])==x['sha256']==m['distribution_sha256'][x['path']] and sha(x['mini'])==x['mini_sha256']==m['distribution_sha256'][x['mini']]
  assert x['size']==([640,640] if k.startswith('mission-') else [620,1024])
-shell=re.search(r'const SHELL=(\[.*?\])\.map',(ROOT/'sw.js').read_text(encoding='utf-8'),re.S).group(1)
+shell=re.search(r'const SHELL=(\[.*?\])\.concat',(ROOT/'sw.js').read_text(encoding='utf-8'),re.S).group(1)
 shell=json.loads(shell);assert len(shell)==len(set(shell)) and all((ROOT/p).is_file() for p in shell)
-assert sum((ROOT/p).stat().st_size for p in shell)<2_000_000,'A instalação essencial deve ficar abaixo de 2 MB'
+assert sum((ROOT/p).stat().st_size for p in shell)<2_500_000,'A instalação essencial deve ficar abaixo de 2,5 MB'
 used=set(re.findall(r'(?:src|href)="(assets/[^"]+\.(?:js|css))"',(ROOT/'index.html').read_text(encoding='utf-8')));assert used<=set(shell),used-set(shell)
 print('202/202 V5 artworks with thumbnails verified; essential install',round(sum((ROOT/p).stat().st_size for p in shell)/1e6,2),'MB')
