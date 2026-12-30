@@ -1312,7 +1312,7 @@ html[data-vidro]:not([data-vidro=sem]) #av{border-color:rgb(255 248 235/.26)}
 /* ---------- 10.5: travessia, bairros, Rua do ofício e fachada da agenda ---------- */
 .bai10>.pc9{height:clamp(330px,31vw,430px)}.cmp10 .hd{margin-bottom:6px}
 /* a fachada: --w é a largura do prédio e --x onde ele começa, iguais às do desenho */
-.fa10>.tx>*{max-width:46%}.fac10{grid-area:2/1;position:relative;--x:36%;--w:62%;--p:14px;--h:76px;height:calc(var(--l)*var(--h) + 162px)}.fac10>.pc9{position:absolute;inset:0;background:linear-gradient(#0f1220,#17131a 78%,#0d0c0a)}.pg9.fa10 .fac10>.pc9::after{display:none}
+.fa10>.tx>*{max-width:46%}.fac10{grid-area:2/1;position:relative;--x:26px;--w:calc(100% - 52px);--p:14px;--h:86px;height:calc(var(--l)*var(--h) + 162px)}.fac10>.pc9{position:absolute;inset:0;background:linear-gradient(#0f1220,#17131a 78%,#0d0c0a)}.pg9.fa10 .fac10>.pc9::after{display:none}
 .fam10{position:absolute;z-index:2;left:var(--x);width:var(--w);top:0;height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px}.fam10 b{font:600 calc(20px*var(--z))/1.2 var(--d);color:#f4eddc;text-shadow:0 1px 6px #000a}.fam10 .b{background-color:#100e0ce8}
 .fas10,.fag10{position:absolute;z-index:2;left:calc(var(--x) + var(--p));width:calc(var(--w) - 2*var(--p));display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.fas10{top:60px;height:18px}.fas10 span{text-align:center;font-size:13px;line-height:18px;color:#ffe9cf;font-weight:500}
 .fag10{top:78px;height:calc(var(--l)*var(--h));grid-template-rows:repeat(var(--l),minmax(0,1fr))}
@@ -1759,3 +1759,5 @@ html[data-vidro]:not([data-vidro=sem]) :is(#animum,.dg) .b.p{box-shadow:inset 0 
 #animum .rv10>.ruv10{margin:0;border-radius:0;padding-top:var(--cab);box-sizing:content-box}#animum .rv10>.ruv10>.pc9{scroll-margin-top:var(--cab);border-radius:0;background:none}#animum .rv10 .ruv10>.ft8{margin-top:var(--cab)}@media(max-width:640px){#animum .ruv10>.nm9{margin-top:var(--cab)}}
 #animum [data-cont]>.ruv10>.pc9{background:none}
 #animum .rv10[data-cont]>:is(.slr10,.ofd10,.cx9,.cm11){background:none}
+/* título de duas linhas no cartão do assunto: começa abaixo da borda, nunca cortado */
+#animum .lv9d.c11.c11>h2{height:auto!important;min-height:var(--cab);padding-block:12px 0!important;align-items:flex-start!important;line-height:1.18}
