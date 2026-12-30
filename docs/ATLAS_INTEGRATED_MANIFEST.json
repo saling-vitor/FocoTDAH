@@ -9357,7 +9357,7 @@
   "tests/shell.py": "5f2fcb80c8218eee52f17065bdc0cd1f89d59f25b309a0308221846a23364999",
   "tests/v31_visual.py": "13afc9ef4bad0c73f2203211069dbaa22354bab01f6bf0053f24eace5c062d07",
   "tests/focus_priority.py": "dec29b428bd2bfa3c6b5a8bff4f0a8dac87a568d990b11dd414e5882b7625747",
-  "tests/atlas_integration_manifest.py": "c0a654d7bbf9b4a3a0177b29a526cfa74aa91c8fa82ee99066d5e6f2f658d867",
+  "tests/atlas_integration_manifest.py": "0318a9d1ccc6a13d385755c4666069338f0d10633bf47d6ca8cfdf2d2d2c2f18",
   "tests/live.py": "2e1c8f44676ef536f9933c8674d9141ce8ded914b48587f27d6800e1935c6cc3",
   "tests/atlas_visual_fidelity.py": "eca5b39b233ca8e31d68451e49aec2df070bc76425757f654a4ca9aa34daf0dd",
   "README.md": "cb1c6df3074aeb194e0624ff3b8e52b7594eca56c92eb08d9374bd24a0ce3efc",
