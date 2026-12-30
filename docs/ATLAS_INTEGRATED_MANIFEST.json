@@ -1094,7 +1094,7 @@
   "assets/atlas-v5/mini/special-8.webp": "523c60ddd67a999d2b3bdcb73a07f5d360f6bef001c90b4c8ea0563815d527ee",
   "assets/atlas-v5/special-9.webp": "0401617dae7b7fee75cd30b37cbc1ab78c34dc71f3e88954603329a73f2ff231",
   "assets/atlas-v5/mini/special-9.webp": "81c98fd951e5f46f08a081a8d277f0803b6ecf17170b101fd59b3377db7be58a",
-  "assets/css/animum.css": "2184aa28b9d5a4491980ba5d62a089c548e734fa7d4da4ce148697af6af640c2",
+  "assets/css/animum.css": "3eef3d0d02f9b95a131d438d1aad33ecfca98d13722f896c27bffbc159b623ce",
   "assets/css/animum-base.css": "9b2eec07f6e8293477c3dff3e91e33599dcecc44be9fd655f5a63f4e63e7fe61",
   "assets/js/animum.js": "22444ee4b49322f01d7c1b77b3b7ea6a51b7f5b2bda387ed57d18884fc6c53ef",
   "assets/js/animum-ponte.js": "8b65932a43053f54432d0eb3095e9c2a63ea63e31df88d1c615466589cd40ff1",
@@ -9322,7 +9322,7 @@
   "tests/v42_context.py": "0543f1627eb8ea30f3ad0d7b552c1c4dc18648e070d08ebd5b495c2c3153b9b4",
   "tests/foco_v5.py": "48703d74e573d56a58f170ff8e828aac7bd16368fd5284ff9833359c29017729",
   "tests/classica/sitecustomize.py": "2e8b3125446614984e315c914d991a50221b9fdbd470daa169aa86ba0ae08214",
-  "tests/animum.py": "3e2065030b7c73f6e663d15ec2f22f43bd66ef64d6a6a5fa9de719ecd2e115db",
+  "tests/animum.py": "c4f2bcec3c38758f658e85017f0865e5c9156fc1e10185f13dab08b116af46f1",
   "tests/animum_dados.js": "c962a8897fa21b6df6e51061bbf7b5457d9603c91166456f5c03cf88bb455a76"
  },
  "identity_art": {
