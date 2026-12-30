@@ -1763,3 +1763,7 @@ html[data-vidro]:not([data-vidro=sem]) :is(#animum,.dg) .b.p{box-shadow:inset 0 
 #animum .lv9d.c11.c11>h2{height:auto!important;min-height:var(--cab);padding-block:12px 0!important;align-items:flex-start!important;line-height:1.18}
 /* V15.4: no celular, nomes escritos por você ganham três colunas em vez de quebrar no meio da palavra */
 @media(max-width:560px){#animum .fx9.al9:is(:has(>[data-a=hab17]:nth-child(4))){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* V15.5: a cena que fica ao lado do texto encosta em cima, embaixo e na esquerda do cartão */
+@media(min-width:1000px){#animum :is(#view>.c11:not(.pr11,.pm11,.la11),.ag11)>.cd10{margin-top:-14px;margin-bottom:-16px;max-height:none}}
+#animum .la11.c11{position:relative}
+@media(min-width:640px){#animum#animum .la11.c11>.cd10{margin-top:-18px!important;margin-bottom:-18px!important;height:auto!important;align-self:stretch}}
