@@ -150,13 +150,45 @@ def _(o,b,C,W):
     o.p([(X-2,y-6),(X-2,y-52),(X+6,y-64),(X+42,y-64),(X+50,y-52),(X+50,y-6)],c,3.4,2.2);o.r(X+5,y-56,38,20,VZ,1.6,1.6);o.gen(X+16,y-37,AZ,.75);o.r(X-2,y-28,52,5,CR,.8,1);[o.e(X+d,y-16,4.4,4.4,AM,1.2,1.2) for d in(8,40)];o.r(X+17,y-20,14,8,PR,1,1.1);o.r(X+2,y-6,44,5,FE,1,1.3)
   [o.gen(q,b,c,1.3) for q,c in((C-86,OC),(C-70,LL),(C+72,VM),(C+88,TQ))];o.r(C-64,b-13,12,13,MD,1,1.2);o.r(C+94,b-14,10,14,AZ,1,1.2);o.r(20,b-4,W-40,4,CO,.6,1.1)
 @ob('90-palacio-legislativo')
-def _(o,b,C,W):
-  o.e(C-96,b-134,58,34,BR,5,2.4,180,360);[o.l([(C-96+58*u*math.cos(t*math.pi/16),b-134-34*math.sin(t*math.pi/16)) for t in range(9)],1,(190,196,196)) for u in(-.6,0,.6)];o.p([(C+34,b-162),(C+46,b-146),(C+66,b-137),(C+128,b-137),(C+148,b-146),(C+160,b-162)],BR,4,2.4);o.e(C+97,b-162,63,6,(226,226,220),1.8,1.8)
-  for x0 in(C-30,C+4):o.pis(x0,b-300,26,168,2,14,m=BR,c=(120,170,196),luz=.2);o.r(x0-2,b-306,30,7,BR,1.6,1.7)
-  o.r(C-5,b-226,10,12,BR,1.2,1.4);o.ban(C-60,b-134,0.1,VM) if 0 else None;o.r(12,b-134,W-24,15,BR,3.4,2.3);o.r(34,b-119,W-68,99,(180,212,220),1.6,1.8);[o.l([(34+i*(W-68)/24,b-118),(34+i*(W-68)/24,b-21)],1.1,CR) for i in range(1,24)];[o.gen(56+i*32,b-21,(NO,VM,NO,OC,NO,AZ,LL,NO,TQ,NO,VM)[i],1.15) for i in range(11) if i not in(4,5,6)]
-  n=11
-  for i in range(n):q=26+i*(W-52)/(n-1);o.p([(q-3,b-20),(q-9,b-62),(q-4,b-119),(q+4,b-119),(q+9,b-62),(q+3,b-20)],BR,2.4,1.9) if i not in(5,) else None
-  o.r(8,b-20,W-16,8,CR,2,1.9);o.p([(C-54,b),(C-30,b-20),(C+30,b-20),(C+54,b)],CR,1.8,1.8);[o.l([(C-50+k*5,b-4-k*4),(C+50-k*5,b-4-k*4)],1,(170,160,140)) for k in range(4)];o.prt(C-20,b-20,40,62,(60,90,100),vid_=1,dup=1,m=BR);agua(o,20,b-10,C-84,9);agua(o,C+64,b-10,W-C-84,9);X=W-34;o.ll([(X,b-12),(X,b-116)],2.4,FE,1.2);o.p([(X+2,b-114),(X+30,b-112),(X+30,b-94),(X+2,b-94)],VD,1.6,1.6);o.p([(X+16,b-111),(X+27,b-103),(X+16,b-96),(X+5,b-103)],AM,.8,.8);o.e(X+16,b-103.6,4.4,4.4,AZ,.6,.6);[o.gen(q,b,c,1.2) for q,c in((C-62,AZ),(C+60,OC))]
+def _(o,b,C,W):                                       # Supremo Tribunal Federal: caixa de vidro solta sob a laje, pilares em curva nas laterais, a Justiça na frente
+  M=(246,244,238);T=b-168;P=b-20                      # T: laje de cobertura; P: piso elevado
+  for x in(C-150,C+150):arv(o,x,P+2,1.7);arv(o,x+(26 if x<C else -26),P+2,1.35)
+  x0,w=C-112,224;o.r(x0,T+10,w,P-T-10,(64,74,90),2,2.1)
+  for i in range(4):
+    q=x0+7+i*(w-6)/4;g=(w-6)/4-8
+    for k in range(3):
+      for j in range(3):o.r(q+j*g/3+.8,T+15+k*43,g/3-1.6,39,IN if (i*5+k*3+j)%7==2 else ((120,164,188),(98,140,166),(146,190,208))[(i+j+k)%3],.8,.9)
+      if k<2:o.r(q,T+53+k*43,g,4,M,.6,1)
+  [o.r(x0+i*(w-6)/4-1,T+8,8,P-T-8,(74,80,92),1.6,1.7) for i in range(5)];o.prt(C-17,P,34,40,(88,104,120),vid_=1,dup=1,m=M)
+  def pil(x,s,e):                                     # fino em cima, abre em curva no piso, para dentro
+    h=P-T-6;o.p([(x-s*3,T+6),(x-s*4,P+3),(x+s*46*e,P+3)]+[(x+s*(4+42*e*(1-math.sin(u*math.pi/20))),P+1-(1-math.cos(u*math.pi/20))*h*.62) for u in range(0,11)]+[(x+s*5,T+6)],M,2.4,2)
+  for d,e in((62,.62),(34,.8),(9,1)):
+    for s in(-1,1):pil(C-s*(W/2-d),s,e)
+  o.r(3,T-6,W-6,14,M,3,2.3);o.r(8,T+7,W-16,3.4,(206,204,196),.8,1.2)
+  o.r(4,P,W-8,9,M,2,2);o.r(16,P+8,W-32,b-P-8,(176,172,162),1.4,1.6);o.p([(C-64,b),(C-34,P+1),(C+34,P+1),(C+64,b)],(232,228,216),2,1.9);[o.l([(C-59+k*6,b-4-k*4),(C+59-k*6,b-4-k*4)],1,(180,174,160)) for k in range(4)]
+  X=W-104;G=(214,206,190);o.r(X-17,b-13,34,13,(188,182,168),1.6,1.8);o.p([(X-12,b-13),(X-10,b-31),(X-9,b-49),(X+9,b-49),(X+10,b-31),(X+12,b-13)],G,2.6,1.9);o.p([(X-13,b-26),(X-8,b-35),(X+8,b-35),(X+13,b-26),(X+10,b-20),(X-10,b-20)],G,2,1.6);o.r(X-20,b-31,40,3.4,(196,200,204),.8,1.3);o.r(X-3.4,b-55,6.8,7,G,.8,1.2);o.e(X,b-60,6.6,7.4,G,2,1.7);o.r(X-7,b-63,14,4,M,.8,1.2);[o.l([(X+d,b-19),(X+d*1.1,b-14)],1,(150,142,126)) for d in(-6,-2,2,6)]
+  for x,c in((58,NO),(92,VM),(C+4,AZ)):o.gen(x,b,c,1.15)
+@ob('90-centro-civico')
+def _(o,b,C,W):                                       # Palácio do Planalto: laje fina, velas de mármore uma atrás da outra, rampa e canteiro florido
+  M=(246,244,238);T=b-158;P=b-46;n=8;xs=[46+i*(W-62)/(n-1) for i in range(n)]
+  o.r(40,T+8,W-74,P-T-8,(70,84,98),1.6,2)
+  c=26
+  for i in range(c):
+    for k in range(3):o.r(44+i*(W-82)/c,T+13+k*33,(W-82)/c-2.4,29,IN if (i*7+k*5)%11==3 else ((132,176,198),(104,148,174),(156,198,214))[(i+k)%3],.7,.8)
+  o.r(52,P+4,W-100,b-P-4,(52,60,72),1,1.6);[o.r(66+i*(W-140)/11,P+6,(W-140)/11-6,b-P-6,(92,128,150),.8,1) for i in range(12)]
+  o.r(10,P-3,W-16,8,M,2,2)
+  for x in xs[::-1]:                                  # a vela: aresta reta no ar e curva que se abre até a laje do meio, depois volta ao chão
+    a=[(x-6-36*(1-math.sin(u*math.pi/20)),P-(1-math.cos(u*math.pi/20))*(P-T)*.8) for u in range(0,11)];d=[(x-6-36*(1-math.sin(u*math.pi/20)),P+4+(1-math.cos(u*math.pi/20))*(b-P-4)*.96) for u in range(10,-1,-1)]
+    o.p([(x+4,T+6),(x+7,P),(x+4,b),(x-5,b)]+d+a+[(x-4,T+6)],M,2.4,2)
+  o.r(3,T-5,W-6,12,M,3,2.3);o.r(8,T+6,W-16,3,(206,204,196),.8,1.2)
+  X=C+30;o.p([(X-30,P+1),(X+20,P+1),(X+64,b),(X-6,b)],(236,232,222),2.4,2);[o.l([(X-26+k*5.6,P+7+k*9),(X+25+k*9,P+7+k*9)],1,(184,178,164)) for k in range(1,5)]
+  for q in(X-36,X+28):o.gen(q,P-3,BR,.86,cab=(210,60,56))
+  F=22;o.r(F-1.8,b-206,3.6,206,FE,1.2,1.5);o.e(F,b-207,3,3,LT,.8,1.1);o.p([(F+2,b-202),(F+42,b-199),(F+42,b-174),(F+2,b-177)],VD,1.8,1.8);o.p([(F+7,b-188),(F+22,b-197),(F+37,b-187),(F+22,b-178)],AM,1,1.1);o.e(F+22,b-187.6,5,5,AZ,.8,1)
+  r=random.Random(3)
+  for x0,x1 in((10,132),(W-120,W-8)):
+    o.r(x0,b-7,x1-x0,7,VE,1.8,1.6)
+    for i in range(int((x1-x0)//8)):q=x0+5+i*8;o.l([(q,b-5),(q,b-12-i%3*2)],1.4,VD2);o.e(q,b-13-i%3*2,3.6,3.4,(LJ,AM,(232,92,60),LJ)[r.randrange(4)],.9,1);o.e(q,b-13-i%3*2,1.1,1.1,LT,.2,.3)
+  for x,c_ in((158,VM),(W-140,NO)):o.gen(x,b,c_,1.1)
 @ob('90-museu-historico')
 def _(o,b,C,W):
   P=(248,232,196);o.par(20,b-146,W-40,146,P,'',soco=PE);o.tel(20,W-20,b-146,46,34,TE,ab=8);[o.r(q,b-146,10,146,CR,1.6,1.6) for q in(18,W-28)];o.par(C-46,b-244,92,244,cla(P,.25),'',soco=PE);[o.r(q,b-244,8,244,CR,1.4,1.5) for q in(C-47,C+39)];o.cor(C-46,b-244,92,CR,1);o.rel(C,b-214,21,LT);o.r(C-34,b-280,68,32,cla(P,.25),2.2,2);[o.arco(C-27+k*19,b-276,15,28,NO,1,1.3) for k in range(3)];o.p([(C-12+4,b-250),(C-5,b-262),(C+5,b-262),(C+8,b-250)],LT,1.6,1.4);o.p([(C-42,b-278),(C-24,b-296),(C-10,b-306),(C+10,b-306),(C+24,b-296),(C+42,b-278)],TE,3.4,2.2);o.e(C,b-309,5,5,LT,1.4,1.4)
@@ -222,7 +254,7 @@ def _(o,b,C,W):
   P=(236,226,204);o.par(20,b-130,W-40,130,P,'bloco',soco=PE);o.cor(20,b-130,W-40,CR,1,9);bals(o,22,W-22,b-138);[o.r(q-26,b-166,52,24,P,2,1.9) or o.r(q-30,b-172,60,7,CR,1.4,1.6) or o.e(q,b-172,24,24,(170,186,196),3.4,2.1,180,360) or o.p([(q-3,b-173),(q,b-196),(q+9,b-193),(q+9,b-173)],NO,1,1.2) for q in(70,W-70)];o.par(C-66,b-196,132,196,cla(P,.2),'bloco',soco=PE);o.cor(C-66,b-196,132,CR,1,9);[o.arco(C-55+i*19,b-186,14,34,NO,1,1.2) for i in range(6)];R1,R2=74,82;Y=b-204;o.e(C,Y,R1,R2,(180,194,204),7,2.5,180,360);[o.l([(C+R1*u*math.cos(t*math.pi/16),Y-R2*math.sin(t*math.pi/16)) for t in range(9)],1.2,(124,138,150)) for u in(-.85,-.6,-.32,.6,.85)];o.p([(C-4,Y),(C+4,Y-81),(C+38,Y-68),(C+44,Y)],NO,1.8,1.9)
   a=-.92;Q=lambda u,v:(C+16+math.cos(a)*u-math.sin(a)*v,Y-18+math.sin(a)*u+math.cos(a)*v);o.p([Q(-6,-13),Q(84,-12),Q(84,12),Q(-6,13)],LT,4,2.3);o.p([Q(84,-17),Q(106,-18),Q(106,18),Q(84,17)],BR,3,2.2);o.p([Q(106,-13),Q(110,-13),Q(110,13),Q(106,13)],CE,1,1.2);[o.p([Q(u,-15),Q(u+8,-15),Q(u+8,15),Q(u,15)],MD2,1.2,1.3) for u in(14,54)];o.r(C-79,Y-3,158,7,CR,1.6,1.7)
   for x0,x1 in((34,C-78),(C+78,W-34)):o.fil(x0,x1,4,b-114,18,38,m=CR,arco=1,luz=.4);o.fil(x0,x1,4,b-54,18,34,m=CR,luz=.4)
-  X=C;y=b-116;o.e(X,y,26,26,NO,3,2.1);[o.l([(X+r*math.cos(i*.314),y+r*math.sin(i*.314)) for i in range(21)],.9,(140,150,180)) for r in(11,17,22)];o.e(X,y,5,5,AM,1.4,1.2);[o.e(X+r*math.cos(t),y+r*math.sin(t),q,q,c,.7,.8) for r,t,q,c in((11,.6,2.2,RS),(17,2.4,2.8,CE),(22,4.4,3.4,LJ))];o.prt(C-20,b-8,40,62,(70,90,130),1,LT,1,1);o.esa(C,b,110,3,3);[estr(o,C+d,b-e,5) for d,e in((-96,262),(-140,232),(126,246),(150,212),(-64,300))];X=W-24;[o.l([(X,b-32),(X+d,b)],2.2,PR) for d in(-9,0,9)];o.p([(X-14,b-29),(X-15,b-37),(X+13,b-49),(X+15,b-40)],AZ,1.8,1.7);o.gen(X-24,b,OC,1.3);o.gen(22,b,VM,1.3);o.gen(36,b,AM,.95)
+  X=C;y=b-116;o.e(X,y,26,26,NO,3,2.1);[o.l([(X+r*math.cos(i*.314),y+r*math.sin(i*.314)) for i in range(21)],.9,(140,150,180)) for r in(11,17,22)];o.e(X,y,5,5,AM,1.4,1.2);[o.e(X+r*math.cos(t),y+r*math.sin(t),q,q,c,.7,.8) for r,t,q,c in((11,.6,2.2,RS),(17,2.4,2.8,CE),(22,4.4,3.4,LJ))];o.prt(C-20,b-8,40,62,(70,90,130),1,LT,1,1);o.esa(C,b,110,3,3);X=W-24;[o.l([(X,b-32),(X+d,b)],2.2,PR) for d in(-9,0,9)];o.p([(X-14,b-29),(X-15,b-37),(X+13,b-49),(X+15,b-40)],AZ,1.8,1.7);o.gen(X-24,b,OC,1.3);o.gen(22,b,VM,1.3);o.gen(36,b,AM,.95)
 @ob('90-castelo',VD2)
 def _(o,b,C,W):
   P=(170,170,176);T=(178,62,66);o.par(56,b-150,W-112,150,P,'pedra');ameia(o,56,W-56,b-150,P,14,12)
@@ -247,7 +279,7 @@ def _(o,b,C,W):
 def _(o,b,C,W):
   P=(232,206,160);x=C-38;w=76;o.esa(C,b,132,3,5,PE,9);y=b-15;o.par(x,y-330,w,330,P,'tij');[o.r(q,y-330,9,330,cla(P,.35),2,1.7) for q in(x-2,x+w-7)];[o.r(x-5,y-e,w+10,8,CR,1.8,1.8) for e in(332,254,176,98)];o.rel(C,y-216,25,LT);[o.arco(C-12,yy,24,46,CR,1.6,1.7) or o.arco(C-8,yy+4,16,41,IN if k else VI,1,1.2) for k,yy in enumerate((y-158,y-314))];[o.r(q,yy,6,13,PR,.6,1) for q in(C-26,C+20) for yy in(y-286,y-136)];o.prt(C-17,y,34,68,(120,70,50),1,CR,1,1);o.par(x-3,y-398,w+6,66,cla(P,.2),'')
   for k in(0,1):q=C-30+k*33;o.arco(q-2,y-390,31,56,CR,1.4,1.6);o.arco(q+1,y-387,25,53,NO,1.2,1.2);o.p([(q+3,y-338),(q+7,y-362),(q+20,y-362),(q+24,y-338)],LT,2.4,1.7);o.e(q+13.5,y-336,2.6,2.6,MD2,.7,.9)
-  o.r(x-9,y-406,w+18,10,CR,2.2,2);bals(o,x-7,x+w+7,y-405,CR,8);o.p([(x-2,y-416),(C,y-486),(x+w+2,y-416)],TE,4.4,2.4);[o.l([(x-2+k*7,y-426-k*12),(x+w+2-k*7,y-426-k*12)],1,esc(TE,.62)) for k in range(5)];cruz(o,C,y-484,22);o.gen(30,b,VM,1.3);o.gen(44,b,OC,1);o.cip(W-34,b,110,13);[o.l([(q,y-440-e),(q+6,y-445-e),(q+12,y-440-e),(q+18,y-445-e),(q+24,y-440-e)],2,BR) for q,e in((24,0),(W-54,26))]
+  o.r(x-9,y-406,w+18,10,CR,2.2,2);bals(o,x-7,x+w+7,y-405,CR,8);o.p([(x-2,y-416),(C,y-486),(x+w+2,y-416)],TE,4.4,2.4);[o.l([(x-2+k*7,y-426-k*12),(x+w+2-k*7,y-426-k*12)],1,esc(TE,.62)) for k in range(5)];cruz(o,C,y-484,22);o.gen(30,b,VM,1.3);o.gen(44,b,OC,1);o.cip(W-34,b,110,13)
 @ob('90-palacio-oriental',(206,200,186))
 def _(o,b,C,W):
   V=(184,56,48);T=(222,170,70);o.esa(C,b,W-26,3,8,CR,12);bals(o,24,C-46,b-24,CR,12);bals(o,C+46,W-24,b-24,CR,12);y=b-24;w=W-110;x=C-w/2;o.r(x,y-76,w,76,(120,46,44),1.4,1.6);n=8
@@ -262,7 +294,7 @@ def _(o,b,C,W):
   P=(222,190,140);n=7;ww=(W-20)/n;o.r(10,b-150,W-20,16,cla(P,.2),2.6,2.2);o.r(14,b-157,W-28,8,AG,1.4,1.6);[o.l([(24+i*38,b-154),(38+i*38,b-154)],1.5,(230,244,250)) for i in range(int((W-60)//38)+1)]
   def arc(x,yb,w,h,p):
     m=x+w/2;r=w/2-p;o.p([(x,yb-h),(x+w,yb-h),(x+w,yb),(x+w-p,yb),(x+w-p,yb-h+p*.8+r*.9)]+[(m+r*math.cos(math.pi*i/14),yb-h+p*.8+r*.9-r*.9*math.sin(math.pi*i/14)) for i in range(1,14)]+[(x+p,yb-h+p*.8+r*.9),(x+p,yb),(x,yb)],P,3,2.2);[o.l([(m+r*math.cos(a),yb-h+p*.8+r*.9-r*.9*math.sin(a)),(m+(r+p*.7)*math.cos(a),yb-h+p*.8+r*.9-(r*.9+p*.7)*math.sin(a))],1,(160,124,80)) for a in[math.pi*k/7 for k in range(1,7)]];[o.l([(x+.5,yb-k*13),(x+p-.5,yb-k*13)],.9,(160,124,80)) or o.l([(x+w-p+.5,yb-k*13),(x+w-.5,yb-k*13)],.9,(160,124,80)) for k in range(1,int((h-p-r*.9)//13)+1)]
-  [arc(10+i*ww,b,ww,86,8) for i in range(n)];o.r(8,b-93,W-16,8,cla(P,.25),1.8,1.9);[arc(10+i*ww/2,b-92,ww/2,43,5) for i in range(n*2)];[o.e(q,b-e,8,6,VE,2,1.3) for q,e in((14,150),(W-16,146),(10+ww*3,92))]
+  [arc(10+i*ww,b,ww,86,8) for i in range(n)];o.r(8,b-93,W-16,8,cla(P,.25),1.8,1.9);[arc(10+i*ww/2,b-92,ww/2,43,5) for i in range(n*2)];[o.e(q,b-e,8,6,VE,2,1.3) for q,e in((14,150),(W-16,146))]
   agua(o,10+ww*3+6,b-6,ww-12,8);o.bar(10+ww*3.5,b-4,.62,VM);[arv(o,q,b,1.2) for q in(10+ww*.5,W-10-ww*.5)];o.gen(10+ww*1.5,b,VM,1.25);o.gen(10+ww*1.5+14,b,AZ,1.2);[o.e(10+ww*5.4+k*13,b-7,7,5.4,BR,2,1.4) or o.e(10+ww*5.4+k*13-7,b-10,3.4,3,PR,.9,1) or [o.l([(10+ww*5.4+k*13+d,b-3),(10+ww*5.4+k*13+d,b)],1.4,PR) for d in(-3,3)] for k in(0,1)];o.p([(10+ww*2.3,b),(10+ww*2.5,b-13),(10+ww*2.7,b)],0 or MD,0,0) if 0 else None
 @ob('90-museu-piramidal')
 def _(o,b,C,W):
@@ -341,7 +373,7 @@ def _(o,b,C,W):
 @ob('90-ponte-estaiada')
 def _(o,b,C,W):
   agua(o,3,b-6,W-6,18);y=b-92;o.p([(C-30,b-4),(C-9,y-216),(C+9,y-216),(C+30,b-4),(C+17,b-4),(C+9,y-10),(C-9,y-10),(C-17,b-4)],BA,4,2.4);o.r(C-13,y-50,26,9,BA,1.6,1.7);o.r(C-15,y-226,30,13,VM,2.4,2);o.e(C,y-229,4,4,AM,1.2,1.3);[o.l([(C+s*3,y-206+k*13),(C+s*(W/2-18-k*17),y-3)],1.7,(236,232,220)) for s in(-1,1) for k in range(10)]
-  o.r(6,y-4,W-12,12,CO,2.6,2.2);o.r(6,y+7,W-12,5,VM,1.2,1.5);[o.r(q-8,y+11,16,82,BA,2.4,2) or o.r(q-13,y+11,26,8,BA,1.4,1.6) for q in(46,W-46)];grade(o,8,y-13,W-16,9,FE,10);[o.car(q,y-4,.78,c) for q,c in((74,AM),(150,AZ),(W-130,BR))];o.r(W-96,y-31,48,23,TQ,2.4,1.9);[o.r(W-92+i*11,y-27,9,9,IN,.8,1) for i in range(4)];[o.e(W-88+d,y-7.4,4,4,PR,.8,1.2) for d in(0,32)];o.e(C-28,b-7,14,5,C2,1.6,1.4);o.e(C+28,b-7,14,5,C2,1.6,1.4);o.bar(C-110+16,b+2,.95,VM);o.bar(C+104,b+4,.75,AZ);[o.l([(q,y-60-e),(q+6,y-65-e),(q+12,y-60-e),(q+18,y-65-e),(q+24,y-60-e)],1.8,BR) for q,e in((26,60),(W-66,84))]
+  o.r(6,y-4,W-12,12,CO,2.6,2.2);o.r(6,y+7,W-12,5,VM,1.2,1.5);[o.r(q-8,y+11,16,82,BA,2.4,2) or o.r(q-13,y+11,26,8,BA,1.4,1.6) for q in(46,W-46)];grade(o,8,y-13,W-16,9,FE,10);[o.car(q,y-4,.78,c) for q,c in((74,AM),(150,AZ),(W-130,BR))];o.r(W-96,y-31,48,23,TQ,2.4,1.9);[o.r(W-92+i*11,y-27,9,9,IN,.8,1) for i in range(4)];[o.e(W-88+d,y-7.4,4,4,PR,.8,1.2) for d in(0,32)];o.e(C-28,b-7,14,5,C2,1.6,1.4);o.e(C+28,b-7,14,5,C2,1.6,1.4);o.bar(C-110+16,b+2,.95,VM);o.bar(C+104,b+4,.75,AZ)
 @ob('90-ponte-pensil')
 def _(o,b,C,W):
   V=(204,84,64);agua(o,3,b-6,W-6,18);y=b-86;T=(C-108,C+108)
@@ -494,3 +526,38 @@ def _(o,b,C,W):
     x=6+i*ww;p=13;m=x+ww/2;r=ww/2-p;o.p([(x,y+10),(x+ww,y+10),(x+ww,b-2),(x+ww-p,b-2),(x+ww-p,y+20+r*.96)]+[(m+r*math.cos(math.pi*k/16),y+20+r*.96-r*.96*math.sin(math.pi*k/16)) for k in range(1,16)]+[(x+p,y+20+r*.96),(x+p,b-2),(x,b-2)],P,3.6,2.3);[o.l([(m+r*math.cos(a),y+20+r*.96-r*.96*math.sin(a)),(m+(r+9)*math.cos(a),y+20+r*.96-(r*.96+9)*math.sin(a))],1.1,(166,134,88)) for a in[math.pi*k/11 for k in range(1,11)]]
   for i in range(1,n):x=6+i*ww;o.p([(x-17,b-2),(x-10,b-46),(x,b-52),(x+10,b-46),(x+17,b-2)],cla(P,.25),3,2);o.r(x-15,y+16,30,24,CR,1.8,1.7);o.e(x,y+28,8,8,LT,1.8,1.5);o.r(x-19,y-18,38,30,cla(P,.3),2.4,2);poste(o,x,y-18,40)
   bals(o,10,W-10,y-3,CR,11);[o.gen(q,y-1,c,1.0) for q,c in()];[o.gen(q,y-3-0,c,1.35) for q,c in((40,VM),(56,AZ),(150,OC),(C+46,LL),(W-60,TQ))];o.bic(C-52,y-4,1.1,VM);bals(o,10,W-10,y+4,CR,0) if 0 else None;o.r(8,y-2,W-16,7,CR,1.8,1.8);o.bar(6+ww*.5,b+2,.7,VM);X=6+ww*2.5;o.p([(X-34,b-9),(X+34,b-9),(X+26,b+3),(X-26,b+3)],(70,110,150),2.2,1.8);[o.gen(X+d,b-8,c,.95) for d,c in((-14,AM),(2,VM),(17,VD))];o.l([(X-29,b-4),(X+29,b-4)],1.6,CR);[o.e(6+ww*1.5+d,b-4,6,3.6,BR,1.4,1.2) or o.e(6+ww*1.5+d-5,b-9,2.8,2.8,VE,.8,1) for d in(-14,10)];[o.e(q,b-3,14,7,VE,2.4,1.5) for q in(12,W-12)]
+@ob('90-palacio-itamaraty')
+def _(o,b,C,W):                                       # Palácio Itamaraty: arcada alta de concreto solta em volta da caixa de vidro, no meio do espelho d'água
+  K=(206,190,160);T=b-168;P=b-12;n=12;w=(W-24)/n
+  o.r(12,T+6,W-24,P-T-6,(48,58,74),1,1.8);o.r(38,T+34,W-76,P-T-34,(66,84,104),1.6,1.8);m=20
+  for i in range(m):
+    for k in range(3):o.r(41+i*(W-82)/m,T+38+k*39,(W-82)/m-2.2,35,IN if (i*5+k*3)%9==4 else ((108,150,176),(84,124,152),(134,176,196))[(i+k)%3],.7,.8)
+  o.r(12,T+8,W-24,20,(150,136,112),.8,0)
+  A=[(12-4.6,T+4),(12-4.6,P+2)];h=3.8                 # a arcada é uma peça só: arcos plenos que descem em pilares finos até a água
+  for i in range(n):
+    x=12+i*w;r=w/2-h;cx=x+w/2;y=T+15+r;A+=[(x+h+.8,P+2),(x+h,y+10)]+[(cx-r*math.cos(math.pi*k/14),y-r*math.sin(math.pi*k/14)) for k in range(15)]+[(x+w-h,y+10),(x+w-h-.8,P+2)]
+  o.p(A+[(12+n*w+4.6,P+2),(12+n*w+4.6,T+4)],K,2.4,1.9)
+  o.r(6,T-6,W-12,15,cla(K,.12),3,2.3);o.l([(12,T+3),(W-12,T+3)],1,esc(K,.7))
+  agua(o,3,b-13,W-6,14);[o.l([(12+i*w-3,b-9),(12+i*w+3,b-9)],1.2,(214,196,160,150)) for i in range(n+1)]
+  o.p([(C-20,b),(C-13,b-13),(C+13,b-13),(C+20,b)],(232,224,206),1.8,1.7)
+  for x,s in((62,1),(W-58,1.1)):                      # ilhas de jardim
+    o.e(x,b-9,30*s,6,(96,128,88),1.6,1.6);[o.e(x+d*s,b-15-e*s,7*s,6*s,c,1.6,1.3) for d,e,c in((-16,0,VE),(-5,4,VD2),(7,2,VE),(17,0,VD2))];[o.l([(x+d*s,b-16),(x+d*s*1.4,b-34*s)],2,VE) for d in(-9,-3,3,9)]
+  X=C+82;o.e(X,b-20,12,12,(240,240,236),3,1.9);[o.l([(X+12*math.cos(a)*q,b-20+12*math.sin(a)*q) for q in(.15,.95)],2.4,(110,120,130)) for a in(-2.3,-.8,.5,1.7,2.9)];o.e(X-2,b-21,4,4,(110,120,130),1,.8)
+  for x,c in((C-6,NO),(C+7,VM)):o.gen(x,b-2,c,1.1)
+@ob('90-panteao-da-patria')
+def _(o,b,C,W):                                       # Panteão da Pátria: a pomba de mármore, duas asas que se cruzam, com a rampa e a Pira da Liberdade
+  M=(246,246,242);h=178;x0,w=62,268;q=lambda u,v:(x0+u*w,b-14-h+v*h)
+  for x,s in((30,1.3),(356,1.5)):arv(o,x,b,s)
+  o.p([(16,b),(14,b-60),(18,b-104),(28,b-138),(38,b-150),(36,b-110),(38,b-60),(42,b)],cla(CO,.55),3,2);o.p([(28,b-150),(24,b-162),(32,b-160),(34,b-178),(43,b-162),(41,b-150)],LJ,2,1.6);o.e(34,b-154,4,5,AM,1,.8)
+  def asa(P,c,f):
+    o.p([q(*a) for a in P],c,4,2.4);L=Image.new('L',o.im.size);D=ImageDraw.Draw(L);ox=getattr(o,'ox',0);D.polygon([((x+ox)*S,y*S) for x,y in[q(*a) for a in P]],fill=255);k=o.im.copy()
+    for i in range(1,11):y=b-14-h+i*h/11;o.l([(x0-10,y),(x0+w+10,y)],.9,(176,180,182,190))
+    for i in range(-2,24):x=x0+i*13;o.l([(x,b-14-h),(x+f*h*.18,b-14)],.8,(186,190,192,150))
+    k.paste(o.im,(0,0),L);o.im=k
+  asa([(0,.05),(.1,.055),(.2,.1),(.3,.18),(.42,.32),(.72,1),(.55,1)],cla(CO,.6),1)
+  asa([(.375,0),(.46,.02),(.58,.09),(.7,.16),(.82,.2),(.92,.2),(1,.17),(.8,1),(.655,1)],M,-1)
+  for y,a in((b-14-h*.05,0),):o.p([q(.375,0),q(.655,1),q(.63,1),q(.372,.05)],esc(CO,.86),.8,1)
+  X=q(.72,1)[0];o.r(X-15,b-48,30,34,(60,74,90),1.4,1.8);o.r(X-12,b-45,11,31,(214,92,72),1,1);o.r(X+1,b-45,11,31,(110,150,190),1,1)
+  o.r(70,b-14,W-92,14,(226,222,212),2,2);o.p([(X-22,b-14),(X+22,b-14),(X+78,b),(X-4,b)],(240,236,226),2,1.9);[o.l([(X-20+k*4,b-11+k*4),(X+34+k*14,b-11+k*4)],1,(184,178,164)) for k in range(3)]
+  for x,s,f in((92,1.15,None),(128,.95,AM),(166,.9,None)):arb(o,x,b,s,VE,f)
+  for x,c in((X-34,NO),(X+34,VM),(X-52,AZ)):o.gen(x,b,c,1.1)

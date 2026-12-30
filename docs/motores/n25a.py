@@ -133,7 +133,7 @@ def _(o,b,C,W):
 @ob('25-creche')
 def _(o,b,C,W):
   o.par(24,b-92,W-48,92,(250,222,130),'',soco=TQ);o.tel(24,C,b-92,30,34,VM);o.tel(C,W-24,b-92,30,34,AZ);o.sig(C-46,b-114,92,CR,VM,18)
-  [o.e(C-30+i*15,b-128,6,6,c,1.6,1.5) for i,c in enumerate((VM,AM,VD,AZ,RX))]
+  [o.e(C-30+i*15,b-119,6,6,c,1.6,1.5) for i,c in enumerate((VM,AM,VD,AZ,RX))]
   for i,(q,c) in enumerate(((46,VM),(84,VD),(W-84,AZ),(W-46,RX))):o.e(q,b-58,15,15,c,2.2,2);o.e(q,b-58,11,11,IN,1.2,1.2);o.it(('urso','cubo','robo','urso')[i],q,b-51,1)
   o.r(C-18,b-52,36,52,AZ,2.4,2);[o.e(C-18+i*9,b-52,4.6,4.6,(VM,AM,VD,RX,LJ)[i],1.2,1.2) for i in range(5)];o.prt(C-12,b,24,44,(224,120,70),1,BR);[o.p([(q+s_*4,b-20),(q+s_*7,b-26),(q+s_*4,b-28)],BR,.5,.7) for q,s_ in((40,1),(74,-1))]
   [o.r(34+i*13,b-34+i%2*3,10,10,(VM,AM,VD,AZ)[i],1.4,1.4) for i in range(4)];[o.gen(q,b,c,.72) for q,c in((36,VM),(56,AZ),(74,VD))]
@@ -142,7 +142,7 @@ def _(o,b,C,W):
 def _(o,b,C,W):
   o.par(16,b-146,W-32,146,(74,84,100),'painel',soco=PR);o.r(10,b-156,W-20,13,LJ,2.4,2.1);y=b-166
   o.r(C-34,y-3,68,6,CO,1.6,1.8);[o.r(C+s*38-(6 if s>0 else 4),y-13,10,26,PR,2.2,1.9) or o.r(C+s*49-(6 if s>0 else 2),y-9,8,18,VM,1.8,1.7) for s in(-1,1)]
-  o.r(26,b-134,W-52,54,CR,2,2);o.r(29,b-131,W-58,48,(226,240,246),.8,1);[o.gen(56+i*44,b-84,(VM,VD,AZ,OC)[i],1.5) for i in range(4)];[(o.ll([(48+i*44,b-116),(64+i*44,b-116)],2.4,FE,1),o.r(44+i*44,b-121,5,10,PR,1,1.1),o.r(63+i*44,b-121,5,10,PR,1,1.1)) for i in(0,2)];[(o.r(90+i*88,b-86,30,3.6,PR,1,1.1),o.ll([(117+i*88,b-86),(121+i*88,b-108),(112+i*88,b-108)],2.4,FE,1)) for i in(0,1)]
+  o.r(26,b-134,W-52,54,CR,2,2);o.r(29,b-131,W-58,48,(226,240,246),.8,1);[o.gen(56+i*44,b-84,(VM,VD,AZ,OC)[i],1.5) for i in range(4)];[o.ll([(56+i*44+s*5,b-96),(56+i*44+s*9,b-104),(56+i*44+s*7,b-114)],2,PL,1) for i in(0,2) for s in(-1,1)];[(o.ll([(48+i*44,b-116),(64+i*44,b-116)],2.4,FE,1),o.r(44+i*44,b-121,5,10,PR,1,1.1),o.r(63+i*44,b-121,5,10,PR,1,1.1)) for i in(0,2)];[(o.r(90+i*88,b-86,30,3.6,PR,1,1.1),o.ll([(117+i*88,b-86),(121+i*88,b-108),(112+i*88,b-108)],2.4,FE,1)) for i in(0,1)]
   [o.l([(q,b-130),(q,b-84)],1.8,CR) for q in(80,C,W-80)];o.sig(26,b-72,W-52,LJ,PR,16);o.vit(28,b-48,86,38,['halter','garrafa'],CR,1.2,1);o.prt(C-12,b,38,50,PR,vid_=1,dup=1,m=LJ);o.sal(W-106,b-48,76,38,CR,n=2,c=(LJ,TQ),mob='');o.gen(12,b,VM,1.15)
 @ob('25-centro-esportivo')
 def _(o,b,C,W):

@@ -3,7 +3,7 @@ from kit2 import *
 import obras_mundo as M_,obras_brasil as B_,obras_brasil2 as B2_
 from n05 import flor
 FN={x[0]:x[4] for m in(M_.L,B_.B,B2_.B) for x in m}
-AG_=('forte-','fortaleza-de','hercilio','itaipu','gasometro','amsterda')
+AG_=('hercilio','itaipu')
 MATO=('oca','maloca','palafita','missoes','angkor','kukulcan','viaduto','convento','alcantara','stonehenge','moinho','araucaria','aleia')
 PALM=('macapa','pelourinho','goias','corumba','sao-marcelo','reis-magos','olinda','amazonas','palafita','ver-o-peso','ico','oeiras','penedo','corrente','alencar','deodoro','boa-vista','maranhao','alcantara','marias','mamore','setembro','salvador','lacerda','kukulcan','lapa','paz')
 VID=set([VI,(60,84,120),(40,60,92)])
@@ -28,7 +28,7 @@ def enf(n,f):
     finally:O.r,O.arco=R0,A0;o.H=H
     # onde o chão está livre: vai verde; na frente da obra: gente
     al=np.asarray(o.im)[...,3];d=getattr(o,'ox',0);faixa_=al[int((b-34)*S):int((b-4)*S)];cheio=lambda x:faixa_[:,max(0,int((x+d-5)*S)):int((x+d+5)*S)].mean()/255
-    k=max(.85,min(1.25,TAM[n][1]/230));ag=any(a in n for a in AG_);oc=[x for x in range(8,int(W)-6,4) if cheio(x)>=.06] or [C];liv=[x for x in range(12,int(W)-10,4) if x<min(oc)-3 or x>max(oc)+3];usado=[]
+    k=max(.85,min(1.25,TAM[n][1]/230));ag=any(a in n for a in AG_+('forte-','fortaleza-de','gasometro','amsterda'));oc=[x for x in range(8,int(W)-6,4) if cheio(x)>=.06] or [C];liv=[x for x in range(12,int(W)-10,4) if x<min(oc)-3 or x>max(oc)+3];usado=[]
     def longe(x,q):return all(abs(x-u)>q for u in usado)
     for lado in(-1,1):
       L=[x for x in liv if (x-C)*lado>0]

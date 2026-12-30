@@ -23,7 +23,6 @@ Tudo o que o app desenha sai daqui. Com estes arquivos dá para criar obra, meda
 - Contorno marrom escuro, luz de cima à esquerda, textura leve e chão claro.
 - Obra de autor com direito vigente não é redesenhada; use obra em domínio público, engenharia ou criação própria.
 - Traço é o que falta; cor é o que foi feito.
-- Gente em janela aparece da cintura para cima; de corpo inteiro só na porta ou na calçada (`meio_corpo.py`).
-- Em cena com rua a laje da obra não aparece: `docs/achar_bases.py` mede a laje, depois de `docs/achar_janelas.py`.
+- Obra não tem laje: a base da imagem é o chão. `kit2.faz` e `nant.faz` cortam a calçada; `AnimumBases` fica vazio (não rodar `docs/achar_bases.py`). Obras em cima da água mantêm a água.
 
 Precisa de Python 3 com Pillow, numpy e opencv; os geradores de medalha e fundo usam também playwright e Chrome.

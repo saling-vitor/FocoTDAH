@@ -19,6 +19,8 @@ TEMA={'Sessões':(84,1,'foco','r'),'Tempo':(28,1,'relogio','g'),'Dias distintos'
 'Coleção original':(186,1,'motiva','g'),'Memória':(348,1,'ideia','r'),'Edital':(212,1,'edital','g'),'Aprendizagem ativa':(20,1,'retorno','r'),'Organização':(186,1,'plano','r'),'Autonomia':(150,1,'lanterna','g'),'Campanhas':(210,.45,'bandeira','r'),'Expedições':(210,.45,'jornada','g'),'Lendárias':(40,.35,'trofeu','r')}
 CORES={'identity-1':20,'identity-2':160,'identity-3':192,'identity-4':264,'identity-5':26,'identity-6':192,'identity-7':214,'identity-8':160,'identity-9':264,'identity-10':26,'identity-11':192,'identity-12':18,'identity-13':154,'identity-14':214,'identity-15':234,'identity-16':214,'identity-17':352,'identity-18':348,'spec-1':130,'spec-2':350,'spec-3':264,'spec-4':160,'spec-5':302,'spec-6':154,'spec-7':302,'spec-8':302,'spec-9':302,'spec-10':348,'spec-11':350,'spec-12':348,'spec-13':214,'spec-14':214,'spec-15':214,'spec-16':18,'spec-17':18,'spec-18':20,'spec-19':192,'spec-20':192,'spec-21':160,'spec-22':130,'spec-23':154,'spec-24':234,'special-1':214,'special-2':214,'special-3':214,'special-4':214,'special-5':192,'special-6':192,'special-7':192,'special-8':202,'special-9':202,'special-10':202,'special-11':204,'special-12':202}  # matiz próprio das identidades, especializações e especiais, herdado das placas de origem
 ICONE=dict(zip([f'identity-{i}' for i in range(1,19)],'o5 o15 sol lapis grade meta jornada nota numeros revisao mapa espalhar o25 o50 perfil cadeado bandeira trofeu'.split()))
+for k,h,f in(('O bairro',20,'g'),('A cidade',214,'r'),('A metrópole',214,'g'),('O estado',160,'r'),('O país',130,'g'),('O mundo',264,'r')):TEMA.setdefault(k,(h,1,'jornada',f))
+ICONE.update(zip([f'identity-{i}' for i in range(19,37)],'meta busca jornada nota ciclo edital onda edital cadeado grade balanca bandeira mapa busca o25 perfil sol trofeu'.split()))
 ICONE.update(zip([f'spec-{i}' for i in range(1,25)],'ritmo ideia padrao volta foco balanca play lapis busca revisao dados retorno edital medalha prova erro historico meta plano ciclo lanterna rotina sol missao'.split()))
 ICONE.update(zip([f'special-{i}' for i in range(1,13)],'bandeira mapa trofeu motiva jornada farol fogueira cadeado onda missao tempo mes'.split()))
 ROMANA=re.compile('coliseu|panteao|aqueduto|forum|termas|arco-|castelo|cidadela|fortaleza|muralha|basilica');GREGA=re.compile('partenon|grego|templo|academia')
@@ -190,7 +192,7 @@ with sync_playwright() as p:
  mapa={}
  for c in cat:
   if c[0].startswith('mission-'):continue
-  id,ca=c[0],c[3];h_,sa,ic,fr=TEMA[ca];o_=civ[pec[id][0]]['id'];rom=True if ROMANA.search(o_) else False if GREGA.search(o_) else fr=='r';mapa[id]=[ICONE.get(id,ic),CORES.get(id,h_),['comum','rara','lend'].index(rar[id]),'r' if rom else 'g',sa]
+  id,ca=c[0],c[3];h_,sa,ic,fr=TEMA[ca];o_=civ[pec[id][0]]['id'];rom=True if ROMANA.search(o_) else False if GREGA.search(o_) else fr=='r';mapa[id]=[ICONE.get(id,ic),CORES.get(id,h_),['comum','rara','lend'].index(rar.get(id,'lend')),'r' if rom else 'g',sa]
  (R/'assets/animum/medalhao.js').write_text((R/'docs/medalhao.js').read_text(encoding='utf-8')+'Medalhao.mapa('+json.dumps(mapa,ensure_ascii=False,separators=(',',':'))+');\n',encoding='utf-8')
  if 'mapa' in so:b.close();sys.exit(print('mapa pronto'))
  for i,c in enumerate(cat):
@@ -198,7 +200,7 @@ with sync_playwright() as p:
   if so and id not in so:continue
   o=civ[pec[id][0]];miss=lambda s:f'{U}assets/animum/civ/{o["id"]}{s}@2.webp'
   if not id.startswith('mission-'):
-   for s in('','-r'):tira(medalha(id,ca,['comum','rara','lend'].index(rar[id]),o['id'],selo(k,alvo),bool(s)),id+s,1)
+   for s in('','-r'):tira(medalha(id,ca,['comum','rara','lend'].index(rar.get(id,'lend')),o['id'],selo(k,alvo),bool(s)),id+s,1)
   else:
    z=min(464/o['w'],284/o['h'],2.0);w,a=o['w']*z,o['h']*z;e={'Leve':1,'Regular':2,'Intenso':3}[c[4]];f=mis.index(c)+1
    for s in('','-r','-c'):

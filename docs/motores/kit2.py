@@ -76,7 +76,7 @@ def cols(o,x0,x1,n,b,h,w=9,c=CR,jon=0):[o.col(x0+(x1-x0)*i/(n-1),b,h,w,c,jon) fo
 def fro(o,x,y,w,h,c=CR,ci=None,rel=None):                               # frontão com tímpano e relevo
   o.r(x-3,y-6,w+6,7,c,1.8,1.9);o.p([(x-6,y-6),(x+w/2,y-h-6),(x+w+6,y-6)],c,2.8,2.2);o.p([(x+10,y-9),(x+w/2,y-h+1),(x+w-10,y-9)],ci or esc(c,.82),1.6,1.4)
   if rel=='sol':o.e(x+w/2,y-h*.42-5,h*.2,h*.2,LT,1.4,1.4)
-  elif rel=='gente':[o.gen(x+w/2+k*w*.09,y-9,esc(c,.96),(h*.62-abs(k)*h*.15)/25) for k in range(-3,4)]
+  elif rel=='gente':[o.gen_(x+w/2+k*w*.09,y-9,esc(c,.96),(h*.62-abs(k)*h*.15)/25,esc(c,.9),esc(c,.86),esc(c,.8)) for k in range(-3,4)]
   elif rel:rel(x+w/2,y-h*.36-6)
 @M
 def gen_(o,x,b,c=AZ,s=1,pele=PL,calca=PR,cab=(66,44,36)):               # a figura, sem regra de lugar
@@ -88,12 +88,14 @@ def meia(o,x,pe,c,n,*a,**k):                                             # da ci
 @M
 def gen(o,x,b,c=AZ,s=1,pele=PL,calca=PR,cab=(66,44,36)):                # gente do dia a dia, na proporção da porta da obra
   K=getattr(o,'kg',1);bs=getattr(o,'bs',0)
-  if s<.62 or not bs or pele!=PL and max(pele)-min(pele)<60 or max(c)-min(c)<34 and min(c)>120:return o.gen_(x,b,c,s,pele,calca,cab)   # relevo, estátua e gente ao longe
+  if s<.62 or not bs or pele!=PL and max(pele)-min(pele)<60:return o.gen_(x,b,c,s,pele,calca,cab)   # relevo, estátua e gente ao longe
   L=[q for q in o.__dict__.get('jw',[]) if q[0]-1<=x<=q[0]+q[2]+1 and q[1]<b-12 and -3<=q[1]+q[3]-b<=12]
   if L and bs-(L[-1][1]+L[-1][3])>=9:                                    # dentro de janela com peitoril: só o busto
     q=min(L,key=lambda q:q[2]*q[3]);n=min(K*max(.8,min(1,s)),q[3]*.72/18.6);o.__dict__['meios']=o.__dict__.get('meios',0)+1;return o.meia(x,q[1]+q[3]-.4,c,n,pele,calca,cab)
   n=K*(s if s<.92 else 1)
   if L:n=min(n,(L[-1][3]-3)/27.4);b=min(b,L[-1][1]+L[-1][3]-.6)
+  for g in o.__dict__.get('gr',[]):                                      # os pés ficam no piso, nunca por cima da travessa
+    if g[0]-3<=x<=g[0]+g[2]+3 and -3<=g[1]+g[3]-b<=6 and bs-b>12:b=min(b,g[1]+g[3]-1);break
   o.gen_(x,b,c,n,pele,calca,cab)
   for g in o.__dict__.get('gr',[]):                                      # quem está no terraço fica atrás do guarda-corpo
     if g[0]-3<=x<=g[0]+g[2]+3 and -3<=g[1]+g[3]-b<=6 and bs-b>12:
@@ -133,7 +135,7 @@ def tol(o,x,y,w,h=13,a=VM,b=CR):toldo(o,x,y,w,h,a,b,max(4,int(w//11)))
 def dis(o,x,y,r,c=CR,b=MD2):o.e(x,y,r,r,b,2,2);o.e(x,y,r-3,r-3,c,1.4,1.2)
 @M
 def cha(o,x,b,w=12,h=30,c=TJ,fum=0):                                     # chaminé: a base sempre entra no telhado (ver fecha_)
-  if hasattr(o,'chs'):o.chs.append((x,b,w,h,c,fum));return
+  if hasattr(o,'chs') and b<getattr(o,'bs',b)-18:o.chs.append((x,b,w,h,c,fum));return
   _cha(o,x,b,w,h,c,fum)
 def _cha(o,x,b,w,h,c,fum):
   o.r(x,b-h,w,h,c,2.2,1.9);d=esc(c,.7)
@@ -314,15 +316,27 @@ def _pj(s,pts,cor,bev=3,lw=2.4):
     if w>9 and h>14:s.jw.append((min(X),min(Y),w,h))
 O.p=_pj
 O.l=lambda s,pts,w=1.4,c=OUT+(210,):_l0(s,[(x+getattr(s,'ox',0),y) for x,y in pts],w,c)
+def piso_(o,b,W,D,piso):                             # a calçada vai até onde há gente, árvore ou pilar: nada fica pendurado na beira
+  if not piso:return
+  c=np.where((np.asarray(o.im)[int((b-7)*S):int((b-1)*S),:,3]>140).any(0))[0];lo,hi=(c[0]/S-D-4,c[-1]/S-D+4) if len(c) else (3,W-3);lo,hi=max(-D+4,min(3,lo)),min(W+D-4,max(W-3,hi))
+  a=o.im;o.im=Image.new('RGBA',a.size);o.r(lo,b,hi-lo,13,piso);[o.l([(lo+9+i*19,b+1),(lo+9+i*19,b+12)],.8,esc(piso,.72)+(150,)) for i in range(int((hi-lo-8)//19)+1)];o.im.alpha_composite(a)
 def faz(n,pasta='novas'):                          # desenha com folga e encaixa na medida da obra, sem cortar nada
-  W,H=TAM[n];f,piso=F[n];K,D=(0,0) if piso=='K0' else (90,70);piso=None if piso=='K0' else piso;o=O(W+2*D,H+K);o.ox=D;Y=H+K
-  if piso:o.r(3,Y-15,W-6,13,piso);[o.l([(12+i*19,Y-14),(12+i*19,Y-3)],.8,esc(piso,.72)+(150,)) for i in range(int((W-14)//19)+1)]
+  W,H=TAM[n];f,piso=F[n];k0=piso=='K0' and not any(a in n for a in getattr(sys.modules.get('nres'),'AG_',()))
+  if k0:o_=O.chao;O.chao=lambda s,m=3:None
+  try:return _faz(n,pasta,W,H,f,piso,k0)
+  finally:
+    if k0:O.chao=o_
+def _faz(n,pasta,W,H,f,piso,k0):
+  K,D=(0,0) if piso=='K0' else (90,70);piso=None if piso=='K0' else piso;o=O(W+2*D,H+K);o.ox=D;Y=H+K
   a=O(8,8);a.r=a.p=a.l=a.e=lambda *q,**k:None;a.pt=[];a.bs=Y-15        # ensaio sem desenhar: mede as portas
   try:f(a,Y-15,W/2,W)
   except Exception:pass
-  P=[h for x,b,w,h in a.pt if abs(b-(Y-15))<16 and h>18];o.kg=max(1,min(1.5,.74*sorted(P)[len(P)//2]/27)) if P else 1.12
-  o.bs=Y-15;o.jw=[];o.gr=[];o.chs=[];f(o,Y-15,W/2,W);fecha_(o);bb=o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
-  if e<.995:q=im.resize((int(im.width*e),int(im.height*e)),Image.LANCZOS);im=Image.new('RGBA',im.size);im.alpha_composite(q,((im.width-q.width)//2,im.height-q.height))
-  o.im=im.crop((D*S,K*S,(D+W)*S,Y*S));o.W=W;salva(o,n,W,H,pasta);return n,round(alto/H,2)
+  P=[h for x,b,w,h in a.pt if abs(b-(Y-15))<16 and h>18] or [h for x,b,w,h in a.pt if h>18];o.kg=max(1,min(1.5,.74*sorted(P)[len(P)//2]/27)) if P else 1.12
+  o.bs=Y-15;o.jw=[];o.gr=[];o.chs=[];f(o,Y-15,W/2,W);fecha_(o);agua=piso and piso[2]>piso[0]+40;piso_(o,Y-15,W,D,piso) if agua else 0;L_=13 if piso and not agua or k0 else 0;L_+=2*(k0 and any(a in n for a in('forte-','fortaleza-de','gasometro','amsterda','palafita')));Y-=L_                                       # sem laje: a obra apoia direto no chão da cena
+  if L_:
+    m=Image.new('RGBA',o.im.size);m.paste(o.im.crop((0,0,o.im.width,Y*S)),(0,0));o.im=m
+  bb=o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
+  if e<.995:q=im.resize((int(im.width*e),int(im.height*e)),Image.LANCZOS);im=Image.new('RGBA',im.size);im.alpha_composite(q,((im.width-q.width)//2,int(Y*S)-int(Y*S*e)))
+  o.im=im.crop((D*S,(K-L_)*S,(D+W)*S,Y*S));o.W=W;salva(o,n,W,H,pasta);return n,round(alto/H,2)
 import json
 TAM={x[0]:(int(x[2]),int(x[3])) for x in json.load(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'obras.json')))}
