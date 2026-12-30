@@ -7,7 +7,7 @@ const ART_CACHE='foco-tdah-artes-v22';
 /* desenhos que mudaram desde então: só eles são baixados de novo */
 const RENOVA=[];
 /* soma em bytes dos arquivos essenciais; calculada por docs/selar_manifesto.py */
-const PESO=3595989;
+const PESO=3596013;
 const ART=/^assets\/(fonts\/ibm-plex-sans-latin-wght-italic\.woff2|(animum|atlas-[a-z0-9-]+|medals|especializacoes|identidades|som|ui\/topogra[\w-]*)[\/.]?[\w./@-]*\.(webp|svg|png|mp3|js))$/;
 const SCOPE=self.registration.scope;
 /* o modo Vida: a página dele e os arquivos que são só dele. Entram no mesmo pacote, para abrir sem internet */
