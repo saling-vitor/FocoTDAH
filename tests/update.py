@@ -36,12 +36,15 @@ with tempfile.TemporaryDirectory() as tmp:
       with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
         ctx=browser.new_context(viewport={'width':1280,'height':800})
+        # This regression suite exercises the legacy shell; Animum has its own
+        # PWA update-flow coverage in tests/animum.py.
+        ctx.add_init_script("localStorage.setItem('foco.interface','classica')")
         page=ctx.new_page();errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         url=f'http://127.0.0.1:{srv.server_port}/FocoTDAH/'
         page.goto(url);page.wait_for_function('!!navigator.serviceWorker.controller')
         check('desktop update visible',page.locator('.app-update').is_visible())
-        check('version shown','V14.9' in page.locator('.app-update').inner_text())
+        check('version shown','V15.1' in page.locator('.app-update').inner_text())
         page.locator('.app-update').click()
         page.wait_for_function("!document.querySelector('.app-update').disabled")
         check('no update no reload',page.locator('#toast').is_visible())

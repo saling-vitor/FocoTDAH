@@ -13,6 +13,7 @@ def igreja(o,cor=BR,det=SB,porta=MD,torres=2,topo='piram',fr=1.0,teto=TE,cunhal=
     if topo=='piram':o.p([(x,ty-2),(x+tw/2,ty-o.H*.2),(x+tw,ty-2)],teto,3)
     elif topo=='bulbo':o.p([(x+1,ty-2),(x+4,ty-20),(x+tw*.3,ty-34),(x+tw*.7,ty-34),(x+tw-4,ty-20),(x+tw-1,ty-2)],teto,4);o.p([(x+tw*.4,ty-33),(x+tw/2,ty-52),(x+tw*.6,ty-33)],det,1.6)
     elif topo=='chato':
+      o.p([(x+7,ty-2),(x+tw/2,ty-20),(x+tw-7,ty-2)],teto,2,1.7)
       for k in(0,tw-8):o.p([(x+k,ty-2),(x+k+4,ty-16),(x+k+8,ty-2)],det,1.4,1.6)
     cruz(o,x+tw/2,ty-(o.H*.2 if topo=='piram' else 52 if topo=='bulbo' else 18)-14,16)
   o.p([(C-w,b),(C-w,o.H*.5),(C-w*.86,o.H*.45),(C-w*.55,o.H*.42),(C-w*.36,o.H*.33),(C,o.H*.28),(C+w*.36,o.H*.33),(C+w*.55,o.H*.42),(C+w*.86,o.H*.45),(C+w,o.H*.5),(C+w,b)],cor,5);cruz(o,C,o.H*.28-20)
