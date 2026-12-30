@@ -1761,3 +1761,5 @@ html[data-vidro]:not([data-vidro=sem]) :is(#animum,.dg) .b.p{box-shadow:inset 0 
 #animum .rv10[data-cont]>:is(.slr10,.ofd10,.cx9,.cm11){background:none}
 /* título de duas linhas no cartão do assunto: começa abaixo da borda, nunca cortado */
 #animum .lv9d.c11.c11>h2{height:auto!important;min-height:var(--cab);padding-block:12px 0!important;align-items:flex-start!important;line-height:1.18}
+/* V15.4: no celular, nomes escritos por você ganham três colunas em vez de quebrar no meio da palavra */
+@media(max-width:560px){#animum .fx9.al9:is(:has(>[data-a=hab17]:nth-child(4))){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
