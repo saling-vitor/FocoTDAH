@@ -1713,3 +1713,34 @@ html[data-vidro]:not([data-vidro=sem]) :is(#animum,.dg) .b.p{box-shadow:inset 0 
 @media(min-width:880px){:root[data-pl=F] #side [data-som=lado]{display:none}:root[data-pl=F] #musmini:not([hidden]){display:block;position:fixed;left:14px;right:14px;bottom:12px;z-index:29}:root[data-pl=F] #corpo:has(#musmini:not([hidden])) #view{padding-bottom:120px}:root[data-pl=F] #corpo:has(#musmini:not([hidden])) #side{height:calc(100dvh - 118px)!important}:root[data-pl=F] #animum #musmini .bf18{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:8px 18px 8px 8px}:root[data-pl=F] #animum #musmini .bf18 .mpc{grid-template-columns:101px minmax(0,1fr)}:root[data-pl=F] #animum #musmini .bf18 .cp8{width:101px;height:56px}:root[data-pl=F] .bf18 .bfc{display:grid;gap:0}:root[data-pl=F] .bf18 .ctl{gap:10px;grid-column:auto}:root[data-pl=F] .bf18 .ctl [data-a=somante]{display:inline-flex}:root[data-pl=F] .bf18 .bfl{grid-column:auto}:root[data-pl=F] .bf18 .bfv{display:flex;justify-content:flex-end;align-items:center;gap:10px}:root[data-pl=F] .bf18 .bfv .vol{display:grid;grid-template-columns:18px 130px;gap:9px;align-items:center;margin:0}}
 #animum #musmini .bf18{background:linear-gradient(90deg,color-mix(in srgb,var(--music-accent) 30%,#17130f),#17130f 40%)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pl18 .bfl>:first-child{text-align:left!important}
+
+/* V15 local: título, tempo e ações na faixa do céu das capas principais. */
+#animum .pg9:not(.fc10)>.pc9{grid-area:1/1}
+#animum .pg9:not(.fc10)>.pc9::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:clamp(160px,18vw,230px);background:linear-gradient(180deg,#080a10ed 0%,#080a10bc 44%,#080a103d 78%,#080a1000 100%);pointer-events:none}
+#animum .pg9.topo:not(.fc10)>.pc9::after{display:none}
+#animum .pg9:not(.fc10)>.tx{grid-area:1/1;z-index:4;padding:20px 24px 0;background:none}
+#animum .pg9:has(>.ac9):not(.fc10)>.tx>*{max-width:min(58ch,50%)}
+#animum .pg9:not(.fc10)>.ac9{grid-area:1/1;position:relative;z-index:5;justify-self:end;align-self:start;margin:16px 20px 0 0;padding:0;max-width:42%;background:transparent}
+#animum .fc10>.pc9{grid-area:1/1}
+#animum .fc10>.pc9::after{display:block;height:210px}
+#animum .fc10>.tx{grid-area:1/1;align-self:start;z-index:4;max-width:58%;padding:20px 24px 0;background:none}
+#animum .fc10>:is(.se,.sd){grid-area:1/1}
+@media(max-width:639px){
+ #animum .pg9:not(.fc10)>.tx{padding:14px 14px 0}
+ #animum .pg9:has(>.ac9):not(.fc10)>.tx>*{max-width:54%}
+ #animum .pg9:not(.fc10)>.ac9{grid-area:1/1;order:initial;align-self:start;justify-self:end;margin:10px 10px 0 0;padding:0;max-width:43%;gap:5px;background:transparent}
+ #animum .pg9:not(.fc10)>.ac9 .b{min-height:34px;padding:6px 9px;font-size:13px;line-height:1.15}
+ #animum .fc10>.pc9{grid-area:1/1}
+ #animum .fc10>.pc9::after{display:block;height:190px}
+ #animum .fc10>.tx{grid-area:1/1;max-width:62%;padding:14px 14px 0}
+ #animum .fc10>:is(.se,.sd){grid-area:1/1;margin:0 8px;width:46px}
+}
+/* V15.1: nomes longos dos filtros também respeitam a largura da faixa móvel. */
+#animum .pg9:has(>.ac9):not(.fc10)>.tx>*{width:50%!important;max-width:50%!important}
+@media(max-width:639px){
+ #animum .pg9:has(>.ac9):not(.fc10)>.tx>*{width:47%!important;max-width:47%!important}
+ #animum .pg9:not(.fc10)>.ac9{max-width:47%}
+ #animum .pg9:not(.fc10)>.ac9>.seg{flex:1 1 100%;width:100%;min-width:0;max-width:100%;flex-wrap:wrap}
+ #animum .pg9:not(.fc10)>.ac9>.seg>.b{flex:1 1 100%;min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;text-align:center;justify-content:center}
+ #animum .pg9:not(.fc10)>.ac9>.seg>.b>:not(.ic){min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;text-align:center}
+}
