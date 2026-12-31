@@ -57,9 +57,19 @@ def serra(b,t,rnd):
 PR='50-predio-de-escritorios 25-edificio-misto 50-edificio-de-esquina 50-hotel 25-cafe 50-torre-residencial 25-livraria 50-edificio-de-tijolos 25-hotel-pequeno 50-torre-escalonada 15-sobrado 50-edificio-art-deco 25-padaria 50-edificio-sustentavel 25-loja-de-esquina 50-centro-cultural'.split()
 AR='05-bosque-de-pinheiros 05-jardim-urbano 05-alameda 05-coreto 05-canteiro-com-palmeiras 05-bosque-de-pinheiros 05-parque-infantil 05-portal-de-parque 05-jardim-urbano 05-gazebo'.split()
 HS='90-aqueduto 90-partenon 25-torre-de-pisa 90-ponte-em-arcos 90-catedral-romanica 90-arco-monumental 25-arcos-da-lapa 90-castelo 90-mosteiro'.split()
+import json,re
+HU=json.loads(re.search(r'HU18=(\{.*?\})',open(R+'assets/animum/paginas.js').read())[1])                # altura de cada obra, em metros
+TR='50-predio-de-escritorios 50-hotel 50-torre-residencial 50-edificio-de-tijolos 50-torre-escalonada 50-edificio-art-deco 50-edificio-sustentavel 50-torre-corporativa-escalonada 50-edificio-circular 50-torre-comercial 50-complexo-misto'.split()
+LJ_='25-edificio-misto 25-livraria 15-sobrado 50-edificio-de-esquina 25-padaria 25-hotel-pequeno 25-loja-de-esquina 25-farmacia 25-papelaria 25-cinema-de-bairro 25-barbearia 25-relojoaria'.split()
+def filam(b,t,L,ch,m,lim,k,rnd,op=1,ap=.95):                                                              # fila na régua humana: m pixels por metro
+ x=0;n=0;P=[]
+ while x<LG:
+  q=L[n%len(L)];o=obra(q,t,float(np.clip(HU.get(q,12)*m,*lim)*rnd.uniform(.95,1.05)),k);P.append((x,o));x+=o.shape[1]/K*ap;n+=1
+ f=LG/x
+ for x,o in P:cola(b,o,x*f,ch,op)
 def cena(n,t):
  rnd=np.random.default_rng(t*3+len(n));b=fundo(t);r=lambda L,q:L[q%len(L):]+L[:q%len(L)]
- if n=='cidade':fila(b,t,r(PR,t//5)[::-1],192,176,.46,rnd,.8,.8);nevoa(b,t,180,.5);fila(b,t,r(PR,t//7),194,120,.7,rnd,1,.96)
+ if n=='cidade':filam(b,t,r(TR,t//5),192,5,(96,172),.46,rnd,.8,.86);nevoa(b,t,180,.5);filam(b,t,r(LJ_,t//7),194,7.6,(62,112),.7,rnd)
  if n=='parque':fila(b,t,['05-bosque-de-pinheiros'],190,140,.42,rnd,.7,.6,(.7,1.15));nevoa(b,t,180,.5);fila(b,t,r(AR,t//5),195,104,.78,rnd,1,.97,(.85,1.1))
  if n=='campo':
   morro(b,t,46,120,(2,3,5),(t,1,2),.42);nevoa(b,t,150,.35);morro(b,t,30,160,(3,4,7),(1,t,0),.56)

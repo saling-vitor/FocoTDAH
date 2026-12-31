@@ -328,8 +328,21 @@ def faz(n,pasta='novas'):                          # desenha com folga e encaixa
   try:return _faz(n,pasta,W,H,f,piso,k0)
   finally:
     if k0:O.chao=o_
+# obras que tinham uma tira de chão embaixo: a tira não é desenhada e a obra desce até o chão da cena
+TIRA=set('05-parada-de-onibus 05-praca-de-bolso 05-jardim-urbano 05-pergolado 05-banco-publico 05-abrigo-de-bonde 05-paraciclo 05-floreira 05-portal-de-parque 05-mirante 05-horta-comunitaria 05-passarela 05-alameda 05-jardim-japones 05-mesa-de-xadrez 05-estacao-de-recarga 05-anfiteatro-aberto 05-portal-de-praca 05-lago-com-ponte 05-cascata 05-caramanchao 05-bosque-de-pinheiros 05-lago-de-carpas 05-estacao-de-bicicletas 05-moinho-de-vento 05-cerca-viva-com-portao 05-food-truck 05-muro-de-arte 05-palco-ao-ar-livre 05-rampa-acessivel 05-bambuzal 25-posto-de-gasolina 50-estacao-rodoviaria 50-centro-esportivo 90-estacao-ferroviaria 90-estacao-central 15-casario-de-goias 25-monumento-aos-acorianos'.split())
+def semtira(f):
+  def g(o,b,C,W):
+    r0=o.r;o.tira=0
+    def r(x,y,w,h,*a,**k):
+      if not o.tira and x<=26 and w>W*.6 and h<=10.5 and b-10<y and y+h>=b-1:o.tira=h-1;return
+      return r0(x,y,w,h,*a,**k)
+    o.r=r
+    try:f(o,b,C,W)
+    finally:del o.r
+  return g
 def _faz(n,pasta,W,H,f,piso,k0,bb0=None):
   global FUMO
+  if n in TIRA and not hasattr(f,'st'):f=semtira(f);f.st=1
   PI_=piso
   K,D=(0,0) if piso=='K0' else (90,70);piso=None if piso=='K0' else piso;o=O(W+2*D,H+K);o.ox=D;Y=H+K
   FUMO=0 if bb0 else 1
@@ -340,6 +353,8 @@ def _faz(n,pasta,W,H,f,piso,k0,bb0=None):
   o.bs=Y-15;o.jw=[];o.gr=[];o.chs=[];f(o,Y-15,W/2,W);fecha_(o);agua=piso and piso[2]>piso[0]+40;piso_(o,Y-15,W,D,piso) if agua else 0;L_=13 if piso and not agua or k0 else 0;L_+=2*(k0 and any(a in n for a in('forte-','fortaleza-de','gasometro','amsterda','palafita')));Y-=L_                                       # sem laje: a obra apoia direto no chão da cena
   if L_:
     m=Image.new('RGBA',o.im.size);m.paste(o.im.crop((0,0,o.im.width,Y*S)),(0,0));o.im=m
+  if getattr(o,'tira',0):                                               # corta o que sobrou abaixo do pé da obra
+    c=int(round(o.tira*S));m=Image.new('RGBA',o.im.size);m.paste(o.im.crop((0,0,o.im.width,Y*S-c)),(0,c));o.im=m
   bb=bb0 or o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
   if e<.995:q=im.resize((int(im.width*e),int(im.height*e)),Image.LANCZOS);im=Image.new('RGBA',im.size);im.alpha_composite(q,((im.width-q.width)//2,int(Y*S)-int(Y*S*e)))
   if o.__dict__.get('fums') and not bb0:                                # tem chaminé: mede com a fumaça e desenha sem ela
