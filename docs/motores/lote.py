@@ -1,7 +1,7 @@
 """Redesenha as obras em paralelo. Uso: python docs/motores/lote.py PASTA [ids]"""
 import sys,os,importlib,traceback;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import kit2;from multiprocessing import Pool
-for m in 'n05 n15 n25a n25b n50 n90 nres nrev nreal npoa n05c n25c n50c n50d n90c n90d n90e nant'.split():
+for m in 'n05 n15 n25a n25b n50 n90 nres nrev nreal npoa n05c n25c n50c n50d n90c n90d n90e nant n05r nfes'.split():
   try:importlib.import_module(m)
   except ModuleNotFoundError as e:
     if e.name!=m:raise

@@ -64,7 +64,7 @@ const canteiro=(g,R,f,t,on,s,V)=>{const C=R.C,e=etapa(f),p=na(f,e),T=on?t:0,TE=.
  if(e===3){yc=topoG+26*s;xc=mix(V.lx,V.gx,.3)}
  const some=e===3?s3((p-.55)/.3):0;
  const desG=()=>{if(some>=1)return;g.save();g.globalAlpha*=1-some;const sobe=e===0?s3(p*3):1;if(e===2&&kF<1&&qF<nF){const la=1/nF,hc=R.h*(1-TE),q=volta(kF*1.35),yo=(1-Math.min(1,s3(kF*1.25)))*(yT-hc-topoG-30*s>0?Math.min(R.h*.3,90*s):40*s);yc=Math.max(topoG+16*s,yT-hc-yo-20*s);guindaste(g,V.gx,R.b,topoG,V.lx,xc,yc,s,(x,y)=>cabos(g,x,y,R.w*la*.6,Math.max(6*s,yT-hc*.55-yo-y),s),t)}else guindaste(g,V.gx,R.b,mix(R.b-60*s,topoG,sobe),V.lx,xc,Math.max(yc,mix(R.b-60*s,topoG,sobe)+18*s),s,carga,T);g.restore()};desG();
- K.sombra?.(g,R);
+ 
  if(e<3)planta(g,R,Math.max(est,.0),e===0?.3+.5*s3(p*2):e===1?.62:.4);
  if(e===0)fundacao(g,R,p,T,s,V.cel);else if(e<3||p<.5)radier(g,R,s);
  /* estrutura, alvenaria, reboco */
@@ -97,7 +97,7 @@ const montagem=(g,R,f,t,on,s,V)=>{const C=R.C,T=on?t:0,larga=/ponte|viaduto|aque
  /* em ponte e arcada, das duas pontas para o meio; no resto, de baixo para cima */const pos=i=>{if(larga){const c=i%2?nx-1-(i>>1):i>>1;return[c,0]}return[(Math.floor(i/nx)%2?nx-1-i%nx:i%nx),Math.floor(i/nx)]};
  const [ca,la]=pos(iA),qx=R.x+R.w*(ca+.5)/nx,topo=R.b-R.h*(la+1)/ny,q9=Math.min(1,s3(k*1.3)),yo=(1-q9)*Math.max(24*s,Math.min(R.h*.45,topo-tg-46*s));
  if(some<1){g.save();g.globalAlpha*=1-some;const yg=mix(R.b-60*s,tg,s3(p0*2.4)),em=f>=B0&&pm<1&&k<.82,xc=em?qx:mix(l+R.w*.2,d-R.w*.2,(Math.sin(T*.3)+1)/2);guindaste(g,V.gx,R.b,yg,V.lx,Math.max(V.lx+8*s,Math.min(V.gx-14*s,xc)),em?Math.max(yg+16*s,topo-yo-17*s):yg+26*s,s,em?(x,y)=>cabos(g,x,y,Math.min(R.w/nx*.6,64*s),Math.max(5*s,topo-yo-y),s):null,em?t*0:T);g.restore()}
- K.sombra?.(g,R);if(pf<=0)planta(g,R,0,.3+.4*s3(p0*2));
+ if(pf<=0)planta(g,R,0,.3+.4*s3(p0*2));
  if(f<B0){if(!larga)fundacao(g,{...R,C:{...C,xa:Math.max(C.xa,.12),xb:Math.min(C.xb,.88)}},p0,T,s*.8,V.cel)}
  const peca9=(i,k9)=>{const[c,r]=pos(i),q8=Math.min(1,s3(k9*1.3)),y=(1-q8)*(i===iA?yo/Math.max(.001,1-q9):40*s),a=r/ny,b=(r+1)/ny,I=C.reb,as=k9>.77&&k9<1?Math.sin((k9-.77)/.23*Math.PI)*1.6*s:0;g.drawImage(I,I.width*c/nx,I.height*(1-b),I.width/nx,I.height/ny,R.x+R.w*c/nx-.3,R.b-R.h*b-y+as-.3,R.w/nx+.6,R.h/ny+.6);if(k9>.77&&k9<1)po(g,R.x+R.w*(c+.5)/nx,R.b-R.h*a,(k9-.77)/.23,s*.7)};
  if(f>=B0&&pf<=0)for(let i=0;i<=iA;i++)peca9(i,i<iA?1:k);
@@ -106,7 +106,7 @@ const montagem=(g,R,f,t,on,s,V)=>{const C=R.C,T=on?t:0,larga=/ponte|viaduto|aque
  /* quem trabalha fica no chão, ao lado da peça */const yf=V.yf,xl=V.xl,xr=V.xr;if(f<B0){const r=ronda(T,l+14*s,d-14*s,.2,0);gente(g,r.x,yf-6*s,s*.66,r.d,{of:'mestre',n:2,t:T,ferr:'prancha',passo:r.anda&&on,a:-.1});if(p0<.6)monte(g,xl+20*s,yf-2*s,36*s,14*s,'#9a6a42','#4a2e1a',s);else mistura(g,xl+22*s,yf,s,T,on)}
  else{const m=pf<=0,of=/ponte|viaduto|torre|passarela|teleferic|silo|posto/.test(R.o)?'soldador':'canteiro';gente(g,mix(l,d,.14),R.b+1,s*.66,1,{of,n:0,t:T,ferr:m?'martelo':'rolo',tinta:'#e8c05a',a:m?-1.75+bate(T,0)*2.15:-.7+Math.sin(T*2.2)*.75,b:.6});gente(g,mix(l,d,.88),R.b+1,s*.66,-1,{of:m?of:'pintor',n:3,t:T,ferr:m?'martelo':'rolo',tinta:'#5fa8a4',a:m?-1.75+bate(T,1)*2.15:-.7+Math.sin(T*2.2+1)*.75,b:.6});if(m&&of==='soldador'&&on&&Math.sin(t*1.9)>-.2)faisca(g,mix(l,d,.14)+22*s,R.b-20*s,t,s*.7);if(m){gente(g,mix(xl,xr,.6),yf+2*s,s*.68,-1,{of:'mestre',n:1,t:T,a:-1.5+Math.sin(T*2)*.35,b:-.3});cone(g,xl+20*s,yf+2*s,s);cone(g,xr-16*s,yf+2*s,s)}else{const r=ronda(T,xl+26*s,xr-30*s,.16,1);gente(g,r.x,yf+2*s,s*.68,r.d,{of:'ajudante',n:4,t:T,passo:r.anda&&on,a:.6,b:1.1})}}};
 /* jardim: sem guindaste nem andaime. A terra é preparada, as plantas brotam uma a uma e a rega traz a cor */
-const jardim=(g,R,f,t,on,s,V)=>{const C=R.C,T=on?t:0,l=R.x,d=R.x+R.w,p0=cl(f/.18),pp=cl((f-.18)/.62),pf=cl((f-.8)/.2),yf=V.yf,xl=V.xl,xr=V.xr;K.sombra?.(g,R);
+const jardim=(g,R,f,t,on,s,V)=>{const C=R.C,T=on?t:0,l=R.x,d=R.x+R.w,p0=cl(f/.18),pp=cl((f-.18)/.62),pf=cl((f-.8)/.2),yf=V.yf,xl=V.xl,xr=V.xr;
  /* a terra */const la=R.w*.92*s3(p0*1.2);if(la>4)peca(g,()=>{const a=R.cx-la/2;g.moveTo(a,R.b);for(let i=0;i<=14;i++)g.lineTo(a+la*i/14,R.b-(4+3*Math.abs(Math.sin(i*1.7)))*s);g.lineTo(a+la,R.b+1);g.closePath()},'#7a5232','#3f2616',R.b-8*s,R.b,2.2*s);
  planta(g,R,0,(1-s3(pp*1.1))*(.3+.5*s3(p0*2)));
  /* o chão pronto entra antes; depois cada faixa cresce do pé para cima, com um balanço */const ba=.13,n=11,I=C.cor,q=pp*(n+2.4);if(f>.12)faixa(g,I,R,0,ba*s3((f-.12)/.14));
@@ -116,4 +116,4 @@ const jardim=(g,R,f,t,on,s,V)=>{const C=R.C,T=on?t:0,l=R.x,d=R.x+R.w,p0=cl(f/.18
  /* mudas esperando a vez */const m=Math.round(6*(1-pp));for(let i=0;i<m;i++){const x=xl+(12+i*15)*s;peca(g,()=>g.roundRect(x-5*s,yf-6*s,10*s,7*s,1.6*s),'#c98a52','#6a3f24',yf-6*s,yf+s,1.6*s);for(const e of[-3,3])peca(g,()=>g.arc(x+e*s,yf-10*s,4*s,0,TAU),'#8fc47c','#3f7046',yf-14*s,yf-6*s,1.4*s)}{const r=ronda(T,mix(xl,xr,.5),xr-16*s,.13,2);if(pp<1)monte(g,xr-20*s,yf-1*s,34*s*(1-pp*.7),12*s*(1-pp*.7),'#7a5232','#3f2616',s)}};
 return{ET,etapa,liga(k){K=k;({TR,L2,peca,glow,cl,mix}=k)},
 /* obra, centro, chão, largura e altura que cabem, vizinhança */
-tipo,pinta(g,o,cx,b,mw,mh,f,t,on,s,V){const C=camadas(o);if(!C)return;const k=Math.min(mw/C.w,mh/C.h),w=C.w*k,h=C.h*k,R={C,o,cx,b,w,h,x:cx-w/2};g.save();if(f>=1){K.sombra?.(g,R);faixa(g,C.cor,R,0,1);K.luzes(g,{x:R.x,y:b-h,w,h:h/(1-(C.z||0))},o,1,t)}else({predio:canteiro,montagem,jardim})[tipo(o)](g,R,f,t,on,s,V);g.restore();return R}}})();
+tipo,pinta(g,o,cx,b,mw,mh,f,t,on,s,V){const C=camadas(o);if(!C)return;const k=Math.min(mw/C.w,mh/C.h),w=C.w*k,h=C.h*k,R={C,o,cx,b,w,h,x:cx-w/2};g.save();if(f>=1){faixa(g,C.cor,R,0,1);K.luzes(g,{x:R.x,y:b-h,w,h:h/(1-(C.z||0))},o,1,t)}else({predio:canteiro,montagem,jardim})[tipo(o)](g,R,f,t,on,s,V);g.restore();return R}}})();

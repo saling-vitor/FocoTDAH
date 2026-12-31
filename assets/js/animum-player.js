@@ -8,22 +8,10 @@ const im={},TAU2=Math.PI*2,TAU=TAU2,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mi
 const rnd=s=>()=>{s=s*16807%2147483647;return s/2147483647},lista=(n,s,f)=>{const r=rnd(s);return Array.from({length:n},(_,i)=>f(r,i))},EST=lista(44,71,r=>[r(),r()*.72]);
 const sp={},brilho=c=>{const q=c.split(',').map(x=>Math.round(+x/12)*12).join(',');return sp[q]??=(()=>{const k=document.createElement('canvas');k.width=k.height=96;const x=k.getContext('2d'),d=x.createRadialGradient(48,48,0,48,48,48);d.addColorStop(0,`rgba(${q},1)`);d.addColorStop(.35,`rgba(${q},.38)`);d.addColorStop(1,`rgba(${q},0)`);x.fillStyle=d;x.fillRect(0,0,96,96);return k})()};
 const glow=(g,x,y,rx,c,a=1,ry=rx)=>{g.save();g.globalAlpha=cl(a);g.globalCompositeOperation='lighter';g.drawImage(brilho(c),x-rx,y-ry,rx*2,ry*2);g.restore()};
-const peca=(g,f,c0,c1,y0,y1,l=3.4)=>{const d=g.createLinearGradient(0,y0,0,y1);d.addColorStop(0,c0);d.addColorStop(1,c1);g.beginPath();f();g.fillStyle=d;g.fill();g.strokeStyle='#10262b';g.lineWidth=l;g.lineJoin=g.lineCap='round';g.stroke()};
+const peca=VIDA.peca;
 /* gente: corpo inteiro, contorno, rosto, cabelo e braços que tocam ou batem palma. o = o que tem na mão; sit = sentado */
-const PELE=['#f0c39c','#c98f64','#8a5638','#e2b48a','#6b4028'],CAB=['#2a1a14','#5a3220','#c98a3a','#1a1416','#8a8076'],TR='#1a1210';
-const pessoa=(g,x,y,s,c,t=0,i=0,o='',v=0)=>{const pele=PELE[i%5],cab=CAB[(i*3)%5],ce=(f,a,l=1.3)=>{g.beginPath();f();g.fillStyle=a;g.fill();g.strokeStyle=TR;g.lineWidth=l;g.lineJoin=g.lineCap='round';g.stroke()},br=(a)=>{L2(g,TR,4.4,...a);L2(g,pele,2.4,...a)};g.save();g.translate(x,y);g.scale(s,s);const b=Math.sin(t*5+i*1.7)*v;g.translate(0,b*.7);
- for(const q of[-1,1])ce(()=>g.roundRect(q*3-2,-12-b*.7,4,12,1.4),i%2?'#33405c':'#5a4034');ce(()=>g.roundRect(-6,-26,12,16,4.6),c);
- if(o==='baixo'){ce(()=>{g.ellipse(9,-10,5.4,8.4,.1,0,TAU);},'#a85f2c');L2(g,TR,3,[9,-16],[8,-38]);L2(g,'#6a3a1c',1.6,[9,-16],[8,-38])}
- ce(()=>g.arc(0,-32,5.8,0,TAU),pele);g.fillStyle=cab;g.beginPath();g.arc(0,-33.4,5.8,Math.PI,TAU);g.fill();if(i%3===1){ce(()=>g.roundRect(-7.4,-36.4,14.8,2.6,1.3),'#e2b45a',1);ce(()=>g.roundRect(-4.6,-41,9.2,5,2),'#e2b45a',1)}else if(i%3===2){g.beginPath();g.roundRect(-6.2,-34,2.8,8,1.2);g.roundRect(3.4,-34,2.8,8,1.2);g.fill()}
- g.fillStyle=TR;for(const q of[-2.1,2.1]){g.beginPath();g.arc(q,-31.6,.75,0,TAU);g.fill()}g.strokeStyle=TR;g.lineWidth=.8;g.beginPath();g.arc(0,-30.6,1.8,.4,Math.PI-.4);g.stroke();
- if(o==='violao'){g.save();g.translate(1,-16);g.rotate(-.34);ce(()=>{g.arc(-4,0,5.4,0,TAU);g.moveTo(5,0);g.arc(1.6,0,4,0,TAU)},'#d98a3c');L2(g,TR,3,[4,0],[17,0]);L2(g,'#6a3a1c',1.6,[4,0],[17,0]);g.fillStyle='#3a1c0e';g.beginPath();g.arc(0,0,1.7,0,TAU);g.fill();g.restore();br([[-5,-23],[-8,-17],[-2+b*1.6,-14]]);br([[5,-23],[11,-22],[12,-20]])}
- else if(o==='sax'){br([[-5,-23],[-2,-17],[5,-19]]);L2(g,TR,4.4,[2,-29],[6,-25],[7,-14],[11,-12],[12,-17]);L2(g,'#ffcf5a',2.6,[2,-29],[6,-25],[7,-14],[11,-12],[12,-17]);br([[5,-23],[9,-20],[7,-17]])}
- else if(o==='tambor'){ce(()=>g.roundRect(-8,-15,16,9,2),'#d9604e');L2(g,'#ffe2a0',1.2,[-7,-13],[7,-13]);for(const q of[-1,1]){const h=Math.max(0,Math.sin(t*9+q*1.5))*5*v;br([[q*5,-23],[q*9,-19],[q*5,-18-h]]);L2(g,'#f3dcae',1.4,[q*5,-18-h],[q*2,-15.6-h*.4])}}
- else if(o==='trompete'){br([[5,-23],[9,-24],[9,-28]]);L2(g,TR,4,[2,-29.4],[14,-30]);L2(g,'#ffcf5a',2.2,[2,-29.4],[14,-30]);ce(()=>{g.moveTo(13,-31);g.lineTo(18,-33.6);g.lineTo(18,-26.4);g.lineTo(13,-29);g.closePath()},'#ffcf5a',1);br([[-5,-23],[-7,-17],[-3,-14]])}
- else if(o==='baixo'){br([[5,-23],[10,-24],[8.6,-29]]);br([[-5,-23],[-1,-17],[7+b,-13]])}
- else if(o==='palma'){const h=Math.abs(Math.sin(t*6+i))*2.4*v;br([[-5,-23],[-8,-25],[-1.4-h,-26]]);br([[5,-23],[8,-25],[1.4+h,-26]])}
- else for(const q of[-1,1])br([[q*5,-23],[q*8,-17],[q*7,-12]]);
- g.restore()};
+const TR=VIDA.OUT,CHP=[0,2,0,1,0];
+const pessoa=(g,x,y,s,c,t=0,i=0,o='',v=0)=>VIDA.ato(g,o==='baixo'||o==='violao'||o==='sax'||o==='tambor'||o==='trompete'||o==='palma'?o:'',x,y,s*.8,1,c,t,i*7919+431,{v,ch:CHP[i%5]});
 const nota=(g,x,y,s,a)=>{g.save();g.globalAlpha=a;g.translate(x,y);g.scale(s,s);g.fillStyle=g.strokeStyle='#ffe2a0';g.lineWidth=1.6;g.beginPath();g.ellipse(-2,4,3.2,2.4,-.4,0,TAU);g.fill();g.beginPath();g.moveTo(.8,3.6);g.lineTo(.8,-7);g.quadraticCurveTo(5,-5,5.4,-1);g.stroke();g.restore()};
 const L2=(g,c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
 /* ---------- cor lida da capa: a mesma conta que o app já faz, agora com três tons ---------- */

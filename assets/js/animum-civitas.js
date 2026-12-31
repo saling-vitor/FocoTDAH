@@ -26,9 +26,11 @@ const TOPO=['50-torre-jardim','50-torre-de-tv','90-catedral-gotica','90-torre-ca
 const tempo=m=>m<=5?5:m<=15?15:m<=30?25:m<=60?50:90;
 /* uma em cada três sessões novas sai da história da arquitetura, também sem repetir as últimas */
 const doMundo=(id,m,rec)=>{const k=tempo(m);if(h32('mundo:'+id)%3)return null;const r=new Set(rec),l=MF[k].filter(x=>!r.has(x));return l.length?por[l[h32(id)%l.length]]:null};
-const proxima=(sessoes,id,min)=>doMundo(id,min,mapa(sessoes).ult)||escolhe(id,tempo(min),[...mapa(sessoes).ult,...TOPO]);
+/* obra do mês que ainda não ficou pronta não sai no Foco: enquanto a sorteada estiver fechada, sorteia de novo. As outras continuam as mesmas */
+let fechadas=()=>null;const livre=(id,f)=>{const T=fechadas();let o=f(id);for(let i=1;T&&T.has(o.id)&&i<12;i++)o=f(id+'~'+i);return o};
+const proxima=(sessoes,id0,min)=>livre(id0,id=>doMundo(id,min,mapa(sessoes).ult)||escolhe(id,tempo(min),[...mapa(sessoes).ult,...TOPO]));
 /* obra de algo que ainda não foi feito: sai da semente, então o traço é sempre o mesmo */
-const planejada=(semente,min)=>doMundo(semente,min,[])||escolhe(semente,tempo(min),TOPO);
+const planejada=(semente,min)=>livre(semente,id=>doMundo(id,min,[])||escolhe(id,tempo(min),TOPO));
 /* tamanho na placa (620 x 1024): cabe inteira na janela da moldura, inclusive nos ombros inclinados do hexágono, e a caixa tem a medida exata do desenho */
 const mede=o=>{const k=Math.min(Math.max(1.43,225/o.h),384/o.w,562/(o.h+o.w*.355),540/o.h);return{w:o.w*k/6.2,h:o.h*k/10.24}};
 /* 'risco' é o esboço com corpo, que recebe a cor do tema; 'linha' é o traço puro, usado só na placa do Foco */
@@ -40,4 +42,7 @@ const cena=(os,sem='')=>{const v={cidade:0,parque:0,campo:0,patrimonio:0,agua:0,
  v[['cidade','parque','campo','patrimonio','agua','serra'][h32(sem+(os||[]).map(o=>o.id).join())%6]]+=.4+(os?.length||0)*.3;return'c-'+Object.entries(v).sort((x,y)=>y[1]-x[1])[0][0]};
 /* desenho em dobro para telas densas; as miniaturas ficam com o simples */
 const dobro=(o,e)=>e==='grav'?'':` srcset="${src(o,e)} 1x, ${src(o,e).replace('.webp','@2.webp')} 1.3x"`;
-return{dobro,cena,HIST,planejada,tempo,TOPO,mede,FX,faixa,escolhe,daSessao,proxima,src,por,total:Object.keys(por).length}})();
+const total=Object.keys(por).length;
+/* obras das datas: só aparecem no Foco enquanto a data está aberta. Não entram no sorteio nem na conta das outras */
+for(const[id,nome,w,h,min]of[['f01-virada-na-praia','Virada na praia',300,220,50],['f02-carro-de-carnaval','Carro do pavão',300,230,25],['f03-casa-do-coelho','Casa do coelho',280,230,15],['f06-arraial-de-sao-joao','Arraial',320,220,25],['f09-galpao-crioulo','Galpão crioulo',320,200,25],['f10-roda-das-criancas','Roda-gigante',280,300,50],['f10-casa-assombrada','Casa assombrada',290,260,25],['f12-vila-de-natal','Vila de Natal',330,290,25]])por[id]={id,nome,w,h,min,hist:null,data:1};
+return{fecha:f=>fechadas=f,dobro,cena,HIST,planejada,tempo,TOPO,mede,FX,faixa,escolhe,daSessao,proxima,src,por,total}})();

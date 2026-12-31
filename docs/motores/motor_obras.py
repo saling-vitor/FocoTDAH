@@ -47,9 +47,9 @@ def salva(o,n,W,H,D):
   for s,k in(('',1),('@2',2)):
     r=cv2.resize(p,(W*k,H*k),interpolation=cv2.INTER_AREA);al=np.maximum(r[...,3:]/255,1e-3);im=np.dstack([np.clip(r[...,:3]/al,0,255),r[...,3:]]).astype('uint8')
     if k==2:b=cv2.GaussianBlur(im[...,:3],(0,0),1);im=np.dstack([cv2.addWeighted(im[...,:3],1.35,b,-.35,0),im[...,3]])
-    Image.fromarray(im).save(f'{D}/{n}{s}.webp',quality=86 if k==2 else 88,method=6)
+    Image.fromarray(im).save(f'{D}/{n}{s}.webp',quality=86 if k==2 else 88,method=4)
     if k==1:
-      l=im[...,:3]@np.array([.299,.587,.114]);g=np.dstack([np.clip(l*x+c,0,255) for x,c in((.9,42.7),(.72,33.2),(.53,26))]+[im[...,3]]).astype('uint8');Image.fromarray(g).save(f'{D}/{n}-grav.webp',quality=88,method=6)
+      l=im[...,:3]@np.array([.299,.587,.114]);g=np.dstack([np.clip(l*x+c,0,255) for x,c in((.9,42.7),(.72,33.2),(.53,26))]+[im[...,3]]).astype('uint8');Image.fromarray(g).save(f'{D}/{n}-grav.webp',quality=88,method=4)
       Image.fromarray(np.zeros((H,W,4),'uint8')).save(f'{D}/{n}-risco.webp')
 def grava(n,W,H,f,pasta=None):
   """desenha e grava ID.webp, ID@2.webp, ID-grav.webp e um ID-risco.webp vazio, que gerar_esbocos.py completa"""

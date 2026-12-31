@@ -133,7 +133,33 @@ As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo tít
 ## Profundidade (V15.8)
 - `Pl18.paisagem(g,W,y,lugar,altura,t,{pl,ho,dx,v0,v1,entre})` desenha a paisagem em planos: cada serra, colina, quadra ou arvoredo é uma folha de `assets/animum/cena/planos-LUGAR.webp`, com cor de ar, foco, névoa e andar próprios. `pl` escolhe os planos (serra só onde o lugar tem serra); `entre(j)` põe algo vivo entre dois planos. Quantas camadas usar depende da cena.
 - O sol e o halo são sempre a última camada, com a cor do horizonte.
-- `Proj18` faz a sombra da obra sobre o fundo e `Rim18` o fio de luz na borda. A configuração do app está em `window.PRO`.
+- `Rim18` faz o fio de luz na borda. A configuração do app está em `window.PRO`.
+- Obra não tem sombra: nem no fundo, nem mancha embaixo. O chão nasce na linha do pé da obra (`chao` nas capas, `Y0` nas páginas); piso aparecendo por trás dela faz a obra flutuar.
 - Efeito em cima da obra: `luzes` usa as janelas reais (`docs/achar_janelas.py`); `soNaObra` recorta brilho e reflexo na silhueta. Obra redesenhada pede conferir as posições dos efeitos da capa dela.
 - Rua: quem vai na via de lá fica inteiro acima da faixa. Movimento no fundo só quando o lugar pede.
 - `assets/js/animum-fundo.js` é o fundo da página: Horizonte em camadas ou uma folha só que desliza com a rolagem.
+
+## V16: Traço da obra em tudo o que vive
+- Linguagem: `docs/TRACO_DA_OBRA.md`. Todo o desenho de gente, frota, árvores e bichos mora em `assets/js/animum-gente.js` (`VIDA`). `pessoa`, `carro`, `busto17`, `obreiro`, `bici`, `arvore` e o `peca` das cenas só chamam esse arquivo.
+- Régua única: 48 unidades = 1,70 m. Criança 1,15 m, carro 1,50 m, kombi 2 m, ônibus 3,10 m, porta 2,10 m.
+- Frota: cinco corpos (carro, kombi, ônibus, caminhão, moto). Serviço usa o mesmo corpo com `VIDA.corpo` e a carga ou o símbolo por cima.
+- Parado ou sentado, o rosto nunca vira. Só quem anda balança a cabeça, de leve.
+- Gente dentro das obras: `docs/motores/viva.py PASTA [ids]` desenha a obra com e sem gente e grava `civ/`, `vivo/ID.webp` (fundo e frente) e `vivas.json`, que vira `assets/animum/vivas.js`. No app, `drawImage` troca sozinho a imagem da obra pela folha viva. Só `<img>` continua com a gente pintada.
+- Obra pequena entra na régua em `docs/motores/n05r.py`: `com(id, m=unidades por metro, t={ordem:(x, pé, ação, lado)})`. Vitrine guarda respiro da porta sozinha (`vit`). Nada de piso em perspectiva.
+- Depois de gerar: copiar, `gerar_esbocos.py`, `achar_janelas.py` (repor a linha `AnimumBases`), atualizar `HU18` e selar.
+
+## V16, segunda parte: recorte, rua, medidas do corpo e datas
+
+**Recorte da obra** (`Rim18`, `SOM18` em `animum-capas.js`): quatro sombras na silhueta, na ordem fio quente (0 -2 2), halo quente (0 -3 10), sombra média (0 10 14) e sombra longa (0 24 34). Vale o mesmo que quatro `drop-shadow`, feito uma vez por obra. A sombra cai sobre a cidade e acaba na linha do chão. Céu com brilho .88 e saturação .85 (`atras18`); névoa fina entre a cidade e a obra.
+
+**Rua** (`Rua18(g,W,y,cal,yb)`): longe claro e fino, perto escuro e grosso, juntas abrindo do meio para as bordas, faixa de pedestre que cresce e calçada de cá fechando a frente. `Rua18.trilha` é o caminho onde não passa carro, e vai até a mesma borda: trocar de bairro não mexe na altura do chão. Nunca desenhe asfalto à mão numa cena.
+
+**Troca de lugar** (`ASS18`, `ORD18` em `paginas.js`): diga o que conta como lugar novo na cena e ela entra andando, com borda macia.
+
+**Medidas do corpo** (28 unidades = 1 m): pessoa 1,70; assento 45 cm; mesa 75 cm; 62 cm de largura por pessoa; passo 75 cm, ligeiro 87,5 cm. A perna e a roda giram pelo caminho andado (`PASSO`, `andou` em `animum-gente.js`), nunca pelo tempo.
+
+**De frente ou de lado:** banco, balcão, barraca, vitrine e janela pedem a figura de frente (`fr:1`, `deFrente`; nas pinturas, `gen_fr` em `kit2.py`). À mesa, um de frente para o outro, de lado para quem vê (`mesa`, `joga`). `viva.py` descobre sozinho quem está atrás de um balcão e guarda em `frente.json`.
+
+**Datas e obras do ano** (`animum-cidade.js`: `DT`, `ano18`): tudo sai das sessões guardadas. A obra da data ocupa o tempo dela no Foco até ser erguida uma vez no período. De 2027 em diante, a obra do mês só entra no Foco depois de pronta; mês perdido vira 8 horas de foco, uma missão por vez.
+
+**Cronômetro:** `P.continuar` devolve a sessão ao relógio com o mesmo id; `P.corta` tira o tempo sem ninguém. `T.base` marca onde a obra ficou pronta, e o que passa disso inaugura (`INAU`, `inau18`).
