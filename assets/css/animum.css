@@ -1797,3 +1797,10 @@ html[data-vidro]:not([data-vidro=sem]) :is(#animum,.dg) .b.p{box-shadow:inset 0 
 #animum .rcel .rfx>.rob{filter:drop-shadow(0 -1px 1px rgba(255,232,178,.6)) drop-shadow(0 3px 4px rgba(5,4,12,.8))}
 /* beira d'água: no lugar do asfalto, o cais e a água */
 #animum .rfx.c-agua:not(.rcel .rfx,.sem)::after{background:linear-gradient(90deg,#d8f2f238 0 16px,#0000 0) 6px 36px/41px 1.4px repeat-x,linear-gradient(90deg,#d8f2f22b 0 22px,#0000 0) 24px 41px/58px 1.8px repeat-x,linear-gradient(#0000 24px,#d9b584 24px 25.6px,#8a6440 25.6px 29px,#3a2416 29px 31px,#3f8c96 31px,#134452),linear-gradient(#ffdcb400,#ffdcb44d 24px,#0000 24px)}
+
+/* V17: escolher as obras do cartão-postal */
+.pog18{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:12px}
+.pog18 button{position:relative;display:grid;justify-items:center;align-content:end;gap:8px;min-height:112px;padding:12px 8px 10px;border-radius:12px;border:1px solid #ffffff14;background:#0003;color:var(--mu);font:inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.pog18 button:active{transform:scale(.97)}.pog18 button[aria-pressed=true]{background:color-mix(in srgb,var(--t,#c9a46a) 22%,#0000);border-color:color-mix(in srgb,var(--t,#c9a46a) 60%,#0000);color:#f3ead6}.pog18 button:disabled{opacity:.42;cursor:default}
+.pog18 b{font:600 calc(13px*var(--z))/1.25 Archivo,sans-serif;text-align:center;text-wrap:balance}.pog18 i{position:absolute;top:8px;right:8px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:99px;background:var(--t,#c9a46a);color:#17120c;font-style:normal;font-size:12px}
+.po18 .row{margin-top:12px}

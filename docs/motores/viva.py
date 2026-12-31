@@ -6,7 +6,7 @@ import kit2,numpy as np,cv2
 from multiprocessing import Pool
 from PIL import Image
 for m in 'n05 n15 n25a n25b n50 n90 nres nrev nreal npoa n05c n25c n50c n50d n90c n90d n90e nant n05r nfes'.split():importlib.import_module(m)
-N=sys.modules['nant'];S=kit2.S;O=kit2.O;_g=O.gen_;_m=O.meia;_sv=kit2.salva;PL=kit2.PL;MARCA=(255,0,255)
+N=sys.modules['nant'];S=kit2.S;O=kit2.O;_g=O.gen_;_m=O.meia;_sv=kit2.salva;PL=kit2.PL;MARCA=(255,0,255);GENTE_={(170,112,78),(120,80,58),(176,116,80),(196,140,100)}   # peles de gente escritas à mão; outra cor é estátua ou relevo
 LARGO=dict(noel=.12,passista=.35,pipoca=.65,danca=.12,sanfona=.12,bruxa=.05,cao=.32,crianca=.25,casal=.1,bebe=.35,rega=.2,basquete=.1)   # quem ocupa mais chão pede folha mais larga
 G=dict(modo='A',log=[],clip=None,masc=None,T=None)
 # cenas ensaiadas: [o que faz, x, y do pé, altura, lado, cor, semente] em partes da obra; a frente e o fundo delas estão em frente/
@@ -16,7 +16,7 @@ ENSAIO={"05-coreto":[["sax",0.293,0.772,0.168,1,"#8a3f52",4131],["canta",0.4,0.7
  "90-farol-monumental":[["luneta",0.388,0.2757,0.06,-1,"#4a628a",4400],["conversa",0.215,0.914,0.082,1,"#c8533f",1290],["acena",0.3,0.914,0.08,-1,"#d99a3e",250]]}
 def gen_(o,x,b,c=kit2.AZ,s=1,pele=PL,calca=kit2.PR,cab=(66,44,36)):
   real=o.im.width>8*S
-  if not real or G['modo']=='A' or pele!=PL or s<.5:
+  if not real or G['modo']=='A' or not(pele==PL or tuple(pele) in GENTE_) or s<.2:
     return _g(o,x,b,c,s,pele,calca,cab)
   if G['modo']=='B':G['log'].append((x,b,s,c,G['clip'],getattr(o,'ato',None)));return
   X=x+getattr(o,'ox',0);w,h=11*s,31*s;q=[int(v*S) for v in(X-w,b-h,X+w,b+1)];o.im.paste(MARCA+(255,),(max(0,q[0]),max(0,q[1]),max(1,q[2]),max(1,q[3])));G['M'].append(q)

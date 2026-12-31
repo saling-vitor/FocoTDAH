@@ -163,3 +163,13 @@ As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo tít
 **Datas e obras do ano** (`animum-cidade.js`: `DT`, `ano18`): tudo sai das sessões guardadas. A obra da data ocupa o tempo dela no Foco até ser erguida uma vez no período. De 2027 em diante, a obra do mês só entra no Foco depois de pronta; mês perdido vira 8 horas de foco, uma missão por vez.
 
 **Cronômetro:** `P.continuar` devolve a sessão ao relógio com o mesmo id; `P.corta` tira o tempo sem ninguém. `T.base` marca onde a obra ficou pronta, e o que passa disso inaugura (`INAU`, `inau18`).
+
+## V17: chão com ponto de fuga, rua que corre e obra vazia no Foco
+
+- **Chão.** Todo piso passa por `Rua18.terreno(g,a,b,y,h,tipo,W)` ou, guardado em folha, por `Rua18.piso(g,W,y,h,tipo,cores)`. Tipos: `pedra`, `laje`, `bloco`, `grama`, `trigo`, `tabua`, `saibro`, `terra`. As linhas que vêm abrem a partir do meio da cena e as fiadas se afastam. Nunca desenhar chão com linhas verticais paralelas.
+- **Contato.** Quem anda tem sombra em dois tempos (`pisa`, em `animum-gente.js`): miolo escuro no pé e sombra larga para o lado oposto à luz.
+- **Rua que corre com o dedo.** `window.MUNDO18` é quanto o mundo andou. Pessoas, veículos, bichos, juntas da calçada, faixas e travessias descontam esse valor (`passa`, `chao17`, `marcas`). O pano de fundo anda com `window.ANDA18`; o horizonte vai mais devagar. A câmera é `cam18`, com deslize e resistência nas pontas.
+- **Água.** Só em cena de água. Obra de beira d'água na rua ganha uma doca (`MAR18`, `doca18`). O Foco de cais tem píer, água e deque.
+- **Construção.** Cena com `sem:1` liga `VIDA.vazio`: a obra aparece sem a gente pintada. Traço e gravura já saem sem gente de `docs/gerar_esbocos.py`.
+- **Sem limite.** Sexta parada do Foco: chave `sl`, moldura `moldura-sl.webp` (`docs/motores/moldura_sl.py`) e obra própria (`obraFoco('sl')`).
+- **Árvore.** O modelo sai só da ordem dela na cena, nunca do tamanho: arrastar ou trocar de página não troca a árvore.
