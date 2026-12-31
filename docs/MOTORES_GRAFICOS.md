@@ -9,7 +9,7 @@ Tudo o que se mexe ou é pintado no app sai destes arquivos. Nenhum depende de s
 | Topos cortados | `docs/completar_topos.py` | Acrescente a obra em `ALVO` com `ponta`, `reto`, `copa` ou `mastro` |
 | Janelas que acendem | `docs/achar_janelas.py` | Rode depois de criar obras. Gera `assets/js/animum-janelas.js` |
 | Medalhas e folhas de missão | `docs/gerar_medalhas.py ids` | A obra e o texto de cada uma ficam em `assets/js/animum-pecas.js` |
-| Paisagens de fundo das cenas | `docs/gerar_cenas_capa.py` | |
+| Paisagens de fundo das cenas | `docs/gerar_cenarios.py` | |
 | Capas animadas | `assets/js/animum-capas.js` | Guia em `docs/MOTOR_DAS_CAPAS.md` |
 | Órgãos, identidades e capas das telas | `assets/js/animum-cenas.js` | Uma linha em `O` (órgão), `EXTRA` (identidade) ou `TELAS` |
 | Vida nas ruas e canteiro do Foco | `assets/js/animum-vida.js` | Ver abaixo |

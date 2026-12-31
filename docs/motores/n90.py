@@ -13,12 +13,6 @@ def cone(o,x,b,r,h,c=SL):o.p([(x-r,b),(x,b-h),(x+r,b)],c,3.4,2.2);[o.l([(x+r*u,b
 def est(o,x,b,s=1,c=(200,190,168)):o.gen(x,b,c,s,c,c,c)
 def telo(o,x0,x1,y,h,c,sob=10):                                          # telhado oriental com pontas erguidas
   C=(x0+x1)/2;o.p([(x0-sob*2.2,y-9),(x0-sob,y-3),(x0+sob,y-h*.6),(x0+sob*1.8,y-h),(x1-sob*1.8,y-h),(x1-sob,y-h*.6),(x1+sob,y-3),(x1+sob*2.2,y-9),(x1+sob*.9,y+5),(x0-sob*.9,y+5)],c,4,2.3);n=int((x1-x0)//9);[o.l([(x0-sob*.6+i*(x1-x0+sob*1.2)/n,y+3),(x0+sob*1.9+i*(x1-x0-sob*3.8)/n,y-h+2)],1.1,esc(c,.6)) for i in range(1,n)]
-@ob('90-prefeitura')
-def _(o,b,C,W):
-  P=(244,226,180);o.par(24,b-152,W-48,152,P,'bloco',soco=PE);o.cor(24,b-152,W-48,CR,1,9);bals(o,26,W-26,b-160);o.par(C-40,b-262,80,110,P,'bloco');o.cor(C-40,b-262,80,CR,1);o.rel(C,b-234,20,LT);o.fil(C-28,C+28,2,b-204,18,34,m=CR,arco=1,luz=1);o.r(C-32,b-300,64,34,P,2.4,2.1);[o.arco(C-26+k*19,b-296,14,28,NO,1,1.3) for k in range(3)];o.r(C-37,b-306,74,7,CR,1.6,1.7);o.p([(C-36,b-305),(C-20,b-326),(C-8,b-350),(C+8,b-350),(C+20,b-326),(C+36,b-305)],(80,130,120),4,2.3);o.ban(C,b-348,28,VD)
-  for x0,x1 in((38,C-60),(C+60,W-38)):o.fil(x0,x1,4,b-134,20,42,m=CR,arco=1,luz=.4);o.fil(x0,x1,4,b-70,20,36,m=CR,luz=.35,flor=0);o.r(x0-10,b-82,x1-x0+20,5,CR,1,1.4)
-  o.r(C-50,b-140,100,130,(204,180,132),1.2,1.4);[o.jl(q,b-132,18,36,LT,arco=1,luz=1) for q in(C-34,C-9,C+16)];o.bal(C-44,b-84,88,12,PR,CR);o.prt(C-18,b-10,36,58,(110,64,46),1,LT,1,1);o.cols(C-46,C+46,4,b-10,132,11,CR,1);o.fro(C-56,b-140,112,32,CR,(90,130,120),'sol');o.esa(C,b,136,4,2.8)
-  o.gen(C-62,b,NO,1.15);o.gen(C+64,b,VM,1.1);[poste(o,q,b,64) for q in(C-90,C+90)];[arv(o,q,b,1.5) for q in(18,W-18)];[o.ban(q,b-164,34,c) for q,c in((46,AM),(W-46,AZ))]
 @ob('90-museu')
 def _(o,b,C,W):
   P=(230,216,184);o.par(24,b-122,W-48,112,P,'bloco');o.r(18,b-132,W-36,12,CR,2.4,2.1)

@@ -3,7 +3,7 @@ Uso: cd docs/motores && python medir_gente.py  (grava /tmp/med.json)"""
 import sys,importlib,json,traceback
 import kit2
 from multiprocessing import Pool
-for m in 'n05 n15 n25a n25b n50 n90 nres nrev nreal npoa n05c n25c n50c n50d n90c n90d nant'.split():importlib.import_module(m)
+for m in 'n05 n15 n25a n25b n50 n90 nres nrev nreal npoa n05c n25c n50c n50d n90c n90d n90e nant'.split():importlib.import_module(m)
 N=sys.modules['nant'];LOG=[];BB=[]
 _g=kit2.O.gen_
 def g(o,x,b,c=kit2.AZ,s=1,*a,**k):

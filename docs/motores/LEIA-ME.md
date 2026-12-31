@@ -9,7 +9,7 @@ Tudo o que o app desenha sai daqui. Com estes arquivos dá para criar obra, meda
 | **Medalha, missão e moldura** | `docs/gerar_medalhas.py ID` | Cena Horizonte, friso grego e romano, frontão e arco. `placas` refaz as do Foco. |
 | **Capa animada** | `assets/js/animum-capas.js` | Uma função por cena. Guia em `docs/MOTOR_DAS_CAPAS.md`. |
 | **Órgão em cena** | `assets/js/animum-cenas.js` | Uma linha na lista `O`, com grua, trem, navio, veículos e bandeiras prontos. |
-| **Paisagem** | `docs/gerar_cenarios.py` e `docs/gerar_cenas_capa.py` | Cidade, parque, campo, serra, patrimônio e água, nas cinco cores. |
+| **Paisagem** | `docs/gerar_cenarios.py` | Cidade, parque, campo, serra, patrimônio, água e mata, nas cinco cores, e os planos do fundo de cada lugar (`planos-NOME.webp`). |
 | **Fundo do app** | `docs/gerar_fundos.py` | Prancheta, Horizonte e Planta. |
 
 ## Obra nova, passo a passo

@@ -25,7 +25,7 @@ Doze cenas ficam em `assets/animum/capas-brasil.js`, fora do pacote essencial: o
 ## Cena nova
 1. Escreva a função na lista `C` e as imagens em `USA`.
 2. Acrescente a chave em `CAPAS` e `GRUPOS` (`animum.js`) e na lista aceita em `animum-ponte.js`.
-3. Paisagem nova: inclua em `docs/gerar_cenas_capa.py` e rode.
+3. Paisagem nova: inclua em `docs/gerar_cenarios.py` e rode.
 4. `python docs/selar_manifesto.py`, ajuste a contagem nos testes e rode `tests/animum.py`.
 
 ## Órgãos em cena
@@ -129,3 +129,11 @@ As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo tít
 - V13.0. Marca de seleção: `marca18` (luz baixa no chão); não usar cone nem retângulo de luz. Ruas: `dia18` pinta um dia inteiro no lugar que combina com as obras e a troca funde um dia no outro. Foco: `SK18` e `cid18` mudam céu e cidade conforme a obra. Mapa: cada obra enche a janela dela (`fila122` + `terraco18`). Ajustes: `SEC18` (parede e pranchas) e `BC18` (bancada) dão uma capa a cada seção.
 - Retrato: `assets/js/animum-retrato.js` guarda o básico; cortes, óculos, roupas, fundos, letras e o editor ficam em `assets/animum/retrato-mais.js`, que só chega quando é preciso.
 - Obras repintadas: `docs/motores/obras_refeitas.py` (87 obras, com a Aleia das Palmeiras nova). Depois de gerar: copiar para `assets/animum/civ/`, `gerar_esbocos.py`, `achar_janelas.py` e `gerar_medalhas.py` com os ids que usam a obra.
+
+## Profundidade (V15.8)
+- `Pl18.paisagem(g,W,y,lugar,altura,t,{pl,ho,dx,v0,v1,entre})` desenha a paisagem em planos: cada serra, colina, quadra ou arvoredo é uma folha de `assets/animum/cena/planos-LUGAR.webp`, com cor de ar, foco, névoa e andar próprios. `pl` escolhe os planos (serra só onde o lugar tem serra); `entre(j)` põe algo vivo entre dois planos. Quantas camadas usar depende da cena.
+- O sol e o halo são sempre a última camada, com a cor do horizonte.
+- `Proj18` faz a sombra da obra sobre o fundo e `Rim18` o fio de luz na borda. A configuração do app está em `window.PRO`.
+- Efeito em cima da obra: `luzes` usa as janelas reais (`docs/achar_janelas.py`); `soNaObra` recorta brilho e reflexo na silhueta. Obra redesenhada pede conferir as posições dos efeitos da capa dela.
+- Rua: quem vai na via de lá fica inteiro acima da faixa. Movimento no fundo só quando o lugar pede.
+- `assets/js/animum-fundo.js` é o fundo da página: Horizonte em camadas ou uma folha só que desliza com a rolagem.
