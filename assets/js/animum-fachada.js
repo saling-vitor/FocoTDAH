@@ -8,7 +8,7 @@ const {P,ui,I,H,b,bar,seg,esc,hoje,add,dif,fd,hm,pl,clamp,sum,A,TODAS,cur,curto,
 const CV=window.AnimumCivitas,OB=CV.por,{ob,mini,rua}=Cant;
 /* ---------- prédio, cenário e matiz de cada órgão: a capa e a avenida usam os mesmos ---------- */
 const ORG=Object.fromEntries(window.AnimumCapas.orgaos.O.map(o=>[o[0],o[5]]));
-const PACO={id:'o-prefeitura',nome:'Paço municipal',w:408,h:373,min:90,hist:null};/* o mesmo paço da capa */
+const PACO={id:'90-prefeitura',nome:'Paço municipal',w:387,h:382,min:90,hist:null};/* o mesmo paço da capa */
 const obraOrg=c=>OB[ORG[orgao(c)]]||PACO;
 /* ---------- uma obra por assunto: a importância no edital dá o porte, a matéria dá o tema ----------
    Os mais pesados do concurso viram monumentos; os do meio, comércio e edifícios; os leves, casas, praças e mobiliário urbano.

@@ -133,6 +133,7 @@ def sig(o,x,y,w,c=CR,t=MD2,h=14,n=1):                                    # letre
 def tol(o,x,y,w,h=13,a=VM,b=CR):toldo(o,x,y,w,h,a,b,max(4,int(w//11)))
 @M
 def dis(o,x,y,r,c=CR,b=MD2):o.e(x,y,r,r,b,2,2);o.e(x,y,r-3,r-3,c,1.4,1.2)
+FUMO=0;BOCAS={}                                                        # FUMO=1 só na medida, para a obra ficar do mesmo tamanho
 @M
 def cha(o,x,b,w=12,h=30,c=TJ,fum=0):                                     # chaminé: a base sempre entra no telhado (ver fecha_)
   if hasattr(o,'chs') and b<getattr(o,'bs',b)-18:o.chs.append((x,b,w,h,c,fum));return
@@ -141,7 +142,8 @@ def _cha(o,x,b,w,h,c,fum):
   o.r(x,b-h,w,h,c,2.2,1.9);d=esc(c,.7)
   for k in range(1,int(h//7)):o.l([(x+1.5,b-h+k*7),(x+w-1.5,b-h+k*7)],.8,d+(130,))
   o.r(x-3,b-h-5,w+6,6,cla(c,.3),1.4,1.6)
-  if fum:[o.e(x+w/2+d,b-h-k,q,q*.86,(236,236,238),1.6,1.3) for d,k,q in((1,11,4),(5,18,5.4),(1,27,6.4))]
+  if fum:o.__dict__.setdefault('fums',[]).append((x+w/2,b-h-5))       # a fumaça é efeito vivo do app: aqui só fica anotado de onde ela sai
+  if fum and FUMO:[o.e(x+w/2+d,b-h-k,q,q*.86,(236,236,238),1.6,1.3) for d,k,q in((1,11,4),(5,18,5.4),(1,27,6.4))]
 def fecha_(o):                                                           # cada chaminé nasce de trás da água do telhado, na altura certa
   D=getattr(o,'ox',0);L=o.__dict__.pop('chs',[]);al=np.asarray(o.im)[...,3]>150
   def topo(x):
@@ -326,8 +328,11 @@ def faz(n,pasta='novas'):                          # desenha com folga e encaixa
   try:return _faz(n,pasta,W,H,f,piso,k0)
   finally:
     if k0:O.chao=o_
-def _faz(n,pasta,W,H,f,piso,k0):
+def _faz(n,pasta,W,H,f,piso,k0,bb0=None):
+  global FUMO
+  PI_=piso
   K,D=(0,0) if piso=='K0' else (90,70);piso=None if piso=='K0' else piso;o=O(W+2*D,H+K);o.ox=D;Y=H+K
+  FUMO=0 if bb0 else 1
   a=O(8,8);a.r=a.p=a.l=a.e=lambda *q,**k:None;a.pt=[];a.bs=Y-15        # ensaio sem desenhar: mede as portas
   try:f(a,Y-15,W/2,W)
   except Exception:pass
@@ -335,8 +340,11 @@ def _faz(n,pasta,W,H,f,piso,k0):
   o.bs=Y-15;o.jw=[];o.gr=[];o.chs=[];f(o,Y-15,W/2,W);fecha_(o);agua=piso and piso[2]>piso[0]+40;piso_(o,Y-15,W,D,piso) if agua else 0;L_=13 if piso and not agua or k0 else 0;L_+=2*(k0 and any(a in n for a in('forte-','fortaleza-de','gasometro','amsterda','palafita')));Y-=L_                                       # sem laje: a obra apoia direto no chão da cena
   if L_:
     m=Image.new('RGBA',o.im.size);m.paste(o.im.crop((0,0,o.im.width,Y*S)),(0,0));o.im=m
-  bb=o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
+  bb=bb0 or o.im.getbbox();alto=Y-bb[1]/S+2;meia=max((W/2+D)-bb[0]/S,bb[2]/S-(W/2+D))+1;im=o.im;e=min(1,H/alto,W/2/meia)
   if e<.995:q=im.resize((int(im.width*e),int(im.height*e)),Image.LANCZOS);im=Image.new('RGBA',im.size);im.alpha_composite(q,((im.width-q.width)//2,int(Y*S)-int(Y*S*e)))
+  if o.__dict__.get('fums') and not bb0:                                # tem chaminé: mede com a fumaça e desenha sem ela
+    BOCAS[n]=[(round((((x+D-(W/2+D))*e)+W/2)/W,3),round((Y+(y-Y)*e-(K-L_))/H,3)) for x,y in o.fums]
+    FUMO=0;return _faz(n,pasta,W,H,f,PI_,k0,bb)
   o.im=im.crop((D*S,(K-L_)*S,(D+W)*S,Y*S));o.W=W;salva(o,n,W,H,pasta);return n,round(alto/H,2)
 import json
 TAM={x[0]:(int(x[2]),int(x[3])) for x in json.load(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'obras.json')))}

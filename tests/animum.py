@@ -324,6 +324,16 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
   ck(f'fachada: botões na medida do prédio {W_}',q.evaluate("(()=>{const f=document.querySelector('.fac10').getBoundingClientRect(),g=document.querySelector('.fag10').getBoundingClientRect(),W=f.width,cel=W<640,bw=cel?W-12:W-52,x=cel?6:26,p=cel?4:14;return Math.abs(g.left-f.left-x-p)<1.5&&Math.abs(g.width-bw+p*2)<2&&Math.abs(g.top-f.top-78)<1.5&&Math.abs(f.bottom-26-58-g.bottom)<2})()"))
   # V14.8: importar da IA pelo .txt
   q.evaluate("Animum.ir('erros')");q.wait_for_timeout(700);n9=q.evaluate('db.errors.length');q.locator('#view [data-a=imp]').first.click();q.wait_for_timeout(300);q.fill('dialog [name=txt]','[ERROS]\nerrei: Teste do importador\ncerto: Regra certa\nmotivo: esqueci do prazo\nassunto: nada igual');q.locator('dialog [data-sub]').click();q.wait_for_timeout(500);ck(f'V14.8 importa erro do .txt {W_}',q.evaluate("n=>db.errors.length===n+1&&db.errors.some(e=>e.title==='Teste do importador'&&e.reason==='memory')",n9));q.evaluate("db.errors=db.errors.filter(e=>e.title!=='Teste do importador');save()")
+  # V15.6: a cena volta igual, com as mesmas pessoas, carros e árvores
+  foto_="p=>{const c=document.querySelector(`#view .pc9[data-pg=${p}] canvas`),m=document.createElement('canvas');m.width=160;m.height=60;const g=m.getContext('2d');g.drawImage(c,0,0,160,60);return [...g.getImageData(0,0,160,60).data]}";cm_=q.evaluate("db.animum.cfg.capamov");q.evaluate("db.animum.cfg.capamov='parado';save();Animum.ir('concursos')");q.wait_for_timeout(1700);a_=q.evaluate(foto_,'concursos')
+  for v_ in('agenda','cidade','mapa'):q.evaluate(f"Animum.ir('{v_}')");q.wait_for_timeout(500)
+  q.evaluate("Animum.ir('concursos')");q.wait_for_timeout(1700);b_=q.evaluate(foto_,'concursos');df_=sum(1 for i in range(0,len(a_),4) if abs(a_[i]-b_[i])+abs(a_[i+1]-b_[i+1])+abs(a_[i+2]-b_[i+2])>60);ck(f'V15.6 a cena volta igual ao trocar de tela {W_}',df_<20,df_)
+  q.evaluate("c=>{if(c==null)delete db.animum.cfg.capamov;else db.animum.cfg.capamov=c;save()}",cm_)
+  # V15.6: a avenida anda de parada em parada, e a luz acompanha o sol da cena
+  q.evaluate("Animum.ir('cidade')");q.wait_for_timeout(1200);n_=q.locator('#view .esp9 [data-a=parada]');z_="JSON.parse(document.querySelector('#view .pc9[data-pg=bairros]').dataset.e).x"
+  if n_.count():
+   n_.last.click();q.wait_for_timeout(500);ck(f'V15.6 avenida: a seta leva à próxima parada {W_}',q.evaluate(z_)==1);q.locator('#view .es9 [data-a=bairro]').first.click();q.wait_for_timeout(400);ck(f'V15.6 avenida: a matéria volta ao começo {W_}',q.evaluate(z_)==0)
+  q.wait_for_timeout(600);ck(f'V15.6 câmera e luz da cena válidas {W_}',q.evaluate("isFinite(Cam18.x)&&Math.abs(Cam18.x)<=14&&(!LUZ18||isFinite(LUZ18.x))"))
   # V15.5: trocar de seção nos Ajustes e voltar não deixa a cena pela metade, nem com o topo vazio
   er_=[];f_=lambda z:er_.append(z.text) if z.type=='error' and 'Páginas' in z.text else None;q.on('console',f_);q.evaluate("Animum.ir('ajustes')");q.wait_for_timeout(900)
   for v_ in('interface','estudo','musica','estudo'):q.locator(f'#view [data-a=aj][data-v={v_}]').first.evaluate('e=>e.click()');q.wait_for_timeout(450)
@@ -354,6 +364,16 @@ CONHECIMENTOS ESPECÍFICOS: Estatuto da Cidade; NBR 9050: acessibilidade; Orçam
   r=q.evaluate("""async()=>{const o=[],w=n=>new Promise(k=>setTimeout(k,n)),v=t=>{const p=document.querySelector('#view>.pg9'),c=p?.querySelector('.pc9 canvas');if(!c)return;const d=Math.round(c.getBoundingClientRect().top-p.getBoundingClientRect().top);if(d>3)o.push(t+': céu começa '+d+'px abaixo da borda')};for(const t of 'agenda semana comum cidade rotina oficios mapa missoes'.split(' ')){Animum.ir(t);await w(900);v(t);for(let i=0;i<2;i++){Animum.ir(t);await w(60);v(t+' redesenhada')}if(t==='agenda')for(const i of[0,2]){document.querySelectorAll('#view .fam10 button')[i].click();await w(300);v('agenda, outro mês')}}return o}""");ck(f'V15.3: a pintura fica no lugar depois de redesenhar a página {W_}',not r,r)
   q.evaluate("Animum.ir('caminho')");q.wait_for_timeout(900);ck(f'V11: cartões com cena desenhada {W_}',q.evaluate("(()=>{const l=[...document.querySelectorAll('#view .c11>.pc9')];return l.length===3&&l.every(e=>e.getBoundingClientRect().height>100)})()"))
   v0=q.evaluate("document.querySelector('.pc9[data-pg=mala]').dataset.e");q.locator('#view [data-a=doc]').first.click();q.wait_for_timeout(200);ck(f'V11: documento entra na mala {W_}',q.evaluate("document.querySelector('.pc9[data-pg=mala]').dataset.e")!=v0)
+  # V15.6: proporção humana. Gente, carro e ônibus da rua seguem a gente pintada na obra
+  mv_=q.evaluate("db.animum.cfg.capamov");q.evaluate("db.animum.cfg.capamov='vivo';save()")
+  q.evaluate("{const R=window.Reg18;R.a0??=R.abre;R.f0??=R.fecha;R.abre=function(c,k){this.cv9=c;return this.a0(c,k)};R.fecha=function(v){const r=this.f0(v);(window.__regua??=new Map()).set(this.cv9,this.t);return r}};0")
+  for v_,p_ in(('cidade','bairros'),('concursos','concursos'),('numeros','numeros')):
+   q.evaluate("window.__aud=[];window.__regua=new Map();0");q.evaluate(f"Animum.ir('{v_}')");le_="p=>{const c=document.querySelector(`#view .pc9[data-pg=${p}] canvas`),T=window.__regua.get(c),L=window.__aud.filter(a=>a[4]===c&&a[0]==='pessoa').slice(-12).map(a=>a[3]/9*45/T);return T&&L.length?[T,L]:0}";r_=0
+   for _ in range(16):
+    q.wait_for_timeout(500);r_=q.evaluate(le_,p_)
+    if r_:break
+   q.wait_for_timeout(600);r_=q.evaluate(le_,p_);ck(f'V15.6 proporção humana em {v_} {W_}',bool(r_) and all(.55<x<1.6 for x in r_[1]),r_)
+  q.evaluate("c=>{const R=window.Reg18;R.abre=R.a0;R.fecha=R.f0;delete window.__aud;if(c==null)delete db.animum.cfg.capamov;else db.animum.cfg.capamov=c;save()}",mv_)
   q.evaluate("Animum.ir('cidade')");q.wait_for_timeout(200)
   for v in('praca','tmp','mes','bai'):
    q.locator(f'#view [data-a=cvis][data-v={v}]').click();q.wait_for_timeout(150);ck(f'V11: cidade {v} mantém a cena e a barra {W_}',q.locator('#view>.pg9 .cm11 [data-a=cvis]').count()==4)
