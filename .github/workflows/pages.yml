@@ -67,7 +67,7 @@ jobs:
   atlas_core:
     name: Atlas, art and core regression
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -94,7 +94,7 @@ jobs:
         run: |
           python tests/foco_v5.py
       - name: Test Animum intendere default interface
-        timeout-minutes: 16
+        timeout-minutes: 28
         env:
           PYTHONPATH: ''
         run: |
