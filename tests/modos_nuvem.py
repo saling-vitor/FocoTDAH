@@ -25,7 +25,7 @@ def liga(g):
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
  def aparelho(pag):
-  c=b.new_context(service_workers='block',viewport={'width':1366,'height':900});c.route('**supabase.co/**',nuvem);g=c.new_page();g.goto(U+pag);g.wait_for_function('window.Animum&&window.FocoCloud');g.evaluate(CONTA,'meus-mapas-foco.cloud.auth.v1');return g
+  c=b.new_context(timezone_id='America/Sao_Paulo',service_workers='block',viewport={'width':1366,'height':900});c.route('**supabase.co/**',nuvem);g=c.new_page();g.goto(U+pag);g.wait_for_function('window.Animum&&window.FocoCloud');g.evaluate(CONTA,'meus-mapas-foco.cloud.auth.v1');return g
  g=aparelho('vida.html');g.evaluate("()=>{db.topics.push({id:'p1',name:'Pintar o quarto',subject:'Casa',weight:3,difficulty:2,material:'',status:'new',course:'v',reviewCreated:false});const v=__VD17();v.rap.push(['Regar',0,'Casa']);v.hb.push({id:'h',n:'Beber água',a:'Saúde'});db.animum={...db.animum,modo:'vida',vd:v};save()}")
  liga(g);ck('Vida sobe na tabela dele',len(T['foco_vida_revisions'])==1 and not T['foco_cloud_revisions']);x=T['foco_vida_revisions'][-1]['payload'];ck('cópia marcada como Vida',x['animum']['modo']=='vida' and x['animum']['vd']['hb'][0]['n']=='Beber água' and x['timer'] is None)
  g2=aparelho('vida.html');liga(g2);g2.wait_for_function("db.topics.some(t=>t.name==='Pintar o quarto')",timeout=8000);g2.evaluate("Animum.ir('habitos')");g2.wait_for_timeout(500);ck('outro aparelho recebe tudo',g2.evaluate("__VD17().hb[0]?.n==='Beber água'&&__VD17().rap.length===1") and 'Beber água' in g2.locator('#view').inner_text())
