@@ -6,7 +6,8 @@ Tudo o que o app desenha sai daqui. Com estes arquivos dá para criar obra, meda
 | --- | --- | --- |
 | **Obra** (casa, praça, monumento) | `docs/motores/motor_obras.py` | Escreva a função com as peças `o.r`, `o.p`, `o.arco`, `o.e`, `o.l` e chame `grava(...)`. 100 exemplos prontos em `obras_mundo.py`, `obras_brasil.py` e `obras_brasil2.py`. |
 | **Esboço e traço** da obra | `docs/gerar_esbocos.py ID` | Sai do próprio desenho. |
-| **Medalha, missão e moldura** | `docs/gerar_medalhas.py ID` | Cena Horizonte, friso grego e romano, frontão e arco. `placas` refaz as do Foco. |
+| **Medalha** (as 162, em objetos) | `docs/gerar_medalhas_conceito.py concurso 8` | Objeto em `docs/motores/medalhas/`, fundo e chão por família em `docs/motores/cenas_medalhas.py`. Grava a imagem, o traço, a miniatura e as camadas do movimento. |
+| **Identidade, especialização, missão e moldura** | `docs/gerar_medalhas.py ID` | Cena Horizonte, friso grego e romano, frontão e arco. `placas` refaz as do Foco. |
 | **Capa animada** | `assets/js/animum-capas.js` | Uma função por cena. Guia em `docs/MOTOR_DAS_CAPAS.md`. |
 | **Órgão em cena** | `assets/js/animum-cenas.js` | Uma linha na lista `O`, com grua, trem, navio, veículos e bandeiras prontos. |
 | **Paisagem** | `docs/gerar_cenarios.py` | Cidade, parque, campo, serra, patrimônio, água e mata, nas cinco cores, e os planos do fundo de cada lugar (`planos-NOME.webp`). |

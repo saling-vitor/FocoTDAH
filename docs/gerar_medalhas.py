@@ -198,6 +198,7 @@ with sync_playwright() as p:
  for i,c in enumerate(cat):
   id,alvo,k,ca=c[:4]
   if so and id not in so:continue
+  if id.startswith('medal-'):continue  # desde a V18 as medalhas são objetos: docs/gerar_medalhas_conceito.py
   o=civ[pec[id][0]];miss=lambda s:f'{U}assets/animum/civ/{o["id"]}{s}@2.webp'
   if not id.startswith('mission-'):
    for s in('','-r'):tira(medalha(id,ca,['comum','rara','lend'].index(rar.get(id,'lend')),o['id'],selo(k,alvo),bool(s)),id+s,1)

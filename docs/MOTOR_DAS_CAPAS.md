@@ -173,3 +173,12 @@ As janelas de cadastro usam a mesma cabeça: `cena11()` escolhe a cena pelo tít
 - **Construção.** Cena com `sem:1` liga `VIDA.vazio`: a obra aparece sem a gente pintada. Traço e gravura já saem sem gente de `docs/gerar_esbocos.py`.
 - **Sem limite.** Sexta parada do Foco: chave `sl`, moldura `moldura-sl.webp` (`docs/motores/moldura_sl.py`) e obra própria (`obraFoco('sl')`).
 - **Árvore.** O modelo sai só da ordem dela na cena, nunca do tamanho: arrastar ou trocar de página não troca a árvore.
+
+## V18: medalhas em objetos e Minha vitrine
+
+- As 162 medalhas (96 do Concurso, 66 do Vida) deixaram de ter obra. Cada família é um tema, e o objeto cresce com a meta. Identidades, especializações, especiais e missões continuam sendo obras.
+- **Objeto:** cor fosca por peça, uma sombra em faixa do lado de baixo à direita, fio de luz só no alto e contorno `#26160c`. Nada solto: peça sem apoio encosta no móvel, no chão, no galho ou na borda.
+- **Chão:** sempre com ponto de fuga (`cenas_medalhas.py`: horizonte em y 430, fundo do chão em y 700, objeto em y 748). Fundo em dois planos, longe e perto, com véu de ar. Sem pessoa nenhuma, nem ao longe.
+- **Camadas** em `assets/atlas-camadas/{concurso,vida}`: `cF` céu, `fF` longe, `lF` perto e chão, `o-N` objeto, `bF-T` moldura, `kF-T` medalhão, `p-N` placa. A imagem inteira é a soma delas, com `c` a 1,06, `f` a 1,045 e `l` a 1,03 a partir de 50% e 73%; a animação começa nesse ponto, por isso a troca não dá salto.
+- **Movimento** (`viva18` em `animum.js`): só na conquistada, aberta. Para ao virar, com movimento reduzido ou com a opção Parado.
+- **Minha vitrine** (`praca17` em `paginas.js`): seis nichos iluminados, cada medalha de pé no pedestal, tábuas em profundidade e nada na frente.
