@@ -81,8 +81,10 @@ Sirva a raiz e fotografe as telas mudadas:
 
 ```
 python .claude/skills/webapp-testing/scripts/with_server.py \
-  --server "python -m http.server 8765" --port 8765 -- python seu_teste.py
+  --server "exec python -m http.server 8765 >/dev/null 2>&1" --port 8765 -- python seu_teste.py
 ```
+
+O `exec` e o `>/dev/null 2>&1` são necessários: sem eles o servidor trava no meio do teste ou fica aberto depois.
 
 Use 1440 x 900, 1024 x 1366 (iPad em pé) e 390 x 844. Espere um elemento da tela, e não `networkidle`. Olhe as imagens, não só o resultado do teste. Depois confira:
 

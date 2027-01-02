@@ -209,7 +209,7 @@
   "assets/atlas-final/special-10.webp": "9e2e5bd80ad614fec437a9257baff102ecb7e456d725207a224c98b23a309169",
   "assets/atlas-final/special-11.webp": "c8d6e8ff0a6b56e7a6600777776594beefb0ff420d83c03858864182b5aa9949",
   "assets/atlas-final/special-12.webp": "ff093dc805537074688c34cab5251a99eb70d289a2a3e74bcc07ca18048d53f6",
-  "sw.js": "229f15ec44093ed08979ec074a6a7d1b0ab8c5ed402b32fe7cd4ca4fc88c9576",
+  "sw.js": "3ce4a103d4ecd3ea543f9727a15120712863994e89cd771651ad69a09d43e7ff",
   "assets/atlas-rev07/identity-1/principal.svg": "293305802f7e58f7bc08e31adfaa0ac325c760caf1ec1ad5f17af63ee0bd61fa",
   "assets/atlas-rev07/identity-1/alternativa.svg": "f60e1a081950cde71079c2fe9e911338a2b28bde7c1f30f36880ae2878007beb",
   "assets/atlas-rev07/identity-2/principal.svg": "739b5762c8a2a4c06220299891adb2b685ac9bc28cc0a81fe60f62d34e5a573c",
@@ -2543,7 +2543,7 @@
   "assets/ui/topografia.webp": "65cc36da8e142df61727442371c1abc8f58a0cca04e87f2a99635b6af523a9b5",
   "assets/ui/topografia-m.webp": "8d3694f7328cabb9465dca61e2543490f4ea83d1d8546e09bd066388ed505677",
   "assets/js/animum-pecas.js": "258bbe030154c7427038b8e92ef23b370d4dceb9bb4530b61827d04ad4293caa",
-  "assets/js/animum-fachada.js": "3c8dc1c0c571f14bfe8e8628d2ebe227864dadb737a8a4512673c0c900171c43",
+  "assets/js/animum-fachada.js": "063e6353099a1c81c12261e8000d9bfe71bcc9c79577e872acc5eba886d4b08a",
   "assets/atlas-obra/identity-1-r.webp": "7ed88dc6d3d10af7a3a8644e6fd506ef3ad1fb8dbc6d718c70fd8843b3691d95",
   "assets/atlas-obra/identity-1.webp": "ab97984392f91397b46268daed6e48b8f2e41c56b20ee2d3664f8f12cf0b73ca",
   "assets/atlas-obra/identity-10-r.webp": "4166846a758f180b45c16f3573a5af96e74c2c5bc1af2ee41288788fd4a5f700",
@@ -10428,7 +10428,7 @@
   "tests/v42_context.py": "0543f1627eb8ea30f3ad0d7b552c1c4dc18648e070d08ebd5b495c2c3153b9b4",
   "tests/foco_v5.py": "48703d74e573d56a58f170ff8e828aac7bd16368fd5284ff9833359c29017729",
   "tests/classica/sitecustomize.py": "2e8b3125446614984e315c914d991a50221b9fdbd470daa169aa86ba0ae08214",
-  "tests/animum.py": "cb295ccababf9fd14be443d9be5e10fc6cadb1267ee41c9eb841e4db2ff9103f",
+  "tests/animum.py": "62a7b90df3bf5e8994cf5dcb0b2ffcf6afa9e78051e9d354c7434a0f12d8ec11",
   "tests/animum_dados.js": "c962a8897fa21b6df6e51061bbf7b5457d9603c91166456f5c03cf88bb455a76"
  },
  "identity_art": {

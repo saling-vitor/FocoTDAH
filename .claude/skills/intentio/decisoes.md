@@ -3,7 +3,7 @@
 Resumo do que já foi escolhido. Quando uma decisão mudar, troque a linha em vez de acrescentar outra.
 
 ## Aparência geral
-- Fundo sempre preto e discreto, trocável em Ajustes. Todos os fundos em harmonia entre si.
+- Fundo sempre preto e discreto (reafirmado em 02/01/2027). O padrão é a Topografia; Prancheta e Planta também são pretas. O Horizonte, colorido, só entra se for escolhido em Ajustes. Todos os fundos em harmonia entre si.
 - Vidro pouco cinza e sem textura. Nenhum lugar sem fundo ou com vidro totalmente transparente.
 - Sem prateleiras. Minha vitrine, com nichos, é a exceção que existe no app.
 - Hoje e Foco com cores diferentes. No Foco, os botões têm a cor da duração escolhida.
